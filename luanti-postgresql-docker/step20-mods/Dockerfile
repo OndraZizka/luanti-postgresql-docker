@@ -63,14 +63,14 @@ RUN ./downloadAndInstallMod.sh nandology/copper_golem/releases/37835
 #RUN ./downloadAndInstallMod.sh Kindaglia/automated_chest/releases/34531
 
 ## Advanced Discovery Maps: A Topological and Telemetry Overhaul
-RUN ./downloadAndInstallMod.sh Koatl/advanced_discovery_maps/releases/39066
+RUN ./downloadAndInstallMod.sh Koatl/advanced_discovery_maps/releases/39840
 
 
 ## --- Environment ---
 RUN ./downloadAndInstallMod.sh slad_tv/dynamic_biome_skies/releases/37861  ## Most likely for Mineclonia.
 
 ### X-Compat [LIBRARY]
-RUN ./downloadAndInstallMod.sh mt-mods/xcompat/releases/35043
+RUN ./downloadAndInstallMod.sh mt-mods/xcompat/releases/38678
 ### More Trees!
 #RUN ./downloadAndInstallMod.sh mt-mods/moretrees/releases/34573
 
@@ -121,7 +121,7 @@ RUN ./downloadAndInstallMod.sh TX_Miner/mcl_better_end/releases/29849
 
 ## -- Added 2026-06 --
 ## Ambience (Immersive Sounds for Mineclonia)
-RUN ./downloadAndInstallMod.sh TenPlus1/ambience/releases/38020
+RUN ./downloadAndInstallMod.sh TenPlus1/ambience/releases/39915
 ## Mineclonia Furniture & Decorations
 ### Depends: Mineclonia Get Comfortable
 RUN ./downloadAndInstallMod.sh rudzik8/mcl_cozy/releases/33419
@@ -142,7 +142,7 @@ RUN ./downloadAndInstallMod.sh camelia/farmtools/releases/32877
 ### Depends: World Settings
 RUN ./downloadAndInstallMod.sh Codiac/world_settings/releases/32157
 RUN ./downloadAndInstallMod.sh Codiac/mcla_codihacks/releases/34713  ## !!! Many changes, could cause troubles !!!
-RUN ./downloadAndInstallMod.sh dougsouza26/jds_hollow_logs/releases/35648
+RUN ./downloadAndInstallMod.sh dougsouza26/jds_hollow_logs/releases/40330
 ## Creepers run away from wild foxes.
 ## Smelt rotten flesh to leather.
 RUN ./downloadAndInstallMod.sh cathisnothome/ofcath_flesctoleather/releases/36653
@@ -176,7 +176,7 @@ RUN ./downloadAndInstallMod.sh xyzshantaram/vl_copper_rails_recipes/releases/354
 RUN ./downloadAndInstallMod.sh Impulse/priviledges_manager/releases/38239
 
 ###  Protector Redo - .
-RUN ./downloadAndInstallMod.sh TenPlus1/protector/releases/37670
+RUN ./downloadAndInstallMod.sh TenPlus1/protector/releases/40136
 
 ### Areas - protection of areas
 RUN ./downloadAndInstallMod.sh ShadowNinja/areas/releases/37877
@@ -189,7 +189,7 @@ RUN ./downloadAndInstallMod.sh ShadowNinja/areas/releases/37877
 ### A Luanti mod which aims to improve user experience with Area Protection Mod by adding tools for easier area manipulation.
 RUN ./downloadAndInstallMod.sh rangeTonic/areas_helper_tools/releases/34790
 ### Depends: Basic Materials
-RUN ./downloadAndInstallMod.sh mt-mods/basic_materials/releases/23751
+RUN ./downloadAndInstallMod.sh mt-mods/basic_materials/releases/38908
 RUN ./downloadAndInstallMod.sh cheapie/areasprotector/releases/36144
 
 

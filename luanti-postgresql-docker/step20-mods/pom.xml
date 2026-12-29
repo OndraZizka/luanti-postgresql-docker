@@ -126,7 +126,7 @@
                                     -->
 
                                     <!-- Advanced Discovery Maps: A Topological and Telemetry Overhaul -->
-                                    <run>./downloadAndInstallMod.sh Koatl/advanced_discovery_maps/releases/39066</run>
+                                    <run>./downloadAndInstallMod.sh Koatl/advanced_discovery_maps/releases/39840</run>
 
 
                                     <!-- Environment -->
@@ -134,7 +134,7 @@
                                     <run>./downloadAndInstallMod.sh slad_tv/dynamic_biome_skies/releases/37861</run>
 
                                     <!-- X-Compat [LIBRARY] -->
-                                    <run>./downloadAndInstallMod.sh mt-mods/xcompat/releases/35043</run>
+                                    <run>./downloadAndInstallMod.sh mt-mods/xcompat/releases/38678</run>
                                     <!--
                                       More Trees!
                                     <run>./downloadAndInstallMod.sh mt-mods/moretrees/releases/34573</run>
@@ -194,7 +194,7 @@
 
                                     <!-- Added 2026-06 -->
                                     <!-- Ambience (Immersive Sounds for Mineclonia) -->
-                                    <run>./downloadAndInstallMod.sh TenPlus1/ambience/releases/38020</run>
+                                    <run>./downloadAndInstallMod.sh TenPlus1/ambience/releases/39915</run>
                                     <!-- Mineclonia Furniture and Decorations -->
                                     <!-- Depends: Mineclonia Get Comfortable -->
                                     <run>./downloadAndInstallMod.sh rudzik8/mcl_cozy/releases/33419</run>
@@ -222,7 +222,7 @@
                                     <run>./downloadAndInstallMod.sh Codiac/world_settings/releases/32157</run>
                                     <!-- !!! Many changes, could cause troubles !!! -->
                                     <run>./downloadAndInstallMod.sh Codiac/mcla_codihacks/releases/34713</run>
-                                    <run>./downloadAndInstallMod.sh dougsouza26/jds_hollow_logs/releases/35648</run>
+                                    <run>./downloadAndInstallMod.sh dougsouza26/jds_hollow_logs/releases/40330</run>
                                     <!--
                                       Creepers run away from wild foxes.
                                       Smelt rotten flesh to leather.
@@ -262,7 +262,7 @@
                                     <run>./downloadAndInstallMod.sh Impulse/priviledges_manager/releases/38239</run>
 
                                     <!-- Protector Redo -->
-                                    <run>./downloadAndInstallMod.sh TenPlus1/protector/releases/37670</run>
+                                    <run>./downloadAndInstallMod.sh TenPlus1/protector/releases/40136</run>
 
                                     <!-- Areas - protection of areas -->
                                     <run>./downloadAndInstallMod.sh ShadowNinja/areas/releases/37877</run>
@@ -277,7 +277,7 @@
                                     <!-- A Luanti mod which aims to improve user experience with Area Protection Mod by adding tools for easier area manipulation. -->
                                     <run>./downloadAndInstallMod.sh rangeTonic/areas_helper_tools/releases/34790</run>
                                     <!-- Depends: Basic Materials -->
-                                    <run>./downloadAndInstallMod.sh mt-mods/basic_materials/releases/23751</run>
+                                    <run>./downloadAndInstallMod.sh mt-mods/basic_materials/releases/38908</run>
                                     <run>./downloadAndInstallMod.sh cheapie/areasprotector/releases/36144</run>
 
 

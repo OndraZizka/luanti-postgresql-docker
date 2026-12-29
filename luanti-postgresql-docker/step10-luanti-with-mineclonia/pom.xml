@@ -14,8 +14,8 @@
     <packaging>pom</packaging>
 
     <properties>
-        <!-- 0.124.0; the Dockerfile has this as ARG, here a property (-DminecloniaUrl=...) -->
-        <minecloniaUrl>https://content.luanti.org/packages/ryvnf/mineclonia/releases/39338/download/</minecloniaUrl>
+        <!-- 0.125.0; the Dockerfile has this as ARG, here a property (-DminecloniaUrl=...) -->
+        <minecloniaUrl>https://content.luanti.org/packages/ryvnf/mineclonia/releases/40325/download/</minecloniaUrl>
     </properties>
 
     <build>
@@ -28,7 +28,7 @@
                         <image>
                             <name>${docker.user}/luanti-mineclonia:latest</name>
                             <build>
-                                <from>lscr.io/linuxserver/luanti:5.17.0</from>
+                                <from>lscr.io/linuxserver/luanti:5.18.1</from>
                                 <!-- Needs BuildKit: the legacy builder discards everything written under the base image's VOLUME /config/.minetest. -->
                                 <buildx>
                                     <platforms>
