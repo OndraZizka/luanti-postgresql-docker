@@ -58,6 +58,9 @@ Options use `--name=value` syntax:
 - `--opencode=PATH`: OpenCode executable (default `OPENCODE_BIN` or `opencode`)
 - `--prompt-file=PATH`: append custom instructions to the default prompt; relative paths resolve from this module's root
 
+For example, add the bundled Ondra/chat-riddle rules with
+`--prompt-file=src/test/prompts/custom-AdasEasyServer.md`.
+
 The launcher starts OpenCode with a private server so the Luanti host, username,
 port, and password are available to that run's MCP process (rather than relying
 on environment values captured by a shared OpenCode service). OpenCode's startup
@@ -76,20 +79,26 @@ with the bot's username and current coordinates. The prompt tells the bot not to
 duplicate it; it also asks the bot to read new chat and reply politely without
 repeating itself or flooding chat. The server buffers up to 100 incoming
 messages for `luantibot_chat_read`, exposes connected elapsed time, and provides
-a wait tool so the prompt can keep the session active for five minutes. The
-default routine attempts to reach `(6, 9, 0)` once, then looks around and greets
-new arrivals until the timer is up.
+a wait tool so the prompt can keep the session active for 20 minutes. The
+default routine explores, gathers wood, crafts basic stone tools, starts a
+shallow mine, and greets new arrivals. It can turn toward nearby players and
+open a crafting table through MCP tools. The MCP does not currently have a
+reliable door-toggle action. The optional custom prompt asks for one attempt to
+reach `(0, 9, -100)` and narrowly authorizes one-item `/give` commands for its
+eligible players.
 
 The direct Maven launcher is also available from this directory:
 
 ```shell
 LUANTI_PASSWORD='YOUR_PASSWORD' mvn compile exec:java \
-  -Dexec.args="--host=127.0.0.1 --user=OndraBot --turns=1000 --model=opencode/gpt-6-luna#high --prompt-file=prompts/gathering.md"
+  -Dexec.args="--host=127.0.0.1 --user=OndraBot --turns=1000 --model=opencode/gpt-6-luna#high --prompt-file=src/test/prompts/custom-AdasEasyServer.md"
 ```
 
 Use a test world: the bot can move, dig, place, craft, fight, and chat, and
 some of those actions persist in the world. The agent is restricted to the game
-MCP tools and is instructed not to issue slash commands, attack players, grief,
-or spam chat, but AI instructions are not a substitute for server-side
-permissions. The upstream README notes that the bot does not send fall-damage
-packets and may be rejected by strict anti-cheat configurations.
+MCP tools and is instructed not to attack players, grief, or spam chat. The
+custom prompt permits only narrowly scoped `/give` commands; server-side
+privileges still control whether they work. AI instructions are not a
+substitute for server-side permissions. The upstream README notes that the bot
+does not send fall-damage packets and may be rejected by strict anti-cheat
+configurations.
