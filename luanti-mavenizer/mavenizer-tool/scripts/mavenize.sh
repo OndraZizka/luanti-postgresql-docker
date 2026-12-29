@@ -1,8 +1,8 @@
 #!/bin/bash
 ## Wraps the mavenizer-tool plumbing: compiles it, builds the classpath and runs it.
 ## Usage: mavenize.sh [--local] [--game=author/name] [author/name[/releaseId]]...
-## Without --local, packages are deployed to Central (GPG passphrase is prompted for, unless
-## MAVEN_GPG_PASSPHRASE is already set).
+## Without --local, packages are deployed to Central (except localRepo upgrades). The GPG passphrase is prompted for,
+## unless MAVEN_GPG_PASSPHRASE is already set.
 set -euo pipefail
 
 TOOL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,7 +16,9 @@ fi
 mvn -q -B compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
 
 local_only=false
-for a in "$@"; do [[ "$a" == "--local" || "$a" == "--dry-run" ]] && local_only=true; done
+for a in "$@"; do
+    [[ "$a" == "--local" || "$a" == "--dry-run" || "$a" == "--upgrade-existing=localRepo" ]] && local_only=true
+done
 
 if ! $local_only && [[ -z "${MAVEN_GPG_PASSPHRASE:-}" ]]; then
     export GPG_TTY=$(tty)

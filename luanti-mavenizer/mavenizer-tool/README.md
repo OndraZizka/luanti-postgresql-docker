@@ -39,8 +39,9 @@ mavenized. `<source>` is where the list of mavenized packages comes from:
 - `modsForGame` - the packages in `~/.m2` which support the game given by `--game=<author>/<name>`
 
 Add `--dry-run` to only list what would be upgraded, e.g. `scripts/mavenize.sh --upgrade-existing=mavenCentral --dry-run`.
-Add `--local` to install into `~/.m2` instead of deploying. Packages are matched through the ContentDB URL in their POMs.
-Central's mirror can lag behind a fresh deploy.
+`localRepo` upgrades always install into `~/.m2` and never deploy to Central. For other sources, add `--local` to install
+locally instead of deploying. Packages are matched through the ContentDB URL in their POMs. Central's mirror can lag
+behind a fresh deploy.
 
 To restrict an update check to a package list, pass `--packages-file=<file>`:
 
@@ -52,7 +53,8 @@ scripts/mavenize.sh --upgrade-existing=localRepo --packages-file=scripts/family-
 The file accepts one mod as `author/name` or `author/name/releaseId` per line; blank lines and `#` comments are ignored.
 The optional release id identifies the package only—the selected source (`localRepo` or `mavenCentral`) supplies the
 baseline version. Without `--dry-run`, only listed packages with newer ContentDB releases are mavenized, with their
-dependencies, and installed locally or deployed according to `--local`.
+dependencies, and installed locally for `localRepo` upgrades, or installed/deployed according to `--local` for other
+sources.
 
 ## Deploying
 

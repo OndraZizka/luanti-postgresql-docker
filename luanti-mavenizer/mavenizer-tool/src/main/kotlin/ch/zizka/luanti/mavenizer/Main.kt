@@ -12,27 +12,29 @@ import java.io.File
  *                                                               -> mavenize new releases of packages already mavenized, as found in
  *                                                               ~/.m2, on Maven Central, or (modsForGame, with --game) the ~/.m2
  *                                                               packages supporting a game; --packages-file restricts the check;
- *                                                               --dry-run only lists them
+ *                                                               --dry-run only lists them; localRepo upgrades install locally
  *
  * With --with-dependencies, the mod dependencies of the packages are mavenized first, recursively.
- * With --local, the artifacts are only installed into the local ~/.m2 instead of being deployed.
+ * With --local, artifacts are only installed into the local ~/.m2 instead of being deployed; localRepo upgrades
+ * always install locally.
  */
 fun main(args: Array<String>) {
     // Configuration
     val targetDir = File("generated-mods-project")
     val gpgKeyName = System.getenv("GPG_KEYNAME") ?: "73BA361CA92D829800730DE207838E30786B5257"
 
-    val local = "--local" in args
     val game = args.firstOrNull { it.startsWith("--game=") }?.removePrefix("--game=")
     val packagesFile = args.firstOrNull { it.startsWith("--packages-file=") }
         ?.removePrefix("--packages-file=")?.let(::File)
     val packages = args.filter { !it.startsWith("--") }
+    val upgrade = args.firstOrNull { it.startsWith("--upgrade-existing=") }?.removePrefix("--upgrade-existing=")
+    val upgradeSource = upgrade?.let(UpgradeSource::fromArg)
+    val local = "--local" in args || upgradeSource == UpgradeSource.LOCAL_REPO
     val manager = RepoManager(targetDir, gpgKeyName, local, "--with-dependencies" in args)
 
-    val upgrade = args.firstOrNull { it.startsWith("--upgrade-existing=") }?.removePrefix("--upgrade-existing=")
-    if (upgrade != null) {
+    if (upgradeSource != null) {
         manager.upgradeExisting(
-            UpgradeSource.fromArg(upgrade),
+            upgradeSource,
             game,
             dryRun = "--dry-run" in args,
             packagesFile = packagesFile,
