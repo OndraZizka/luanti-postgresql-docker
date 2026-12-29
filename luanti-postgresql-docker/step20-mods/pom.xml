@@ -160,10 +160,10 @@
                                     <!-- Church [declares compatibility with Mineclonia] -->
                                     <run>./downloadAndInstallMod.sh https://content.luanti.org/packages/SFENCE/church/releases/27926/download/</run>
 
-                                    <!-- Animalia [WORKS with Mineclonia] -->
+                                    <!-- Animalia [disabled] -->
                                     <!-- Depends: Creatura (mob AI/animation library) -->
                                     <run>./downloadAndInstallMod.sh ElCeejo/creatura/releases/34130</run>
-                                    <run>./downloadAndInstallMod.sh ElCeejo/animalia/releases/34128</run>
+                                    <!-- <run>./downloadAndInstallMod.sh ElCeejo/animalia/releases/34128</run> -->
 
                                     <!--
                                       Everness  [for Minetest -> Incompatible + Redundant, FAILS]
@@ -250,7 +250,6 @@
                                     <run>./downloadAndInstallMod.sh Thisaccountis42/mcl_jukebox_c418/releases/16485</run>
                                     <run>./downloadAndInstallMod.sh TomCon/discovery_maps/releases/34183</run>
                                     <!-- TODO: Set mcl_signs_editable = 1 or such. -->
-                                    <run>./downloadAndInstallMod.sh nandology/copper_golem/releases/37254</run>
                                     <run>./downloadAndInstallMod.sh xyzshantaram/vl_copper_rails_recipes/releases/35438</run>
 
 

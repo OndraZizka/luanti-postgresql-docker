@@ -12,6 +12,7 @@
 #   - Subsequent runs:
 #     - ADD any missing `load_mod_*` lines. Never removes or overwrites
 #       OTHER lines, so manual edits/privileges survive restarts/updates.
+#     - Force explicitly disabled mods off in persistent worlds too.
 #     - FIX any existing `load_mod_<name> = mods/<name>` lines left over
 #       from an earlier bug: Luanti only treats `load_mod_<name> = true` as
 #       "enabled" - a path value is silently ignored, so mods installed
@@ -29,6 +30,7 @@ mkdir -p "$WORLD_DIR"
 if [[ ! -f "$WORLD_MT" ]]; then
     echo "[sync-luanti-world] No world.mt found at $WORLD_MT - seeding from image defaults."
     cp "$DEFAULT_WORLD_MT" "$WORLD_MT"
+    echo "load_mod_animalia = false" >> "$WORLD_MT"
     exit 0
 fi
 
@@ -36,6 +38,13 @@ fi
 if grep -qE '^load_mod_[^ ]+ *= *mods/' "$WORLD_MT"; then
     echo "[sync-luanti-world] Fixing legacy load_mod_* lines using 'mods/<name>' instead of 'true'."
     sed -i -E 's#^(load_mod_[^ ]+) *= *mods/.*#\1 = true#' "$WORLD_MT"
+fi
+
+## Animalia is intentionally disabled; make that stick in an existing persistent world.mt.
+if grep -qE '^load_mod_animalia[[:space:]]*=' "$WORLD_MT"; then
+    sed -i -E 's#^load_mod_animalia[[:space:]]*=.*#load_mod_animalia = false#' "$WORLD_MT"
+else
+    echo "load_mod_animalia = false" >> "$WORLD_MT"
 fi
 
 echo "[sync-luanti-world] Syncing missing load_mod_* entries into existing $WORLD_MT"

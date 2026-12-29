@@ -92,10 +92,10 @@ RUN ./downloadAndInstallMod.sh mt-mods/mcl_extra_structures/releases/34000
 ## Church [declares compatibility with Mineclonia]
 RUN ./downloadAndInstallMod.sh https://content.luanti.org/packages/SFENCE/church/releases/27926/download/
 
-## Animalia [WORKS with Mineclonia]
+## Animalia [disabled]
 ### Depends: Creatura (mob AI/animation library)
 RUN ./downloadAndInstallMod.sh ElCeejo/creatura/releases/34130
-RUN ./downloadAndInstallMod.sh ElCeejo/animalia/releases/34128
+#RUN ./downloadAndInstallMod.sh ElCeejo/animalia/releases/34128
 ## Everness  [for Minetest -> Incompatible + Redundant, FAILS]
 #RUN ./downloadAndInstallMod.sh SaKeL/everness/releases/30981
 
