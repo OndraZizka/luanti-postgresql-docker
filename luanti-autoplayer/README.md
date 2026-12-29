@@ -75,7 +75,10 @@ successful connection, the Luanti MCP server posts one greeting to game chat
 with the bot's username and current coordinates. The prompt tells the bot not to
 duplicate it; it also asks the bot to read new chat and reply politely without
 repeating itself or flooding chat. The server buffers up to 100 incoming
-messages for the agent's `luantibot_chat_read` tool.
+messages for `luantibot_chat_read`, exposes connected elapsed time, and provides
+a wait tool so the prompt can keep the session active for five minutes. The
+default routine attempts to reach `(6, 9, 0)` once, then looks around and greets
+new arrivals until the timer is up.
 
 The direct Maven launcher is also available from this directory:
 
