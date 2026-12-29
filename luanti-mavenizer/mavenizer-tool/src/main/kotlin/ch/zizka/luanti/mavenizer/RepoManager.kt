@@ -44,6 +44,7 @@ class RepoManager(
     private var targets = emptySet<String>()          // "author/name" of the packages asked for
     private val referenced = sortedMapOf<String, PomDependency>() // "author/name/release" -> its Maven coordinates
     private val localRepo = File(System.getProperty("user.home"), ".m2/repository")
+    private val contentDbUrlRegex = Regex("<url>https://content\\.luanti\\.org/packages/([^/]+)/([^/]+)/</url>")
 
     private val centralCache = mutableMapOf<String, Boolean>()
     private val http = java.net.http.HttpClient.newHttpClient()
@@ -83,17 +84,22 @@ class RepoManager(
      * Looks up the already mavenized packages on ContentDB, and mavenizes the ones with a newer release
      * (with their dependencies). With dryRun, it only reports them.
      */
-    fun upgradeExisting(source: UpgradeSource, game: String?, dryRun: Boolean) {
+    fun upgradeExisting(source: UpgradeSource, game: String?, dryRun: Boolean, packagesFile: File? = null) {
+        val requested = packagesFile?.let(::readPackageList)
         val installed = when (source) {
-            UpgradeSource.LOCAL_REPO -> installedPackages()
-            UpgradeSource.MAVEN_CENTRAL -> centralPackages()
+            UpgradeSource.LOCAL_REPO -> installedPackages(requested)
+            UpgradeSource.MAVEN_CENTRAL -> centralPackages(requested)
             UpgradeSource.MODS_FOR_GAME -> {
                 requireNotNull(game) { "modsForGame needs --game=<author>/<name>" }
                 val ofGame = client.fetchAllPackages(game).map { "${it.author}/${it.name}" }.toSet()
-                installedPackages().filterKeys { it in ofGame }
+                installedPackages(requested).filterKeys { it in ofGame }
             }
         }
-        println("--- Checking ${installed.size} mavenized packages (${source.argName}) against ContentDB ---")
+        requested.orEmpty().filterNot { it in installed }
+            .forEach { println("No matching baseline in ${source.argName}: $it") }
+        val description = requested?.let { "${it.size} listed packages (${installed.size} found)" }
+            ?: "${installed.size} mavenized packages"
+        println("--- Checking $description (${source.argName}) against ContentDB ---")
         val outdated = mutableListOf<Request>()
         for ((pkg, installedRelease) in installed) {
             val (author, name) = pkg.split("/", limit = 2)
@@ -106,56 +112,118 @@ class RepoManager(
                 }
             }
         }
-        println("--- ${outdated.size} of ${installed.size} packages have a newer release ---")
+        println("--- ${outdated.size} of ${installed.size} checked packages have a newer release ---")
         if (dryRun || outdated.isEmpty()) return
         withDependencies = true
         run(outdated)
     }
 
     /** "author/name" -> its highest installed release id, taken from the POMs of ch.zizka.luanti.* in the local repo. */
-    private fun installedPackages(): Map<String, Int> {
+    private fun installedPackages(packages: List<String>? = null): Map<String, Int> {
+        if (packages != null)
+            return packages.mapNotNull { pkg -> installedPackage(pkg)?.let { pkg to it } }.toMap()
+
         val result = sortedMapOf<String, Int>()
-        val urlRegex = Regex("<url>https://content\\.luanti\\.org/packages/([^/]+)/([^/]+)/</url>")
         File(localRepo, "ch/zizka/luanti").walkTopDown()
             .filter { it.isFile && it.extension == "pom" }
             .forEach { pom ->
                 val release = pom.parentFile.name.substringBefore('.').toIntOrNull() ?: return@forEach
-                val match = urlRegex.find(pom.readText()) ?: return@forEach
-                val pkg = "${urlDecode(match.groupValues[1])}/${urlDecode(match.groupValues[2])}"
+                val pkg = contentDbPackageFromPom(pom.readText()) ?: return@forEach
                 result.merge(pkg, release, ::maxOf)
             }
         return result
+    }
+
+    private fun installedPackage(packageKey: String): Int? {
+        val (author, name) = packageKey.split("/", limit = 2)
+        val artifactDir = File(localRepo,
+            "${groupFor(author, PackageType.MOD).replace('.', '/')}/${sanitizeSegment(name)}")
+        if (!artifactDir.isDirectory) return null
+
+        return artifactDir.walkTopDown()
+            .filter { it.isFile && it.extension == "pom" }
+            .mapNotNull { pom ->
+                val release = pom.parentFile.name.substringBefore('.').toIntOrNull() ?: return@mapNotNull null
+                release.takeIf { contentDbPackageFromPom(pom.readText()) == packageKey }
+            }
+            .maxOrNull()
     }
 
     /**
      * "author/name" -> highest release id published on Maven Central under ch.zizka.luanti.<type>.<author>,
      * found through the directory listings and maven-metadata.xml of repo1.maven.org.
      */
-    private fun centralPackages(): Map<String, Int> {
-        val base = "https://repo1.maven.org/maven2/ch/zizka/luanti"
-        fun get(url: String) = runCatching {
-            val response = http.send(java.net.http.HttpRequest.newBuilder(java.net.URI(url)).build(),
-                java.net.http.HttpResponse.BodyHandlers.ofString())
-            response.body().takeIf { response.statusCode() == 200 }
-        }.getOrNull()
-        fun subdirs(url: String) = Regex("href=\"([^\"/?.][^\"/]*)/\"").findAll(get(url) ?: "").map { it.groupValues[1] }.toList()
+    private fun centralPackages(packages: List<String>? = null): Map<String, Int> {
+        if (packages != null)
+            return packages.mapNotNull { pkg -> centralPackage(pkg)?.let { pkg to it } }.toMap()
 
+        val base = "https://repo1.maven.org/maven2/ch/zizka/luanti"
+        fun subdirs(url: String) = Regex("href=\"([^\"/?.][^\"/]*)/\"")
+            .findAll(centralGet(url) ?: "").map { it.groupValues[1] }.toList()
         val result = sortedMapOf<String, Int>()
-        val urlRegex = Regex("<url>https://content\\.luanti\\.org/packages/([^/]+)/([^/]+)/</url>")
         for (type in PackageType.entries) for (author in subdirs("$base/${type.groupSegment}/")) {
             for (artifact in subdirs("$base/${type.groupSegment}/$author/")) {
                 val dir = "$base/${type.groupSegment}/$author/$artifact"
-                val versions = Regex("<version>([^<]+)</version>").findAll(get("$dir/maven-metadata.xml") ?: "")
+                val versions = Regex("<version>([^<]+)</version>")
+                    .findAll(centralGet("$dir/maven-metadata.xml") ?: "")
                     .map { it.groupValues[1] }.toList()
                 val latest = versions.filter { it.substringBefore('.').toIntOrNull() != null }
                     .maxByOrNull { it.substringBefore('.').toInt() } ?: continue
-                val pom = get("$dir/$latest/$artifact-$latest.pom") ?: continue
-                val match = urlRegex.find(pom) ?: continue
-                result.merge("${urlDecode(match.groupValues[1])}/${urlDecode(match.groupValues[2])}",
-                    latest.substringBefore('.').toInt(), ::maxOf)
+                val pom = centralGet("$dir/$latest/$artifact-$latest.pom") ?: continue
+                val pkg = contentDbPackageFromPom(pom) ?: continue
+                result.merge(pkg, latest.substringBefore('.').toInt(), ::maxOf)
             }
         }
         return result
+    }
+
+    private fun centralPackage(packageKey: String): Int? {
+        val (author, name) = packageKey.split("/", limit = 2)
+        val group = groupFor(author, PackageType.MOD)
+        val artifact = sanitizeSegment(name)
+        val dir = "https://repo1.maven.org/maven2/${group.replace('.', '/')}/$artifact"
+        val metadata = centralGet("$dir/maven-metadata.xml") ?: return null
+        val versions = Regex("<version>([^<]+)</version>").findAll(metadata).map { it.groupValues[1] }.toList()
+        val latest = versions.filter { it.substringBefore('.').toIntOrNull() != null }
+            .maxByOrNull { it.substringBefore('.').toInt() } ?: return null
+        val pom = centralGet("$dir/$latest/$artifact-$latest.pom") ?: return null
+        if (contentDbPackageFromPom(pom) != packageKey) return null
+        return latest.substringBefore('.').toIntOrNull()
+    }
+
+    private fun centralGet(url: String) = runCatching {
+        val response = http.send(java.net.http.HttpRequest.newBuilder(java.net.URI(url)).build(),
+            java.net.http.HttpResponse.BodyHandlers.ofString())
+        response.body().takeIf { response.statusCode() == 200 }
+    }.getOrNull()
+
+    private fun readPackageList(file: File): List<String> {
+        require(file.isFile) { "Package list file not found: ${file.absolutePath}" }
+        val packages = linkedSetOf<String>()
+        file.useLines { lines ->
+            lines.forEachIndexed { index, raw ->
+                val entry = raw.substringBefore('#').trim()
+                if (entry.isEmpty()) return@forEachIndexed
+
+                val parts = entry.split('/').map { it.trim() }
+                require(parts.size in 2..3 && parts.all { it.isNotBlank() }) {
+                    "Expected <author>/<name>[/<releaseId>] at ${file.path}:${index + 1}, got: $entry"
+                }
+                if (parts.size == 3) {
+                    require(parts[2].toIntOrNull() != null) {
+                        "Expected a numeric release id at ${file.path}:${index + 1}, got: ${parts[2]}"
+                    }
+                }
+                packages += "${parts[0]}/${parts[1]}"
+            }
+        }
+        require(packages.isNotEmpty()) { "No packages found in ${file.absolutePath}" }
+        return packages.toList()
+    }
+
+    private fun contentDbPackageFromPom(pom: String): String? {
+        val match = contentDbUrlRegex.find(pom) ?: return null
+        return "${urlDecode(match.groupValues[1])}/${urlDecode(match.groupValues[2])}"
     }
 
     private fun urlDecode(s: String) = java.net.URLDecoder.decode(s.replace("+", "%2B"), Charsets.UTF_8)

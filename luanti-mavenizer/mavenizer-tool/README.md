@@ -42,6 +42,18 @@ Add `--dry-run` to only list what would be upgraded, e.g. `scripts/mavenize.sh -
 Add `--local` to install into `~/.m2` instead of deploying. Packages are matched through the ContentDB URL in their POMs.
 Central's mirror can lag behind a fresh deploy.
 
+To restrict an update check to a package list, pass `--packages-file=<file>`:
+
+```
+scripts/mavenize.sh --upgrade-existing=mavenCentral --packages-file=scripts/family-server-mods.txt --dry-run
+scripts/mavenize.sh --upgrade-existing=localRepo --packages-file=scripts/family-server-mods.txt --dry-run
+```
+
+The file accepts one mod as `author/name` or `author/name/releaseId` per line; blank lines and `#` comments are ignored.
+The optional release id identifies the package only—the selected source (`localRepo` or `mavenCentral`) supplies the
+baseline version. Without `--dry-run`, only listed packages with newer ContentDB releases are mavenized, with their
+dependencies, and installed locally or deployed according to `--local`.
+
 ## Deploying
 
 - `--local` - `mvn install` into `~/.m2` (GPG skipped). Use this to try things out.
