@@ -7,6 +7,7 @@ backend = sqlite3
 gameid = mineclonia
 
 world_name = DemoWorld
+# load_mod_obsidian_extra = true  # Disabled: startup crash in mcl_stairs/api.lua:496.
 
 default_privs = interact, shout, home, fast, areas
 

@@ -2,7 +2,9 @@ aliaslion/custom_spawn/36811
 bgstack15/mcl_lapis_stuff/35551
 bgstack15/mcl_ruby_stuff/35536
 bgstack15/molten_sailor_mcl/35447
-bgstack15/obsidian_extra/31577
+# Disabled: obsidian_extra crashes in Mineclonia mcl_stairs/api.lua:496.
+# Re-enable after fixing/updating the mod.
+# bgstack15/obsidian_extra/31577
 Calinou/moreores/30151
 camelia/farmtools/32877
 cathisnothome/ofcath_flesctoleather/36653

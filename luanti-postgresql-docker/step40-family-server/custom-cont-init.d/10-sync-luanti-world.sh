@@ -40,12 +40,17 @@ if grep -qE '^load_mod_[^ ]+ *= *mods/' "$WORLD_MT"; then
     sed -i -E 's#^(load_mod_[^ ]+) *= *mods/.*#\1 = true#' "$WORLD_MT"
 fi
 
-## Animalia is intentionally disabled; make that stick in an existing persistent world.mt.
-if grep -qE '^load_mod_animalia[[:space:]]*=' "$WORLD_MT"; then
-    sed -i -E 's#^load_mod_animalia[[:space:]]*=.*#load_mod_animalia = false#' "$WORLD_MT"
-else
-    echo "load_mod_animalia = false" >> "$WORLD_MT"
-fi
+## Keep known-incompatible mods disabled in existing persistent worlds too.
+## obsidian_extra crashes against Mineclonia's current stair registration API.
+## To retry it later, restore the commented install/dependency entries and remove
+## obsidian_extra from this list.
+for MOD in animalia obsidian_extra; do
+    if ! grep -qE "^load_mod_${MOD}[[:space:]]*=" "$WORLD_MT"; then
+        echo "load_mod_${MOD} = false" >> "$WORLD_MT"
+        continue
+    fi
+    sed -i -E "s#^(load_mod_${MOD})[[:space:]]*=.*#\\1 = false#" "$WORLD_MT"
+done
 
 echo "[sync-luanti-world] Syncing missing load_mod_* entries into existing $WORLD_MT"
 while IFS= read -r LINE; do

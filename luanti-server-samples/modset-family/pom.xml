@@ -93,7 +93,8 @@
         <dependency><groupId>ch.zizka.luanti.mods.dougsouza26</groupId><artifactId>mcl_mosaic_planks</artifactId><version>29126</version><type>zip</type></dependency>
         <dependency><groupId>ch.zizka.luanti.mods.m16b</groupId><artifactId>m16b_item_displayed</artifactId><version>32425</version><type>zip</type></dependency>
         <dependency><groupId>ch.zizka.luanti.mods.m16b</groupId><artifactId>m16b_new_elytras</artifactId><version>32336</version><type>zip</type></dependency>
-        <dependency><groupId>ch.zizka.luanti.mods.bgstack15</groupId><artifactId>obsidian_extra</artifactId><version>31577.1</version><type>zip</type></dependency>
+        <!-- Disabled: obsidian_extra crashes during Mineclonia startup in mcl_stairs/api.lua:496. Re-enable after fixing/updating the mod. -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.bgstack15</groupId><artifactId>obsidian_extra</artifactId><version>31577.1</version><type>zip</type></dependency> -->
         <dependency><groupId>ch.zizka.luanti.mods.bgstack15</groupId><artifactId>mcl_ruby_stuff</artifactId><version>35536.1</version><type>zip</type></dependency>
         <dependency><groupId>ch.zizka.luanti.mods.bgstack15</groupId><artifactId>mcl_lapis_stuff</artifactId><version>35551.1</version><type>zip</type></dependency>
         <dependency><groupId>ch.zizka.luanti.mods.MatthiasZM96</groupId><artifactId>mcl_backpack</artifactId><version>23507.1</version><type>zip</type></dependency>

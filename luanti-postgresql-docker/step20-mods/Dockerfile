@@ -153,7 +153,9 @@ RUN ./downloadAndInstallMod.sh m16b/m16b_item_displayed/releases/32425
 ## 3 more decorations of elytra.
 RUN ./downloadAndInstallMod.sh m16b/m16b_new_elytras/releases/32336
 
-RUN ./downloadAndInstallMod.sh bgstack15/obsidian_extra/releases/31577
+# Disabled: obsidian_extra crashes during Mineclonia startup in mcl_stairs/api.lua:496.
+# Re-enable after fixing/updating the mod.
+#RUN ./downloadAndInstallMod.sh bgstack15/obsidian_extra/releases/31577
 RUN ./downloadAndInstallMod.sh bgstack15/mcl_ruby_stuff/releases/35536
 RUN ./downloadAndInstallMod.sh bgstack15/mcl_lapis_stuff/releases/35551
 RUN ./downloadAndInstallMod.sh MatthiasZM96/mcl_backpack/releases/23507
