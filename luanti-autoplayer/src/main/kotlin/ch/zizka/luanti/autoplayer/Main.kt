@@ -1,0 +1,334 @@
+package ch.zizka.luanti.autoplayer
+
+import java.nio.file.Files
+import java.nio.file.Path
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
+import kotlin.system.exitProcess
+
+private const val DEFAULT_PLAYER_NAME = "OndraBot"
+private const val DEFAULT_PORT = 30000
+private const val DEFAULT_TURNS = 1000
+private const val MAX_TURNS = 1000
+private const val DEFAULT_TIMEOUT_MINUTES = 180
+private const val MAX_TIMEOUT_MINUTES = 180
+private const val HEARTBEAT_SECONDS = 15L
+
+private object PromptResourceAnchor
+
+private data class FavoriteModel(
+    val label: String,
+    val reference: String,
+)
+
+private val favoriteModels = listOf(
+    FavoriteModel("OpenCode GPT-6 Luna (high)", "opencode/gpt-6-luna#high"),
+    FavoriteModel("Local Gemma 4 e4b", "ollama/gemma4:e4b"),
+    FavoriteModel("Latest available Claude Haiku", "opencode/claude-haiku-5-5"),
+    FavoriteModel("OpenCode free (DeepSeek v4.1 Flash)", "opencode/deepseek-v4.1-flash-free"),
+)
+
+private data class Options(
+    val host: String,
+    val port: Int,
+    val username: String,
+    val password: String,
+    val turns: Int,
+    val timeoutMinutes: Int,
+    val model: String?,
+    val opencode: String,
+    val promptFile: String?,
+)
+
+fun main(args: Array<String>) {
+    if (args.any { it == "--help" || it == "-h" }) {
+        printUsage()
+        return
+    }
+
+    val options = try {
+        parseOptions(args)
+    } catch (e: IllegalArgumentException) {
+        System.err.println("Error: ${e.message}")
+        printUsage()
+        exitProcess(2)
+    }
+
+    try {
+        runAutoplayer(options)
+    } catch (e: Exception) {
+        System.err.println("Autoplayer failed: ${e.message}")
+        exitProcess(1)
+    }
+}
+
+private fun parseOptions(args: Array<String>): Options {
+    var host = "127.0.0.1"
+    var port = DEFAULT_PORT
+    var username = System.getenv("LUANTI_USER")?.takeIf { it.isNotBlank() } ?: DEFAULT_PLAYER_NAME
+    var passwordArgument: String? = null
+    var turns = DEFAULT_TURNS
+    var timeoutMinutes = DEFAULT_TIMEOUT_MINUTES
+    var model: String? = null
+    var opencode = System.getenv("OPENCODE_BIN")?.takeIf { it.isNotBlank() } ?: "opencode"
+    var promptFile: String? = null
+
+    for (argument in args) {
+        val separator = argument.indexOf('=')
+        require(separator > 2) { "options must use --name=value syntax: $argument" }
+        val option = argument.substring(0, separator)
+        val value = argument.substring(separator + 1)
+        when (option) {
+            "--host" -> host = value
+            "--port" -> port = value.toIntOrNull()
+                ?: throw IllegalArgumentException("--port must be a number")
+            "--user" -> username = value
+            "--password" -> passwordArgument = value
+            "--turns" -> turns = value.toIntOrNull()
+                ?: throw IllegalArgumentException("--turns must be a number")
+            "--timeout-minutes" -> timeoutMinutes = value.toIntOrNull()
+                ?: throw IllegalArgumentException("--timeout-minutes must be a number")
+            "--model" -> model = value
+            "--opencode" -> opencode = value
+            "--prompt-file" -> promptFile = value
+            else -> throw IllegalArgumentException("Unknown option: $option")
+        }
+    }
+
+    if (model.equals("CHOOSE", ignoreCase = true)) {
+        model = chooseFavoriteModel()
+    }
+
+    require(host.isNotBlank()) { "--host cannot be empty" }
+    require(port in 1..65535) { "--port must be between 1 and 65535" }
+    require(username.matches(Regex("[A-Za-z0-9_-]{1,30}"))) {
+        "--user must be 1..30 letters, numbers, underscores, or hyphens"
+    }
+    require(turns in 1..MAX_TURNS) { "--turns must be between 1 and $MAX_TURNS" }
+    require(timeoutMinutes in 1..MAX_TIMEOUT_MINUTES) {
+        "--timeout-minutes must be between 1 and $MAX_TIMEOUT_MINUTES"
+    }
+    require(model == null || model.isNotBlank()) { "--model cannot be empty" }
+    require(opencode.isNotBlank()) { "--opencode cannot be empty" }
+    require(promptFile == null || promptFile.isNotBlank()) { "--prompt-file cannot be empty" }
+
+    val password = passwordArgument ?: System.getenv("LUANTI_PASSWORD")
+    require(!password.isNullOrBlank()) {
+        "provide --password or set LUANTI_PASSWORD"
+    }
+
+    return Options(host, port, username, password, turns, timeoutMinutes, model, opencode, promptFile)
+}
+
+private fun chooseFavoriteModel(): String {
+    println("Choose a favorite OpenCode model:")
+    favoriteModels.forEachIndexed { index, model ->
+        println("  ${index + 1}) ${model.label}  [${model.reference}]")
+    }
+
+    while (true) {
+        print("Selection [1-${favoriteModels.size}]: ")
+        System.out.flush()
+        val selection = readlnOrNull()?.trim()
+            ?: throw IllegalArgumentException("--model=CHOOSE requires interactive input")
+        val index = selection.toIntOrNull()
+        if (index != null && index in 1..favoriteModels.size) {
+            return favoriteModels[index - 1].reference
+        }
+        println("Enter a number from 1 to ${favoriteModels.size}.")
+    }
+}
+
+private fun runAutoplayer(options: Options) {
+    val projectDir = Path.of(
+        System.getProperty("autoplayer.projectDir", System.getProperty("user.dir"))
+    ).toAbsolutePath().normalize()
+
+    log("Checking project configuration under $projectDir.")
+    require(Files.isRegularFile(projectDir.resolve("opencode.json"))) {
+        "OpenCode config not found under $projectDir"
+    }
+    require(Files.isDirectory(projectDir.resolve("mcp-server/luantibot"))) {
+        "luanti-bot checkout not found under ${projectDir.resolve("mcp-server")}"
+    }
+
+    log("OpenCode executable: ${options.opencode}")
+
+    val command = mutableListOf(
+        options.opencode,
+        "--standalone",
+        "--print-logs",
+        "--log-level=debug",
+        "run",
+        "--agent",
+        "autoplayer",
+        "--title",
+        "${options.username} AI player",
+    )
+    if (options.model != null) {
+        command += listOf("--model", options.model)
+    }
+    command += buildPrompt(options.turns, options.promptFile, projectDir)
+
+    log(
+        "Run plan: player=${options.username}, server=${options.host}:${options.port}, " +
+            "model=${options.model ?: "configured default"}, turns=${options.turns}, " +
+        "timeout=${options.timeoutMinutes}m."
+    )
+    log(
+        "Launching OpenCode agent 'autoplayer' with a private server so it receives " +
+            "this run's Luanti connection settings."
+    )
+
+    val processStartedAt = System.nanoTime()
+    val process = startOpenCodeProcess(options, projectDir, command)
+    log("OpenCode process started (pid=${process.pid()}); waiting for model and tool startup.")
+
+    val lastOutputAt = AtomicLong(processStartedAt)
+    val outputReader = streamOutput(process, "opencode", processStartedAt, options.password, lastOutputAt)
+    var finished = false
+    while (!finished) {
+        val elapsedNanos = System.nanoTime() - processStartedAt
+        val remainingMillis =
+            options.timeoutMinutes.toLong() * 60_000 - TimeUnit.NANOSECONDS.toMillis(elapsedNanos)
+        if (remainingMillis <= 0) {
+            break
+        }
+
+        finished = process.waitFor(
+            minOf(remainingMillis, HEARTBEAT_SECONDS * 1_000),
+            TimeUnit.MILLISECONDS,
+        )
+        if (!finished) {
+            val now = System.nanoTime()
+            val elapsedSeconds = TimeUnit.NANOSECONDS.toSeconds(now - processStartedAt)
+            val quietSeconds = TimeUnit.NANOSECONDS.toSeconds(now - lastOutputAt.get())
+            log("Still waiting (${elapsedSeconds}s elapsed; no OpenCode output for ${quietSeconds}s).")
+        }
+    }
+
+    if (!finished) {
+        log("OpenCode exceeded the ${options.timeoutMinutes}-minute timeout; stopping it.")
+        stopProcess(process)
+        outputReader.join(2_000)
+        throw IllegalStateException("OpenCode exceeded the ${options.timeoutMinutes}-minute timeout")
+    }
+
+    outputReader.join(2_000)
+    if (process.exitValue() != 0) {
+        log("OpenCode exited with code ${process.exitValue()}.")
+        throw IllegalStateException("OpenCode exited with code ${process.exitValue()}")
+    }
+    log("OpenCode run finished successfully.")
+}
+
+private fun startOpenCodeProcess(
+    options: Options,
+    projectDir: Path,
+    command: List<String>,
+): Process {
+    val process = ProcessBuilder(command)
+        .directory(projectDir.toFile())
+        .redirectErrorStream(true)
+        .apply {
+            environment()["LUANTI_HOST"] = options.host
+            environment()["LUANTI_PORT"] = options.port.toString()
+            environment()["LUANTI_USER"] = options.username
+            environment()["LUANTI_PASSWORD"] = options.password
+        }
+        .start()
+
+    // The prompt is passed as a command argument; EOF stdin avoids the CLI waiting on an unused pipe.
+    process.outputStream.close()
+    return process
+}
+
+private fun streamOutput(
+    process: Process,
+    name: String,
+    startedAt: Long,
+    password: String,
+    lastOutputAt: AtomicLong? = null,
+): Thread = Thread({
+    process.inputStream.bufferedReader(Charsets.UTF_8).useLines { lines ->
+        lines.forEach { line ->
+            lastOutputAt?.set(System.nanoTime())
+            val safeLine = redact(line, password)
+            val elapsed = TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - startedAt)
+            println("[$name +${elapsed}s] $safeLine")
+            System.out.flush()
+        }
+    }
+}, "$name-output").apply {
+    isDaemon = true
+    start()
+}
+
+private fun stopProcess(process: Process) {
+    process.destroy()
+    if (!process.waitFor(5, TimeUnit.SECONDS)) {
+        process.destroyForcibly()
+        process.waitFor()
+    }
+}
+
+private fun redact(value: String, password: String): String =
+    if (password.isEmpty()) value else value.replace(password, "[REDACTED]")
+
+private fun log(message: String) {
+    val timestamp = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"))
+    println("[$timestamp autoplayer] $message")
+    System.out.flush()
+}
+
+private fun buildPrompt(turns: Int, promptFile: String?, projectDir: Path): String {
+    val defaultPrompt = checkNotNull(
+        PromptResourceAnchor::class.java.getResourceAsStream("/default-prompt.md")
+    ) { "Default prompt resource default-prompt.md is missing" }
+        .bufferedReader(Charsets.UTF_8)
+        .use { it.readText() }
+        .replace("{{turns}}", turns.toString())
+        .trim()
+
+    if (promptFile == null) return defaultPrompt
+
+    val requestedPath = Path.of(promptFile)
+    val resolvedPath = if (requestedPath.isAbsolute) {
+        requestedPath.normalize()
+    } else {
+        projectDir.resolve(requestedPath).normalize()
+    }
+    require(Files.isRegularFile(resolvedPath) && Files.isReadable(resolvedPath)) {
+        "Custom prompt file is not a readable file: $resolvedPath"
+    }
+
+    val customPrompt = Files.readString(resolvedPath, Charsets.UTF_8).trim()
+    require(customPrompt.isNotEmpty()) { "Custom prompt file is empty: $resolvedPath" }
+
+    return "$defaultPrompt\n\n---\n\n## Additional prompt\n\n$customPrompt"
+}
+
+private fun printUsage() {
+    println(
+        """
+        Usage:
+          mvn compile exec:java -Dexec.args="--host=HOST --password=PASSWORD [options]"
+
+        Options:
+          --host=HOST                   Luanti host (default: 127.0.0.1)
+          --port=PORT                   Luanti UDP port (default: 30000)
+          --user=NAME                   Luanti account (default: LUANTI_USER or $DEFAULT_PLAYER_NAME)
+          --password=PASSWORD           Luanti account password
+          --turns=N                     AI decision rounds, 1..$MAX_TURNS (default: $DEFAULT_TURNS)
+          --timeout-minutes=N           Whole-run timeout, 1..$MAX_TIMEOUT_MINUTES (default: $DEFAULT_TIMEOUT_MINUTES)
+          --model=PROVIDER/MODEL[#VARIANT] OpenCode model; CHOOSE prompts for a favorite
+          --opencode=PATH               OpenCode executable (default: OPENCODE_BIN or opencode)
+          --prompt-file=PATH            Append a custom prompt file (relative to this module or absolute)
+          --help                        Show this help
+
+        LUANTI_PASSWORD may be used instead of --password=PASSWORD.
+        """.trimIndent()
+    )
+}

@@ -1,0 +1,3 @@
+[submodule "luanti-autoplayer/mcp-server"]
+	path = luanti-autoplayer/mcp-server
+	url = https://github.com/elliott-wen/luanti-bot.git

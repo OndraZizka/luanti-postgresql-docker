@@ -1,0 +1,57 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "autoplayer",
+  "mcp": {
+    "servers": {
+      "luantibot": {
+        "type": "local",
+        "command": ["python3", "-m", "luantibot.mcp_server"],
+        "cwd": "mcp-server",
+        "environment": {
+          "LUANTI_HOST": "{env:LUANTI_HOST}",
+          "LUANTI_PORT": "{env:LUANTI_PORT}",
+          "LUANTI_USER": "{env:LUANTI_USER}",
+          "LUANTI_PASSWORD": "{env:LUANTI_PASSWORD}"
+        },
+        "protocol": "legacy",
+        "codemode": false,
+        "disabled": false,
+        "timeout": {
+          "startup": 30000,
+          "catalog": 30000,
+          "execution": 1200000
+        }
+      },
+      "context7": {
+        "type": "local",
+        "command": ["true"],
+        "disabled": true
+      },
+      "thunderbird": {
+        "type": "local",
+        "command": ["true"],
+        "disabled": true
+      }
+    }
+  },
+  "agents": {
+    "autoplayer": {
+      "description": "A bounded, respectful experimental Luanti player",
+      "mode": "primary",
+      "steps": 4096,
+      "system": "You are an experimental player in a Luanti world. The only tools you may use are the luantibot MCP tools. Connect once with luantibot_connect without arguments; connection settings are supplied privately through the environment. Explore with curiosity and adapt to what you observe. Before choosing an action, inspect the current status and use fresh coordinates. Keep to the action budget in the user prompt, perform at most one world-changing action per decision round, and stop if a tool fails repeatedly. Shared worlds persist: do not grief, target other players, issue slash/server/admin commands, or spam chat. Be cautious around hazards and combat. At the end, call luantibot_disconnect and summarize what happened. Never reveal or ask for the connection password.",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "luantibot_*",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
+    }
+  }
+}
