@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Family server: Mineclonia + the enabled step20 mods and step30 world setup. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ch.zizka.luanti.sample</groupId>
+        <artifactId>luanti-server-sample-common</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../common/pom.xml</relativePath>
+    </parent>
+
+    <artifactId>luanti-server-sample-modset-family</artifactId>
+    <packaging>pom</packaging>
+
+    <properties>
+        <!-- The common layer builds no image; this one does. -->
+        <luanti.skip>false</luanti.skip>
+
+        <luanti.config.core.server_name>Luanti family server</luanti.config.core.server_name>
+        <luanti.config.core.default_privs>interact, shout</luanti.config.core.default_privs>
+        <luanti.config.mod.mcl_difficulty>peaceful</luanti.config.mod.mcl_difficulty>
+    </properties>
+
+    <dependencies>
+        <!-- Mobs -->
+        <dependency><groupId>ch.zizka.luanti.mods.nandology</groupId><artifactId>copper_golem</artifactId><version>37835.1</version><type>zip</type></dependency>
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>mobs</artifactId><version>36381</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>mobs_monster</artifactId><version>36382</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>mobs_animal</artifactId><version>36266</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>dmobs</artifactId><version>36326</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>mobs_water</artifactId><version>33827</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>nssb</artifactId><version>35638</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>nssm</artifactId><version>36054</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>nssm_extra</artifactId><version>36055</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Liil</groupId><artifactId>animalworld</artifactId><version>24027</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Liil</groupId><artifactId>livingcavesmobs</artifactId><version>27187</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Liil</groupId><artifactId>livingdesert</artifactId><version>19548</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Liil</groupId><artifactId>livingfloatlands</artifactId><version>19550</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Liil</groupId><artifactId>livingjungle</artifactId><version>17565</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Liil</groupId><artifactId>livingnether</artifactId><version>26157</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Liil</groupId><artifactId>marinaramobs</artifactId><version>17222</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.DrPlamsa</groupId><artifactId>flower_cow</artifactId><version>6179</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.DrPlamsa</groupId><artifactId>guinea_pig</artifactId><version>6178</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>mobs_slimes</artifactId><version>36267</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.FreeLikeGNU</groupId><artifactId>goblins</artifactId><version>33305</version><type>zip</type></dependency> -->
+
+        <!-- Utilities -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.m16b</groupId><artifactId>m16b_new_elytras</artifactId><version>32816</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.SilverSandstone</groupId><artifactId>leads</artifactId><version>31637</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.luarocks</groupId><artifactId>simple_woodcutter</artifactId><version>20594</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Kindaglia</groupId><artifactId>automated_chest</artifactId><version>34531</version><type>zip</type></dependency> -->
+        <dependency><groupId>ch.zizka.luanti.mods.Koatl</groupId><artifactId>advanced_discovery_maps</artifactId><version>39066.1</version><type>zip</type></dependency>
+
+        <!-- Environment -->
+        <dependency><groupId>ch.zizka.luanti.mods.slad_tv</groupId><artifactId>dynamic_biome_skies</artifactId><version>37861</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.mt-mods</groupId><artifactId>xcompat</artifactId><version>35043.1</version><type>zip</type></dependency>
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.mt-mods</groupId><artifactId>moretrees</artifactId><version>34573</version><type>zip</type></dependency> -->
+        <dependency><groupId>ch.zizka.luanti.mods.SilverSandstone</groupId><artifactId>logspikes</artifactId><version>23088.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods._Krush</groupId><artifactId>falling_trees</artifactId><version>36338</version><type>zip</type></dependency>
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>other_worlds</artifactId><version>35854</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Sokomine</groupId><artifactId>handle_schematics</artifactId><version>5339</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Sokomine</groupId><artifactId>mg_villages</artifactId><version>20488</version><type>zip</type></dependency> -->
+        <dependency><groupId>ch.zizka.luanti.mods.mt-mods</groupId><artifactId>mcl_extra_structures</artifactId><version>34000.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.SFENCE</groupId><artifactId>church</artifactId><version>27926.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.ElCeejo</groupId><artifactId>creatura</artifactId><version>34130.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.ElCeejo</groupId><artifactId>animalia</artifactId><version>34128.1</version><type>zip</type></dependency>
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.SaKeL</groupId><artifactId>everness</artifactId><version>30981</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.dougsouza26</groupId><artifactId>stonelike_blocks</artifactId><version>27910</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>bakedclay</artifactId><version>36240</version><type>zip</type></dependency> -->
+        <dependency><groupId>ch.zizka.luanti.mods.Calinou</groupId><artifactId>moreores</artifactId><version>30151.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.TX_Miner</groupId><artifactId>mcl_better_end</artifactId><version>29849.1</version><type>zip</type></dependency>
+
+        <!-- Silly stuff -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.apercy</groupId><artifactId>airutils</artifactId><version>35858</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.apercy</groupId><artifactId>steampunk_blimp</artifactId><version>36216</version><type>zip</type></dependency> -->
+        <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>ambience</artifactId><version>39132</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.rudzik8</groupId><artifactId>mcl_cozy</artifactId><version>33419</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.rudzik8</groupId><artifactId>mcl_decor</artifactId><version>35460</version><type>zip</type></dependency>
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.cora</groupId><artifactId>mcl_wieldlight</artifactId><version>25501</version><type>zip</type></dependency> -->
+        <dependency><groupId>ch.zizka.luanti.mods.mt-mods</groupId><artifactId>illumination</artifactId><version>36882.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.erlehmann</groupId><artifactId>mcl_quick_harvest_replant</artifactId><version>20784.1</version><type>zip</type></dependency>
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Codiac</groupId><artifactId>mcl_3d_plants</artifactId><version>25501</version><type>zip</type></dependency> -->
+        <dependency><groupId>ch.zizka.luanti.mods.Codiac</groupId><artifactId>mcl_small_3d_plants</artifactId><version>35229.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.Impulse</groupId><artifactId>enchantments_extractor</artifactId><version>22596.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.aliaslion</groupId><artifactId>custom_spawn</artifactId><version>36811.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.camelia</groupId><artifactId>farmtools</artifactId><version>32877.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.Codiac</groupId><artifactId>world_settings</artifactId><version>32157.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.Codiac</groupId><artifactId>mcla_codihacks</artifactId><version>34713.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.dougsouza26</groupId><artifactId>jds_hollow_logs</artifactId><version>38283</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.cathisnothome</groupId><artifactId>ofcath_flesctoleather</artifactId><version>36653.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.dougsouza26</groupId><artifactId>mcl_mosaic_planks</artifactId><version>29126</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.m16b</groupId><artifactId>m16b_item_displayed</artifactId><version>32425</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.m16b</groupId><artifactId>m16b_new_elytras</artifactId><version>32336</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.bgstack15</groupId><artifactId>obsidian_extra</artifactId><version>31577.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.bgstack15</groupId><artifactId>mcl_ruby_stuff</artifactId><version>35536.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.bgstack15</groupId><artifactId>mcl_lapis_stuff</artifactId><version>35551.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.MatthiasZM96</groupId><artifactId>mcl_backpack</artifactId><version>23507.1</version><type>zip</type></dependency>
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.m16b</groupId><artifactId>m16b_new_mobs</artifactId><version>36006</version><type>zip</type></dependency> -->
+        <dependency><groupId>ch.zizka.luanti.mods.bgstack15</groupId><artifactId>molten_sailor_mcl</artifactId><version>35447.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.cora</groupId><artifactId>mcla_goldberg</artifactId><version>24717.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.Thisaccountis42</groupId><artifactId>mcl_jukebox_c418</artifactId><version>16485.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.TomCon</groupId><artifactId>discovery_maps</artifactId><version>34183.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.xyzshantaram</groupId><artifactId>vl_copper_rails_recipes</artifactId><version>35438.1</version><type>zip</type></dependency>
+
+        <!-- Server administration -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.ughy</groupId><artifactId>whitelist</artifactId><version>35420</version><type>zip</type></dependency> -->
+        <dependency><groupId>ch.zizka.luanti.mods.Impulse</groupId><artifactId>priviledges_manager</artifactId><version>38239.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.TenPlus1</groupId><artifactId>protector</artifactId><version>38951</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.ShadowNinja</groupId><artifactId>areas</artifactId><version>37877</version><type>zip</type></dependency>
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.Krock</groupId><artifactId>simple_protection</artifactId><version>14723</version><type>zip</type></dependency> -->
+        <!-- <dependency><groupId>ch.zizka.luanti.mods.wilkgr76</groupId><artifactId>admin_toys</artifactId><version>363</version><type>zip</type></dependency> -->
+        <dependency><groupId>ch.zizka.luanti.mods.rangeTonic</groupId><artifactId>areas_helper_tools</artifactId><version>34790.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.mt-mods</groupId><artifactId>basic_materials</artifactId><version>23751.1</version><type>zip</type></dependency>
+        <dependency><groupId>ch.zizka.luanti.mods.cheapie</groupId><artifactId>areasprotector</artifactId><version>36144.1</version><type>zip</type></dependency>
+    </dependencies>
+</project>

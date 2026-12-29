@@ -1,8 +1,13 @@
+### Maven ###
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
+
+### Project specific ###
+luanti-mavenizer/mavenizer-tool/generated-mods-project
+mineclonia-src/
 
 ### IntelliJ IDEA ###
 .idea/
