@@ -1,10 +1,6 @@
-To ensure this project remains cohesive when you move it to a permanent chat, I have synthesized our architectural journey, the technical motivations, and the final "source of truth" into a structured project document.
+# Luanti-Kotlin DSL (The "Shaded" Modding Model)
 
-**Action Item:** Copy the entire block below and save it as `LuantiKotlinDSL.md`.
-
----
-
-# Project: Luanti-Kotlin DSL (The "Shaded" Modding Model)
+Poor man's Kotlin wrapper for Luanti Lua scripts. Not really good for anything.
 
 ## 1. The Problem & Motivation
 
@@ -167,11 +163,3 @@ fun main() {
 }
 
 ```
-
----
-
-### What to do next:
-
-1. **Copy** this entire Markdown block.
-2. **Save** it to your local machine as `LuantiKotlin.md`.
-3. **Start a new chat** (non-temporary) and paste this file in to continue building your "Library of Functionality" and more complex shadow objects!
