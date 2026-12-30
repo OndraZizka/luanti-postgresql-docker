@@ -80,11 +80,12 @@ duplicate it; it also asks the bot to read new chat and reply politely without
 repeating itself or flooding chat. The server buffers up to 100 incoming
 messages for `luantibot_chat_read`, exposes connected elapsed time, and provides
 a wait tool so the prompt can keep the session active for 20 minutes. The
-default routine explores, gathers wood, crafts basic stone tools, starts a
-shallow mine, and greets new arrivals. It can turn toward nearby players and
-open a crafting table through MCP tools. The MCP does not currently have a
-reliable door-toggle action. The optional custom prompt asks for one attempt to
-reach `(0, 9, -100)` and narrowly authorizes one-item `/give` commands for its
+default routine explores, gathers wood, crafts basic stone tools, builds a
+simple shelter, mines resources, and greets new arrivals. Movement and action
+failures are prompts to reassess rather than stop. It can turn toward nearby
+players and open a crafting table through MCP tools. The MCP does not currently
+have a reliable door-toggle action. The optional custom prompt aims for
+`(0, 9, -100)` and narrowly authorizes one-item `/give` commands for its
 eligible players.
 
 The direct Maven launcher is also available from this directory:
