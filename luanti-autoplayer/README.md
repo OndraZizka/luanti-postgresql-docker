@@ -91,11 +91,17 @@ uses the MCP's reported approximate day/night phase to mine from a staircase
 overnight and search for wood by day. Movement and action failures are prompts
 to reassess rather than stop. Status includes Luanti's time-of-day clock and an
 approximate `day_phase` (`night`, `dawn`, `day`, `dusk`, or `unknown`). Outgoing
-chat messages are logged as `CHAT >>> <message>`. The MCP can turn toward nearby
-players and open a crafting table, but does not currently have a reliable
-door-toggle action. The optional custom prompt aims for `(0, 9, -100)` after
-the first shelter and narrowly authorizes one-item `/give` commands for its
-eligible players.
+chat messages are logged as `CHAT >>> <message>`. The runner also logs the
+assembled initial prompt as `AI <<<`, assistant text and tool calls as
+`AI >>>`, and tool results returned to the model as `AI <<<`. These are
+OpenCode's exposed run events, not hidden provider-internal reasoning or a
+byte-for-byte dump of every serialized model request. The MCP provides batch
+digging and placement so short plans, including the shelter's 40 wall blocks,
+can complete before the next AI turn. The MCP can turn toward nearby players
+and open a crafting table, but does not currently have a reliable door-toggle
+action. The optional custom prompt aims for `(0, 9, -100)` after the first
+shelter and narrowly authorizes one-item `/give` commands for its eligible
+players.
 
 The direct Maven launcher is also available from this directory:
 

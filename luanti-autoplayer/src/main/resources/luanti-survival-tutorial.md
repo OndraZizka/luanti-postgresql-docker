@@ -26,9 +26,10 @@ sneak to Shift, and the inventory to E; the mouse aims and interacts. Luanti
 key bindings can be customized, and touch interfaces differ, so these are
 examples rather than universal guarantees. The bot does not press those keys:
 it uses MCP tools such as `luantibot_goto`, `luantibot_look_at`,
-`luantibot_dig`, and `luantibot_place`. Use only tools actually exposed by the
-MCP server. A pathfinder may climb, jump, or fall as part of a route, but that
-does not imply a separate manual jump tool exists.
+`luantibot_dig`, `luantibot_dig_batch`, `luantibot_place`, and
+`luantibot_place_batch`. Use only tools actually exposed by the MCP server. A
+pathfinder may climb, jump, or fall as part of a route, but that does not imply
+a separate manual jump tool exists.
 
 Take observations in small, useful groups. Check status and inventory, inspect
 the blocks or entities relevant to the next task, then act. After an action,
@@ -63,18 +64,24 @@ available.
 Picture a tiny open-topped Minecraft hut, not a row of blocks: from above,
 there is a square ring with four connected sides and corners that meet; from
 inside, there is room to stand and move, and the walls rise two blocks above
-the ground. Leave one doorway-sized opening while building. A complete
-6-by-6-node perimeter takes about 40 blocks for two full wall layers before
-subtracting the doorway. Finish the first layer around all four sides, then
-place the second layer directly above it. A 5-by-1 bar, an L-shape, scattered
-blocks, or a one-block-high outline is not an enclosure and is not the
-requested shelter.
+the ground, with no roof. A complete 6-by-6-node perimeter takes 40 blocks for
+two full wall layers. If a temporary entry gap is useful while constructing,
+close it before calling the shelter complete. Finish the first layer around
+all four sides, then place the second layer directly above it. A 5-by-1 bar,
+an L-shape, scattered blocks, or a one-block-high outline is not an enclosure
+and is not the requested shelter.
 
 If you do not have enough dirt, gather it from exposed ground nearby. Check the
 target node before digging and collect the resulting blocks in inventory.
 Gather only what is needed for the structure; do not make a large crater or
-damage a path, farm, or another player's build. Use `luantibot_place` on
-replaceable nodes next to solid ground, and verify each section as you go.
+damage a path, farm, or another player's build. Plan the full perimeter
+coordinates in both layers and, when materials are ready, send them together
+with `luantibot_place_batch` (up to 48 targets; this shelter needs 40). It
+attempts every target even after an individual placement failure and reports
+all results at the end, so reassess once rather than calling the AI for each
+block. Keep the bot inside the footprint while closing the final side.
+`luantibot_place` remains useful for an isolated block. Both use replaceable
+nodes next to solid ground and verify placement.
 Never target the node occupied by your feet or the node above your head: a
 block placed in your body can suffocate you. The MCP refuses these placements;
 step clear and approach the target from another side. Placement may still fail
@@ -199,7 +206,15 @@ cannot climb out of. Do not dig straight up under unsupported blocks either,
 because falling material can trap you.
 
 `luantibot_dig` removes one target node and may walk into range before breaking
-it. `luantibot_mine_to_depth` is the MCP's staircase-mining tool: it clears a
+it. For a short, pre-inspected cluster, `luantibot_dig_batch` accepts 2–4 nearby
+targets in execution order; it walks between targets and completes the batch in
+one MCP call instead of returning to the AI after each block. Inspect each
+target first, keep solid footing and the escape passage intact, and check the
+batch result before choosing another sequence. It continues after ordinary
+per-target failures, but stops if health is low or hostiles appear. Do not use
+a batch to open an unknown cave or dig away a floor.
+
+`luantibot_mine_to_depth` is the MCP's staircase-mining tool: it clears a
 two-node opening ahead and below, confirms a floor, and walks into the next
 step. It may automatically fight hostiles and avoids some known hazards, but it
 is not a promise of safety and does not guarantee every cave passage is a

@@ -198,6 +198,8 @@ private fun runAutoplayer(options: Options) {
         "--print-logs",
         "--log-level=debug",
         "run",
+        "--format",
+        "json",
         "--agent",
         "autoplayer",
         "--title",
@@ -206,13 +208,14 @@ private fun runAutoplayer(options: Options) {
     if (options.model != null) {
         command += listOf("--model", options.model)
     }
-    command += buildPrompt(
+    val prompt = buildPrompt(
         options.turns,
         options.durationSeconds,
         options.durationLabel,
         options.promptFile,
         projectDir,
     )
+    command += prompt
 
     log(
         "Run plan: player=${options.username}, server=${options.host}:${options.port}, " +
@@ -224,6 +227,7 @@ private fun runAutoplayer(options: Options) {
         "Launching OpenCode agent 'autoplayer' with a private server so it receives " +
             "this run's Luanti connection settings."
     )
+    logAiInput(prompt, options.password)
 
     val processStartedAt = System.nanoTime()
     val process = startOpenCodeProcess(options, projectDir, command)
@@ -300,8 +304,11 @@ private fun streamOutput(
             lastOutputAt?.set(System.nanoTime())
             val safeLine = redact(line, password)
             val elapsed = TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - startedAt)
-            val chatLine = formatChatLog(safeLine)
-            if (chatLine != null) {
+            val aiLine = formatAiEvent(safeLine, password)
+            val chatLine = if (aiLine == null) formatChatLog(safeLine) else null
+            if (aiLine != null) {
+                println(aiLine)
+            } else if (chatLine != null) {
                 println(chatLine)
             } else {
                 println("[$name +${elapsed}s] $safeLine")
@@ -312,6 +319,177 @@ private fun streamOutput(
 }, "$name-output").apply {
     isDaemon = true
     start()
+}
+
+private fun logAiInput(prompt: String, password: String) {
+    println("AI <<<")
+    println(redact(prompt, password))
+    System.out.flush()
+}
+
+private fun formatAiEvent(line: String, password: String): String? {
+    val json = line.trimStart()
+    if (!json.startsWith("{")) return null
+    val eventType = jsonStringField(json, "type") ?: return null
+    val partStart = jsonObjectFieldStart(json, "part") ?: return null
+
+    return when (eventType) {
+        "text" -> {
+            val text = jsonStringField(json, "text", partStart) ?: return null
+            if (text.isEmpty()) null else "AI >>> ${redact(text, password)}"
+        }
+        "tool_use" -> {
+            val tool = jsonStringField(json, "tool", partStart) ?: return null
+            val stateStart = jsonObjectFieldStart(json, "state", partStart) ?: return null
+            val status = jsonStringField(json, "status", stateStart) ?: return null
+            val input = jsonRawField(json, "input", stateStart)
+                ?.let { redact(it, password) } ?: "{}"
+            val call = "AI >>> [tool call $tool] $input"
+            when (status) {
+                "completed" -> {
+                    val output = jsonStringField(json, "output", stateStart)
+                        ?.let { redact(it, password) }.orEmpty()
+                    "$call\nAI <<< [tool result $tool]\n$output"
+                }
+                "error" -> {
+                    val error = jsonStringField(json, "error", stateStart)
+                        ?: jsonObjectFieldStart(json, "error", stateStart)
+                            ?.let { jsonStringField(json, "message", it) }
+                        ?.let { redact(it, password) }.orEmpty()
+                    "$call\nAI <<< [tool error $tool]\n$error"
+                }
+                else -> call
+            }
+        }
+        else -> null
+    }
+}
+
+private fun jsonObjectFieldStart(json: String, key: String, fromIndex: Int = 0): Int? {
+    val valueStart = jsonFieldValueStart(json, key, fromIndex) ?: return null
+    return valueStart.takeIf { it < json.length && json[it] == '{' }?.plus(1)
+}
+
+private fun jsonStringField(json: String, key: String, fromIndex: Int = 0): String? {
+    val start = jsonFieldValueStart(json, key, fromIndex) ?: return null
+    return parseJsonString(json, start)?.first
+}
+
+private fun parseJsonString(json: String, start: Int): Pair<String, Int>? {
+    if (start >= json.length || json[start] != '"') return null
+    val value = StringBuilder()
+    var index = start + 1
+    while (index < json.length) {
+        val character = json[index++]
+        if (character == '"') return value.toString() to index
+        if (character != '\\') {
+            value.append(character)
+            continue
+        }
+        if (index >= json.length) return null
+        when (val escaped = json[index++]) {
+            '"', '\\', '/' -> value.append(escaped)
+            'b' -> value.append('\b')
+            'f' -> value.append('\u000c')
+            'n' -> value.append('\n')
+            'r' -> value.append('\r')
+            't' -> value.append('\t')
+            'u' -> {
+                if (index + 4 > json.length) return null
+                val codeUnit = json.substring(index, index + 4).toIntOrNull(16) ?: return null
+                value.append(codeUnit.toChar())
+                index += 4
+            }
+            else -> return null
+        }
+    }
+    return null
+}
+
+private fun jsonRawField(json: String, key: String, fromIndex: Int = 0): String? {
+    val start = jsonFieldValueStart(json, key, fromIndex) ?: return null
+    if (start >= json.length) return null
+    if (json[start] == '"') {
+        var index = start + 1
+        var escaped = false
+        while (index < json.length) {
+            val character = json[index++]
+            if (escaped) {
+                escaped = false
+            } else if (character == '\\') {
+                escaped = true
+            } else if (character == '"') {
+                return json.substring(start, index)
+            }
+        }
+        return null
+    }
+    if (json[start] == '{' || json[start] == '[') {
+        val stack = ArrayDeque<Char>()
+        var inString = false
+        var escaped = false
+        for (index in start until json.length) {
+            val character = json[index]
+            if (inString) {
+                if (escaped) {
+                    escaped = false
+                } else if (character == '\\') {
+                    escaped = true
+                } else if (character == '"') {
+                    inString = false
+                }
+                continue
+            }
+            when (character) {
+                '"' -> inString = true
+                '{' -> stack.addLast('}')
+                '[' -> stack.addLast(']')
+                '}', ']' -> {
+                    if (stack.removeLastOrNull() != character) return null
+                    if (stack.isEmpty()) return json.substring(start, index + 1)
+                }
+            }
+        }
+        return null
+    }
+    val end = json.indexOfAny(charArrayOf(',', '}', ']', '\n'), start)
+        .let { if (it < 0) json.length else it }
+    return json.substring(start, end).trimEnd()
+}
+
+private fun jsonFieldValueStart(json: String, key: String, fromIndex: Int): Int? {
+    var index = fromIndex
+    while (index < json.length && json[index].isWhitespace()) index++
+    var depth = 1
+    if (index < json.length && json[index] == '{') index++
+    while (index < json.length) {
+        when (json[index]) {
+            '"' -> {
+                val (field, afterString) = parseJsonString(json, index) ?: return null
+                if (depth == 1) {
+                    var colon = afterString
+                    while (colon < json.length && json[colon].isWhitespace()) colon++
+                    if (field == key && colon < json.length && json[colon] == ':') {
+                        colon++
+                        while (colon < json.length && json[colon].isWhitespace()) colon++
+                        return colon
+                    }
+                }
+                index = afterString
+            }
+            '{', '[' -> {
+                depth++
+                index++
+            }
+            '}', ']' -> {
+                depth--
+                if (depth == 0) return null
+                index++
+            }
+            else -> index++
+        }
+    }
+    return null
 }
 
 private fun formatChatLog(line: String): String? {
