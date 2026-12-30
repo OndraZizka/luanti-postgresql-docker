@@ -7,3 +7,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:20, 25 model steps, 29 tool calls (3 chat), top tools: goto×6, status×3, chat×3, wait×3, look_around×2, disconnect×2
 - persistent account; fill_region calls: 0. Final summary: Session done (302 s connected). Summary:
 
+## 2026-12-31 — Mcp-glm53flash-2 — run-135.log
+
+- wall time 08:55, 16 model steps, 21 tool calls (3 chat), top tools: goto×4, chat×3, status×2, find_flat_patch×2, connect×1, inventory×1
+- persistent account; fill_region calls: 0. Final summary: **Session summary (timer overrun, ended at 511s connected):**
+
