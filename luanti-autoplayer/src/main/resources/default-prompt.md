@@ -102,6 +102,12 @@ falling material. Never dig the landing floor, remove your footing, or dig
 straight up blindly. Then try the one-step waypoint `(x+dx,y+1,z+dz)` once.
 After a failure, inspect for a specific remaining obstruction or choose a
 different safe route; do not repeat the same unchanged `goto`.
+While still underground, do not jump directly to a distant surface coordinate:
+continue the known ascent one inspected step at a time in a consistent
+horizontal direction, checking status after each successful step. Only use a
+longer surface waypoint once you are on open ground. If a tool result reports
+an unexpected position change, discard the old route coordinates and recheck
+status and nearby nodes before acting again.
 
 Build deliberately rather than improvising a token wall: choose and remember
 one corner, make the first layer around all four sides (about 20 perimeter
@@ -156,12 +162,14 @@ placement guard.
    5-minute session, make only a shallow descent with
    `luantibot_mine_to_depth`: use a 20–30 second timeout and aim only a few
    steps below the surface. A nearby hostile is a fight to handle, not a
-   reason to hide or abandon the night task: use `luantibot_defend` with a
-   modest radius and timeout to clear nearby hostiles, then reassess health and
-   the route. Do not chase them into lava, drops, or unknown caves; retreat
-   along the known stair only if badly hurt, surrounded, or blocked from making
-   progress. When the immediate area is clear, do a concrete mining or crafting
-   action before waiting again.
+   reason to hide or abandon the night task: use `luantibot_defend` with radius
+   about 6 and timeout 10–15 seconds for an accessible mob, then check health
+   and remaining hostiles. Do not keep repeating defense if a ranged mob stays
+   out of reach or health falls; break line of sight behind inspected solid
+   cover or move one safe step along the known stair, then reassess. At 8 HP or
+   less, prioritize a covered retreat and stop taking optional fights. Do not
+   chase mobs into lava, drops, or unknown caves. When the immediate area is
+   clear, do a concrete mining or crafting action before waiting again.
 3. **At dawn/day:** return to the surface using that staircase. During daylight,
    explore nearby terrain and gather wood from trees without damaging player
    builds. Keep the route back to the shelter in mind. If pathfinding reports

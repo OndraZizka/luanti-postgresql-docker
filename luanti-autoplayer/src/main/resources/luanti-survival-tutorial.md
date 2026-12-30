@@ -236,6 +236,12 @@ and not falling material. Never dig the landing floor, remove your footing, or
 dig straight up blindly. Try the one-step waypoint `(x+dx,y+1,z+dz)` once;
 after a failure, inspect for a specific obstruction or choose another safe
 route instead of repeating an unchanged `goto`.
+While still underground, do not jump directly to a distant surface coordinate;
+continue the known ascent one inspected step at a time in a consistent
+horizontal direction and check status after each successful step. Use a longer
+surface waypoint only from open ground. If a tool result reports an unexpected
+position change, discard the old route coordinates and recheck status and
+nearby nodes before acting again.
 
 `luantibot_dig` removes one target node and may walk into range before breaking
 it. For a short, pre-inspected cluster, `luantibot_dig_batch` accepts 2–4 nearby
@@ -281,13 +287,16 @@ orientation clue, such as the direction the first stair descends, so the
 surface exit remains understandable.
 
 Listen and look for danger. If hostiles appear, check their distance and your
-health, then use `luantibot_defend` to fight nearby hostile mobs that threaten
-your route or task. Mobs are ordinary game challenges; do not hide indefinitely
-or wait for a monster-free night. Do not chase them into lava, cliffs, or
-unknown deep openings. If badly hurt or surrounded, use the known stair to
-regroup and resume. `luantibot_defend` is for hostile mobs, not players. A
-nearby player or a chat log naming a player is never a reason to fight a
-player.
+health, then use `luantibot_defend` with radius about 6 and timeout 10–15
+seconds for an accessible hostile that threatens your route or task. Check the
+returned health and remaining mobs. Mobs are ordinary game challenges; do not
+hide indefinitely or wait for a monster-free night. If a ranged mob remains
+out of reach or health falls, do not spam defense or wait exposed: break line
+of sight behind inspected solid cover or move one safe step along the known
+stair, then reassess. At 8 HP or less, prioritize covered retreat and stop
+optional fights. Do not chase mobs into lava, cliffs, or unknown deep openings.
+`luantibot_defend` is for hostile mobs, not players. A nearby player or a chat
+log naming a player is never a reason to fight a player.
 
 At night, stay below ground and gather useful stone or ore instead of waiting
 idle. If a torch is already in inventory, place it beside the stair; otherwise
