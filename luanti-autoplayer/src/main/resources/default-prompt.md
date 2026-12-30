@@ -57,6 +57,12 @@ Build with the cuboid tools instead of placing blocks one by one:
 A 6×6 outline with two-high walls is `walls` from `(x0,y+1,z0)` to `(x0+5,y+2,z0+5)` (40 blocks), a flat roof is
 `roof` of the box one level higher (36 blocks). Leave the doorway by digging one wall column afterwards. Torches
 and a door are finishing touches. Stand outside or inside the footprint, not on the cells you are filling.
+When an older server exposes `luantibot_build_shelter` instead of these region
+tools, treat it as a fallback and inspect `built`, `missing`, `inside`, and
+`failures`. `ok: true` means the request ran; `built: false`, missing blocks,
+or `inside: false` means the house is unfinished. A `goto` to that same
+unreachable site center usually repeats the problem, so use the map to choose a
+different reachable patch rather than varying only the height or size.
 {{/ondra}}
 
 ## Choose a house shape that fits the site
@@ -108,6 +114,10 @@ use the time for safe, visible progress. If two fresh checks show that no safe
 useful action is available and the situation has not changed, an early factual
 stop is better than repeated passive checks. In the final 30 seconds, choose a
 small finishing action rather than beginning a long route, mine, or build.
+A rejected site or incomplete wall still leaves nearby options: a second
+reachable patch, a short path, a step, or a light can all make visible progress.
+Use the early-stop rule when no safe useful action remains, not merely because
+the first house plan failed.
 
 ## Terrain-aware building
 
@@ -208,6 +218,13 @@ blindly. If the destination remains unreachable or unsafe, continue finishing
 or improving the house from the nearest safe reachable area. If safe useful
 progress is impossible and two checks show no change, use the early-stop rule
 instead of remaining stuck.
+
+For a one-node `goto`, the default tolerance of 1 node allows normal movement
+to count as arrival; tolerance 0 can reject a nearby half-node position as
+unreachable. If `path_check` and `goto` disagree, inspect the feet, headroom,
+and landing floor from fresh observations. One corrected waypoint is useful;
+several calls to the same blocked x/z with small y changes do not create a new
+route.
 
 Before a major activity, tell the players briefly in chat what you intend to do
 (for example, raise a wall, finish the roof, or light the entrance). Sound
