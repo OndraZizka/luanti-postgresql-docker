@@ -112,3 +112,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:16, 47 model steps, 85 tool calls (7 chat), top tools: node_at×34, status×10, map×9, goto×8, chat×7, inventory×4
 - fill_region calls: 0. Final summary: I connected at y −52 with full health but no tools or building materials. Surfaceward `goto` attempts were blocked, so no house could be built. I cleared a small two-block opening in the cave a
 
+## 2026-12-30 — Mcp-6luna — run-103.log
+
+- wall time 05:15, 57 model steps, 70 tool calls (2 chat), top tools: node_at×18, goto×17, map×10, status×7, dig×3, inventory×2
+- fill_region calls: 0. Final summary: I spawned underground at y=-52 with no building blocks and lava nearby. I explored an adjacent cave and cleared several inspected stone blocks, but the route still wouldn’t take me to a usable 
+
