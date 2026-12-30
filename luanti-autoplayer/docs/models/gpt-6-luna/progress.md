@@ -42,3 +42,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:22, 57 model steps, 83 tool calls (8 chat), top tools: path_check×20, goto×9, chat×8, map×7, status×6, inventory×4
 - fill_region calls: 2. Final summary: Built a compact 3×3 hut on natural ground: two-high birch-plank walls, a centered two-block entrance, a complete flat oak-plank roof, and an allium beside the approach. Gathered nearby logs and
 
+## 2026-12-30 — Mcp-6luna — run-60.log
+
+- wall time 05:13, 39 model steps, 55 tool calls (7 chat), top tools: status×10, inventory×8, chat×7, dig_batch×6, find_blocks×4, wait×3
+- fill_region calls: 1. Final summary: Disconnected at the 300-second limit. I found a flat 5×5 site and gathered 7 dirt, but did not complete the house. I placed a 3×2 dirt screen against incoming arrows; the roof and entrance rema
+
