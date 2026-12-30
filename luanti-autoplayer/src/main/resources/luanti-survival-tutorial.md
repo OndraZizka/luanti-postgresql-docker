@@ -56,12 +56,13 @@ continue the task.
 
 ## 2. Make a shelter before going on an expedition
 
-Choose a reasonably flat, open area near your current position. It should be
-away from other players' buildings, cliffs, lava, and known hostile mobs. The
-first objective is a basic shelter, not a perfect house. On this task, make a
-square 6-by-6-node footprint with walls two nodes high and no roof. Dirt is an
-acceptable building material and should be used when wood or stone is not
-available.
+First inspect the area around your current position. Reuse a complete, safe
+shelter and usable staircase if they already exist; do not build duplicates on
+every reconnect. If no suitable base exists, choose a reasonably flat, open
+area away from other players' buildings, cliffs, and lava. The first objective
+is a basic shelter, not a perfect house. On this task, make a square 6-by-6-node
+footprint with walls two nodes high and no roof. Dirt is an acceptable building
+material and should be used when wood or stone is not available.
 
 Picture a tiny open-topped Minecraft hut, not a row of blocks: from above,
 there is a square ring with four connected sides and corners that meet; from
@@ -233,9 +234,11 @@ two-node opening ahead and below, confirms a floor, and walks into the next
 step. It may automatically fight hostiles and avoids some known hazards, but it
 is not a promise of safety and does not guarantee every cave passage is a
 usable way home. Check health, hostiles, and the shelter's position; choose a
-modest target depth and timeout. Read the result's reached flag, position, and
-health. If it stops early, inspect status and the route, then try a shorter
-useful descent or another safe task rather than waiting idle.
+modest target depth and timeout. In a 5-minute session, keep the timeout to
+20–30 seconds and descend only a few steps before checking the return route.
+Read the result's reached flag, position, and health. If it stops early, inspect
+status and the route, then try a shorter useful descent or another safe task
+rather than waiting idle.
 
 Keep the surface exit usable throughout the trip: preserve the main stair,
 leave its two-node passage open, avoid mining away its solid steps, and avoid

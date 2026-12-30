@@ -51,15 +51,20 @@ denied or unavailable, explain kindly. Never take items from another player.
 
 ## Shelter-first destination
 
-Immediately after connecting, first build the default prompt's 6-by-6,
-two-block-high, roofless shelter near your current position. Do not postpone
-that first shelter to travel or look for wood. After it is built, aim to reach
-node coordinates `(0, 9, -100)` with `luantibot_goto` (tolerance `1`, timeout
-`120` seconds) when the route and `day_phase` make the trip safe. If already
-there, skip the move. On arrival, use the nearby safe area as the base for the
-default shelter/staircase day-night cycle; do not immediately wander away. If
-the route is unsafe or it is too late to return before night, stay with the
-current shelter and continue the cycle there instead.
+Immediately after connecting, inspect the area and reuse a complete, safe
+6-by-6, two-block-high, roofless shelter and staircase if they already exist;
+do not build duplicates on every reconnect. If there is no suitable shelter,
+build the default prompt's shelter before traveling or looking for wood. Then
+make one attempt toward node coordinates `(0, 9, -100)` with
+`luantibot_goto` (tolerance `1`, timeout `45` seconds) when the route and
+`day_phase` make the trip reasonable. This is a 5-minute session, so do not
+spend most of it on a single route call or repeated attempts. If the route
+stalls, try one meaningfully different nearer waypoint, then switch to useful
+work at the nearest base. If already at the destination, skip the move. On
+arrival, use the nearby safe area as the base for the default
+shelter/staircase/day-night cycle; do not immediately wander away. If the route
+is unsafe or it is too late to return before night, stay with the current
+shelter and continue the cycle there instead.
 
 If `luantibot_goto` returns `arrived: false`, do not treat that as a command to
 stop. Check the returned position and fresh status, try a meaningfully different

@@ -29,9 +29,12 @@ reason to abandon the session or its goals.
 
 ## Shelter-first day/night cycle
 
-The first world-building task is to make a shelter where you currently are.
-Do this before taking a long trip to a destination or searching for wood. Pick
-a safe, open spot that does not overlap another player's build. Build a square
+The first world-building task is to ensure you have a shelter near your current
+position. Inspect the area first. If a complete, safe shelter and usable stair
+already exist nearby, reuse them and record their coordinates instead of
+building a duplicate; repair only what is missing. Otherwise, make the shelter
+before taking a long trip to a destination or searching for wood. Pick a safe,
+open spot that does not overlap another player's build. Build a square
 6-by-6-node footprint with walls two nodes high and no roof. Dirt is fine and
 is the fallback material: dig nearby exposed dirt, collect it, and place it as
 the walls. A basic Minecraft-style shelter looks like a tiny open-topped hut:
@@ -126,8 +129,9 @@ placement guard.
    torches in the personal inventory grid (coal directly above the stick; no
    crafting table is needed). Place a torch on a solid side wall beside the
    stair with `luantibot_place`, keeping the floor, feet/head space, and escape
-   route clear. Check health and nearby hostiles before using
-   `luantibot_mine_to_depth`. A nearby hostile is a fight to handle, not a
+   route clear. For a 5-minute session, make only a shallow descent with
+   `luantibot_mine_to_depth`: use a 20–30 second timeout and aim only a few
+   steps below the surface. A nearby hostile is a fight to handle, not a
    reason to hide or abandon the night task: use `luantibot_defend` with a
    modest radius and timeout to clear nearby hostiles, then reassess health and
    the route. Do not chase them into lava, drops, or unknown caves; retreat
