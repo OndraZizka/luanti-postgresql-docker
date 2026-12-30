@@ -37,3 +37,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:24, 34 model steps, 51 tool calls (3 chat), top tools: entities×8, status×7, map×5, inventory×4, dig×4, find_flat_patch×3
 - fill_region calls: 0. Final summary: Session ended at the 300-second target without a finished house.
 
+## 2026-12-30 — Mcp-hy4flash-1 — run-124.log
+
+- wall time 05:27, 26 model steps, 45 tool calls (3 chat), top tools: goto×6, status×5, map×5, find_flat_patch×4, inventory×3, chat_read×3
+- persistent account; fill_region calls: 0. Final summary: Disconnected at the 300-second target.
+

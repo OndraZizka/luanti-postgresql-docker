@@ -37,3 +37,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:29, 19 model steps, 53 tool calls (4 chat), top tools: node_at×12, map×9, status×6, chat×4, chat_read×3, entities×3
 - fill_region calls: 0. Final summary: ## Run summary
 
+## 2026-12-30 — Mcp-kimik32flash-1 — run-125.log
+
+- wall time 05:47, 31 model steps, 62 tool calls (4 chat), top tools: status×13, goto×7, inventory×5, find_flat_patch×5, look_around×4, chat×4
+- persistent account; fill_region calls: 0. Final summary: Disconnected cleanly (`link: OFFLINE`). The 300s boundary was overshot to 319s of connected time because a running batch job outlasted its deadline and the following status poll; I disconnected
+
