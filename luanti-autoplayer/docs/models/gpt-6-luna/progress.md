@@ -107,3 +107,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:18, 29 model steps, 41 tool calls (5 chat), top tools: map×7, status×6, chat×5, goto×5, node_at×5, inventory×3
 - fill_region calls: 0. Final summary: Disconnected after 303 seconds, at full health. I couldn’t build the starter house: I spawned underground with no building materials or tools, and the surface route was blocked. I cleared a sma
 
+## 2026-12-30 — Mcp-6luna — run-99.log
+
+- wall time 05:16, 47 model steps, 85 tool calls (7 chat), top tools: node_at×34, status×10, map×9, goto×8, chat×7, inventory×4
+- fill_region calls: 0. Final summary: I connected at y −52 with full health but no tools or building materials. Surfaceward `goto` attempts were blocked, so no house could be built. I cleared a small two-block opening in the cave a
+

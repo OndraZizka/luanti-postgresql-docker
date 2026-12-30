@@ -7,3 +7,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:27, 22 model steps, 35 tool calls (2 chat), top tools: hold_keys×7, map×5, status×4, node_at×4, look_around×2, chat×2
 - fill_region calls: 0. Final summary: **Session summary — no house built**
 
+## 2026-12-30 — Mcp-minimaxm4 — run-101.log
+
+- wall time 05:22, 25 model steps, 40 tool calls (4 chat), top tools: hold_keys×7, status×6, map×4, chat×4, goto×4, stop×3
+- fill_region calls: 0. Final summary: ## Session summary — no house was built
+
