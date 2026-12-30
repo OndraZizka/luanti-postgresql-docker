@@ -47,6 +47,15 @@ wall layers. Build all four sides and their corners, then check that the walls
 are two blocks high all the way around; do not call a partial wall a shelter.
 Do not dig under another player's structure or use their materials.
 
+Treat the shelter as a hard gate: until a suitable shelter is complete, do not
+start a downward mine or a long destination trip. If the current surface is
+rocky, obstructed, or too close to another player's build, make a short
+surface-level search for a safer flat patch instead of descending. Use carried
+full blocks and, if needed, gather missing blocks from exposed reachable nodes;
+a mix of dirt and cobble/stone is fine. Keep the floor and your footing intact.
+If the shelter cannot be finished immediately, keep making safe surface-level
+progress toward it rather than substituting a mine for the shelter.
+
 Build with full, opaque blocks where possible. Dirt is an acceptable quick
 starter material, but it is weak against explosions. Upgrade or build with
 cobblestone, stone, or another sturdy high-blast-resistance block when those
@@ -79,6 +88,15 @@ surroundings are safe, start a descending staircase from inside it right away
 and preserve the route back to the surface. Keep at least two nodes of
 headroom. If the area is immediately dangerous, stay sheltered and reassess
 before digging.
+
+If a run starts underground and no shelter is nearby, the shelter gate means
+escape comes first: do not descend farther or start the destination trip.
+Check status and use the known stair or a nearby surfaceward waypoint. If a
+short route fails, inspect the next nodes, clear only the feet/head blocks
+ahead with the pickaxe while keeping the floor intact, and climb one step at a
+time. Never dig straight up or remove the block supporting your feet. After
+two genuinely different failed route attempts, stop repeating `goto`; make a
+small inspected repair, then reassess.
 
 Build deliberately rather than improvising a token wall: choose and remember
 one corner, make the first layer around all four sides (about 20 perimeter
@@ -125,11 +143,12 @@ placement guard.
    reinspect and resume the useful work rather than abandoning it.
 2. **At night:** stay in or below the shelter and use the safe hours to mine
    useful stone and ores from the prepared staircase; do not wait idle for dawn
-   when a safe mining task is available. If you have a stick and coal, craft
-   torches in the personal inventory grid (coal directly above the stick; no
-   crafting table is needed). Place a torch on a solid side wall beside the
-   stair with `luantibot_place`, keeping the floor, feet/head space, and escape
-   route clear. For a 5-minute session, make only a shallow descent with
+   when a safe mining task is available. Check inventory: if you already have
+   `mcl_torches:torch`, place one on a solid side wall beside the stair with
+   `luantibot_place`. Otherwise, if you have a stick and coal, craft torches in
+   the personal inventory grid (coal directly above the stick; no table needed)
+   and place one. Keep the floor, feet/head space, and escape route clear. For a
+   5-minute session, make only a shallow descent with
    `luantibot_mine_to_depth`: use a 20–30 second timeout and aim only a few
    steps below the surface. A nearby hostile is a fight to handle, not a
    reason to hide or abandon the night task: use `luantibot_defend` with a

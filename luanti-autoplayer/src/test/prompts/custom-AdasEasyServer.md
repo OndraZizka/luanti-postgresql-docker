@@ -53,9 +53,13 @@ denied or unavailable, explain kindly. Never take items from another player.
 
 Immediately after connecting, inspect the area and reuse a complete, safe
 6-by-6, two-block-high, roofless shelter and staircase if they already exist;
-do not build duplicates on every reconnect. If there is no suitable shelter,
-build the default prompt's shelter before traveling or looking for wood. Then
-make one attempt toward node coordinates `(0, 9, -100)` with
+do not build duplicates on every reconnect. If you spawned underground away
+from a known shelter, first work back toward the surface using the escape
+guidance in the default prompt; do not descend farther. If you spawned above
+ground and there is no suitable shelter, build the default prompt's shelter
+before traveling or looking for wood. Only after reaching a suitable base,
+make one attempt toward
+node coordinates `(0, 9, -100)` with
 `luantibot_goto` (tolerance `1`, timeout `45` seconds) when the route and
 `day_phase` make the trip reasonable. This is a 5-minute session, so do not
 spend most of it on a single route call or repeated attempts. If the route

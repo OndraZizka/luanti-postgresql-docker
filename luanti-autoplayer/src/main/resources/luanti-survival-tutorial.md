@@ -64,6 +64,13 @@ is a basic shelter, not a perfect house. On this task, make a square 6-by-6-node
 footprint with walls two nodes high and no roof. Dirt is an acceptable building
 material and should be used when wood or stone is not available.
 
+Until the shelter is complete, do not start a downward mine or a long
+destination trip. If the current surface is rocky or obstructed, look for a
+nearby level building spot while staying on the surface. Use the blocks already
+in inventory, including a safe mix of dirt and cobble/stone; gather any shortfall
+from exposed reachable nodes without removing your footing. Continue safe
+surface work toward the shelter instead of treating mining as a substitute.
+
 Picture a tiny open-topped Minecraft hut, not a row of blocks: from above,
 there is a square ring with four connected sides and corners that meet; from
 inside, there is room to stand and move, and the walls rise two blocks above
@@ -218,6 +225,14 @@ under your next step; the next node could be lava, a deep fall, or a space you
 cannot climb out of. Do not dig straight up under unsupported blocks either,
 because falling material can trap you.
 
+If a short session starts underground without a nearby base, prioritize
+returning to the surface: do not call the downward mining tool again. Try the
+known stair or a nearby surfaceward waypoint. If blocked, inspect ahead and
+clear only the feet/head nodes one step at a time with a suitable pick, keeping
+the supporting floor. Never dig straight up or remove your footing. After two
+different failed routes, stop repeating `goto`; make one small inspected repair,
+then reassess.
+
 `luantibot_dig` removes one target node and may walk into range before breaking
 it. For a short, pre-inspected cluster, `luantibot_dig_batch` accepts 2–4 nearby
 targets in execution order; it walks between targets and completes the batch in
@@ -271,8 +286,8 @@ nearby player or a chat log naming a player is never a reason to fight a
 player.
 
 At night, stay below ground and gather useful stone or ore instead of waiting
-idle. Craft torches from coal over sticks when available and place them beside
-the stair to light the route without blocking it. Fight nearby mobs when they
+idle. If a torch is already in inventory, place it beside the stair; otherwise
+craft one from coal over a stick when available. Fight nearby mobs when they
 interfere, but do not chase them away from the known route. Keep the stair
 usable. At dawn, climb back to the shelter and then go above ground for the
 daylight wood search. If killed, respawn, check status and inventory, regroup
