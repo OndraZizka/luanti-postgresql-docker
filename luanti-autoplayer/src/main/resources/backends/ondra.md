@@ -1,23 +1,29 @@
 ## MCP tool guide (backend: ondra Kotlin MCP)
 
-This backend exposes the same `luantibot_*` tools plus extra ones. Game actions map to tools like this:
+This backend exposes the shared `luantibot_*` tools plus Ondra-specific
+building, batch, crafting, and reflex tools. Prefer a complete action when its
+targets and order are clear; this saves model turns and tends to produce
+straighter walls, roofs, and excavations.
 
 | Game action | Tool call |
 |-------------|-----------|
-| Build the shelter ring | `luantibot_build_shelter` (one call; picks a flat site, gathers dirt, places the ring) |
+| Inspect the player and area | `luantibot_status`, `luantibot_look_around`, `luantibot_map`, `luantibot_find_blocks`, `luantibot_entities` |
+| Find building ground | `luantibot_find_flat_patch` (flatness cost: nodes to dig out plus fill; 0 = flat) |
+| Build walls, floor, roof | `luantibot_fill_region` (modes solid, hollow, walls, floor, roof) |
+| Dig a room, pit or corridor | `luantibot_dig_region` (tidy cuboid, top layer first) |
 | Gather blocks | `luantibot_dig_batch` (results include `collected`) or `luantibot_dig` |
 | Put on armor | `luantibot_equip_armor` |
 | Eat | `luantibot_eat` |
 | Climb or descend | `luantibot_goto` (add `dig: true` to tunnel when no walkable route exists), `luantibot_mine_to_depth` |
 | Fight | `luantibot_defend`, `luantibot_attack`; the MCP also fights or flees by itself between your turns (see `reflex_log` in `luantibot_status`) |
 | Craft and smelt | `luantibot_recipes` (what can I make), `luantibot_craft`, `luantibot_smelt`, `luantibot_container` |
-| Observe | `luantibot_status`, `luantibot_look_around`, `luantibot_map` (top view per level), `luantibot_find_blocks`, `luantibot_entities` |
+| Place a finish or repair | `luantibot_place_batch` for a planned set, `luantibot_place` for a single node |
+| Open or close a door | `luantibot_interact` on the door node |
 
-Long actions return `{ok: null, job: ...}` when they outlive the wait: poll with `luantibot_job_status`.
-Right after connecting, call `luantibot_equip_armor` and `luantibot_build_shelter`.
-If `luantibot_build_shelter` finds no site or `luantibot_goto` says UNREACHABLE (you are in a pocket or underground), call
-`luantibot_goto` with `dig: true` towards open ground (a point 15-25 nodes away on the surface), then build there. Do not
-hand-dig staircases for this.
-`luantibot_build_shelter` makes the surface-wall design (roofless ring). When you have spare blocks, close the top with
-`luantibot_place_batch`, and add torches with `luantibot_place`. Alternatively dig a proper cave with a one-block entrance
-and torches, as described in the shelter strategy.
+## Build the starter house
+
+After a compact status and area check, reuse a nearby intact house when it is safe. Otherwise:
+`luantibot_find_flat_patch` (6×6, height 2) → level with `luantibot_dig_region` / `luantibot_fill_region` if the cost is
+above 0 → `luantibot_fill_region` mode `walls` over two layers (40 blocks) → doorway by `luantibot_dig_region` on one wall
+column → `luantibot_fill_region` mode `roof` (36 blocks) → torches with `luantibot_place`. A 3×3 or 5×5 works the same.
+Read `placed`, `remaining`, `short_by` and `failures`; `short_by` means gather more blocks first.
