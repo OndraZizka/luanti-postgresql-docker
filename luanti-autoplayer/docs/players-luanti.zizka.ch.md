@@ -30,3 +30,10 @@ cd mcp-ondra
 ONDRA_IT_HOST=luanti.zizka.ch ONDRA_IT_PASSWORD=... ONDRA_IT_USERS=Mcp-name1,Mcp-name2 \
   mvn -q -pl ondra-skills -am test -Dtest=RegisterAccountsIT -Dsurefire.failIfNoSpecifiedTests=false
 ```
+
+## Per-run accounts (from run 105)
+
+Accounts keep their last position, and repeated deaths underground made the long-lived accounts respawn inside rock (for
+example y=-23 and y=-52). From run 105 on, every play-test run registers a brand-new account named
+`Mcp-<model>-<run number>` (for example `Mcp-6luna-105`), which spawns on the surface. They are created by the first login
+and are not listed one by one; the run logs in `docs/models/*/progress.md` name the player of each run.
