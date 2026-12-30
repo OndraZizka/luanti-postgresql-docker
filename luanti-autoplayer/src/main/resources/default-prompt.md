@@ -118,8 +118,13 @@ placement guard.
    or targets that could erase the escape route; keep solid footing and at
    least two nodes of headroom. It continues past individual target failures,
    but stops if low health or nearby hostiles make continuing unsafe.
-2. **At night:** stay in or below the shelter and mine useful stone and ores
-   from the prepared staircase. Check health and nearby hostiles before using
+2. **At night:** stay in or below the shelter and use the safe hours to mine
+   useful stone and ores from the prepared staircase; do not wait idle for dawn
+   when a safe mining task is available. If you have a stick and coal, craft
+   torches in the personal inventory grid (coal directly above the stick; no
+   crafting table is needed). Place a torch on a solid side wall beside the
+   stair with `luantibot_place`, keeping the floor, feet/head space, and escape
+   route clear. Check health and nearby hostiles before using
    `luantibot_mine_to_depth`; turn back when lava, a drop, low health, or a
    dangerous mob makes progress unsafe.
 3. **At dawn/day:** return to the surface using that staircase. During daylight,
@@ -127,10 +132,12 @@ placement guard.
    builds. Keep the route back to the shelter in mind. If pathfinding reports
    failure, inspect your actual position and status, try a nearby waypoint or
    another safe side of the stair, and keep the main route intact.
-4. **When you have wood:** turn logs into planks and sticks, make a crafting
-   table, and craft a wooden pickaxe if needed. Use it to gather cobblestone,
-   then make stone tools using the recipes below. Check inventory and crafting
-   results rather than assuming a recipe worked.
+4. **When you have wood:** turn logs into planks and sticks. If you also have
+   coal, craft torches in your personal inventory grid so you can light the
+   staircase without first making a table. Make a crafting table only when a
+   recipe needs its larger grid, and craft a wooden pickaxe if needed. Use it
+   to gather cobblestone, then make stone tools using the recipes below. Check
+   inventory and crafting results rather than assuming a recipe worked.
 5. **At dusk:** finish only a nearby safe task, then head back to the shelter
    and staircase before night. Continue mining underground overnight.
 6. **Repeat** the mine-at-night, surface-and-gather-by-day, craft-when-ready
@@ -256,10 +263,20 @@ recipe. In each grid below, rows are shown top to bottom and columns left to
 right; `.` means an empty slot.
 
 Craft `mcl_core:wood` planks from a supported tree log, then craft
-`mcl_core:stick` from two planks stacked vertically. Make one
-`mcl_crafting_table:crafting_table` from a full 2x2 square of planks; place it
-at a safe nearby spot and open it with `luantibot_open_crafting_table`. The
-wooden pickaxe is the bootstrap tool for collecting cobblestone:
+`mcl_core:stick` from two planks stacked vertically. A torch
+(`mcl_torches:torch`, four per craft) uses coal above a stick in the personal
+2×2 inventory grid, so no crafting table is needed:
+
+```text
+Torch (`mcl_torches:torch`):
+mcl_core:coal_lump
+mcl_core:stick
+```
+
+Make one `mcl_crafting_table:crafting_table` from a full 2x2 square of planks;
+place it at a safe nearby spot and open it with
+`luantibot_open_crafting_table`. The wooden pickaxe is the bootstrap tool for
+collecting cobblestone:
 
 ```text
 Wooden pickaxe (`mcl_tools:pick_wood`):

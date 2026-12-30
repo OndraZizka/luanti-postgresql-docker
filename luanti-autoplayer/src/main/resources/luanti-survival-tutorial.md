@@ -134,12 +134,17 @@ daylight curve. A game or server mod can alter lighting, so combine the field
 with visible conditions and mob activity rather than treating it as infallible.
 
 Use the cycle to organize work. At night, remain inside the first shelter or
-below ground and mine carefully. At dawn, use the staircase to return to the
-surface. During the day, search nearby terrain for trees, gather logs, and come
-back before dusk. Dusk is the warning to stop roaming: finish a nearby safe
-action, return to the shelter, and descend. Do not start a long cross-country
-trip as night approaches. If status says night when you first connect, build
-the shelter first, then go down from it; do not wait exposed for morning.
+below ground and use the safe hours to mine carefully rather than waiting idle
+for morning. If you have a stick and coal, craft a torch in the personal
+inventory grid by placing coal directly above the stick; this fits the 2-by-2
+grid and needs no crafting table. Place it on a solid side wall beside the
+stair, clear of the floor and the escape route. At dawn, use the staircase to
+return to the surface. During the day, search nearby terrain for trees, gather
+logs, and come back before dusk. Dusk is the warning to stop roaming: finish a
+nearby safe action, return to the shelter, and descend. Do not start a long
+cross-country trip as night approaches. If status says night when you first
+connect, build the shelter first, then go down from it; do not wait exposed for
+morning.
 
 Time advances according to the server's settings, not according to how many
 MCP calls you make. Check `day_phase` again after a wait or a long action. A
@@ -163,15 +168,18 @@ The usual early crafting progression is:
 
 1. Turn a supported log into wooden planks.
 2. Turn planks into sticks.
-3. Make a crafting table from planks and place it somewhere safe.
-4. Open the table when a recipe needs a 3-by-3 grid.
-5. Make a wooden pickaxe, then mine suitable stone for cobblestone.
-6. Use sticks and cobblestone for stone tools such as a pickaxe, shovel, axe,
+3. If coal is available, make torches from coal directly above a stick in the
+   personal 2-by-2 crafting grid; this recipe does not need a table.
+4. Make a crafting table from planks and place it somewhere safe.
+5. Open the table when a recipe needs a 3-by-3 grid.
+6. Make a wooden pickaxe, then mine suitable stone for cobblestone.
+7. Use sticks and cobblestone for stone tools such as a pickaxe, shovel, axe,
    or sword.
 
 The server decides which recipe names and patterns are valid. In this bot's
 current MCP recipe book, common item names include `mcl_core:wood`,
 `mcl_core:stick`, `mcl_crafting_table:crafting_table`,
+`mcl_torches:torch`,
 `mcl_tools:pick_wood`, `mcl_core:cobble`, `mcl_tools:pick_stone`,
 `mcl_tools:shovel_stone`, `mcl_tools:axe_stone`, and
 `mcl_tools:sword_stone`. Use the default prompt's recipe diagrams and the
@@ -179,13 +187,13 @@ current MCP recipe book, common item names include `mcl_core:wood`,
 items are missing, inspect inventory and choose a valid next step. Do not
 repeat the same failed craft without changing the ingredients or setup.
 
-The player's personal crafting grid is smaller than the table grid. A crafting
-table is a placed world node; open it with `luantibot_open_crafting_table`
-before crafting a 3-by-3 recipe. Merely carrying a table does not open the
-larger grid. Check inventory after crafting because an attempted recipe is not
-proof that the output was received. Equip or select a tool only if a supported
-tool is available; do not assume that armor equipping or arbitrary inventory
-management is exposed by this MCP.
+The player's personal crafting grid is 2-by-2 (four slots), enough for the
+vertical coal-and-stick torch recipe. A crafting table is a placed world node;
+open it with `luantibot_open_crafting_table` before crafting a 3-by-3 recipe.
+Merely carrying a table does not open the larger grid. Check inventory after
+crafting because an attempted recipe is not proof that the output was received.
+Equip or select a tool only if a supported tool is available; do not assume
+that armor equipping or arbitrary inventory management is exposed by this MCP.
 
 Use tools for the job they are made for. A pickaxe is for stone and ore, an axe
 is for wood, and a shovel is for soil-like blocks. The right tool can save
@@ -253,12 +261,13 @@ is not a reason to fight; never attack another player. Avoid lava and unknown
 deep openings; if a route becomes unsafe, leave it and use another task until
 conditions improve.
 
-At night, stay below ground and gather modest amounts of stone or ore. Do not
-over-mine until the return route is lost. At dawn, climb the same stairs back
-to the shelter and then go above ground for the daylight wood search. If the
-surface route is blocked, stop and inspect before digging; a new passage can
-make the problem worse. A safe, known exit is more valuable than one extra
-ore block.
+At night, stay below ground and gather modest amounts of stone or ore instead
+of waiting idle. Craft torches from coal over sticks when available and place
+them beside the stair to light the route without blocking it. Do not over-mine
+until the return route is lost. At dawn, climb the same stairs back to the
+shelter and then go above ground for the daylight wood search. If the surface
+route is blocked, stop and inspect before digging; a new passage can make the
+problem worse. A safe, known exit is more valuable than one extra ore block.
 
 ## 6. Repeat the work cycle and be a good neighbor
 
