@@ -62,3 +62,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:17, 37 model steps, 65 tool calls (11 chat), top tools: chat×11, status×9, inventory×8, chat_read×6, dig_batch×5, goto×4
 - fill_region calls: 3. Final summary: Built a compact **3×3 oak hut** at **x=145–147, y=3–5, z=44–46**: two-high walls, a flat roof with one dirt accent, and a centered two-node doorway. I didn’t manage to add lighting or the entra
 
+## 2026-12-30 — Mcp-6luna — run-72.log
+
+- wall time 05:16, 38 model steps, 61 tool calls (7 chat), top tools: status×9, inventory×8, chat×7, goto×6, node_at×5, map×3
+- fill_region calls: 3. Final summary: Built a compact 3×3 oak shelter with a centered opening, four corner roof supports, and a complete flat cap. Planted flowers and an oak sapling nearby. Health remained at 20, and I disconnected
+

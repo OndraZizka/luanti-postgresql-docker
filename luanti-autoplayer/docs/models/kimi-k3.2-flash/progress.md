@@ -27,3 +27,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:39, 25 model steps, 42 tool calls (3 chat), top tools: status×8, dig×4, disconnect×4, map×3, chat×3, respawn×3
 - fill_region calls: 0. Final summary: Run finished and disconnected at the 300s original-elapsed boundary (299–300s from first connect). No house was built — the entire run was spent trapped in an underground respawn/suffocation lo
 
+## 2026-12-30 — Mcp-kimik32flash — run-73.log
+
+- wall time 05:51, 19 model steps, 35 tool calls (2 chat), top tools: status×6, map×3, chat_read×3, find_blocks×3, node_at×3, respawn×2
+- fill_region calls: 0. Final summary: Disconnected cleanly at `connected_for_seconds: 322` (just over the 300s hard cap; the final batch ran past 300 before returning).
+
