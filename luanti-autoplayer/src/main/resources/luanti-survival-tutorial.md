@@ -64,7 +64,7 @@ First inspect the area around your current position. Reuse a complete, safe
 shelter and usable staircase if they already exist; do not build duplicates on
 every reconnect. If no suitable base exists, choose a reasonably flat, open
 area away from other players' buildings, cliffs, and lava. The first objective
-is a basic shelter, not a perfect house. On this task, make a square 6-by-6-node
+is a basic shelter, not a perfect house. On this task, make a square 5-by-5-node
 footprint with walls two nodes high and no roof. Dirt is an acceptable building
 material and should be used when wood or stone is not available.
 
@@ -78,7 +78,7 @@ surface work toward the shelter instead of treating mining as a substitute.
 Picture a tiny open-topped Minecraft hut, not a row of blocks: from above,
 there is a square ring with four connected sides and corners that meet; from
 inside, there is room to stand and move, and the walls rise two blocks above
-the ground, with no roof. A complete 6-by-6-node perimeter takes 40 blocks for
+the ground, with no roof. A complete 5-by-5-node perimeter takes 32 blocks for
 two full wall layers. If a temporary entry gap is useful while constructing,
 close it before calling the shelter complete. Finish the first layer around
 all four sides, then place the second layer directly above it. A 5-by-1 bar,
