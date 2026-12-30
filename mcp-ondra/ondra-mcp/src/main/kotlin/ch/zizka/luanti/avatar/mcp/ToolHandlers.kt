@@ -60,10 +60,13 @@ internal class ToolHandlers(
     }
 
     /** Refusal text while the operator's minimum session (`ONDRA_MIN_SESSION_SECONDS`) has not elapsed, else null. */
+    /** When the first successful connect happened; the status of a dead avatar has no connected_for_seconds. */
+    private val connectStartedMillis = java.util.concurrent.atomic.AtomicLong(0)
+
     private suspend fun tooEarlyToDisconnect(args: JsonObject): Outcome? {
         val min = System.getenv("ONDRA_MIN_SESSION_SECONDS")?.toLongOrNull() ?: return null
-        if (args["force"]?.toString() == "true") return null
-        val connected = (avatar.status().data["connected_for_seconds"] as? Number)?.toLong() ?: return null
+        val since = connectStartedMillis.get().takeIf { it > 0 } ?: return null
+        val connected = (System.currentTimeMillis() - since) / 1000
         if (connected >= min) return null
         return Outcome.fail(
             FailureReason.NO_EFFECT,
@@ -91,6 +94,7 @@ internal class ToolHandlers(
             if (name == "chat_read" && outcome.ok) {
                 lastChat.set(outcome.data.toJsonElement())
             }
+            if (name == "connect" && outcome.ok) connectStartedMillis.compareAndSet(0, System.currentTimeMillis())
             return envelope.result(outcome)
         }
 
