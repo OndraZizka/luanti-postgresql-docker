@@ -122,3 +122,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:13, 32 model steps, 45 tool calls (5 chat), top tools: status×8, goto×6, chat×5, inventory×3, look_around×3, chat_read×3
 - fill_region calls: 0. Final summary: I left a walkable four-block dirt step at a flat patch around `(28, 6, 0)`, but did not complete the house: the nearby cherry tree was protected, and the farther open ground had no trees. I gat
 
+## 2026-12-30 — Mcp-6luna-108 — run-108.log
+
+- wall time 05:22, 22 model steps, 39 tool calls (5 chat), top tools: status×7, chat×5, inventory×4, chat_read×3, look_around×2, find_flat_patch×2
+- fill_region calls: 2. Final summary: I left a 3×3 dirt foundation at **x=27–29, y=6, z=−3 to −1**. I did **not** finish the house: the gather yielded only 9 dirt, and a nearby zombie triggered a flee while the roofed-shell attempt
+
