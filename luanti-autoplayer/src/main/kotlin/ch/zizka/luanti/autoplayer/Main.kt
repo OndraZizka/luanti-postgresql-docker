@@ -44,6 +44,7 @@ private data class Options(
     val model: String?,
     val opencode: String,
     val promptFile: String?,
+    val mcp: McpBackend,
 )
 
 private data class DurationSpec(
@@ -84,6 +85,7 @@ private fun parseOptions(args: Array<String>): Options {
     var model: String? = null
     var opencode = System.getenv("OPENCODE_BIN")?.takeIf { it.isNotBlank() } ?: "opencode"
     var promptFile: String? = null
+    var mcp = McpBackend.fromId(System.getenv("AUTOPLAYER_MCP")?.takeIf { it.isNotBlank() } ?: "python")
 
     for (argument in args) {
         val separator = argument.indexOf('=')
@@ -104,6 +106,7 @@ private fun parseOptions(args: Array<String>): Options {
             "--model" -> model = value
             "--opencode" -> opencode = value
             "--prompt-file" -> promptFile = value
+            "--mcp" -> mcp = McpBackend.fromId(value)
             else -> throw IllegalArgumentException("Unknown option: $option")
         }
     }
@@ -133,7 +136,7 @@ private fun parseOptions(args: Array<String>): Options {
 
     return Options(
         host, port, username, password, turns, duration.seconds, duration.label,
-        timeoutMinutes, model, opencode, promptFile,
+        timeoutMinutes, model, opencode, promptFile, mcp,
     )
 }
 
@@ -186,9 +189,8 @@ private fun runAutoplayer(options: Options) {
     require(Files.isRegularFile(projectDir.resolve("opencode.json"))) {
         "OpenCode config not found under $projectDir"
     }
-    require(Files.isDirectory(projectDir.resolve("mcp-server/luantibot"))) {
-        "luanti-bot checkout not found under ${projectDir.resolve("mcp-server")}"
-    }
+    options.mcp.requireInstalled(projectDir)
+    log("MCP backend: ${options.mcp.id}")
 
     log("OpenCode executable: ${options.opencode}")
 
@@ -214,6 +216,7 @@ private fun runAutoplayer(options: Options) {
         options.durationLabel,
         options.promptFile,
         projectDir,
+        options.mcp,
     )
     command += prompt
 
@@ -284,6 +287,7 @@ private fun startOpenCodeProcess(
             environment()["LUANTI_PORT"] = options.port.toString()
             environment()["LUANTI_USER"] = options.username
             environment()["LUANTI_PASSWORD"] = options.password
+            options.mcp.configOverlay(projectDir)?.let { environment()["OPENCODE_CONFIG_CONTENT"] = it }
         }
         .start()
 
@@ -559,6 +563,7 @@ private fun buildPrompt(
     durationLabel: String,
     promptFile: String?,
     projectDir: Path,
+    mcp: McpBackend,
 ): String {
     val tutorial = checkNotNull(
         PromptResourceAnchor::class.java.getResourceAsStream("/luanti-survival-tutorial.md")
@@ -576,7 +581,7 @@ private fun buildPrompt(
         .replace("{{duration_seconds}}", durationSeconds.toString())
         .trim()
 
-    val prompt = "$tutorial\n\n---\n\n$defaultPrompt"
+    val prompt = mcp.render("$tutorial\n\n---\n\n${mcp.guide()}\n\n---\n\n$defaultPrompt")
     if (promptFile == null) return prompt
 
     val requestedPath = Path.of(promptFile)
@@ -595,7 +600,7 @@ private fun buildPrompt(
         .trim()
     require(customPrompt.isNotEmpty()) { "Custom prompt file is empty: $resolvedPath" }
 
-    return "$prompt\n\n---\n\n## Additional prompt\n\n$customPrompt"
+    return "$prompt\n\n---\n\n## Additional prompt\n\n${mcp.render(customPrompt)}"
 }
 
 private fun printUsage() {
@@ -615,6 +620,7 @@ private fun printUsage() {
           --model=PROVIDER/MODEL[#VARIANT] OpenCode model; CHOOSE prompts for a favorite
           --opencode=PATH               OpenCode executable (default: OPENCODE_BIN or opencode)
           --prompt-file=PATH            Append a custom prompt file (relative to this module or absolute)
+          --mcp=python|ondra            Game-control MCP backend (default: AUTOPLAYER_MCP or python)
           --help                        Show this help
 
         LUANTI_PASSWORD may be used instead of --password=PASSWORD.

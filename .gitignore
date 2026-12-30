@@ -8,6 +8,11 @@ target/
 ### Project specific ###
 luanti-mavenizer/mavenizer-tool/generated-mods-project
 mineclonia-src/
+# Shallow clones of upstream sources used as read-only references, see reference-codebases/README.md
+reference-codebases/*
+!reference-codebases/README.md
+!reference-codebases/fetch.sh
+password
 
 ### IntelliJ IDEA ###
 .idea/
@@ -40,3 +45,4 @@ build/
 
 ### Mac OS ###
 .DS_Store
+mcp-ondra/knowledge/

@@ -11,11 +11,12 @@ DEFAULT_TIMEOUT_MINUTES=180
 usage() {
     cat <<'USAGE'
 Usage:
-  sc/run.sh USER[:PASSWORD]@HOST[:PORT] [--turns=N] [--duration=N[s|m|h]] [--timeout-minutes=N] [--model=PROVIDER/MODEL[#VARIANT]|CHOOSE] [--prompt-file=PATH]
+  sc/run.sh USER[:PASSWORD]@HOST[:PORT] [--turns=N] [--duration=N[s|m|h]] [--timeout-minutes=N] [--model=PROVIDER/MODEL[#VARIANT]|CHOOSE] [--prompt-file=PATH] [--mcp=python|ondra]
 
 Examples:
   sc/run.sh OndraBot@luanti.example --duration=10m --model=opencode/gpt-6-luna#high
   sc/run.sh OndraBot@luanti.example --model=CHOOSE
+  sc/run.sh OndraBot@luanti.example --mcp=ondra --prompt-file=prompts/luanti-zizka-ch.md
   sc/run.sh OndraBot@luanti.example --prompt-file=prompts/gathering.md
   sc/run.sh 'OndraBot:secret@luanti.example:30000'
 
@@ -78,6 +79,7 @@ duration=$DEFAULT_DURATION
 timeout_minutes=$DEFAULT_TIMEOUT_MINUTES
 model=
 prompt_file=
+mcp=
 opencode_bin=${OPENCODE_BIN:-opencode}
 for option in "$@"; do
     case $option in
@@ -88,6 +90,10 @@ for option in "$@"; do
         --prompt-file=*)
             prompt_file=${option#*=}
             [[ -n $prompt_file ]] || fail '--prompt-file cannot be empty'
+            ;;
+        --mcp=*)
+            mcp=${option#*=}
+            [[ $mcp == python || $mcp == ondra ]] || fail '--mcp must be python or ondra'
             ;;
         --opencode=*) opencode_bin=${option#*=} ;;
         --help|-h)
@@ -146,6 +152,9 @@ export OPENCODE_BIN=$opencode_bin
 exec_args="--host=$host --port=$port_number --user=$username --turns=$turns_number --duration=$duration --timeout-minutes=$timeout_number"
 if [[ -n $model ]]; then
     exec_args+=" --model=$model"
+fi
+if [[ -n $mcp ]]; then
+    exec_args+=" --mcp=$mcp"
 fi
 if [[ -n $prompt_file ]]; then
     quoted_prompt_file=${prompt_file//\\/\\\\}

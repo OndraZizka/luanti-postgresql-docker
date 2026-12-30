@@ -1,0 +1,90 @@
+package ch.zizka.luanti.avatar.skills.impl
+
+import ch.zizka.luanti.avatar.world.state.LinkState
+import ch.zizka.luanti.avatar.skills.Progress
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import org.slf4j.LoggerFactory
+import java.util.concurrent.ConcurrentLinkedDeque
+
+/**
+ * Fast reactions that must not wait for the model's next turn: fight a melee mob that is already on top of the
+ * avatar and respawn after death. They only act while no tool call holds the body, and they leave a log that
+ * `status` shows, so the caller learns what happened while it was thinking.
+ */
+class Reflexes(private val live: Live, private val scope: CoroutineScope) {
+    private val log = LoggerFactory.getLogger(Reflexes::class.java)
+    private val events = ConcurrentLinkedDeque<String>()
+    private var job: Job? = null
+
+    fun recent(): List<String> = events.toList()
+
+    fun clear() = events.clear()
+
+    private fun note(text: String) {
+        events.addLast("t=${(System.currentTimeMillis() - live.connectedAtMillis) / 1000}s $text")
+        while (events.size > MAX_EVENTS) events.pollFirst()
+    }
+
+    fun start() {
+        job = scope.launch {
+            var deadSince = 0L
+            while (isActive) {
+                try {
+                    delay(300)
+                    val data = live.data
+                    if (data.avatar.link == LinkState.DEAD || data.avatar.hp <= 0) {
+                        if (deadSince == 0L) deadSince = System.nanoTime()
+                        if (System.nanoTime() - deadSince > RESPAWN_AFTER_NANOS) {
+                            note("died; respawning automatically")
+                            live.session.respawn()
+                            deadSince = 0L
+                            delay(1500)
+                        }
+                        continue
+                    }
+                    deadSince = 0L
+                    if (data.avatar.hp <= FIGHT_MIN_HP) continue
+                    val me = live.body.state.position
+                    val threat = live.session.entities.all()
+                        .filter { !it.isPlayer && !it.isItem && live.profile.isHostile(it) && !ranged(it.name) && live.dist(it.position, me) <= ENGAGE_DISTANCE }
+                        .minByOrNull { live.dist(it.position, me) } ?: continue
+                    val nearby = live.session.entities.all().count { !it.isPlayer && !it.isItem && live.profile.isHostile(it) && live.dist(it.position, me) <= 9.0 }
+                    if (live.combat.bestWeaponScore() < ARMED_SCORE || nearby >= 3) {
+                        val f = live.combat.flee(threat, 5.0)
+                        if (f.ok) note("fled from ${threat.name} (${nearby} hostile nearby, weapon score ${live.combat.bestWeaponScore()}); now ${f.data["distance"]} nodes away")
+                        continue
+                    }
+                    val r = live.combat.attack(threat.id, null, 12, 8.0, FIGHT_MIN_HP, Progress.NONE)
+                    if (r.reason != ch.zizka.luanti.avatar.skills.FailureReason.BUSY) {
+                        note("fought ${threat.name}: ${r.data["hits"]} punches, hp ${live.data.avatar.hp}, gone=${r.data["target_gone"]}")
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    log.warn("reflex loop error", e)
+                    delay(1000)
+                }
+            }
+        }
+    }
+
+    fun stop() {
+        job?.cancel()
+    }
+
+    private fun ranged(name: String) = RANGED.any { name.contains(it) }
+
+    companion object {
+        const val MAX_EVENTS = 20
+        const val ENGAGE_DISTANCE = 4.5
+        const val FIGHT_MIN_HP = 7
+        const val ARMED_SCORE = 4.0
+        const val RESPAWN_AFTER_NANOS = 2_000_000_000L
+        val RANGED = listOf("skeleton", "stray", "blaze", "ghast", "creeper", "witch", "pillager", "ender")
+    }
+}

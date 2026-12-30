@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ch.zizka.luanti</groupId>
+        <artifactId>mcp-ondra</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>ondra-app</artifactId>
+    <name>Ondra :: App</name>
+    <description>Entry point: configuration and wiring. Runs via bin/ondra-mcp.</description>
+
+    <dependencies>
+        <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-mcp</artifactId></dependency>
+        <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-session</artifactId></dependency>
+        <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-skills</artifactId></dependency>
+        <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-game</artifactId></dependency>
+        <dependency><groupId>io.ktor</groupId><artifactId>ktor-server-cio-jvm</artifactId></dependency>
+        <dependency><groupId>ch.qos.logback</groupId><artifactId>logback-classic</artifactId></dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- stdio MCP needs a clean stdout, so run from a plain classpath instead of mvn exec:java -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.11.0</version>
+                <executions>
+                    <execution>
+                        <id>copy-runtime-libs</id>
+                        <phase>package</phase>
+                        <goals><goal>copy-dependencies</goal></goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

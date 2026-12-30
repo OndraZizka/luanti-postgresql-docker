@@ -1,0 +1,17 @@
+{
+  "mobs_mc:zombie": {
+    "type": "monster",
+    "attack_type": "melee",
+    "damage": 3,
+    "reach": 1.5
+  },
+  "mobs_mc:cow": {
+    "type": "animal",
+    "attack_type": "null"
+  },
+  "mobs_mc:wolf": {
+    "type": "animal",
+    "attack_type": "dogfight",
+    "damage": 4
+  }
+}

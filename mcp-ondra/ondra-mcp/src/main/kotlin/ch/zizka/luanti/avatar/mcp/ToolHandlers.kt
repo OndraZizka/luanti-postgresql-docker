@@ -1,0 +1,554 @@
+package ch.zizka.luanti.avatar.mcp
+
+import ch.zizka.luanti.avatar.skills.AvatarApi
+import ch.zizka.luanti.avatar.skills.ConnectRequest
+import ch.zizka.luanti.avatar.skills.FailureReason
+import ch.zizka.luanti.avatar.skills.MapView
+import ch.zizka.luanti.avatar.skills.Outcome
+import ch.zizka.luanti.avatar.skills.Progress
+import ch.zizka.luanti.avatar.world.geometry.NodePos
+import io.modelcontextprotocol.kotlin.sdk.server.ClientConnection
+import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
+import io.modelcontextprotocol.kotlin.sdk.types.ProgressNotification
+import io.modelcontextprotocol.kotlin.sdk.types.ProgressNotificationParams
+import io.modelcontextprotocol.kotlin.sdk.types.RequestId
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import org.slf4j.LoggerFactory
+import java.util.concurrent.atomic.AtomicReference
+
+private fun direct(block: suspend () -> Outcome): suspend (Progress) -> Outcome = { block() }
+
+private fun withProgress(block: suspend (Progress) -> Outcome): suspend (Progress) -> Outcome = block
+
+/** Validates arguments, drives [AvatarApi], and wraps long actions in [JobManager]. */
+internal class ToolHandlers(
+    private val avatar: AvatarApi,
+    private val jobs: JobManager,
+    private val envelope: Envelope,
+) {
+    private val logger = LoggerFactory.getLogger(ToolHandlers::class.java)
+    private val lastChat = AtomicReference<JsonElement>(buildJsonObject { put("messages", JsonArray(emptyList())) })
+
+    suspend fun handle(
+        name: String,
+        args: JsonObject,
+        connection: ClientConnection? = null,
+        progressToken: RequestId? = null,
+    ): CallToolResult {
+        return try {
+            when (name) {
+                "job_status" -> jobStatus(args)
+                "job_cancel" -> jobCancel(args)
+                else -> handleAction(name, args, connection, progressToken)
+            }
+        } catch (invalid: InvalidArgumentException) {
+            envelope.invalidArgument(invalid.message ?: "Invalid arguments.")
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Throwable) {
+            logger.error("Unhandled exception in MCP tool {}", name, error)
+            envelope.internal(error)
+        }
+    }
+
+    private suspend fun handleAction(
+        name: String,
+        args: JsonObject,
+        connection: ClientConnection?,
+        progressToken: RequestId?,
+    ): CallToolResult {
+        if (name == "disconnect") jobs.cancelAll()
+        if (name == "stop") jobs.preemptMovement()
+        val operation = prepare(name, args)
+        if (!isJob(name, args)) {
+            val outcome = operation(Progress.NONE)
+            if (name == "chat_read" && outcome.ok) {
+                lastChat.set(outcome.data.toJsonElement())
+            }
+            return envelope.result(outcome)
+        }
+
+        if (name == "goto" && Arguments(args).bool("preempt", false)) jobs.preemptMovement()
+        val waitSeconds = jobWaitSeconds(name, args)
+        val async = Arguments(args).bool("async", false)
+        val open = java.util.concurrent.atomic.AtomicBoolean(true)
+        val sink = progressSink(connection, progressToken)?.let { inner -> JobProgressSink { e, m -> if (open.get()) inner.notify(e, m) } }
+        val record = jobs.start(name, sink) { progress -> operation(progress) }
+        if (async) { open.set(false); return envelope.runningJob(jobs.snapshot(record)) }
+        val finished = jobs.await(record, waitSeconds)
+        // The client forgets the progress token once the response is out.
+        open.set(false)
+        if (finished == null) return envelope.runningJob(jobs.snapshot(record))
+        return envelope.result(finished.outcome)
+    }
+
+    private fun isJob(name: String, args: JsonObject): Boolean {
+        if (TOOL_SPEC_BY_NAME[name]?.let { "async" in it.properties } != true) return false
+        if (name == "craft") return (Arguments(args).int("times", 1) ?: 1) > 1
+        return true
+    }
+
+    private fun jobWaitSeconds(name: String, args: JsonObject): Double {
+        val reader = Arguments(args)
+        val explicit = reader.double("wait")
+        if (explicit != null) {
+            if (explicit < 0.0) throw InvalidArgumentException("Argument 'wait' must be zero or more seconds.")
+            return explicit
+        }
+        if (!TOOL_SPEC_BY_NAME.getValue(name).compatibility) return DEFAULT_NEW_JOB_WAIT_SECONDS
+        if (name == "craft") return DEFAULT_NEW_JOB_WAIT_SECONDS
+        val timeoutDefault = when (name) {
+            "goto" -> 180.0
+            "dig", "dig_batch" -> 30.0
+            "smelt" -> 180.0
+            "mine_to_depth" -> 900.0
+            "defend" -> 60.0
+            else -> 0.0
+        }
+        val targets = if (name == "dig_batch") (args["positions"] as? kotlinx.serialization.json.JsonArray)?.size ?: 1 else 1
+        return (reader.double("timeout", timeoutDefault) ?: timeoutDefault) * targets + COMPATIBILITY_WAIT_GRACE_SECONDS
+    }
+
+    private fun progressSink(connection: ClientConnection?, progressToken: RequestId?): JobProgressSink? {
+        if (connection == null || progressToken == null) return null
+        return JobProgressSink { elapsed, message ->
+            connection.notification(ProgressNotification(ProgressNotificationParams(
+                progressToken = progressToken,
+                progress = elapsed,
+                message = message,
+            )))
+        }
+    }
+
+    private suspend fun jobStatus(args: JsonObject): CallToolResult {
+        val reader = Arguments(args)
+        val id = reader.string("id")
+        val wait = reader.double("wait", 0.0) ?: 0.0
+        if (wait < 0.0) throw InvalidArgumentException("Argument 'wait' must be zero or more seconds.")
+        if (id == null) {
+            return envelope.result(Outcome.done(mapOf("jobs" to jobs.recent().map(jobs::snapshot))))
+        }
+        val record = jobs.find(id) ?: return envelope.result(Outcome.fail(
+            FailureReason.NO_SUCH_TARGET,
+            "No recent job '$id' exists; call job_status without an id to list recent jobs.",
+        ))
+        jobs.await(record, wait)
+        val outcome = record.outcome
+        return if (outcome == null) {
+            envelope.runningJob(jobs.snapshot(record))
+        } else {
+            envelope.result(outcome, extra = mapOf("job" to jobs.snapshot(record)))
+        }
+    }
+
+    private suspend fun jobCancel(args: JsonObject): CallToolResult {
+        val reader = Arguments(args)
+        val id = reader.string("id")
+        val record = if (id == null) {
+            jobs.recent().firstOrNull { !it.completion.isCompleted }
+        } else {
+            jobs.find(id)
+        } ?: return envelope.result(Outcome.fail(
+            FailureReason.NO_SUCH_TARGET,
+            if (id == null) "There is no running job to cancel." else "No recent job '$id' exists.",
+        ))
+        val completion = jobs.cancel(record)
+        return envelope.result(completion.outcome, extra = mapOf("job" to jobs.snapshot(record)))
+    }
+
+    /**
+     * Parses all arguments before the job is created. This ensures malformed requests are MCP tool errors rather
+     * than background jobs that later fail before starting.
+     */
+    private fun prepare(name: String, args: JsonObject): suspend (Progress) -> Outcome {
+        val a = Arguments(args)
+        return when (name) {
+            "connect" -> {
+                val host = a.string("host") ?: System.getenv("LUANTI_HOST")
+                val port = a.int("port") ?: System.getenv("LUANTI_PORT")?.toIntOrNull()
+                    ?: if (System.getenv("LUANTI_PORT") == null) null else throw InvalidArgumentException("Environment variable LUANTI_PORT must be an integer.")
+                val username = a.string("username") ?: System.getenv("LUANTI_USER")
+                val password = a.string("password") ?: System.getenv("LUANTI_PASSWORD")
+                val wait = a.double("wait_for_map", 15.0)!!
+                direct { avatar.connect(ConnectRequest(host, port, username, password, wait)) }
+            }
+            "disconnect" -> direct { avatar.disconnect() }
+            "status" -> direct { avatar.status() }
+            "inventory" -> direct { avatar.inventory() }
+            "goto" -> {
+                val position = a.position()
+                val tolerance = a.double("tolerance", 1.0)!!
+                val timeout = a.double("timeout", 180.0)!!
+                val preempt = a.bool("preempt", false)
+                val dig = a.bool("dig", false)
+                withProgress { progress -> avatar.goto(position, tolerance, timeout, preempt, progress, dig) }
+            }
+            "look_at" -> {
+                val entity = a.int("entity")
+                val position = if (entity == null) a.position() else null
+                direct { avatar.lookAt(position, entity) }
+            }
+            "dig" -> {
+                val position = a.position()
+                val timeout = a.double("timeout", 30.0)!!
+                val tool = a.string("tool")
+                val collect = a.bool("collect", true)
+                withProgress { progress -> avatar.dig(position, timeout, tool, collect, progress) }
+            }
+            "place" -> {
+                val position = a.position()
+                val item = a.requiredString("item")
+                val against = a.string("against")?.let(::parsePosition)
+                val sneak = a.bool("sneak", false)
+                val facing = a.double("facing")
+                direct { avatar.place(position, item, against, sneak, facing) }
+            }
+            "dig_batch" -> {
+                val positions = a.positions("positions", 2, 4)
+                val timeout = a.double("timeout", 30.0)!!
+                if (timeout !in 1.0..60.0) throw InvalidArgumentException("Argument 'timeout' must be from 1 to 60 seconds per target.")
+                withProgress { progress -> avatar.digBatch(positions, timeout, progress) }
+            }
+            "place_batch" -> {
+                val positions = a.positions("positions", 2, 48)
+                val item = a.requiredString("item")
+                withProgress { progress -> avatar.placeBatch(positions, item, progress) }
+            }
+            "chat" -> {
+                val message = a.requiredString("message")
+                direct { avatar.chat(message) }
+            }
+            "chat_read" -> direct { avatar.chatRead() }
+            "wait" -> {
+                val seconds = a.double("seconds", 10.0)!!
+                if (seconds !in 1.0..30.0) throw InvalidArgumentException("Argument 'seconds' must be from 1 to 30 seconds.")
+                direct { avatar.wait(seconds) }
+            }
+            "find_blocks" -> {
+                val nodeName = a.requiredString("name")
+                val radius = a.int("radius", 32)!!
+                val limit = a.int("limit", 20)!!
+                a.bool("nearest_first", true)
+                direct { avatar.findBlocks(nodeName, radius, limit) }
+            }
+            "node_at" -> {
+                val position = a.position()
+                direct { avatar.nodeAt(position) }
+            }
+            "craft" -> {
+                val item = a.requiredString("item")
+                val times = a.int("times", 1)!!
+                withProgress { avatar.craft(item, times) }
+            }
+            "open_crafting_table" -> {
+                val position = a.position()
+                direct { avatar.openCraftingTable(position) }
+            }
+            "smelt" -> {
+                val position = a.position()
+                val item = a.requiredString("item")
+                val fuel = a.requiredString("fuel")
+                val count = a.int("count", 1)!!
+                val timeout = a.double("timeout", 180.0)!!
+                withProgress { progress -> avatar.smelt(position, item, fuel, count, timeout, progress) }
+            }
+            "mine_to_depth" -> {
+                val targetY = a.requiredInt("target_y")
+                val timeout = a.double("timeout", 900.0)!!
+                a.bool("torches", true)
+                withProgress { progress -> avatar.mineToDepth(targetY, timeout, progress) }
+            }
+            "build_shelter" -> {
+                val size = a.int("size", 5)!!
+                val height = a.int("height", 2)!!
+                val item = a.string("item")
+                val radius = a.int("radius", 10)!!
+                val timeout = a.double("timeout", 150.0)!!
+                withProgress { progress -> avatar.buildShelter(size, height, item, radius, timeout, progress) }
+            }
+            "defend" -> {
+                val radius = a.double("radius", 8.0)!!
+                val timeout = a.double("timeout", 60.0)!!
+                withProgress { progress -> avatar.defend(radius, timeout, progress) }
+            }
+            "entities" -> {
+                val radius = a.double("radius", 24.0)!!
+                val kind = a.enum("kind", setOf("mob", "item", "player"))
+                val hostile = if (a.has("hostile")) a.bool("hostile") else null
+                direct { filterEntities(avatar.entities(radius), kind, hostile) }
+            }
+            "batch" -> {
+                val steps = a.raw("steps") as? JsonArray
+                    ?: throw InvalidArgumentException("Argument 'steps' must be an array.")
+                if (steps.size > 50) throw InvalidArgumentException("Argument 'steps' must contain at most 50 steps.")
+                val stopOn = a.raw("stop_on") as? JsonObject ?: if (a.has("stop_on")) {
+                    throw InvalidArgumentException("Argument 'stop_on' must be an object.")
+                } else JsonObject(emptyMap())
+                stopOn["failure"]?.let {
+                    Arguments(JsonObject(mapOf("failure" to it))).bool("failure", true)
+                }
+                val timeout = a.double("timeout")
+                if (timeout != null && timeout <= 0.0) throw InvalidArgumentException("Argument 'timeout' must be positive seconds.")
+                steps.forEachIndexed { index, element ->
+                    val step = element as? JsonObject
+                        ?: throw InvalidArgumentException("Argument 'steps[$index]' must be an object.")
+                    val tool = (step["tool"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+                        ?: throw InvalidArgumentException("Argument 'steps[$index].tool' must be a string.")
+                    if (tool !in BATCH_ALLOWED_TOOLS) {
+                        throw InvalidArgumentException("Argument 'steps[$index].tool' must be one of ${BATCH_ALLOWED_TOOLS.joinToString(", ")}.")
+                    }
+                    val stepArgs = step["args"] as? JsonObject
+                        ?: throw InvalidArgumentException("Argument 'steps[$index].args' must be an object.")
+                    prepare(tool, stepArgs)
+                }
+                withProgress { progress -> executeBatch(steps, stopOn, timeout, progress) }
+            }
+            "interact" -> {
+                val position = a.position()
+                val sneak = a.bool("sneak", false)
+                val item = a.string("item")
+                direct { avatar.interact(position, sneak, item) }
+            }
+            "use_item" -> {
+                val item = a.string("item")
+                val slot = a.int("slot")
+                if (item != null && slot != null) throw InvalidArgumentException("Arguments 'item' and 'slot' cannot both be supplied.")
+                val mode = a.requiredEnum("mode", setOf("use", "activate", "hold"))
+                val seconds = a.double("seconds", 0.0)!!
+                val entity = a.int("entity")
+                val position = if (a.has("x") || a.has("y") || a.has("z")) a.position() else null
+                if (entity != null && position != null) throw InvalidArgumentException("Arguments 'entity' and 'x, y, z' cannot both be supplied.")
+                direct {
+                    if (slot != null) {
+                    val selected = avatar.selectSlot(slot)
+                    if (!selected.ok) selected else avatar.useItem(item, mode, seconds, position, entity)
+                    } else avatar.useItem(item, mode, seconds, position, entity)
+                }
+            }
+            "eat" -> {
+                val item = a.string("item")
+                direct { avatar.eat(item) }
+            }
+            "drop" -> {
+                val item = a.requiredString("item")
+                val count = a.int("count")
+                val all = a.bool("all", false)
+                direct { avatar.drop(item, count, all) }
+            }
+            "give" -> {
+                val player = a.requiredString("player")
+                val item = a.requiredString("item")
+                val count = a.int("count")
+                val timeout = a.double("timeout", 60.0)!!
+                withProgress { progress -> avatar.give(player, item, count, timeout, progress) }
+            }
+            "select_slot" -> {
+                val slot = a.requiredInt("slot")
+                direct { avatar.selectSlot(slot) }
+            }
+            "respawn" -> direct { avatar.respawn() }
+            "recover_items" -> {
+                val timeout = a.double("timeout", 60.0)!!
+                withProgress { progress -> avatar.recoverItems(timeout, progress) }
+            }
+            "move_item" -> {
+                val from = a.slotRef("from")
+                val to = a.slotRef("to")
+                val count = a.int("count")
+                val container = a.containerRef("container")
+                direct { avatar.moveItem(from, to, count, container) }
+            }
+            "container" -> {
+                val position = a.position()
+                val action = a.requiredEnum("action", setOf("list", "take", "put", "close"))
+                val item = a.string("item")
+                val count = a.int("count")
+                direct { avatar.container(position, action, item, count) }
+            }
+            "equip_armor" -> {
+                val item = a.string("item")
+                val unequip = a.bool("unequip", false)
+                direct { avatar.equipArmor(item, unequip) }
+            }
+            "recipes" -> {
+                val output = a.string("output")
+                val ingredient = a.string("ingredient")
+                val craftable = a.bool("craftable", false)
+                direct { avatar.recipes(output, ingredient, craftable) }
+            }
+            "describe" -> {
+                val item = a.string("item")
+                val node = a.string("node")
+                if ((item == null) == (node == null)) throw InvalidArgumentException("Provide exactly one of 'item' or 'node'.")
+                direct { avatar.describe(item ?: node!!) }
+            }
+            "attack" -> {
+                val entity = a.int("entity")
+                val nameValue = a.string("name")
+                if ((entity == null) == (nameValue == null)) throw InvalidArgumentException("Provide exactly one of 'entity' or 'name'.")
+                val hits = a.int("hits", 20)!!
+                a.enum("until", setOf("dead", "gone"))
+                val timeout = a.double("timeout", 30.0)!!
+                val retreatHp = a.int("retreat_hp", 6)!!
+                withProgress { progress -> avatar.attack(entity, nameValue, hits, timeout, retreatHp, progress) }
+            }
+            "shoot" -> {
+                val entity = a.int("entity")
+                val position = if (a.has("x") || a.has("y") || a.has("z")) a.position() else null
+                if ((entity == null) == (position == null)) throw InvalidArgumentException("Provide either 'entity' or all of 'x', 'y', and 'z'.")
+                val weapon = a.string("weapon")
+                val charge = a.double("charge", 1.0)!!
+                if (charge !in 0.0..1.0) throw InvalidArgumentException("Argument 'charge' must be between 0 and 1.")
+                direct { avatar.shoot(entity, position, weapon, charge) }
+            }
+            "look" -> {
+                val yaw = a.requiredDouble("yaw")
+                val pitch = a.requiredDouble("pitch")
+                direct { avatar.look(yaw, pitch) }
+            }
+            "hold_keys" -> {
+                val allowed = setOf("forward", "back", "left", "right", "jump", "sneak", "sprint", "dig", "place", "zoom")
+                val keys = (a.raw("keys") as? JsonArray)?.mapIndexed { index, value ->
+                    val primitive = value as? JsonPrimitive ?: throw InvalidArgumentException("Argument 'keys[$index]' must be a string.")
+                    if (!primitive.isString) throw InvalidArgumentException("Argument 'keys[$index]' must be a string.")
+                    primitive.content
+                }?.toSet() ?: throw InvalidArgumentException("Argument 'keys' must be an array of strings.")
+                val unknown = keys - allowed
+                if (unknown.isNotEmpty()) throw InvalidArgumentException("Argument 'keys' contains unknown key '${unknown.first()}'.")
+                val seconds = a.requiredDouble("seconds")
+                if (seconds !in 0.0..10.0) throw InvalidArgumentException("Argument 'seconds' must be from 0 to 10.")
+                direct { avatar.holdKeys(keys, seconds) }
+            }
+            "stop" -> direct { avatar.stop() }
+            "map" -> {
+                val y = a.int("y")
+                val radius = a.int("radius", 12)!!
+                if (radius !in 0..24) throw InvalidArgumentException("Argument 'radius' must be from 0 to 24 nodes.")
+                val view = when (a.enum("view", setOf("top", "slice_x", "slice_z"), "top")) {
+                    "slice_x" -> MapView.SLICE_X
+                    "slice_z" -> MapView.SLICE_Z
+                    else -> MapView.TOP
+                }
+                direct { avatar.map(y, radius, view) }
+            }
+            "look_around" -> {
+                val radius = a.int("radius", 16)!!
+                direct { avatar.lookAround(radius) }
+            }
+            "path_check" -> {
+                val target = a.position()
+                direct { avatar.pathCheck(target) }
+            }
+            else -> throw InvalidArgumentException("Unknown tool '$name'.")
+        }
+    }
+
+    private suspend fun executeBatch(
+        steps: JsonArray,
+        stopOn: JsonObject,
+        timeoutSeconds: Double?,
+        progress: Progress,
+    ): Outcome {
+        val ignored = stopOn.keys - "failure"
+        val stopOnFailure = stopOn["failure"]?.let { Arguments(JsonObject(mapOf("failure" to it))).bool("failure", true) } ?: true
+        val results = mutableListOf<JsonObject>()
+        var stoppedAt: Int? = null
+        var stoppedReason: String? = null
+        var finalFailure: Outcome? = null
+        val runSteps: suspend () -> Unit = {
+            for ((index, element) in steps.withIndex()) {
+                val step = element as? JsonObject
+                    ?: throw InvalidArgumentException("Argument 'steps[$index]' must be an object.")
+                val stepArgs = step["args"] as? JsonObject
+                    ?: throw InvalidArgumentException("Argument 'steps[$index].args' must be an object.")
+                val toolElement = step["tool"] as? JsonPrimitive
+                    ?: throw InvalidArgumentException("Argument 'steps[$index].tool' must be a string.")
+                if (!toolElement.isString) throw InvalidArgumentException("Argument 'steps[$index].tool' must be a string.")
+                val tool = toolElement.content
+                if (tool !in BATCH_ALLOWED_TOOLS) {
+                    throw InvalidArgumentException("Argument 'steps[$index].tool' must be one of ${BATCH_ALLOWED_TOOLS.joinToString(", ")}.")
+                }
+                val result = executeStep(tool, stepArgs, progress)
+                results += envelope.toJson(result)
+                if (!result.ok) finalFailure = result
+                if (!result.ok && stopOnFailure) {
+                    stoppedAt = index
+                    stoppedReason = result.reason?.name ?: "FAILURE"
+                    break
+                }
+            }
+        }
+        try {
+            if (timeoutSeconds == null) runSteps() else {
+                if (timeoutSeconds <= 0.0) throw InvalidArgumentException("Argument 'timeout' must be positive seconds.")
+                withTimeout((timeoutSeconds * 1_000).toLong().coerceAtLeast(1)) { runSteps() }
+            }
+        } catch (timeout: TimeoutCancellationException) {
+            stoppedReason = "TIMEOUT"
+            finalFailure = Outcome.fail(FailureReason.TIMEOUT, "The batch deadline expired.")
+        }
+        val allSucceeded = finalFailure == null
+        val data = linkedMapOf<String, Any?>(
+            "results" to results,
+            "completed" to results.size,
+            "stopped_at" to stoppedAt,
+            "stopped_reason" to stoppedReason,
+        )
+        if (ignored.isNotEmpty()) data["ignored_stop_on"] = ignored.sorted()
+        return if (allSucceeded) Outcome.done(data)
+        else Outcome(
+            ok = false,
+            reason = finalFailure?.reason,
+            detail = finalFailure?.detail ?: "The batch stopped after a failed step.",
+            data = data,
+        )
+    }
+
+    private suspend fun executeStep(tool: String, args: JsonObject, progress: Progress): Outcome {
+        return try {
+            prepare(tool, args)(progress)
+        } catch (invalid: InvalidArgumentException) {
+            Outcome.fail(FailureReason.INVALID_ARGUMENT, invalid.message ?: "Invalid arguments.")
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Throwable) {
+            logger.error("Unhandled exception in batch step {}", tool, error)
+            Outcome.fail(FailureReason.INTERNAL, "${error::class.simpleName ?: "Exception"}: ${error.message ?: "no message"}")
+        }
+    }
+
+    private fun filterEntities(outcome: Outcome, kind: String?, hostile: Boolean?): Outcome {
+        if (!outcome.ok || (kind == null && hostile == null)) return outcome
+        val entities = outcome.data["entities"] as? List<*> ?: return outcome
+        val filtered = entities.filter { value ->
+            val row = value as? Map<*, *> ?: return@filter false
+            (kind == null || row["kind"] == kind) && (hostile == null || row["hostile"] == hostile)
+        }
+        return outcome.copy(data = outcome.data + ("entities" to filtered))
+    }
+
+    private fun parsePosition(value: String): NodePos {
+        val coords = value.split(',').map(String::trim)
+        if (coords.size != 3) throw InvalidArgumentException("Argument 'against' must be 'x,y,z'.")
+        val parsed = coords.mapIndexed { index, coordinate ->
+            coordinate.toIntOrNull() ?: throw InvalidArgumentException("Argument 'against[$index]' must be an integer node coordinate.")
+        }
+        return NodePos(parsed[0], parsed[1], parsed[2])
+    }
+
+    fun chatResource(): JsonElement = lastChat.get()
+
+    private companion object {
+        const val DEFAULT_NEW_JOB_WAIT_SECONDS = 60.0
+        const val COMPATIBILITY_WAIT_GRACE_SECONDS = 5.0
+        val BATCH_ALLOWED_TOOLS = setOf("dig", "place", "goto", "interact", "select_slot", "move_item", "craft", "wait")
+    }
+}

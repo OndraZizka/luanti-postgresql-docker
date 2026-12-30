@@ -1,0 +1,193 @@
+package ch.zizka.luanti.avatar.skills
+
+import ch.zizka.luanti.avatar.world.geometry.NodePos
+import ch.zizka.luanti.avatar.world.state.AvatarEvent
+import ch.zizka.luanti.avatar.world.state.AvatarState
+import kotlinx.coroutines.flow.Flow
+
+/** Why an action did not complete. Front-ends map these to tool errors; the LLM sees [Outcome.detail]. */
+enum class FailureReason {
+    NOT_CONNECTED,
+    DEAD,
+    UNREACHABLE,
+    OUT_OF_RANGE,
+    NO_SUCH_ITEM,
+    NO_SUCH_TARGET,
+    NOT_ALLOWED,
+    SERVER_REJECTED,
+    TIMEOUT,
+    NOT_IMPLEMENTED,
+    BUSY,
+    CANCELLED,
+    NO_EFFECT,
+    INVALID_ARGUMENT,
+    INTERNAL,
+}
+
+/**
+ * The result of any avatar operation. [data] holds the tool-specific result keys with plain values only
+ * (numbers, strings, booleans, lists, maps, null), so every front-end can render it without knowing the action.
+ * `ok = false` with a [reason] is a normal gameplay outcome; whether it is also a refusal is the front-end's call
+ * ([FailureReason.refusal]).
+ */
+data class Outcome(
+    val ok: Boolean,
+    val reason: FailureReason? = null,
+    val detail: String? = null,
+    val data: Map<String, Any?> = emptyMap(),
+) {
+    companion object {
+        fun done(data: Map<String, Any?> = emptyMap()) = Outcome(true, data = data)
+
+        fun fail(reason: FailureReason, detail: String, data: Map<String, Any?> = emptyMap()) = Outcome(false, reason, detail, data)
+    }
+}
+
+/** True for failures where the call was refused or could not start, as opposed to an action that ran and fell short. */
+val FailureReason.refusal: Boolean
+    get() = when (this) {
+        FailureReason.NOT_CONNECTED, FailureReason.DEAD, FailureReason.NO_SUCH_ITEM, FailureReason.NO_SUCH_TARGET,
+        FailureReason.NOT_ALLOWED, FailureReason.NOT_IMPLEMENTED, FailureReason.BUSY, FailureReason.INVALID_ARGUMENT,
+        FailureReason.INTERNAL -> true
+        else -> false
+    }
+
+/** Receives a human-readable progress line from a long action, about every two seconds. */
+fun interface Progress {
+    fun report(message: String)
+
+    companion object {
+        val NONE = Progress { }
+    }
+}
+
+data class ConnectRequest(
+    val host: String? = null,
+    val port: Int? = null,
+    val username: String? = null,
+    val password: String? = null,
+    /** Seconds to wait for the map around the avatar to arrive after joining. */
+    val waitForMap: Double = 15.0,
+)
+
+/** One slot of the player's inventory as named on the wire: list name and 0-based index. */
+data class SlotRef(val list: String, val index: Int)
+
+/** Where a node container lives; null means the player's own inventory. */
+data class ContainerRef(val pos: NodePos)
+
+enum class MapView { TOP, SLICE_X, SLICE_Z }
+
+/**
+ * The port every front-end drives: MCP today, the fast stream and in-process reflexes later. Actions suspend until
+ * the outcome is observed on the wire ([docs/04-actions.md]); cancelling the calling coroutine aborts the action
+ * and releases any keys it held. Coordinates are node positions (x east, y up, z north).
+ */
+interface AvatarApi {
+    // ---- lifecycle ------------------------------------------------------------------------------------------
+    suspend fun connect(request: ConnectRequest = ConnectRequest()): Outcome
+
+    suspend fun disconnect(): Outcome
+
+    // ---- observation (never suspend long, never move the avatar) --------------------------------------------
+    /** Latest snapshot; cheap. */
+    fun state(): AvatarState
+
+    /** Everything that happens to the avatar, as it happens. Hot: collectors see events from the moment they subscribe. */
+    val events: Flow<AvatarEvent>
+
+    fun status(): Outcome
+
+    fun inventory(): Outcome
+
+    fun entities(radius: Double = 24.0): Outcome
+
+    fun nodeAt(pos: NodePos): Outcome
+
+    fun findBlocks(name: String, radius: Int = 32, limit: Int = 20): Outcome
+
+    fun map(y: Int? = null, radius: Int = 12, view: MapView = MapView.TOP): Outcome
+
+    fun lookAround(radius: Int = 16): Outcome
+
+    fun pathCheck(target: NodePos): Outcome
+
+    fun recipes(output: String? = null, ingredient: String? = null, craftableOnly: Boolean = false): Outcome
+
+    fun describe(item: String): Outcome
+
+    /** Drains unread chat lines (at most 100). */
+    fun chatRead(): Outcome
+
+    // ---- chat and waiting -----------------------------------------------------------------------------------
+    suspend fun chat(message: String): Outcome
+
+    /** Stays put for [seconds], returning early when hurt. */
+    suspend fun wait(seconds: Double): Outcome
+
+    // ---- movement (one at a time; a second call fails with BUSY unless [preempt]) ---------------------------
+    suspend fun goto(target: NodePos, tolerance: Double = 1.0, timeoutSeconds: Double = 180.0, preempt: Boolean = false, progress: Progress = Progress.NONE, digThrough: Boolean = false): Outcome
+
+    suspend fun lookAt(target: NodePos? = null, entityId: Int? = null): Outcome
+
+    suspend fun look(yawDegrees: Double, pitchDegrees: Double): Outcome
+
+    /** Holds raw keys (`forward`, `back`, `left`, `right`, `jump`, `sneak`, `sprint`, `dig`, `place`, `zoom`) for [seconds]. */
+    suspend fun holdKeys(keys: Set<String>, seconds: Double): Outcome
+
+    /** Cancels the running movement job and releases every key. */
+    suspend fun stop(): Outcome
+
+    // ---- acting on the world --------------------------------------------------------------------------------
+    suspend fun dig(pos: NodePos, timeoutSeconds: Double = 30.0, tool: String? = null, collect: Boolean = true, progress: Progress = Progress.NONE): Outcome
+
+    suspend fun digBatch(positions: List<NodePos>, timeoutSeconds: Double = 30.0, progress: Progress = Progress.NONE): Outcome
+
+    /** Fills the cell [pos] with [item] (default: the item in the selected slot). */
+    suspend fun place(pos: NodePos, item: String? = null, against: NodePos? = null, sneak: Boolean = false, facingYaw: Double? = null): Outcome
+
+    suspend fun placeBatch(positions: List<NodePos>, item: String? = null, progress: Progress = Progress.NONE): Outcome
+
+    /** Right-clicks a node: doors, levers, buttons, chests, crafting tables. */
+    suspend fun interact(pos: NodePos, sneak: Boolean = false, item: String? = null): Outcome
+
+    suspend fun mineToDepth(targetY: Int, timeoutSeconds: Double = 900.0, progress: Progress = Progress.NONE): Outcome
+
+    suspend fun respawn(): Outcome
+
+    // ---- items ----------------------------------------------------------------------------------------------
+    suspend fun selectSlot(slot: Int): Outcome
+
+    suspend fun moveItem(from: SlotRef, to: SlotRef, count: Int? = null, container: ContainerRef? = null): Outcome
+
+    suspend fun craft(item: String, times: Int = 1): Outcome
+
+    suspend fun openCraftingTable(pos: NodePos): Outcome
+
+    suspend fun smelt(pos: NodePos, item: String, fuel: String, count: Int = 1, timeoutSeconds: Double = 180.0, progress: Progress = Progress.NONE): Outcome
+
+    suspend fun equipArmor(item: String? = null, unequip: Boolean = false): Outcome
+
+    suspend fun eat(item: String? = null): Outcome
+
+    suspend fun useItem(item: String? = null, mode: String = "use", seconds: Double = 0.0, target: NodePos? = null, entityId: Int? = null): Outcome
+
+    suspend fun drop(item: String, count: Int? = null, all: Boolean = false): Outcome
+
+    suspend fun give(player: String, item: String, count: Int? = null, timeoutSeconds: Double = 60.0, progress: Progress = Progress.NONE): Outcome
+
+    suspend fun container(pos: NodePos, action: String, item: String? = null, count: Int? = null): Outcome
+
+    /** Builds a roofless walled ring on flat natural ground nearby, gathering dirt first when blocks are short. */
+    suspend fun buildShelter(size: Int, height: Int, item: String?, radius: Int, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "build_shelter is not implemented by this avatar")
+
+    suspend fun recoverItems(timeoutSeconds: Double = 60.0, progress: Progress = Progress.NONE): Outcome
+
+    // ---- fighting -------------------------------------------------------------------------------------------
+    suspend fun attack(entityId: Int? = null, name: String? = null, hits: Int = 20, timeoutSeconds: Double = 30.0, retreatHp: Int = 6, progress: Progress = Progress.NONE): Outcome
+
+    suspend fun shoot(entityId: Int? = null, target: NodePos? = null, weapon: String? = null, charge: Double = 1.0): Outcome
+
+    suspend fun defend(radius: Double = 8.0, timeoutSeconds: Double = 60.0, progress: Progress = Progress.NONE): Outcome
+}

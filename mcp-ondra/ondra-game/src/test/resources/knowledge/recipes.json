@@ -1,0 +1,32 @@
+{
+  "mcl_tools:wooden_pick": [
+    {
+      "type": "normal",
+      "width": 2,
+      "output": "mcl_tools:wooden_pick 1",
+      "items": [
+        { "index": 1, "item": "group:wood" },
+        { "index": 4, "item": "group:wood" }
+      ]
+    }
+  ],
+  "mcl_core:iron_ingot": [
+    {
+      "type": "cooking",
+      "width": 1,
+      "output": "mcl_core:iron_ingot",
+      "items": [{ "index": 1, "item": "mcl_core:iron_ore" }]
+    }
+  ],
+  "mcl_core:stick": [
+    {
+      "type": "normal",
+      "width": 0,
+      "output": "mcl_core:stick 4",
+      "items": [
+        { "index": 1, "item": "group:wood" },
+        { "index": 2, "item": "group:wood" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "mcl_food:bread": {
+    "_mcl_saturation": 6.0,
+    "groups": { "eatable": 5 }
+  },
+  "mcl_armor:iron_helmet": {
+    "_mcl_armor_points": 2,
+    "groups": { "armor_head": 1 }
+  },
+  "mcl_core:iron_ore": {
+    "_mcl_cooking_output": "mcl_core:iron_ingot",
+    "groups": { "stone": 1 }
+  }
+}

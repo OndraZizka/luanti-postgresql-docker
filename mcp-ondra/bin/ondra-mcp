@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs the MCP server on stdio. Build first:  mvn -q -pl ondra-app -am package -DskipTests
+# Configuration comes from the environment: LUANTI_HOST, LUANTI_PORT, LUANTI_USER, LUANTI_PASSWORD.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+target="$root/ondra-app/target"
+jar="$(ls "$target"/ondra-app-*.jar 2>/dev/null | grep -v -- '-sources' | head -n 1 || true)"
+
+if [ -z "$jar" ] || [ ! -d "$target/lib" ]; then
+    echo "ondra-mcp: not built, run: mvn -q -pl ondra-app -am package -DskipTests (in $root)" >&2
+    exit 1
+fi
+
+exec java --enable-native-access=ALL-UNNAMED -cp "$jar:$target/lib/*" ch.zizka.luanti.avatar.app.MainKt "$@"

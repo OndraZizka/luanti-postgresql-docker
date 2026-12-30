@@ -1,0 +1,276 @@
+package ch.zizka.luanti.avatar.skills.impl
+
+import ch.zizka.luanti.avatar.game.Disposition
+import ch.zizka.luanti.avatar.protocol.defs.InvList
+import ch.zizka.luanti.avatar.protocol.defs.ItemStack
+import ch.zizka.luanti.avatar.protocol.defs.NodeDef
+import ch.zizka.luanti.avatar.skills.FailureReason
+import ch.zizka.luanti.avatar.skills.MapView
+import ch.zizka.luanti.avatar.skills.Outcome
+import ch.zizka.luanti.avatar.world.geometry.NodePos
+import ch.zizka.luanti.avatar.world.geometry.Vec3d
+import ch.zizka.luanti.avatar.world.state.LinkState
+
+/** Read-only queries: nothing here sends a packet or moves the avatar. */
+class Observation(private val live: Live) {
+    private val data get() = live.data
+
+    fun status(): Outcome {
+        val a = data.avatar
+        val s = live.body.state
+        val pos = live.feetCell()
+        val below = live.nodeName(pos.offset(0, -1, 0))
+        val entities = live.session.entities.all().filter { it.id != live.session.entities.selfId && !it.isItem }
+        val near = entities.map { it to live.dist(it.position, s.position) }.filter { it.second <= 32 }
+        val hostile = near.filter { live.profile.disposition(it.first) == Disposition.HOSTILE }
+            .sortedBy { it.second }.take(10)
+            .map { mapOf("id" to it.first.id, "name" to it.first.name, "distance" to round1(it.second)) }
+        val players = near.filter { it.first.isPlayer }.sortedBy { it.second }
+            .map { mapOf("name" to it.first.name, "distance" to round1(it.second)) }
+        val t = a.timeOfDay
+        return Outcome.done(
+            mapOf(
+                "link" to a.link.name,
+                "connected" to (a.link == LinkState.IN_GAME || a.link == LinkState.DEAD),
+                "position" to cell(pos),
+                "exact_position" to listOf(round2(s.position.x), round2(s.position.y), round2(s.position.z)),
+                "hp" to a.hp,
+                "breath" to a.breath,
+                "dead" to (a.link == LinkState.DEAD || a.hp <= 0),
+                "standing_on" to below,
+                "blocks_loaded" to live.session.map.blockCount,
+                "lowest_y_known" to live.session.map.lowestLoadedY(),
+                "hostiles_nearby" to hostile,
+                "reflex_log" to live.reflexes.recent(),
+                "players_nearby" to players,
+                "time_of_day" to t,
+                "time_of_day_fraction" to round2(t / 24000.0),
+                "day_phase" to dayPhase(t),
+                "privileges" to data.privileges.sorted(),
+                "connected_for_seconds" to ((System.currentTimeMillis() - live.connectedAtMillis) / 1000),
+                "velocity" to listOf(round2(s.velocity.x), round2(s.velocity.y), round2(s.velocity.z)),
+                "on_ground" to s.onGround,
+                "yaw" to round1(live.body.yawDegrees),
+                "pitch" to round1(live.body.pitchDegrees),
+                "selected_slot" to a.selectedSlot,
+                "hotbar_size" to data.hotbarSize,
+                "open_form" to data.openForm,
+            ),
+        )
+    }
+
+    fun inventory(): Outcome {
+        val inv = data.inventory
+        val main = inv["main"]
+        val items = main?.slots?.mapIndexedNotNull { i, s -> s?.let { stackJson(i, it) } }.orEmpty()
+        val armor = inv["armor"]?.slots.orEmpty()
+        fun armorAt(slot: ch.zizka.luanti.avatar.game.ArmorSlot) = armor.getOrNull(live.profile.armorIndex(slot))?.toString()
+        return Outcome.done(
+            mapOf(
+                "items" to items,
+                "wield_index" to data.avatar.selectedSlot,
+                "hotbar_size" to data.hotbarSize,
+                "armor" to mapOf(
+                    "head" to armorAt(ch.zizka.luanti.avatar.game.ArmorSlot.HEAD),
+                    "torso" to armorAt(ch.zizka.luanti.avatar.game.ArmorSlot.TORSO),
+                    "legs" to armorAt(ch.zizka.luanti.avatar.game.ArmorSlot.LEGS),
+                    "feet" to armorAt(ch.zizka.luanti.avatar.game.ArmorSlot.FEET),
+                ),
+                "offhand" to inv["offhand"]?.slots?.firstOrNull()?.toString(),
+                "lists" to inv.lists.mapValues { (_, l) -> l.slots.count { it != null } to l.slots.size }
+                    .filter { it.value.first > 0 }.mapValues { mapOf("used" to it.value.first, "size" to it.value.second) },
+            ),
+        )
+    }
+
+    private fun stackJson(slot: Int, s: ItemStack): Map<String, Any?> = buildMap {
+        put("slot", slot)
+        put("name", s.name)
+        put("count", s.count)
+        if (s.wear > 0) put("wear", s.wear)
+        if (s.meta.isNotEmpty()) put("meta", true)
+    }
+
+    fun entities(radius: Double): Outcome {
+        val self = live.session.entities.selfId
+        val me = live.body.state.position
+        val list = live.session.entities.all().filter { it.id != self && it.attachedTo == null }
+            .map { it to live.dist(it.position, me) }.filter { it.second <= radius }.sortedBy { it.second }.take(40)
+        return Outcome.done(
+            mapOf(
+                "count" to list.size,
+                "entities" to list.map { (e, d) ->
+                    val disp = live.profile.disposition(e)
+                    buildMap<String, Any?> {
+                        put("id", e.id)
+                        put("name", e.name)
+                        put("kind", if (e.isPlayer) "player" else if (e.isItem) "item" else "mob")
+                        put("hp", if (e.isPlayer || e.hp > 0) e.hp else null)
+                        put("is_player", e.isPlayer)
+                        put("position", listOf(round1(e.position.x), round1(e.position.y), round1(e.position.z)))
+                        put("distance", round1(d))
+                        put("hostile", disp == Disposition.HOSTILE)
+                        put("disposition", disp.name.lowercase())
+                        if (e.isItem) ItemStack.parse(e.itemString).let { put("item", it.name); put("item_count", it.count) }
+                        if (e.velocity != Vec3d.ZERO) put("velocity", listOf(round1(e.velocity.x), round1(e.velocity.y), round1(e.velocity.z)))
+                    }
+                },
+            ),
+        )
+    }
+
+    fun nodeAt(pos: NodePos): Outcome {
+        val raw = live.session.map.node(pos)
+            ?: return Outcome.done(mapOf("loaded" to false, "name" to null, "detail" to "that position is in a block the server has not sent yet; it is unknown, not air"))
+        val def = data.nodes[raw.content]
+        val meta = live.session.nodeMeta[pos]
+        return Outcome.done(
+            buildMap {
+                put("loaded", true)
+                put("name", def?.name ?: "unknown:${raw.content}")
+                put("walkable", def?.walkable ?: true)
+                put("diggable", def?.diggable ?: false)
+                put("damage_per_second", def?.damagePerSecond ?: 0)
+                put("param2", raw.param2)
+                put("light", raw.param1 and 0x0F)
+                put("groups", def?.groups.orEmpty())
+                put("metadata", meta?.fields.orEmpty())
+                put("inventory", meta?.inventory?.lists?.mapValues { (_, l) -> l.slots.mapNotNull { it?.toString() } }.orEmpty())
+            },
+        )
+    }
+
+    fun findBlocks(name: String, radius: Int, limit: Int): Outcome {
+        val ids = idsFor(name)
+        if (ids.isEmpty()) return Outcome.done(mapOf("name" to name, "count" to 0, "positions" to emptyList<Any>(), "detail" to "no node is called '$name' in this game"))
+        val r = live.session.map.find(ids, live.feetCell(), radius.coerceIn(1, 96), limit.coerceIn(1, 200))
+        return Outcome.done(
+            mapOf(
+                "name" to name,
+                "count" to r.positions.size,
+                "total_found" to r.total,
+                "positions" to r.positions.map { cell(it) },
+                "unknown_fraction" to round2(r.unknownFraction),
+            ),
+        )
+    }
+
+    /** Content ids matching an exact node name, `group:<g>`, or a name suffix such as `:stone`. */
+    fun idsFor(name: String): Set<Int> {
+        val nodes = data.nodes
+        if (name.startsWith("group:")) {
+            val g = name.removePrefix("group:")
+            return nodes.all.filter { it.group(g) > 0 }.map { it.id }.toSet()
+        }
+        nodes.byName(name)?.let { return setOf(it.id) }
+        return nodes.all.filter { it.name.endsWith(":$name") }.map { it.id }.toSet()
+    }
+
+    fun map(yArg: Int?, radius: Int, view: MapView): Outcome {
+        val c = live.feetCell()
+        val r = radius.coerceIn(1, 24)
+        val y = yArg ?: c.y
+        val legend = LinkedHashMap<Char, String>()
+        val names = HashMap<String, Char>()
+        val symbols = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+        var next = 0
+        fun symbolFor(def: NodeDef?): Char {
+            if (def == null) return '?'
+            if (def.isAir) return '.'
+            if (def.name.contains("lava")) return 'L'
+            if (def.isLiquid) return '~'
+            val key = def.name
+            return names.getOrPut(key) {
+                (if (def.walkable) symbols.getOrElse(next++) { '#' } else symbols.getOrElse(next++) { '*' }).also { legend[it] = key }
+            }
+        }
+        val mobs = live.session.entities.all().filter { !it.isItem && it.id != live.session.entities.selfId }
+            .associateBy { Triple(Math.round(it.position.x).toInt(), Math.round(it.position.y).toInt(), Math.round(it.position.z).toInt()) }
+        val rows = ArrayList<String>()
+        when (view) {
+            MapView.TOP, MapView.SLICE_X, MapView.SLICE_Z -> for (v in r downTo -r) {
+                val sb = StringBuilder()
+                for (u in -r..r) {
+                    val p = when (view) {
+                        MapView.TOP -> NodePos(c.x + u, y, c.z + v)
+                        MapView.SLICE_X -> NodePos(c.x, c.y + v, c.z + u)
+                        MapView.SLICE_Z -> NodePos(c.x + u, c.y + v, c.z)
+                    }
+                    val isMe = (p.x == c.x && p.y == c.y && p.z == c.z) || (p.x == c.x && p.y == c.y + 1 && p.z == c.z)
+                    val raw = live.session.map.node(p)
+                    sb.append(
+                        when {
+                            isMe -> '@'
+                            mobs.containsKey(Triple(p.x, p.y, p.z)) -> 'M'
+                            raw == null -> '?'
+                            else -> symbolFor(data.nodes[raw.content])
+                        },
+                    )
+                }
+                rows += sb.toString()
+            }
+        }
+        return Outcome.done(
+            mapOf(
+                "view" to view.name.lowercase(),
+                "center" to cell(c),
+                "y" to y,
+                "radius" to r,
+                "rows" to rows,
+                "legend" to (mapOf('.' to "air", '~' to "water", 'L' to "lava", '?' to "unknown", '@' to "you", 'M' to "mob") + legend)
+                    .mapKeys { it.key.toString() },
+                "orientation" to if (view == MapView.TOP) "north (+z) at the top, east (+x) to the right" else "up is +y",
+            ),
+        )
+    }
+
+    fun lookAround(radius: Int): Outcome {
+        val c = live.feetCell()
+        val r = radius.coerceIn(4, 48)
+        val nodes = data.nodes
+        val categories = linkedMapOf(
+            "ore" to nodes.all.filter { it.name.contains("_with_") || it.name.endsWith("_ore") || it.name.contains("ancient_debris") }.map { it.id }.toSet(),
+            "water" to nodes.all.filter { it.isLiquid && !it.name.contains("lava") }.map { it.id }.toSet(),
+            "lava" to nodes.all.filter { it.name.contains("lava") }.map { it.id }.toSet(),
+            "tree" to nodes.all.filter { it.group("tree") > 0 }.map { it.id }.toSet(),
+            "container" to nodes.all.filter { live.profile.isContainer(it.name) || live.profile.isCraftingTable(it.name) }.map { it.id }.toSet(),
+        )
+        val out = linkedMapOf<String, Any?>()
+        for ((cat, ids) in categories) {
+            val res = live.session.map.find(ids, c, r, 500)
+            out[cat] = mapOf(
+                "count" to res.total,
+                "nearest" to res.positions.take(3).map { p -> mapOf("name" to live.nodeName(p), "position" to cell(p)) },
+            )
+        }
+        val entities = entities(r.toDouble()).data["entities"]
+        return Outcome.done(mapOf("radius" to r, "nodes" to out, "entities" to entities, "light" to (live.session.map.node(c)?.param1?.and(0x0F))))
+    }
+
+    fun chatRead(readSeqHolder: LongArray): Outcome {
+        val lines = live.session.chat.since(readSeqHolder[0], 100)
+        if (lines.isNotEmpty()) readSeqHolder[0] = lines.last().seq
+        return Outcome.done(
+            mapOf(
+                "count" to lines.size,
+                "messages" to lines.map { mapOf("sender" to it.sender, "text" to it.text, "kind" to kind(it.type), "ts" to it.timeMillis / 1000) },
+            ),
+        )
+    }
+
+    private fun kind(type: Int) = when (type) { 0 -> "raw"; 1 -> "normal"; 2 -> "announce"; 3 -> "system"; else -> "other" }
+
+    companion object {
+        fun dayPhase(t: Int): String = when {
+            t < 4500 || t >= 19500 -> "night"
+            t < 6000 -> "dawn"
+            t < 18000 -> "day"
+            else -> "dusk"
+        }
+
+        @Suppress("unused")
+        private fun unusedList(l: InvList?) = l
+    }
+}
+
+internal fun noLive(): Outcome = Outcome.fail(FailureReason.NOT_CONNECTED, "not connected to a Luanti server; call connect first")

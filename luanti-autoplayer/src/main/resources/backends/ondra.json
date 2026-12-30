@@ -1,0 +1,20 @@
+{
+  "mcp": {
+    "servers": {
+      "luantibot": {
+        "type": "local",
+        "command": ["@ONDRA_MCP@"],
+        "environment": {
+          "LUANTI_HOST": "{env:LUANTI_HOST}",
+          "LUANTI_PORT": "{env:LUANTI_PORT}",
+          "LUANTI_USER": "{env:LUANTI_USER}",
+          "LUANTI_PASSWORD": "{env:LUANTI_PASSWORD}"
+        },
+        "protocol": "legacy",
+        "codemode": false,
+        "disabled": false,
+        "timeout": { "startup": 30000, "catalog": 30000, "execution": 1200000 }
+      }
+    }
+  }
+}

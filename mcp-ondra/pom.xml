@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ch.zizka.luanti</groupId>
+        <artifactId>luanti-toolkit</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>mcp-ondra</artifactId>
+    <packaging>pom</packaging>
+    <name>Luanti Avatar MCP (mcp-ondra)</name>
+    <description>Kotlin Luanti protocol client that drives one avatar and exposes it over MCP.</description>
+
+    <!-- Order follows the dependency direction, see docs/01-architecture.md -->
+    <modules>
+        <module>ondra-protocol</module>
+        <module>ondra-transport</module>
+        <module>ondra-world</module>
+        <module>ondra-game</module>
+        <module>ondra-session</module>
+        <module>ondra-control</module>
+        <module>ondra-skills</module>
+        <module>ondra-mcp</module>
+        <module>ondra-app</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <kotlin.version>2.4.21</kotlin.version>
+        <kotlin.compiler.jvmTarget>21</kotlin.compiler.jvmTarget>
+        <coroutines.version>1.11.0</coroutines.version>
+        <serialization.version>1.12.0</serialization.version>
+        <mcp.sdk.version>0.17.1</mcp.sdk.version>
+        <ktor.version>3.6.1</ktor.version>
+        <zstd-jni.version>1.5.7-29</zstd-jni.version>
+        <logback.version>1.6.10</logback.version>
+        <slf4j.version>2.0.17</slf4j.version>
+        <junit.version>6.1.3</junit.version>
+        <surefire.version>3.7.0</surefire.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-protocol</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-transport</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-world</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-game</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-session</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-control</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-skills</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-mcp</artifactId><version>${project.version}</version></dependency>
+
+            <!-- Transitive dependencies of the MCP SDK pull an older kotlin-reflect next to the 2.4 stdlib -->
+            <dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-reflect</artifactId><version>${kotlin.version}</version></dependency>
+            <dependency><groupId>org.jetbrains.kotlinx</groupId><artifactId>kotlinx-coroutines-core</artifactId><version>${coroutines.version}</version></dependency>
+            <dependency><groupId>org.jetbrains.kotlinx</groupId><artifactId>kotlinx-coroutines-test</artifactId><version>${coroutines.version}</version></dependency>
+            <dependency><groupId>org.jetbrains.kotlinx</groupId><artifactId>kotlinx-serialization-json</artifactId><version>${serialization.version}</version></dependency>
+            <dependency><groupId>com.github.luben</groupId><artifactId>zstd-jni</artifactId><version>${zstd-jni.version}</version></dependency>
+            <dependency><groupId>io.modelcontextprotocol</groupId><artifactId>kotlin-sdk-server-jvm</artifactId><version>${mcp.sdk.version}</version></dependency>
+            <dependency><groupId>io.ktor</groupId><artifactId>ktor-server-cio-jvm</artifactId><version>${ktor.version}</version></dependency>
+            <dependency><groupId>ch.qos.logback</groupId><artifactId>logback-classic</artifactId><version>${logback.version}</version></dependency>
+            <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>${slf4j.version}</version></dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- Every module is Kotlin and tested with JUnit, so these are inherited as-is. -->
+    <dependencies>
+        <dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-stdlib</artifactId><version>${kotlin.version}</version></dependency>
+        <dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-test-junit5</artifactId><version>${kotlin.version}</version><scope>test</scope></dependency>
+        <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>${junit.version}</version><scope>test</scope></dependency>
+    </dependencies>
+
+    <build>
+        <sourceDirectory>src/main/kotlin</sourceDirectory>
+        <testSourceDirectory>src/test/kotlin</testSourceDirectory>
+        <plugins>
+            <plugin>
+                <groupId>org.jetbrains.kotlin</groupId>
+                <artifactId>kotlin-maven-plugin</artifactId>
+                <version>${kotlin.version}</version>
+                <configuration>
+                    <jvmTarget>${kotlin.compiler.jvmTarget}</jvmTarget>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>compile</id>
+                        <phase>compile</phase>
+                        <goals><goal>compile</goal></goals>
+                    </execution>
+                    <execution>
+                        <id>test-compile</id>
+                        <phase>test-compile</phase>
+                        <goals><goal>test-compile</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+                <configuration>
+                    <!-- zstd-jni loads a native library; without this JDK 24+ prints a warning per test JVM -->
+                    <argLine>--enable-native-access=ALL-UNNAMED</argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

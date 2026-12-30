@@ -12,6 +12,26 @@ upstream commit `2da1797` with local chat-reading and connection-greeting
 support. The upstream checkout has no `LICENSE` file, so check its licensing
 before redistributing it.
 
+## MCP backends
+
+The agent always sees one MCP server named `luantibot` and the same `luantibot_*` tool prefix; `--mcp=` chooses
+which implementation sits behind it (or set `AUTOPLAYER_MCP`):
+
+| `--mcp=` | Server | Notes |
+|----------|--------|-------|
+| `python` (default) | upstream `mcp-server/` (Python luantibot) | 21 tools |
+| `ondra` | `mcp-ondra/` (Kotlin, native protocol client) | 46 tools: adds `build_shelter`, `equip_armor`, `eat`, `recipes`, `map`, jobs, reflexes; needs `cd mcp-ondra && mvn -q -pl ondra-app -am package -DskipTests` |
+
+The layer between them is in `src/main/resources/backends/`: `python.md` and `ondra.md` map Luanti/Mineclonia
+actions (build a shelter, gather, fight, craft, observe) to the tool calls of that backend and are inserted into the
+prompt; `ondra.json` is the config overlay that swaps the server entry of `opencode.json`. Prompt files may contain
+`{{#ondra}}...{{/ondra}}` and `{{#python}}...{{/python}}` blocks that apply to one backend only.
+`prompts/luanti-zizka-ch.md` is the server-specific prompt of the Mineclonia demo server (`--prompt-file=`).
+
+```shell
+LUANTI_PASSWORD=... luanti-autoplayer/sc/run.sh 'McpTest@luanti.zizka.ch' --mcp=ondra --prompt-file=prompts/luanti-zizka-ch.md
+```
+
 ## Requirements
 
 - Java 17 or newer and Maven

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ch.zizka.luanti</groupId>
+        <artifactId>mcp-ondra</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>ondra-game</artifactId>
+    <name>Ondra :: Game</name>
+    <description>Per-game knowledge behind the GameProfile port: recipes, mobs, armor and food rules. Mineclonia today.</description>
+
+    <dependencies>
+        <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-protocol</artifactId></dependency>
+        <dependency><groupId>ch.zizka.luanti</groupId><artifactId>ondra-world</artifactId></dependency>
+        <dependency><groupId>org.jetbrains.kotlinx</groupId><artifactId>kotlinx-serialization-json</artifactId></dependency>
+        <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId></dependency>
+    </dependencies>
+</project>
