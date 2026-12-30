@@ -18,6 +18,8 @@ derives it itself: `sc/run.sh auto@luanti.zizka.ch --model=opencode-go/glm-5.3-f
 | `Mcp-kimik32flash` | `opencode-go/kimi-k3.2-flash` |
 | `Mcp-hy4flash` | `opencode-go/hy4-flash` |
 | `Mcp-haiku55` | `opencode/claude-haiku-5-5` |
+| `Mcp-haiku` | `claude-agent/haiku` (Claude subscription); retired on 2026-12-30: it kept respawning inside solid stone at y=-23 |
+| `Mcp-haiku-b` | `claude-agent/haiku` (replacement account) |
 | `Mcp-6luna` | `opencode/gpt-6-luna` |
 | `Mcp-mimov26flashfree` | `opencode/mimo-v2.6-flash-free` |
 
