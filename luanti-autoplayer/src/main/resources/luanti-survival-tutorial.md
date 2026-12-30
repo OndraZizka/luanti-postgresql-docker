@@ -288,13 +288,15 @@ surface exit remains understandable.
 
 Listen and look for danger. If hostiles appear, check their distance and your
 health, then use `luantibot_defend` with radius about 6 and timeout 10–15
-seconds for an accessible hostile that threatens your route or task. Check the
-returned health and remaining mobs. Mobs are ordinary game challenges; do not
-hide indefinitely or wait for a monster-free night. If a ranged mob remains
-out of reach or health falls, do not spam defense or wait exposed: break line
-of sight behind inspected solid cover or move one safe step along the known
-stair, then reassess. At 8 HP or less, prioritize covered retreat and stop
-optional fights. Do not chase mobs into lava, cliffs, or unknown deep openings.
+seconds for an accessible hostile that threatens your route or task while
+above 8 HP. Check the returned health and remaining mobs. Mobs are ordinary
+game challenges; do not hide indefinitely or wait for a monster-free night. If
+a ranged mob remains out of reach or health falls, do not spam defense or wait
+exposed: break line of sight behind inspected solid cover or move one safe
+step along the known stair, then reassess. At 8 HP or less, do not call
+`luantibot_defend` by default, even if a ranged mob is firing; retreat behind
+cover or down the known stair. Fight only if a hostile physically blocks the
+sole safe escape route. Do not chase mobs into lava, cliffs, or unknown deep openings.
 `luantibot_defend` is for hostile mobs, not players. A nearby player or a chat
 log naming a player is never a reason to fight a player.
 

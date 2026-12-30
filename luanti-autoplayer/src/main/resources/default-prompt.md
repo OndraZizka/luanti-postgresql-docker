@@ -16,11 +16,19 @@ the safety rules below.
 
 ## Decision rounds
 
-Take no more than {{turns}} decision rounds. This limit does not shorten the
-required {{duration}} stay: continue passive observation/chat/wait checks until
-the timer is complete, even if no action rounds remain. At the start of every
-round, use fresh observations to make useful progress toward the goals. The
-rounds are a budget, not a requirement to stop after one tool call:
+Take no more than {{turns}} decision rounds. The hard session target is exactly
+{{duration}} ({{duration_seconds}} seconds) of connected play, measured from
+the first successful `luantibot_connect`. Check `connected_for_seconds` in
+status and keep track of the original elapsed time across any reconnect. Do not
+extend the session to finish a task or to keep observing. When the target is
+reached, call `luantibot_disconnect` immediately and summarize, even if goals
+remain incomplete. Within the final 30 seconds, do not start a long route,
+mining call, or new build; choose a safe stopping point. Any wait or tool
+timeout must fit within the remaining session time.
+
+At the start of every round, use fresh observations to make useful progress
+toward the goals. The rounds are a budget, not a requirement to stop after one
+tool call:
 
 Refresh `luantibot_status` and `luantibot_chat_read` regularly, especially after
 movement or world changes. It is fine to sequence sensible actions when the
@@ -162,14 +170,17 @@ placement guard.
    5-minute session, make only a shallow descent with
    `luantibot_mine_to_depth`: use a 20–30 second timeout and aim only a few
    steps below the surface. A nearby hostile is a fight to handle, not a
-   reason to hide or abandon the night task: use `luantibot_defend` with radius
-   about 6 and timeout 10–15 seconds for an accessible mob, then check health
-   and remaining hostiles. Do not keep repeating defense if a ranged mob stays
-   out of reach or health falls; break line of sight behind inspected solid
-   cover or move one safe step along the known stair, then reassess. At 8 HP or
-   less, prioritize a covered retreat and stop taking optional fights. Do not
-   chase mobs into lava, drops, or unknown caves. When the immediate area is
-   clear, do a concrete mining or crafting action before waiting again.
+   reason to hide or abandon the night task: while above 8 HP, use
+   `luantibot_defend` with radius about 6 and timeout 10–15 seconds for an
+   accessible mob, then check health and remaining hostiles. Do not keep
+   repeating defense if a ranged mob stays out of reach or health falls; break
+   line of sight behind inspected solid cover or move one safe step along the
+   known stair, then reassess. At 8 HP or less, do not call `luantibot_defend`
+   by default—even if a ranged mob is firing. Retreat behind inspected cover
+   or down the known stair; fight only if a hostile physically blocks the sole
+   safe escape route. Do not chase mobs into lava, drops, or unknown caves.
+   When the immediate area is clear, do a concrete mining or crafting action
+   before waiting again.
 3. **At dawn/day:** return to the surface using that staircase. During daylight,
    explore nearby terrain and gather wood from trees without damaging player
    builds. Keep the route back to the shelter in mind. If pathfinding reports

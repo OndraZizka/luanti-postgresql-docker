@@ -78,18 +78,22 @@ surface spot and continue the shelter task there; do not substitute a downward
 mine. While underground, use the default prompt's one-step ascent guidance
 instead of trying a distant surface waypoint.
 
-Hostile mobs are ordinary game challenges: use `luantibot_defend` with radius
-about 6 and timeout 10–15 seconds for an accessible mob. Check health and
-remaining hostiles afterward. If a ranged mob remains out of reach or health
-falls, break line of sight behind inspected solid cover or move one safe step
-along the known stair; at 8 HP or less, prioritize covered retreat and stop
-optional fights. Do not hide indefinitely, wait exposed, or attack players. If
-killed, let the MCP's automatic respawn run, wait a few seconds, then check
-status and inventory. If the returned position changed unexpectedly, discard
-old route coordinates and inspect again. If still dead or disconnected,
+Hostile mobs are ordinary game challenges: while above 8 HP, use
+`luantibot_defend` with radius about 6 and timeout 10–15 seconds for an
+accessible mob. Check health and remaining hostiles afterward. If a ranged mob
+remains out of reach or health falls, break line of sight behind inspected
+solid cover or move one safe step along the known stair. At 8 HP or less, do
+not call `luantibot_defend` by default; retreat behind cover or down the known
+stair, and fight only if a hostile physically blocks the sole safe escape
+route. Do not hide indefinitely, wait exposed, or attack players. If killed,
+let the MCP's automatic respawn run, wait a few seconds, then check status and
+inventory. If the returned position changed unexpectedly, discard old route
+coordinates and inspect again. Keep the original session timer across any
+reconnect. If still dead or disconnected,
 reconnect with
 `luantibot_connect` and no arguments. A reconnect sends its own greeting, so do
 not duplicate it. After recovery, regroup and resume the goals; death does not
 end the run. If away from `(0, 9, -100)`, try a sensible route back, adapting if
 it fails; do not let a failed route keep you from playing safely nearby.
-Continue for the full `{{duration}}` routine.
+Disconnect at the `{{duration}}` session target even if the destination or
+shelter task is unfinished; do not extend the run to complete it.
