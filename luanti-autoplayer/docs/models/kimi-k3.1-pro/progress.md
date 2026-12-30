@@ -1,0 +1,9 @@
+# Progress: opencode-go/kimi-k3.1-pro
+
+One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. Newest last.
+
+## 2026-12-31 — Mcp-kimik31pro-1 — run-133.log
+
+- wall time 05:24, 32 model steps, 44 tool calls (4 chat), top tools: status×8, goto×8, wait×5, chat×4, chat_read×3, map×3
+- persistent account; fill_region calls: 0. Final summary: Session ended with a successful disconnect after **301 seconds**.
+

@@ -22,3 +22,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:35, 10 model steps, 20 tool calls (4 chat), top tools: chat×4, status×3, find_flat_patch×2, map×2, connect×1, inventory×1
 - persistent account; fill_region calls: 1. Final summary: Disconnected at about 290 s of the 300 s target. Honest result: **no house stands** — the session produced a tidy quarry cut and 11 dirt, but zero placed blocks.
 
+## 2026-12-31 — Mcp-minimaxm4-1 — run-134.log
+
+- wall time 05:33, 14 model steps, 29 tool calls (5 chat), top tools: chat×5, status×4, inventory×3, dig_region×3, node_at×2, map×2
+- persistent account; fill_region calls: 0. Final summary: Disconnected at the 300s mark. Here's what actually happened.
+
