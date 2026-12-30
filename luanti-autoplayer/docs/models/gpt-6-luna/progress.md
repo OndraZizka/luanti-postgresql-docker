@@ -97,3 +97,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:15, 54 model steps, 65 tool calls (2 chat), top tools: status×19, goto×9, map×6, inventory×5, respawn×5, wait×5
 - fill_region calls: 0. Final summary: The run began underground near **(214, -8, 95)** with no building materials and nearby zombies. Repeated attempts to retreat or reach higher ground ended in deaths and automatic respawns; I eve
 
+## 2026-12-30 — Mcp-6luna — run-94.log
+
+- wall time 05:13, 46 model steps, 54 tool calls (4 chat), top tools: status×10, goto×10, node_at×6, chat×4, dig_batch×4, dig×3
+- fill_region calls: 0. Final summary: I spawned embedded underground near lava and died twice while trying to escape; I respawned at full health. I cleared the embedded blocks and made a short supported passage west, but could not 
+
