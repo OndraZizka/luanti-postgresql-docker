@@ -187,7 +187,7 @@ class Items(private val live: Live) {
         if (item != null && inv.wield(item) == null) return Outcome.fail(FailureReason.NO_SUCH_ITEM, "no '$item' in the inventory")
         val held = inv.wielded()?.toString()
         val body = live.body
-        val lease = body.acquire("use_item") ?: return Outcome.fail(FailureReason.BUSY, "another movement action is running; call stop first")
+        val lease = body.acquire("use_item") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it); call stop first")
         try {
             if (target != null) live.movement.lookAt(target, null) else if (entityId != null) live.movement.lookAt(null, entityId)
             val pointed: PointedThing = when {

@@ -117,10 +117,10 @@ class Interaction(private val live: Live, private val movement: Movement, privat
                 mapOf("dug" to false, "was" to was),
             )
         }
-        val lease = body.acquire("dig") ?: return Outcome.fail(FailureReason.BUSY, "another movement action is running; call stop first")
+        val lease = body.acquire("dig") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it); call stop first")
         lease.release("walk first")
         approach(pos, reachOf() - 0.5)?.let { return it }
-        val own = body.acquire("dig") ?: return Outcome.fail(FailureReason.BUSY, "another movement action is running; call stop first")
+        val own = body.acquire("dig") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it); call stop first")
         try {
             // select the tool
             if (slot != null && live.data.avatar.selectedSlot != slot) live.session.selectSlot(slot)
@@ -241,7 +241,7 @@ class Interaction(private val live: Live, private val movement: Movement, privat
             FailureReason.NO_EFFECT, "no solid neighbour of ${cell(pos)} to place against; nodes need something to attach to", mapOf("placed" to false),
         )
         approach(support, reachOf() - 0.5, keepClear = pos)?.let { return it }
-        val own = body.acquire("place") ?: return Outcome.fail(FailureReason.BUSY, "another movement action is running; call stop first")
+        val own = body.acquire("place") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it); call stop first")
         try {
             val eye = body.eye()
             val face = Vec3d((support.x + pos.x) / 2.0, (support.y + pos.y) / 2.0, (support.z + pos.z) / 2.0)
@@ -296,7 +296,7 @@ class Interaction(private val live: Live, private val movement: Movement, privat
             inv.wield(item) ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "no '$item' in the inventory")
         }
         approach(pos, reachOf() - 0.5)?.let { return it }
-        val own = body.acquire("interact") ?: return Outcome.fail(FailureReason.BUSY, "another movement action is running; call stop first")
+        val own = body.acquire("interact") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it); call stop first")
         try {
             val eye = body.eye()
             val hit = Rays.cast(eye, center(pos), Rays.pointableBlocks(live))

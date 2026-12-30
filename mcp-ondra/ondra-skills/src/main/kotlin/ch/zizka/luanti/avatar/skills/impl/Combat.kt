@@ -41,7 +41,7 @@ class Combat(private val live: Live) {
         wieldWeapon()
         progress.report("wielding ${live.inventory.wielded()?.name}")
         val interval = (live.inventory.wielded()?.let { live.itemDef(it.name)?.tool?.fullPunchInterval } ?: 1.0f).toDouble() + 0.05
-        val lease = live.body.acquire("attack") ?: return Outcome.fail(FailureReason.BUSY, "another movement action is running; call stop first")
+        val lease = live.body.acquire("attack") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it); call stop first")
         var landed = 0
         val end = System.nanoTime() + (timeoutSeconds * 1e9).toLong()
         var lastPunch = 0L
@@ -80,7 +80,7 @@ class Combat(private val live: Live) {
 
     /** Runs away from [from] for a few seconds: sprinting, hopping over small obstacles. */
     suspend fun flee(from: Entity, seconds: Double): Outcome {
-        val lease = live.body.acquire("flee") ?: return Outcome.fail(FailureReason.BUSY, "another movement action is running")
+        val lease = live.body.acquire("flee") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it)")
         val end = System.nanoTime() + (seconds * 1e9).toLong()
         var lastHop = 0L
         try {
@@ -108,7 +108,7 @@ class Combat(private val live: Live) {
             ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "no bow in the inventory")
         if (live.inventory.wield(bow) == null) return Outcome.fail(FailureReason.NO_SUCH_ITEM, "no '$bow' in the inventory")
         if (data.inventory["main"]?.slots.orEmpty().none { it?.name?.contains("arrow") == true }) return Outcome.fail(FailureReason.NO_SUCH_ITEM, "no arrows in the inventory")
-        val lease = live.body.acquire("shoot") ?: return Outcome.fail(FailureReason.BUSY, "another movement action is running; call stop first")
+        val lease = live.body.acquire("shoot") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it); call stop first")
         try {
             val t = live.movement.lookAt(target, entityId)
             if (!t.ok) return t

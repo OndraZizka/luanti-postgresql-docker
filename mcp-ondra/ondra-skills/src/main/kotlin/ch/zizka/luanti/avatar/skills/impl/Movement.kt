@@ -32,7 +32,7 @@ class Movement(private val live: Live) {
 
     private fun busy(): Outcome = Outcome.fail(
         FailureReason.BUSY,
-        "another movement action is running (${body.holder?.owner}); call stop, or retry with preempt",
+        "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it) (${body.holder?.owner}); call stop, or retry with preempt",
     )
 
     private fun passable(p: NodePos): Boolean = live.session.map.node(p)?.let { live.data.nodes[it.content] }?.let { !it.walkable && !it.isLiquid } ?: false
@@ -220,7 +220,10 @@ class Movement(private val live: Live) {
     private fun planTo(goal: NodePos, avoid: Collection<NodePos>): PathResult {
         val strict = pathfinder.findPath(live.feetCell(), goal, live.world, strict = true, maxExpansions = 15_000, avoid = avoid)
         if (strict.complete) return strict
-        return pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 8_000, avoid = avoid)
+        val loose = pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 8_000, avoid = avoid)
+        if (loose.complete || loose.failureReason?.name != "EXPANSION_LIMIT") return loose
+        // A far goal: search again with a much larger budget before giving up.
+        return pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 60_000, avoid = avoid)
     }
 
     private fun distanceTo(goal: NodePos): Double {
