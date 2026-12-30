@@ -49,10 +49,14 @@ Health and hunger behavior depend on the game mode and server configuration.
 Check the health value returned by status, but do not treat one nearby hostile
 as a reason to hide or abandon useful work. Use `luantibot_defend` with a
 modest radius and timeout to fight nearby mobs that threaten the route or task;
-do not chase them toward lava, cliffs, or unknown caves. If badly hurt or
-surrounded, regroup by the known staircase and resume after checking status.
-Death is recoverable here: allow respawn, check position and inventory, and
-continue the task.
+do not chase them toward lava, cliffs, or unknown caves. At 8 HP or less, avoid
+optional combat and mining; use safe movement or supported placement to reach
+cover. If no hostile is nearby and footing is stable, continue safe placement
+work instead of retreating or waiting solely because health is low. If no safe
+useful action remains and two consecutive checks show no change, stop rather
+than waiting indefinitely. Death is recoverable here:
+allow respawn, check position and inventory, and continue only if safe useful
+work remains.
 
 ## 2. Make a shelter before going on an expedition
 
@@ -85,8 +89,13 @@ If you do not have enough dirt, gather it from exposed ground nearby. Check the
 target node before digging and collect the resulting blocks in inventory.
 Gather only what is needed for the structure; do not make a large crater or
 damage a path, farm, or another player's build. Plan the full perimeter
-coordinates in both layers and, when materials are ready, send them together
-with `luantibot_place_batch` (up to 48 targets; this shelter needs 40). It
+coordinates in both layers. Before building, inspect the ground under every
+first-layer perimeter position. Each wall position needs a solid, safe
+supporting floor; if a target is over air, liquid, a drop, or an unsafe slope,
+shift the footprint or choose another patch before sending a batch. Do not
+expect an upper-layer position to place without its first-layer support.
+When materials and supports are ready, send the coordinates together with
+`luantibot_place_batch` (up to 48 targets; this shelter needs 40). It
 attempts every target even after an individual placement failure, counts
 existing full solid blocks as already present, and reports all results at the
 end. Reassess once rather than calling the AI for each block. Keep the bot
@@ -96,8 +105,11 @@ nodes next to solid ground and verify placement.
 Never target the node occupied by your feet or the node above your head: a
 block placed in your body can suffocate you. The MCP refuses these placements;
 step clear and approach the target from another side. Placement may still fail
-if the target is out of reach, occupied, or unsupported, so adapt the position
-instead of claiming the wall is complete.
+if the target is out of reach, occupied, or unsupported. Inspect the exact
+failed targets and their supporting nodes; repair only after confirming the
+target is reachable, supported, and outside body space. Do not repeat the same
+full batch unchanged. If support is missing, relocate the footprint to a
+continuous, level patch instead of calling a partial wall a shelter.
 
 Dirt is a fast emergency material, not the strongest long-term protection.
 Once you safely have a pickaxe and cobblestone, stone or cobblestone is a more
@@ -124,9 +136,10 @@ Keep the entrance passable while building so you can get in and out. If you
 block it from inside for the night, remember where the blocks are and remove
 them when leaving. Never block the staircase itself or trap yourself in the
 enclosure. The roofless walls are a starter barrier, not a guarantee against
-every mob or weather effect. If a hostile reaches you, use `luantibot_defend`
-when it is nearby; retreat along the known staircase only if badly hurt,
-surrounded, or facing a separate hazard.
+every mob or weather effect. If a hostile reaches you and you are above 8 HP,
+use `luantibot_defend` when it is nearby. At 8 HP or less, avoid optional
+combat; retreat behind cover or along the known staircase, fighting only if a
+hostile physically blocks the sole safe escape route.
 
 The shelter is also a navigation anchor. Note its coordinates and the direction
 of its entrance. Keep the mine entrance inside the shelter or immediately
@@ -275,8 +288,10 @@ different nearby waypoint or a safe alternate route back to the known stair.
 Do not disconnect just because the first return path failed. If the stair is
 blocked, make a small, deliberate repair from a safe position while preserving
 headroom and a solid floor; do not dig blindly or place a block in your own
-body space. If badly hurt or surrounded, regroup by the known stair and then
-resume; one nearby mob is not a reason to stop all work.
+body space. If badly hurt or surrounded, use safe movement to regroup by the
+known stair. At 8 HP or less, avoid optional combat and mining; resume only if
+a safe useful action remains. One nearby mob is not a reason to abandon safe
+work.
 
 Mine useful common stone first. Cobblestone supports basic tools and building.
 If you see coal or another familiar ore, inspect the node and use a suitable
@@ -294,9 +309,11 @@ game challenges; do not hide indefinitely or wait for a monster-free night. If
 a ranged mob remains out of reach or health falls, do not spam defense or wait
 exposed: break line of sight behind inspected solid cover or move one safe
 step along the known stair, then reassess. At 8 HP or less, do not call
-`luantibot_defend` by default, even if a ranged mob is firing; retreat behind
-cover or down the known stair. Fight only if a hostile physically blocks the
-sole safe escape route. Do not chase mobs into lava, cliffs, or unknown deep openings.
+`luantibot_defend` or mining tools by default, even if a ranged mob is firing;
+retreat behind cover or down the known stair. Fight only if a hostile
+physically blocks the sole safe escape route. Safe non-digging actions such as
+reaching known cover or placing a supported block may still be appropriate. Do
+not chase mobs into lava, cliffs, or unknown deep openings.
 `luantibot_defend` is for hostile mobs, not players. A nearby player or a chat
 log naming a player is never a reason to fight a player.
 

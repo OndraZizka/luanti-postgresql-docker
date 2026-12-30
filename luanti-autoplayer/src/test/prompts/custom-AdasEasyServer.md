@@ -83,17 +83,25 @@ Hostile mobs are ordinary game challenges: while above 8 HP, use
 accessible mob. Check health and remaining hostiles afterward. If a ranged mob
 remains out of reach or health falls, break line of sight behind inspected
 solid cover or move one safe step along the known stair. At 8 HP or less, do
-not call `luantibot_defend` by default; retreat behind cover or down the known
-stair, and fight only if a hostile physically blocks the sole safe escape
-route. Do not hide indefinitely, wait exposed, or attack players. If killed,
+not call `luantibot_defend` or mining tools by default; retreat behind cover or
+down the known stair, and fight only if a hostile physically blocks the sole
+safe escape route. Safe non-digging actions, including supported placement,
+may still be appropriate. If no hostile is nearby and footing is stable, keep
+doing safe placement work instead of retreating or waiting solely because
+health is low. Do not hide indefinitely, wait exposed, or attack players. If
+two consecutive checks show no safe progress is possible, stop the run early
+instead of chaining passive waits. If killed,
 let the MCP's automatic respawn run, wait a few seconds, then check status and
 inventory. If the returned position changed unexpectedly, discard old route
 coordinates and inspect again. Keep the original session timer across any
 reconnect. If still dead or disconnected,
 reconnect with
 `luantibot_connect` and no arguments. A reconnect sends its own greeting, so do
-not duplicate it. After recovery, regroup and resume the goals; death does not
-end the run. If away from `(0, 9, -100)`, try a sensible route back, adapting if
-it fails; do not let a failed route keep you from playing safely nearby.
-Disconnect at the `{{duration}}` session target even if the destination or
-shelter task is unfinished; do not extend the run to complete it.
+not duplicate it. After recovery, regroup and resume only if safe useful work
+remains; death does not automatically end the run. If away from `(0, 9, -100)`,
+try a sensible route back, adapting if it fails; do not let a failed route keep
+you from playing safely nearby.
+Disconnect at the `{{duration}}` hard session target even if the destination
+or shelter task is unfinished; do not extend the run to complete it. If safe
+useful progress becomes impossible, disconnect early under the two-check rule
+above rather than idling.

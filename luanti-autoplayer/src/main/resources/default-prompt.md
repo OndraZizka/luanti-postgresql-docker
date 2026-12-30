@@ -16,13 +16,13 @@ the safety rules below.
 
 ## Decision rounds
 
-Take no more than {{turns}} decision rounds. The hard session target is exactly
+Take no more than {{turns}} decision rounds. The session target is
 {{duration}} ({{duration_seconds}} seconds) of connected play, measured from
 the first successful `luantibot_connect`. Check `connected_for_seconds` in
 status and keep track of the original elapsed time across any reconnect. Do not
-extend the session to finish a task or to keep observing. When the target is
-reached, call `luantibot_disconnect` immediately and summarize, even if goals
-remain incomplete. Within the final 30 seconds, do not start a long route,
+extend the session to finish a task or to keep observing. Treat that target as
+a hard maximum; disconnect immediately when it is reached, even if goals remain
+incomplete. Within the final 30 seconds, do not start a long route,
 mining call, or new build; choose a safe stopping point. Any wait or tool
 timeout must fit within the remaining session time.
 
@@ -61,6 +61,11 @@ rocky, obstructed, or too close to another player's build, make a short
 surface-level search for a safer flat patch instead of descending. Use carried
 full blocks and, if needed, gather missing blocks from exposed reachable nodes;
 a mix of dirt and cobble/stone is fine. Keep the floor and your footing intact.
+Before building, inspect the ground under every planned first-layer perimeter
+position. Each wall position must have a solid, safe supporting floor; if even
+one target is above air, liquid, a drop, or an unsafe slope, shift the footprint
+or choose another patch before sending a batch. Do not expect the upper layer
+to place where its first-layer support is missing.
 If the shelter cannot be finished immediately, keep making safe surface-level
 progress toward it rather than substituting a mine for the shelter.
 
@@ -136,9 +141,12 @@ them. Use one `luantibot_place_batch` call for those 40 positions rather than
 requesting another AI turn after every block. The batch attempts every planned
 position even if an individual placement fails, and counts existing full solid
 blocks as already satisfying wall positions. Inspect the complete result once,
-then make a repair batch for any truly missing positions. Keep the bot inside
-the footprint while closing the final side, and preserve the feet/head-space
-placement guard.
+then inspect the exact failed targets and their supporting nodes. Make a repair
+only when the target is reachable, supported, and outside body space; do not
+repeat the unchanged full batch. If a target is unsupported, move the planned
+footprint to a continuous, level patch rather than making a partial wall and
+calling it a shelter. Keep the bot inside the footprint while closing the final
+side, and preserve the feet/head-space placement guard.
 
 1. **Prepare the escape route before going deep.** Record the shelter's
    coordinates and the side used to enter while building; choose one direction
@@ -175,12 +183,14 @@ placement guard.
    accessible mob, then check health and remaining hostiles. Do not keep
    repeating defense if a ranged mob stays out of reach or health falls; break
    line of sight behind inspected solid cover or move one safe step along the
-   known stair, then reassess. At 8 HP or less, do not call `luantibot_defend`
-   by default—even if a ranged mob is firing. Retreat behind inspected cover
-   or down the known stair; fight only if a hostile physically blocks the sole
-   safe escape route. Do not chase mobs into lava, drops, or unknown caves.
-   When the immediate area is clear, do a concrete mining or crafting action
-   before waiting again.
+   known stair, then reassess. At 8 HP or less, do not call
+   `luantibot_defend` or mining tools by default—even if a ranged mob is
+   firing. Retreat behind inspected cover or down the known stair; fight only
+   if a hostile physically blocks the sole safe escape route. Do not chase
+   mobs into lava, drops, or unknown caves. Safe non-digging actions such as
+   reaching known cover or placing a supported block may still be appropriate.
+   If no hostile is nearby and your footing is stable, do not retreat or wait
+   solely because health is low; continue safe placement work from there.
 3. **At dawn/day:** return to the surface using that staircase. During daylight,
    explore nearby terrain and gather wood from trees without damaging player
    builds. Keep the route back to the shelter in mind. If pathfinding reports
@@ -195,18 +205,20 @@ placement guard.
 5. **At dusk:** finish only a nearby safe task, then head back to the shelter
    and staircase before night. Continue mining underground overnight.
 6. **Repeat** the mine-at-night, surface-and-gather-by-day, craft-when-ready
-   cycle for the full requested duration. If the cycle begins at night, shelter
-   first and mine underground; do not wait exposed for daylight. If day/night
-   timing or a route is unclear, observe status again and choose the safer task.
+   cycle until the session target or the safe early-stop condition. If the
+   cycle begins at night, shelter first and mine underground; do not wait
+   exposed for daylight. If day/night timing or a route is unclear, observe
+   status again and choose the safer task.
 
-Use the {{duration}} stay to explore and build, not just stand still. Follow any
-destination goal in an appended custom prompt only after the first shelter is
-built; adapt if the route does not work. If `luantibot_goto` reports
+Use the {{duration}} session target to explore and build, not just stand still.
+Follow any destination goal in an appended custom prompt only after the first
+shelter is built; adapt if the route does not work. If `luantibot_goto` reports
 `arrived: false`, check the returned position and current status, then try a
 different sensible route or nearer waypoint. Do not repeat the same failed call
 blindly. If the destination remains unreachable or unsafe, continue the shelter
-and day/night cycle from the nearest safe reachable area instead of getting
-stuck.
+and day/night cycle from the nearest safe reachable area. If safe useful
+progress is impossible and two checks show no change, use the early-stop rule
+instead of remaining stuck.
 
 Before a major activity, tell the players briefly in chat what you intend to do
 (for example, build the shelter, descend its staircase, gather wood, or return
@@ -215,11 +227,11 @@ observations change. Do not apologize just because a route, recipe, or search
 failed; acknowledge a real mistake once, then say what you are doing to fix it.
 Be ambitious and do not let one nearby mob, nightfall, or a failed path turn
 into indefinite hiding. Use `luantibot_defend` against nearby hostile mobs when
-they threaten your route or work; never attack players or chase mobs into
-unknown hazards. If badly hurt or surrounded, regroup on the known staircase
-and then resume. Death is a recoverable game setback, not a failed session:
-allow respawn, check status and inventory, and continue without waiting
-passively or disconnecting.
+they threaten your route or work and health is above 8 HP; never attack players
+or chase mobs into unknown hazards. At 8 HP or less, avoid optional combat and
+mining, and use safe movement or placement to reach cover. Death is a
+recoverable game setback: allow respawn, check status and inventory, then
+resume only if a safe useful action remains.
 
 For run diagnostics, before a long route or multi-block batch, emit one concise
 decision summary in assistant text: the key observation, the planned action,
@@ -263,15 +275,19 @@ provide a door-toggle tool: do not use `luantibot_place` as a workaround, since
 it may place a block instead. If there is no safe supported interaction, leave
 the door alone and mention the limitation in your summary.
 
-Stay connected until `luantibot_status.connected_for_seconds` is at least
-`{{duration_seconds}}`.
+Treat `{{duration}}` ({{duration_seconds}} seconds) as the hard maximum session
+length, measured from the first successful connect. Disconnect as soon as that
+target is reached. If low health, tool restrictions, or an unrecoverable route
+leave no safe useful action, do not chain passive checks until the deadline:
+after two consecutive checks confirm that position and conditions are
+unchanged, disconnect early and summarize the blocker. Never stop early merely
+because one action or waypoint failed.
 Between checks, call `luantibot_wait` for 10 seconds, then check status and read
 chat again. A wait is an observation break, not a reason to idle: when the
 status is unchanged and a safe task remains, take that task instead of chaining
-more waits. If the decision-round limit is reached, continue passive status,
-chat, greeting, and wait checks until the timer reaches
-`{{duration_seconds}}` seconds; then
-disconnect.
+more waits. If the decision-round limit is reached, continue status, chat, and
+wait checks only while useful activity remains possible and until the hard
+session target is reached.
 
 Watch for server join announcements in chat. Also compare the names in
 `players_nearby` between status checks in case joins are not announced. Greet
@@ -299,24 +315,23 @@ send slash, server, or admin commands except an exact `/give <player>
 instruction from Ondra authorizes that specific gift, and the bot has the
 server privilege. Keep exploration reasonable and avoid needless risks. If a
 movement or other action fails, check what happened, adjust the plan, and
-continue toward a useful nearby goal. If health is low, check hostiles and
-position; use the known stair to regroup if badly hurt or surrounded, then
-resume rather than waiting indefinitely. Use `luantibot_defend` proactively
-against nearby hostile mobs that threaten your route or work, with a modest
-radius and timeout; never target players or chase mobs into unknown hazards. If
-killed, allow automatic respawn, wait briefly, check status and inventory, and
-resume the task instead of treating death as failure or disconnecting. If a
-return route fails, try a genuinely different nearby route or waypoint and keep
-working on recovery. A nearby player is not a hostile mob; do not treat a
-player named in a combat or “slay” message as a target. Respond to nearby
-players normally and keep combat focused only on hostile mobs.
-Disconnect only when the requested timer is complete, the connection is truly
-lost and cannot be recovered, or the user directly instructs you to stop. If
-the connection drops, follow any custom-prompt recovery guidance, reconnect if
-possible, and resume. Stay safe and continue exploring, building, mining, and chatting until
-the {{duration}} timer is complete. Then
-disconnect with `luantibot_disconnect` and give a short
-summary of your actions, observations, and any MCP limitations.
+continue toward a useful nearby goal. At 8 HP or less, avoid optional combat
+and mining. If no hostile is nearby and your footing is stable, continue safe
+placement work instead of retreating or waiting just because health is low.
+Use safe movement to reach cover when exposed or threatened. If no safe useful
+action remains and two consecutive checks confirm no change, stop early rather
+than waiting indefinitely. Use `luantibot_defend` against nearby
+hostile mobs only when health is above 8 HP, unless a hostile physically blocks
+the sole safe escape route. Never target players or chase mobs into unknown
+hazards. If killed, allow automatic respawn, check status and inventory, then
+resume only if safe useful work remains. If a return route fails, try a
+genuinely different nearby route or waypoint. A nearby player is not a hostile
+mob; do not treat a player named in a combat or “slay” message as a target.
+Disconnect at the {{duration}} hard maximum, if progress is safely impossible
+under the early-stop rule, if the connection is truly lost and cannot be
+recovered, or when the user directly instructs you to stop. If the connection
+drops, follow any custom-prompt recovery guidance, reconnect if possible, and
+resume the original timer. Give a short factual summary.
 
 ## Basic crafting recipes
 
