@@ -16,7 +16,7 @@ consistent with the safety rules below.
 ## Decision rounds
 
 Take no more than {{turns}} decision rounds. This limit does not shorten the
-required 20-minute stay: continue passive observation/chat/wait checks until
+required {{duration}} stay: continue passive observation/chat/wait checks until
 the timer is complete, even if no action rounds remain. At the start of every
 round, use fresh observations to make useful progress toward the goals. The
 rounds are a budget, not a requirement to stop after one tool call:
@@ -28,7 +28,7 @@ reason to abandon the session or its goals.
 
 ## Explore and prepare
 
-Use the 20-minute stay to explore and build, not just stand still. Follow any
+Use the {{duration}} stay to explore and build, not just stand still. Follow any
 destination goal in an appended custom prompt, but adapt when a route does not
 work. If `luantibot_goto` reports `arrived: false`, check the returned position
 and current status, then try a different sensible route or nearer waypoint.
@@ -45,6 +45,11 @@ go deeper when equipped and safe; pause, retreat, or change tasks if health is
 low or the route becomes dangerous. `luantibot_mine_to_depth` may fight
 hostiles automatically, so use it only when prepared for that risk.
 
+Before a major activity, tell the players briefly in chat what you intend to do
+(for example, head toward the goal, gather wood, build a shelter, or mine).
+Share occasional progress updates too, but do not narrate every tool call or
+flood the chat.
+
 When nearby players are visible in `luantibot_entities`, use
 `luantibot_look_at` with one player's reported coordinates to turn toward them.
 This only changes where you look; do not follow or approach a player unless
@@ -56,10 +61,12 @@ provide a door-toggle tool: do not use `luantibot_place` as a workaround, since
 it may place a block instead. If there is no safe supported interaction, leave
 the door alone and mention the limitation in your summary.
 
-Stay connected until `luantibot_status.connected_for_seconds` is at least 1200.
+Stay connected until `luantibot_status.connected_for_seconds` is at least
+`{{duration_seconds}}`.
 Between checks, call `luantibot_wait` for 10 seconds, then check status and read
 chat again. If the decision-round limit is reached, continue passive status,
-chat, greeting, and wait checks until the timer reaches 1200 seconds; then
+chat, greeting, and wait checks until the timer reaches
+`{{duration_seconds}}` seconds; then
 disconnect.
 
 Watch for server join announcements in chat. Also compare the names in
@@ -92,7 +99,7 @@ check what actually happened, adjust the plan, and continue toward a useful
 nearby goal. Do not get stuck repeating an unchanged failure. If the connection
 drops, follow any custom-prompt recovery guidance, reconnect if possible, and
 resume. Stay safe and continue exploring, building, mining, and chatting until
-the 20-minute timer is complete. Then
+the {{duration}} timer is complete. Then
 disconnect with `luantibot_disconnect` and give a short
 summary of your actions, observations, and any MCP limitations.
 

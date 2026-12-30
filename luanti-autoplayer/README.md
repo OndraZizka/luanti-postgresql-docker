@@ -53,13 +53,15 @@ used instead of the prompt.
 Options use `--name=value` syntax:
 
 - `--turns=N`: decision rounds, 1–1000 (default 1000)
+- `--duration=N[s|m|h]`: connected play duration, 1s–180m (default `5m`)
 - `--timeout-minutes=N`: whole-run timeout, 1–180 (default 180)
 - `--model=PROVIDER/MODEL[#VARIANT]`: OpenCode model; otherwise use its configured default
 - `--opencode=PATH`: OpenCode executable (default `OPENCODE_BIN` or `opencode`)
 - `--prompt-file=PATH`: append custom instructions to the default prompt; relative paths resolve from this module's root
 
 For example, add the bundled Ondra/chat-riddle rules with
-`--prompt-file=src/test/prompts/custom-AdasEasyServer.md`.
+`--prompt-file=src/test/prompts/custom-AdasEasyServer.md`; use
+`--duration=10m` for a ten-minute session.
 
 The launcher starts OpenCode with a private server so the Luanti host, username,
 port, and password are available to that run's MCP process (rather than relying
@@ -79,7 +81,8 @@ with the bot's username and current coordinates. The prompt tells the bot not to
 duplicate it; it also asks the bot to read new chat and reply politely without
 repeating itself or flooding chat. The server buffers up to 100 incoming
 messages for `luantibot_chat_read`, exposes connected elapsed time, and provides
-a wait tool so the prompt can keep the session active for 20 minutes. The
+a wait tool so the prompt can keep the session active for the requested
+duration (default five minutes). The
 default routine explores, gathers wood, crafts basic stone tools, builds a
 simple shelter, mines resources, and greets new arrivals. Movement and action
 failures are prompts to reassess rather than stop. It can turn toward nearby
@@ -92,7 +95,7 @@ The direct Maven launcher is also available from this directory:
 
 ```shell
 LUANTI_PASSWORD='YOUR_PASSWORD' mvn compile exec:java \
-  -Dexec.args="--host=127.0.0.1 --user=OndraBot --turns=1000 --model=opencode/gpt-6-luna#high --prompt-file=src/test/prompts/custom-AdasEasyServer.md"
+  -Dexec.args="--host=127.0.0.1 --user=OndraBot --turns=1000 --duration=10m --model=opencode/gpt-6-luna#high --prompt-file=src/test/prompts/custom-AdasEasyServer.md"
 ```
 
 Use a test world: the bot can move, dig, place, craft, fight, and chat, and

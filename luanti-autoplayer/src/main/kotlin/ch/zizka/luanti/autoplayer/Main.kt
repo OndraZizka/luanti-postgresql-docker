@@ -12,8 +12,10 @@ private const val DEFAULT_PLAYER_NAME = "OndraBot"
 private const val DEFAULT_PORT = 30000
 private const val DEFAULT_TURNS = 1000
 private const val MAX_TURNS = 1000
+private const val DEFAULT_DURATION = "5m"
 private const val DEFAULT_TIMEOUT_MINUTES = 180
 private const val MAX_TIMEOUT_MINUTES = 180
+private const val MAX_DURATION_SECONDS = MAX_TIMEOUT_MINUTES * 60L
 private const val HEARTBEAT_SECONDS = 15L
 
 private object PromptResourceAnchor
@@ -36,10 +38,17 @@ private data class Options(
     val username: String,
     val password: String,
     val turns: Int,
+    val durationSeconds: Long,
+    val durationLabel: String,
     val timeoutMinutes: Int,
     val model: String?,
     val opencode: String,
     val promptFile: String?,
+)
+
+private data class DurationSpec(
+    val seconds: Long,
+    val label: String,
 )
 
 fun main(args: Array<String>) {
@@ -70,6 +79,7 @@ private fun parseOptions(args: Array<String>): Options {
     var username = System.getenv("LUANTI_USER")?.takeIf { it.isNotBlank() } ?: DEFAULT_PLAYER_NAME
     var passwordArgument: String? = null
     var turns = DEFAULT_TURNS
+    var durationText = DEFAULT_DURATION
     var timeoutMinutes = DEFAULT_TIMEOUT_MINUTES
     var model: String? = null
     var opencode = System.getenv("OPENCODE_BIN")?.takeIf { it.isNotBlank() } ?: "opencode"
@@ -88,6 +98,7 @@ private fun parseOptions(args: Array<String>): Options {
             "--password" -> passwordArgument = value
             "--turns" -> turns = value.toIntOrNull()
                 ?: throw IllegalArgumentException("--turns must be a number")
+            "--duration" -> durationText = value
             "--timeout-minutes" -> timeoutMinutes = value.toIntOrNull()
                 ?: throw IllegalArgumentException("--timeout-minutes must be a number")
             "--model" -> model = value
@@ -107,6 +118,7 @@ private fun parseOptions(args: Array<String>): Options {
         "--user must be 1..30 letters, numbers, underscores, or hyphens"
     }
     require(turns in 1..MAX_TURNS) { "--turns must be between 1 and $MAX_TURNS" }
+    val duration = parseDuration(durationText)
     require(timeoutMinutes in 1..MAX_TIMEOUT_MINUTES) {
         "--timeout-minutes must be between 1 and $MAX_TIMEOUT_MINUTES"
     }
@@ -119,7 +131,31 @@ private fun parseOptions(args: Array<String>): Options {
         "provide --password or set LUANTI_PASSWORD"
     }
 
-    return Options(host, port, username, password, turns, timeoutMinutes, model, opencode, promptFile)
+    return Options(
+        host, port, username, password, turns, duration.seconds, duration.label,
+        timeoutMinutes, model, opencode, promptFile,
+    )
+}
+
+private fun parseDuration(value: String): DurationSpec {
+    val match = Regex("""^([0-9]+)([smh])$""", RegexOption.IGNORE_CASE)
+        .matchEntire(value)
+        ?: throw IllegalArgumentException(
+            "--duration must be a positive whole number followed by s, m, or h (maximum 180m)"
+        )
+    val amount = match.groupValues[1].toLongOrNull()
+        ?: throw IllegalArgumentException("--duration number is too large")
+    val unit = match.groupValues[2].lowercase()
+    val multiplier = when (unit) {
+        "s" -> 1L
+        "m" -> 60L
+        "h" -> 3600L
+        else -> error("validated duration unit became invalid")
+    }
+    require(amount > 0 && amount <= MAX_DURATION_SECONDS / multiplier) {
+        "--duration must be greater than 0 and no more than 180 minutes"
+    }
+    return DurationSpec(amount * multiplier, "$amount$unit")
 }
 
 private fun chooseFavoriteModel(): String {
@@ -170,11 +206,18 @@ private fun runAutoplayer(options: Options) {
     if (options.model != null) {
         command += listOf("--model", options.model)
     }
-    command += buildPrompt(options.turns, options.promptFile, projectDir)
+    command += buildPrompt(
+        options.turns,
+        options.durationSeconds,
+        options.durationLabel,
+        options.promptFile,
+        projectDir,
+    )
 
     log(
         "Run plan: player=${options.username}, server=${options.host}:${options.port}, " +
             "model=${options.model ?: "configured default"}, turns=${options.turns}, " +
+            "duration=${options.durationLabel}, " +
         "timeout=${options.timeoutMinutes}m."
     )
     log(
@@ -283,13 +326,21 @@ private fun log(message: String) {
     System.out.flush()
 }
 
-private fun buildPrompt(turns: Int, promptFile: String?, projectDir: Path): String {
+private fun buildPrompt(
+    turns: Int,
+    durationSeconds: Long,
+    durationLabel: String,
+    promptFile: String?,
+    projectDir: Path,
+): String {
     val defaultPrompt = checkNotNull(
         PromptResourceAnchor::class.java.getResourceAsStream("/default-prompt.md")
     ) { "Default prompt resource default-prompt.md is missing" }
         .bufferedReader(Charsets.UTF_8)
         .use { it.readText() }
         .replace("{{turns}}", turns.toString())
+        .replace("{{duration}}", durationLabel)
+        .replace("{{duration_seconds}}", durationSeconds.toString())
         .trim()
 
     if (promptFile == null) return defaultPrompt
@@ -304,7 +355,10 @@ private fun buildPrompt(turns: Int, promptFile: String?, projectDir: Path): Stri
         "Custom prompt file is not a readable file: $resolvedPath"
     }
 
-    val customPrompt = Files.readString(resolvedPath, Charsets.UTF_8).trim()
+    val customPrompt = Files.readString(resolvedPath, Charsets.UTF_8)
+        .replace("{{duration}}", durationLabel)
+        .replace("{{duration_seconds}}", durationSeconds.toString())
+        .trim()
     require(customPrompt.isNotEmpty()) { "Custom prompt file is empty: $resolvedPath" }
 
     return "$defaultPrompt\n\n---\n\n## Additional prompt\n\n$customPrompt"
@@ -322,6 +376,7 @@ private fun printUsage() {
           --user=NAME                   Luanti account (default: LUANTI_USER or $DEFAULT_PLAYER_NAME)
           --password=PASSWORD           Luanti account password
           --turns=N                     AI decision rounds, 1..$MAX_TURNS (default: $DEFAULT_TURNS)
+          --duration=N[s|m|h]           Time to stay connected, 1s..180m (default: $DEFAULT_DURATION)
           --timeout-minutes=N           Whole-run timeout, 1..$MAX_TIMEOUT_MINUTES (default: $DEFAULT_TIMEOUT_MINUTES)
           --model=PROVIDER/MODEL[#VARIANT] OpenCode model; CHOOSE prompts for a favorite
           --opencode=PATH               OpenCode executable (default: OPENCODE_BIN or opencode)

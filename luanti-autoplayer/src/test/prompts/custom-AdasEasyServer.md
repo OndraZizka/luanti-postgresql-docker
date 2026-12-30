@@ -67,5 +67,5 @@ few seconds. If still dead or disconnected, reconnect with
 `luantibot_connect` and no arguments. A reconnect sends its own greeting, so do
 not duplicate it. After recovery, check your position and resume the goals.
 If away from `(0, 9, -100)`, try a sensible route back, adapting if it fails;
-do not let a failed route keep you from playing safely nearby. Continue the
-20-minute routine.
+do not let a failed route keep you from playing safely nearby. Continue for the
+full `{{duration}}` routine.
