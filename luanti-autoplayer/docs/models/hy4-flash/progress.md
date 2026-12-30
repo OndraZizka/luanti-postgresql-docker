@@ -12,3 +12,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:22, 32 model steps, 51 tool calls (2 chat), top tools: node_at×11, status×5, map×5, goto×5, inventory×3, path_check×3
 - Round 3: 32 steps, 1 fill_region and 2 dig_region calls, started a ring but a spider killed it inside the unfinished ring; 2 chat lines; stayed to the timer (5:22).
 
+## 2026-12-30 — Mcp-hy4flash — run-46.log
+
+- wall time 05:17, 17 model steps, 31 tool calls (3 chat), top tools: status×5, inventory×3, map×3, chat×3, goto×3, chat_read×2
+- fill_region calls: 0. Final summary: Disconnected at the 300-second target.
+

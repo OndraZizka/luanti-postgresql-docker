@@ -12,3 +12,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:35, 16 model steps, 30 tool calls (2 chat), top tools: status×6, find_flat_patch×3, inventory×2, look_around×2, map×2, chat×2
 - Round 3: only 16 steps, never used fill_region; mobs camped the respawn point and it disconnected at 314 s without a build; 2 chat lines.
 
+## 2026-12-30 — Mcp-kimik32flash — run-47.log
+
+- wall time 05:14, 21 model steps, 45 tool calls (4 chat), top tools: status×9, inventory×4, chat×4, goto×4, map×3, find_flat_patch×2
+- fill_region calls: 1. Final summary: Session finished and disconnected near the 300-second target.
+

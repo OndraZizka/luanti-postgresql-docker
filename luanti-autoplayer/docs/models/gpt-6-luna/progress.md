@@ -17,3 +17,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:17, 41 model steps, 57 tool calls (2 chat), top tools: status×9, dig_batch×9, inventory×7, node_at×7, find_blocks×4, chat_read×3
 - fill_region calls: 2. Final summary: Built a compact 3×3 dirt hut with two-high walls, a flat roof, and a clear entrance. I patched a wall block I accidentally removed and relocated an allium beside the hut; a nearby torch provide
 
+## 2026-12-30 — Mcp-6luna — run-45.log
+
+- wall time 05:24, 40 model steps, 65 tool calls (7 chat), top tools: node_at×11, status×9, inventory×7, chat×7, dig_batch×7, look_around×3
+- fill_region calls: 2. Final summary: Built a 3×3 dirt shelter with two-high walls, a flat roof, and two flowers by the entrance. I partly blocked the centered doorway with one dirt block after a skeleton got close; I died, respawn
+
