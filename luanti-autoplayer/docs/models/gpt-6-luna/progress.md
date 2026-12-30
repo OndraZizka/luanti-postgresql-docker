@@ -92,3 +92,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:17, 28 model steps, 57 tool calls (4 chat), top tools: status×11, goto×10, map×8, look_around×6, path_check×5, chat×4
 - fill_region calls: 0. Final summary: Disconnected at 302 seconds. I started underground at full health with no building materials, and did not build the house. I explored toward a nearby surface patch, but repeated `goto` attempts
 
+## 2026-12-30 — Mcp-6luna — run-91.log
+
+- wall time 05:15, 54 model steps, 65 tool calls (2 chat), top tools: status×19, goto×9, map×6, inventory×5, respawn×5, wait×5
+- fill_region calls: 0. Final summary: The run began underground near **(214, -8, 95)** with no building materials and nearby zombies. Repeated attempts to retreat or reach higher ground ended in deaths and automatic respawns; I eve
+
