@@ -117,3 +117,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:15, 57 model steps, 70 tool calls (2 chat), top tools: node_at×18, goto×17, map×10, status×7, dig×3, inventory×2
 - fill_region calls: 0. Final summary: I spawned underground at y=-52 with no building blocks and lava nearby. I explored an adjacent cave and cleared several inspected stone blocks, but the route still wouldn’t take me to a usable 
 
+## 2026-12-30 — Mcp-6luna-105 — run-105.log
+
+- wall time 05:13, 32 model steps, 45 tool calls (5 chat), top tools: status×8, goto×6, chat×5, inventory×3, look_around×3, chat_read×3
+- fill_region calls: 0. Final summary: I left a walkable four-block dirt step at a flat patch around `(28, 6, 0)`, but did not complete the house: the nearby cherry tree was protected, and the farther open ground had no trees. I gat
+

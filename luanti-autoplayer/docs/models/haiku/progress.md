@@ -82,3 +82,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:14, 39 model steps, 57 tool calls (0 chat), top tools: wait×14, status×10, respawn×6, disconnect×5, goto×4, map×3
 - fill_region calls: 0. Final summary: The session ran its full 300 seconds and I disconnected, but I didn't build anything. The house was never started because I spent the whole session trapped underwater.
 
+## 2026-12-30 — Mcp-haiku-106 — run-106.log
+
+- wall time 05:15, 34 model steps, 53 tool calls (3 chat), top tools: wait×9, inventory×5, find_blocks×5, status×4, map×4, goto×4
+- fill_region calls: 0. Final summary: The session ran its full 300 seconds and I disconnected. No house was built: I finished the run with no blocks, no tools, and no structure.
+
