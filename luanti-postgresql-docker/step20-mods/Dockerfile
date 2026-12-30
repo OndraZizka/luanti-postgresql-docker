@@ -153,8 +153,8 @@ RUN ./downloadAndInstallMod.sh m16b/m16b_item_displayed/releases/32425
 ## 3 more decorations of elytra.
 RUN ./downloadAndInstallMod.sh m16b/m16b_new_elytras/releases/32336
 
-# Disabled: obsidian_extra crashes during Mineclonia startup in mcl_stairs/api.lua:496.
-# Re-enable after fixing/updating the mod.
+# The stale ContentDB release lacks depends = mcl_core and crashes during startup.
+# Its fixed upstream source is supplied from local-mods/obsidian_extra below.
 #RUN ./downloadAndInstallMod.sh bgstack15/obsidian_extra/releases/31577
 RUN ./downloadAndInstallMod.sh bgstack15/mcl_ruby_stuff/releases/35536
 RUN ./downloadAndInstallMod.sh bgstack15/mcl_lapis_stuff/releases/35551
@@ -193,6 +193,11 @@ RUN ./downloadAndInstallMod.sh rangeTonic/areas_helper_tools/releases/34790
 ### Depends: Basic Materials
 RUN ./downloadAndInstallMod.sh mt-mods/basic_materials/releases/38908
 RUN ./downloadAndInstallMod.sh cheapie/areasprotector/releases/36144
+
+## Add local source after ContentDB downloads; local copies replace same-name releases.
+COPY ./local-mods/ /local-mods/
+COPY ./installLocalMods.sh ./
+RUN ./installLocalMods.sh /local-mods
 
 
 ## To enable a mod, `worlds/<name>/world.mt` needs `load_mod_<modname> = true`.

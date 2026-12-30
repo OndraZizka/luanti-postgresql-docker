@@ -1,0 +1,3 @@
+# Local mod sources may be working trees; do not send their Git metadata.
+**/.git
+**/.git/**

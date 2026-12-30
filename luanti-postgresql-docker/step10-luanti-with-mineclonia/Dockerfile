@@ -1,5 +1,7 @@
 FROM lscr.io/linuxserver/luanti:5.18.1 AS luanti-mineclonia
 
+RUN apk upgrade --no-cache
+
 # Ensure the build fails if any RUN command fails
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 

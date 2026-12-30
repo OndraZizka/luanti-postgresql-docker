@@ -51,6 +51,16 @@
                                     <targetDir>/</targetDir>
                                     <exportTargetDir>false</exportTargetDir>
                                     <inline>
+                                        <fileSets>
+                                            <!-- Local mod source trees, copied to /local-mods for installation after ContentDB mods. -->
+                                            <fileSet>
+                                                <directory>${project.basedir}/local-mods</directory>
+                                                <outputDirectory>local-mods</outputDirectory>
+                                                <useDefaultExcludes>true</useDefaultExcludes>
+                                                <fileMode>0644</fileMode>
+                                                <directoryMode>0755</directoryMode>
+                                            </fileSet>
+                                        </fileSets>
                                         <files>
                                             <!-- World config template, will be copied when creating the "world" in further images. -->
                                             <file>
@@ -60,6 +70,11 @@
                                             </file>
                                             <file>
                                                 <source>${project.basedir}/downloadAndInstallMod.sh</source>
+                                                <outputDirectory>.</outputDirectory>
+                                                <fileMode>0755</fileMode>
+                                            </file>
+                                            <file>
+                                                <source>${project.basedir}/installLocalMods.sh</source>
                                                 <outputDirectory>.</outputDirectory>
                                                 <fileMode>0755</fileMode>
                                             </file>
@@ -235,7 +250,7 @@
                                     <!-- 3 more decorations of elytra. -->
                                     <run>./downloadAndInstallMod.sh m16b/m16b_new_elytras/releases/32336</run>
 
-                                    <!-- Disabled: obsidian_extra crashes during Mineclonia startup in mcl_stairs/api.lua:496. Re-enable after fixing/updating the mod. -->
+                                    <!-- Stale ContentDB release lacks depends = mcl_core; fixed upstream source is in local-mods/obsidian_extra. -->
                                     <!-- <run>./downloadAndInstallMod.sh bgstack15/obsidian_extra/releases/31577</run> -->
                                     <run>./downloadAndInstallMod.sh bgstack15/mcl_ruby_stuff/releases/35536</run>
                                     <run>./downloadAndInstallMod.sh bgstack15/mcl_lapis_stuff/releases/35551</run>
@@ -281,6 +296,8 @@
                                     <run>./downloadAndInstallMod.sh mt-mods/basic_materials/releases/38908</run>
                                     <run>./downloadAndInstallMod.sh cheapie/areasprotector/releases/36144</run>
 
+                                    <!-- Install local source after ContentDB downloads; same-name local mods replace releases. -->
+                                    <run>./installLocalMods.sh /local-mods</run>
 
                                     <!-- To enable a mod, `worlds/NAME/world.mt` needs `load_mod_MODNAME = true`. -->
                                     <run><![CDATA[find /config/.minetest/mods/ -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sed 's#.*#load_mod_& = true#' > enableAllMods-putTo-world.mt]]></run>

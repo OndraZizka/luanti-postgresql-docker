@@ -43,6 +43,7 @@
                                     <arg>-c</arg>
                                 </shell>
                                 <runCmds>
+                                    <run>apk upgrade --no-cache</run>
                                     <run><![CDATA[wget -O mineclonia.zip ${minecloniaUrl} && mkdir -p /config/.minetest/ && unzip mineclonia.zip -d /config/.minetest/games/ && rm mineclonia.zip]]></run>
                                 </runCmds>
                             </build>
