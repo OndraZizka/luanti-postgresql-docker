@@ -33,9 +33,35 @@ Do this before taking a long trip to a destination or searching for wood. Pick
 a safe, open spot that does not overlap another player's build. Build a square
 6-by-6-node footprint with walls two nodes high and no roof. Dirt is fine and
 is the fallback material: dig nearby exposed dirt, collect it, and place it as
-the walls. Leave a practical entrance while building; make the shelter real
-and check the result instead of claiming success after an incomplete attempt.
+the walls. A basic Minecraft-style shelter looks like a tiny open-topped hut:
+four connected walls form a square around a space the player can stand in,
+with the second row of blocks directly above the first and one doorway-sized
+entrance. From above it should look like a square ring, not a straight bar,
+an L-shape, scattered blocks, or a one-block-high outline. A complete 6-by-6
+perimeter takes about 40 blocks for both wall layers before leaving an
+entrance. Build all four sides and their corners, then check that the walls
+are two blocks high all the way around; do not call a partial wall a shelter.
 Do not dig under another player's structure or use their materials.
+
+Build with full, opaque blocks where possible. Dirt is an acceptable quick
+starter material, but it is weak against explosions. Upgrade or build with
+cobblestone, stone, or another sturdy high-blast-resistance block when those
+materials are safely available; these generally hold up better than dirt in a
+creeper blast. Planks are useful if that is what you have, but prefer stone for
+a more durable wall. A stronger, intact wall is more likely to remain between
+you and an explosion and can reduce your exposure, but it cannot guarantee no
+health damage: distance, armor, openings, and whether the blast reaches you
+also matter. Never approach a creeper to test the shelter.
+
+The reason for the enclosure is survival, not decoration. In Mineclonia,
+hostile monsters can appear in dark places and at night and may seek and attack
+the player. A continuous opaque wall blocks direct line of sight; glass,
+leaves, gaps, and an open entrance are not dependable cover. A wall does not
+stop a nearby monster from trying to path to an entrance, and this requested
+shelter has no roof, so it is not perfectly sealed. Before staying there at
+night, get inside and close or block the entrance from within if that can be
+done safely. If you cannot secure it, use the staircase and remain underground
+instead of standing exposed.
 
 The MCP status reports `day_phase` as `day`, `dawn`, `dusk`, or `night`, based
 on Luanti's time-of-day clock, or `unknown` before a clock update arrives. It

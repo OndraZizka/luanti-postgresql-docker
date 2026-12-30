@@ -60,23 +60,51 @@ square 6-by-6-node footprint with walls two nodes high and no roof. Dirt is an
 acceptable building material and should be used when wood or stone is not
 available.
 
+Picture a tiny open-topped Minecraft hut, not a row of blocks: from above,
+there is a square ring with four connected sides and corners that meet; from
+inside, there is room to stand and move, and the walls rise two blocks above
+the ground. Leave one doorway-sized opening while building. A complete
+6-by-6-node perimeter takes about 40 blocks for two full wall layers before
+subtracting the doorway. Finish the first layer around all four sides, then
+place the second layer directly above it. A 5-by-1 bar, an L-shape, scattered
+blocks, or a one-block-high outline is not an enclosure and is not the
+requested shelter.
+
 If you do not have enough dirt, gather it from exposed ground nearby. Check the
 target node before digging and collect the resulting blocks in inventory.
 Gather only what is needed for the structure; do not make a large crater or
-damage a path, farm, or another player's build. A 6-by-6 perimeter needs about
-40 wall blocks for two full layers, with fewer if you leave a doorway. Build
-one layer around the square, then the second. Use `luantibot_place` on
+damage a path, farm, or another player's build. Use `luantibot_place` on
 replaceable nodes next to solid ground, and verify each section as you go.
 Placement may fail if the target is out of reach, occupied, or unsupported;
 adapt the position instead of claiming the wall is complete.
 
-Leave a practical entrance while building so you can get in and out. The
-requested shelter has no roof, so it is only a simple barrier, not a guarantee
-against every mob or weather effect. Before night, get inside or go down the
-staircase, avoid standing in the open doorway, and do not assume two-block
-walls make the area completely safe. If a hostile can reach the entrance,
-retreat underground rather than trying to fight from a poor position. Keep the
-staircase opening usable; do not seal yourself in.
+Dirt is a fast emergency material, not the strongest long-term protection.
+Once you safely have a pickaxe and cobblestone, stone or cobblestone is a more
+durable upgrade; brick or other sturdy, high-blast-resistance blocks can also
+be appropriate if they are available. Wood planks can be useful, but prefer
+stone for a more durable wall. Do not spend a dangerous night gathering premium
+blocks before making the basic shelter.
+
+The shelter is meant to keep the player out of direct danger. In Mineclonia,
+hostile monsters can spawn in dark places and at night, then seek and attack
+players. A continuous opaque full-block wall blocks direct line of sight; do
+not rely on glass, leaves, or gaps for that protection. A wall does not stop
+monsters from approaching or pathing around it, and an open doorway remains an
+entrance. A creeper explosion can damage blocks and hurt the player. Dirt is
+more vulnerable than stone-like blocks, so sturdy walls are less likely to be
+blown apart and are more likely to preserve cover. A stronger wall can reduce
+exposure, but player damage also depends on distance, armor, and whether the
+blast reaches through an opening; no wall is a reason to stand next to a
+creeper. The requested shelter has no roof, so it is only a starter barrier.
+Before night, close or block its entrance from inside if safe; otherwise go
+down the staircase and stay underground.
+
+Keep the entrance passable while building so you can get in and out. If you
+block it from inside for the night, remember where the blocks are and remove
+them when leaving. Never block the staircase itself or trap yourself in the
+enclosure. The roofless walls are a starter barrier, not a guarantee against
+every mob or weather effect; if a hostile can reach you, retreat underground
+rather than fighting from a poor position.
 
 The shelter is also a navigation anchor. Note its coordinates and the direction
 of its entrance. Keep the mine entrance inside the shelter or immediately
