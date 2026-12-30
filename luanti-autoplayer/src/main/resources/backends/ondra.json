@@ -8,7 +8,8 @@
           "LUANTI_HOST": "{env:LUANTI_HOST}",
           "LUANTI_PORT": "{env:LUANTI_PORT}",
           "LUANTI_USER": "{env:LUANTI_USER}",
-          "LUANTI_PASSWORD": "{env:LUANTI_PASSWORD}"
+          "LUANTI_PASSWORD": "{env:LUANTI_PASSWORD}",
+          "ONDRA_MIN_SESSION_SECONDS": "{env:ONDRA_MIN_SESSION_SECONDS}"
         },
         "protocol": "legacy",
         "codemode": false,

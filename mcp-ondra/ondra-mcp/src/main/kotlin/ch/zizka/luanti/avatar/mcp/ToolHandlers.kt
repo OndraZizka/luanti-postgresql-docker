@@ -59,13 +59,31 @@ internal class ToolHandlers(
         }
     }
 
+    /** Refusal text while the operator's minimum session (`ONDRA_MIN_SESSION_SECONDS`) has not elapsed, else null. */
+    private suspend fun tooEarlyToDisconnect(args: JsonObject): Outcome? {
+        val min = System.getenv("ONDRA_MIN_SESSION_SECONDS")?.toLongOrNull() ?: return null
+        if (args["force"]?.toString() == "true") return null
+        val connected = (avatar.status().data["connected_for_seconds"] as? Number)?.toLong() ?: return null
+        if (connected >= min) return null
+        return Outcome.fail(
+            FailureReason.NO_EFFECT,
+            "too early to disconnect: connected for ${connected}s of the required ${min}s. Keep playing: pick the next sub-goal " +
+                "(gather blocks, dig_region a room, fill_region walls) and disconnect only when connected_for_seconds reaches $min.",
+            mapOf("connected_for_seconds" to connected, "minimum_session_seconds" to min, "seconds_left" to min - connected),
+        )
+    }
+
     private suspend fun handleAction(
         name: String,
         args: JsonObject,
         connection: ClientConnection?,
         progressToken: RequestId?,
     ): CallToolResult {
-        if (name == "disconnect") jobs.cancelAll()
+        if (name == "disconnect") {
+            val early = tooEarlyToDisconnect(args)
+            if (early != null) return envelope.result(early)
+            jobs.cancelAll()
+        }
         if (name == "stop") jobs.preemptMovement()
         val operation = prepare(name, args)
         if (!isJob(name, args)) {

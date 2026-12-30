@@ -291,6 +291,7 @@ private fun startOpenCodeProcess(
             environment()["LUANTI_PORT"] = options.port.toString()
             environment()["LUANTI_USER"] = options.username
             environment()["LUANTI_PASSWORD"] = options.password
+            environment()["ONDRA_MIN_SESSION_SECONDS"] = options.durationSeconds.toString()
             options.mcp.configOverlay(projectDir)?.let { environment()["OPENCODE_CONFIG_CONTENT"] = it }
         }
         .start()

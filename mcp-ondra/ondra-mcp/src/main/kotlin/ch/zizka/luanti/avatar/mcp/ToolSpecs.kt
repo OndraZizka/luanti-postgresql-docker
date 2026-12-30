@@ -52,7 +52,9 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "password" to stringField("Server password; defaults to LUANTI_PASSWORD."),
         "wait_for_map" to numberField("Seconds to wait for nearby map data.", 15),
     )),
-    spec("disconnect", "Disconnect the avatar from its current server.", emptyList()),
+    spec("disconnect", "Disconnect the avatar from its current server. When the operator set a minimum session length, an early disconnect is refused (keep playing) unless force is true.", listOf(
+        "force" to boolField("Disconnect even before the minimum session length.", false),
+    ), emptyList()),
     spec("status", "Read the avatar's position, health, connection and nearby situation.", emptyList()),
     spec("inventory", "Read the player's carried items, armor and selected slot.", emptyList()),
     spec("goto", "Walk to the integer node coordinates and report arrival and remaining distance.", listOf(
