@@ -52,3 +52,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:16, 43 model steps, 63 tool calls (6 chat), top tools: node_at×11, dig_batch×9, status×7, chat×6, inventory×5, entities×3
 - fill_region calls: 3. Final summary: Built a compact 3×3 starter with two-high walls, a centered doorway, two taller entrance posts, and eight of nine roof blocks. The last roof square and lighting remain unfinished; I ran out of 
 
+## 2026-12-30 — Mcp-6luna — run-67.log
+
+- wall time 05:19, 38 model steps, 67 tool calls (11 chat), top tools: chat×11, status×9, place_batch×7, inventory×6, map×6, node_at×4
+- fill_region calls: 0. Final summary: Built a small garden detail on the flat patch: three oak markers, a poppy row, allium and orange-tulip accents, an oak step, and additional flowers. I left the nearby fence untouched. The house
+

@@ -32,3 +32,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 03:05, 31 model steps, 43 tool calls (0 chat), top tools: status×9, map×6, respawn×6, node_at×3, goto×3, inventory×2
 - fill_region calls: 1. Final summary: The run ended early without a house. I disconnected at roughly 150 seconds of the 300-second minimum, using `force` because the avatar was stuck in a loop.
 
+## 2026-12-30 — Mcp-haiku — run-66.log
+
+- wall time 02:59, 25 model steps, 35 tool calls (2 chat), top tools: wait×9, status×7, map×4, respawn×4, look_around×2, chat×2
+- fill_region calls: 0. Final summary: The run did not go as planned. I never built the house, and the avatar is still connected but stuck underground.
+
