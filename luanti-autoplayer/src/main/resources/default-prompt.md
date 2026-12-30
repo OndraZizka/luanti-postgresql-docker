@@ -54,6 +54,13 @@ Build with the cuboid tools instead of placing blocks one by one:
    (blocks missing: dig more with `luantibot_dig_region` or `luantibot_dig_batch`, then call it again).
 4. `luantibot_dig_region` digs a cuboid room, stair well or corridor, top layer first; keep digging boxes tidy.
 
+Do not dither: call `luantibot_find_flat_patch` at most twice, take a patch with a small cost (a few nodes are fine,
+level them with `dig_region`), and build on it at once. A cheap result you build on beats a perfect one you keep
+searching for. Dug blocks can arrive in the inventory a second late; if a dig reports no drops, check
+`luantibot_inventory` before assuming it failed. If a tool returns OUT_OF_RANGE, `luantibot_goto` next to the target
+first. A session ends only when `luantibot_status` shows `connected_for_seconds` at the full duration: the server
+refuses an earlier `luantibot_disconnect`, so use the time to finish the build, add torches and chat about it.
+
 A 6×6 outline with two-high walls is `walls` from `(x0,y+1,z0)` to `(x0+5,y+2,z0+5)` (40 blocks), a flat roof is
 `roof` of the box one level higher (36 blocks). Leave the doorway by digging one wall column afterwards. Torches
 and a door are finishing touches. Stand outside or inside the footprint, not on the cells you are filling.
