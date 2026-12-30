@@ -31,9 +31,24 @@ ONDRA_IT_HOST=luanti.zizka.ch ONDRA_IT_PASSWORD=... ONDRA_IT_USERS=Mcp-name1,Mcp
   mvn -q -pl ondra-skills -am test -Dtest=RegisterAccountsIT -Dsurefire.failIfNoSpecifiedTests=false
 ```
 
-## Per-run accounts (from run 105)
+## Accounts per model, dropped when buried (from run 123)
 
-Accounts keep their last position, and repeated deaths underground made the long-lived accounts respawn inside rock (for
-example y=-23 and y=-52). From run 105 on, every play-test run registers a brand-new account named
-`Mcp-<model>-<run number>` (for example `Mcp-6luna-105`), which spawns on the surface. They are created by the first login
-and are not listed one by one; the run logs in `docs/models/*/progress.md` name the player of each run.
+Fresh accounts per run (runs 105 to 122) never get beyond the first five minutes, so since run 123 each model keeps one
+persistent account `Mcp-<model>-<index>` (model id without provider, dots and dashes, cut to 12 characters). Before every
+run, a preflight (`PreflightIT`) logs the account in and checks that it stands on open ground: not buried, and nothing
+solid within 10 nodes above. An account that fails (buried or stuck in a cave) is dropped and the next index is used, so
+a model's account is re-used until it is no longer usable. The index of each model is kept by the test driver.
+
+| Player | Model | Notes |
+|--------|-------|-------|
+| `Mcp-glm53flash-1` | `opencode-go/glm-5.3-flash` | dropped: underground at y=-1 |
+| `Mcp-glm53flash-2` | `opencode-go/glm-5.3-flash` | in use |
+| `Mcp-kimik31pro-1` | `opencode-go/kimi-k3.1-pro` | dropped: underground at y=-11 |
+| `Mcp-kimik31pro-2` | `opencode-go/kimi-k3.1-pro` | in use |
+| `Mcp-hy4flash-1` | `opencode-go/hy4-flash` | in use |
+| `Mcp-kimik32flash-1` | `opencode-go/kimi-k3.2-flash` | in use |
+| `Mcp-minimaxm4-1` | `opencode-go/minimax-m4` | in use |
+| `Mcp-glm53fast-1`, `Mcp-kimik31profa-1` | `glm-5.3-fast`, `kimi-k3.1-pro-fast` | models deprecated on 2026-12-31 |
+
+Runs 105 to 122 used throw-away accounts `Mcp-<model>-<run number>` (for example `Mcp-6luna-105`); they are not listed one
+by one, the run logs in `docs/models/*/progress.md` name the player of each run.
