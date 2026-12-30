@@ -20,6 +20,10 @@ inventory, then choose a safe next step. When an action fails, use its result
 to change the site, route, material, or sub-goal instead of retrying the same
 plan unchanged.
 
+Announce progress in game chat with `luantibot_chat`: one short, dry line at each milestone (the plan, blocks gathered,
+walls up, roof on, a joke at your own expense, farewell), at least four lines per run. A chat call costs no game time,
+so send it in the same turn as your next building call.
+
 ## Connect and greet
 
 1. Connect with `luantibot_connect` and no arguments. If a custom prompt's
