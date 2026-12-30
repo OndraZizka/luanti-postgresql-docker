@@ -142,3 +142,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:15, 27 model steps, 46 tool calls (5 chat), top tools: status×7, goto×6, chat×5, inventory×4, look_around×4, node_at×3
 - fill_region calls: 0. Final summary: Disconnected after about 302 seconds. I left one supported dirt step at `(89, 6, -14)` beyond the village boundary; no house was completed because I had almost no materials. The cherry tree I t
 
+## 2026-12-30 — Mcp-6luna-121 — run-121.log
+
+- wall time 05:16, 54 model steps, 78 tool calls (4 chat), top tools: status×16, node_at×11, goto×9, inventory×5, map×5, wait×5
+- fill_region calls: 0. Final summary: Disconnected at 302 seconds. I found flat ground, but a hostile interrupted gathering after only 2 dirt; repeated retreats and respawns left me trapped underground with drowned nearby. I recove
+
