@@ -47,3 +47,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:23, 28 model steps, 38 tool calls (2 chat), top tools: map×8, status×4, goto×4, hold_keys×3, wait×3, respawn×2
 - persistent account; fill_region calls: 0. Final summary: ## Summary
 
+## 2026-12-31 — Mcp-hy4flash-1 — run-140.log
+
+- wall time 06:14, 29 model steps, 43 tool calls (3 chat), top tools: goto×8, map×7, status×6, inventory×3, chat×3, dig_region×3
+- persistent account; fill_region calls: 0. Final summary: Session ended at the 300s target. Summary of what happened:
+
