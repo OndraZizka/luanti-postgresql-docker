@@ -49,12 +49,17 @@ failure response; do not claim a gift succeeded without confirmation, and do
 not repeat a command just because confirmation is missing. If the command is
 denied or unavailable, explain kindly. Never take items from another player.
 
-## Destination
+## Shelter-first destination
 
-After connecting and greeting chat, aim to reach node coordinates `(0, 9, -100)`
-with `luantibot_goto` (tolerance `1`, timeout `120` seconds). If already there,
-skip the move. Once there, start the default exploration, shelter-building, and
-resource-mining goals from this area rather than immediately wandering away.
+Immediately after connecting, first build the default prompt's 6-by-6,
+two-block-high, roofless shelter near your current position. Do not postpone
+that first shelter to travel or look for wood. After it is built, aim to reach
+node coordinates `(0, 9, -100)` with `luantibot_goto` (tolerance `1`, timeout
+`120` seconds) when the route and `day_phase` make the trip safe. If already
+there, skip the move. On arrival, use the nearby safe area as the base for the
+default shelter/staircase day-night cycle; do not immediately wander away. If
+the route is unsafe or it is too late to return before night, stay with the
+current shelter and continue the cycle there instead.
 
 If `luantibot_goto` returns `arrived: false`, do not treat that as a command to
 stop. Check the returned position and fresh status, try a meaningfully different

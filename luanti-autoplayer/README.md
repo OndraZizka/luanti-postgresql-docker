@@ -84,11 +84,17 @@ messages for `luantibot_chat_read`, exposes connected elapsed time, and provides
 a wait tool so the prompt can keep the session active for the requested
 duration (default five minutes). The
 default routine explores, gathers wood, crafts basic stone tools, builds a
-simple shelter, mines resources, and greets new arrivals. Movement and action
-failures are prompts to reassess rather than stop. It can turn toward nearby
-players and open a crafting table through MCP tools. The MCP does not currently
-have a reliable door-toggle action. The optional custom prompt aims for
-`(0, 9, -100)` and narrowly authorizes one-item `/give` commands for its
+simple shelter, mines resources, and greets new arrivals. A standalone
+`src/main/resources/luanti-survival-tutorial.md` field guide is prepended to
+the prompt. The routine first builds a 6-by-6, two-block-high shelter, then
+uses the MCP's reported approximate day/night phase to mine from a staircase
+overnight and search for wood by day. Movement and action failures are prompts
+to reassess rather than stop. Status includes Luanti's time-of-day clock and an
+approximate `day_phase` (`night`, `dawn`, `day`, `dusk`, or `unknown`). Outgoing
+chat messages are logged as `CHAT >>> <message>`. The MCP can turn toward nearby
+players and open a crafting table, but does not currently have a reliable
+door-toggle action. The optional custom prompt aims for `(0, 9, -100)` after
+the first shelter and narrowly authorizes one-item `/give` commands for its
 eligible players.
 
 The direct Maven launcher is also available from this directory:

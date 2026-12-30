@@ -333,6 +333,12 @@ private fun buildPrompt(
     promptFile: String?,
     projectDir: Path,
 ): String {
+    val tutorial = checkNotNull(
+        PromptResourceAnchor::class.java.getResourceAsStream("/luanti-survival-tutorial.md")
+    ) { "Luanti survival tutorial resource is missing" }
+        .bufferedReader(Charsets.UTF_8)
+        .use { it.readText() }
+        .trim()
     val defaultPrompt = checkNotNull(
         PromptResourceAnchor::class.java.getResourceAsStream("/default-prompt.md")
     ) { "Default prompt resource default-prompt.md is missing" }
@@ -343,7 +349,8 @@ private fun buildPrompt(
         .replace("{{duration_seconds}}", durationSeconds.toString())
         .trim()
 
-    if (promptFile == null) return defaultPrompt
+    val prompt = "$tutorial\n\n---\n\n$defaultPrompt"
+    if (promptFile == null) return prompt
 
     val requestedPath = Path.of(promptFile)
     val resolvedPath = if (requestedPath.isAbsolute) {
@@ -361,7 +368,7 @@ private fun buildPrompt(
         .trim()
     require(customPrompt.isNotEmpty()) { "Custom prompt file is empty: $resolvedPath" }
 
-    return "$defaultPrompt\n\n---\n\n## Additional prompt\n\n$customPrompt"
+    return "$prompt\n\n---\n\n## Additional prompt\n\n$customPrompt"
 }
 
 private fun printUsage() {
