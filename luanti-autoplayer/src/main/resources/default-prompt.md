@@ -92,11 +92,16 @@ before digging.
 If a run starts underground and no shelter is nearby, the shelter gate means
 escape comes first: do not descend farther or start the destination trip.
 Check status and use the known stair or a nearby surfaceward waypoint. If a
-short route fails, inspect the next nodes, clear only the feet/head blocks
-ahead with the pickaxe while keeping the floor intact, and climb one step at a
-time. Never dig straight up or remove the block supporting your feet. After
-two genuinely different failed route attempts, stop repeating `goto`; make a
-small inspected repair, then reassess.
+short route fails, inspect the stair relative to the feet-node position from
+status. To climb one step horizontally from `(x,y,z)` toward `(dx,dz)`, keep
+the landing floor `(x+dx,y,z+dz)` solid; clear only the landing feet/head
+nodes `(x+dx,y+1,z+dz)` and `(x+dx,y+2,z+dz)` if they are solid. Also check
+current jump headroom `(x,y+2,z)`: a solid block there can prevent the
+pathfinder from stepping up, so clear it only if it is safely diggable and not
+falling material. Never dig the landing floor, remove your footing, or dig
+straight up blindly. Then try the one-step waypoint `(x+dx,y+1,z+dz)` once.
+After a failure, inspect for a specific remaining obstruction or choose a
+different safe route; do not repeat the same unchanged `goto`.
 
 Build deliberately rather than improvising a token wall: choose and remember
 one corner, make the first layer around all four sides (about 20 perimeter

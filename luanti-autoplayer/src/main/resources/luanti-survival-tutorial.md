@@ -227,11 +227,15 @@ because falling material can trap you.
 
 If a short session starts underground without a nearby base, prioritize
 returning to the surface: do not call the downward mining tool again. Try the
-known stair or a nearby surfaceward waypoint. If blocked, inspect ahead and
-clear only the feet/head nodes one step at a time with a suitable pick, keeping
-the supporting floor. Never dig straight up or remove your footing. After two
-different failed routes, stop repeating `goto`; make one small inspected repair,
-then reassess.
+known stair or a nearby surfaceward waypoint. If blocked, use the feet-node
+position from status. For an upward step from `(x,y,z)` in direction `(dx,dz)`,
+keep the landing floor `(x+dx,y,z+dz)` solid and clear only the landing
+feet/head nodes `(x+dx,y+1,z+dz)` and `(x+dx,y+2,z+dz)`. Also inspect current
+jump headroom `(x,y+2,z)`; clear a solid obstruction there only if it is safe
+and not falling material. Never dig the landing floor, remove your footing, or
+dig straight up blindly. Try the one-step waypoint `(x+dx,y+1,z+dz)` once;
+after a failure, inspect for a specific obstruction or choose another safe
+route instead of repeating an unchanged `goto`.
 
 `luantibot_dig` removes one target node and may walk into range before breaking
 it. For a short, pre-inspected cluster, `luantibot_dig_batch` accepts 2–4 nearby
