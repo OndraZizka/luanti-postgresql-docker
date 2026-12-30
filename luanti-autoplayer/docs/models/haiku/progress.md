@@ -52,3 +52,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:46, 29 model steps, 42 tool calls (3 chat), top tools: status×6, goto×6, wait×5, inventory×3, chat×3, look_around×2
 - fill_region calls: 0. Final summary: I disconnected at the session limit, but no house was built. The run ended with no structure, no materials, and no tools.
 
+## 2026-12-30 — Mcp-haiku-b — run-82.log
+
+- wall time 05:22, 29 model steps, 43 tool calls (2 chat), top tools: goto×7, node_at×4, status×3, hold_keys×3, disconnect×3, inventory×2
+- fill_region calls: 2. Final summary: The session is over and the bot is disconnected, but the house is not finished. Only the first wall course of a 6×6 dirt starter house is up, with no roof, door, or light.
+

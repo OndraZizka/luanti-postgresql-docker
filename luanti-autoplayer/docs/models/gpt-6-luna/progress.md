@@ -77,3 +77,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:18, 38 model steps, 58 tool calls (4 chat), top tools: status×10, node_at×10, goto×7, inventory×6, entities×5, chat×4
 - fill_region calls: 0. Final summary: The five-minute session ended at 300 seconds. I didn’t finish a house: a nearby zombie interrupted the first dig, and the later dirt harvest timed out short. I placed a three-block approach, a 
 
+## 2026-12-30 — Mcp-6luna — run-81.log
+
+- wall time 05:20, 33 model steps, 72 tool calls (19 chat), top tools: chat×19, status×8, node_at×7, inventory×6, dig_batch×5, look_around×4
+- fill_region calls: 3. Final summary: Built a compact 3×3 dirt shelter near **(199, 15, 76)** with two-high walls, a flat roof, centered open doorway, an orange tulip inside, and a one-block approach step. The house and entrance we
+
