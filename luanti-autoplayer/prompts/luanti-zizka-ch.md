@@ -93,3 +93,11 @@ re-run `map` or `find_blocks` unless a build call fails.
 If `luantibot_place` or `fill_region` answers SERVER_REJECTED ("the server did not place"), the spot is probably protected
 or claimed (the area around the world spawn and the village is): move at least 25 nodes away, to open natural ground, and
 build there instead of retrying the same cells.
+
+## Spawning buried or underground
+
+Accounts keep their last position, and a respawn can land inside rock or in a cave. `luantibot_status` shows `buried`;
+the MCP already digs out your head and feet nodes by itself (see `reflex_log`). If you are below the surface (look at
+`lowest_y_known` and the map), do not wander in the dark: call `luantibot_goto` with `dig: true` to a point on the
+surface (a far x/z column at the typical ground height, y about 8 to 20), in legs of 15 to 25 nodes. Lava and water: look
+before every step with `luantibot_map`.

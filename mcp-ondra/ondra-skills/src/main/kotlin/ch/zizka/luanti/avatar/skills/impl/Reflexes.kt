@@ -48,6 +48,7 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
                         continue
                     }
                     deadSince = 0L
+                    unbury()
                     if (data.avatar.hp <= FIGHT_MIN_HP) continue
                     val me = live.body.state.position
                     val threat = live.session.entities.all()
@@ -75,6 +76,29 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
 
     fun stop() {
         job?.cancel()
+    }
+
+    /** True when the avatar's head or feet node is solid: it is buried (typically after respawning inside rock) and suffocating. */
+    fun buried(): Boolean {
+        val f = live.feetCell()
+        fun solid(p: ch.zizka.luanti.avatar.world.geometry.NodePos) =
+            live.session.map.node(p)?.let { live.data.nodes[it.content] }?.let { it.walkable && !it.isLiquid && it.diggable } == true
+        return solid(f.offset(0, 1, 0)) || solid(f)
+    }
+
+    private var lastUnbury = 0L
+
+    /** Digs out the avatar's own head and feet nodes, so a buried avatar can breathe and the caller can then plan a way up. */
+    private suspend fun unbury() {
+        if (System.nanoTime() - lastUnbury < 1_500_000_000L || !buried()) return
+        lastUnbury = System.nanoTime()
+        val f = live.feetCell()
+        var dug = 0
+        for (c in listOf(f.offset(0, 1, 0), f)) {
+            val d = live.session.map.node(c)?.let { live.data.nodes[it.content] }
+            if (d != null && d.walkable && !d.isLiquid && d.diggable && live.interaction.dig(c, 10.0, null, false).ok) dug++
+        }
+        if (dug > 0) note("was buried in rock; dug out $dug nodes around the head and feet")
     }
 
     private fun ranged(name: String) = RANGED.any { name.contains(it) }
