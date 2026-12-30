@@ -7,3 +7,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:27, 31 model steps, 53 tool calls (1 chat), top tools: status×7, find_flat_patch×6, map×5, inventory×4, look_around×4, find_blocks×4
 - 31 steps, only 1 chat line, no finished house; overran the timer (6:27 wall, 363 s connected); used find_flat_patch 6 times but never fill_region to completion.
 
+## 2026-12-30 — Mcp-hy4flash — par-hy42.log
+
+- wall time 05:22, 32 model steps, 51 tool calls (2 chat), top tools: node_at×11, status×5, map×5, goto×5, inventory×3, path_check×3
+- Round 3: 32 steps, 1 fill_region and 2 dig_region calls, started a ring but a spider killed it inside the unfinished ring; 2 chat lines; stayed to the timer (5:22).
+
