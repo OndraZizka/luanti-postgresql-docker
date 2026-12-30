@@ -27,3 +27,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:13, 43 model steps, 80 tool calls (7 chat), top tools: node_at×17, path_check×13, goto×12, status×11, chat×7, look_around×4
 - fill_region calls: 0. Final summary: I stayed healthy and found a flat 6×6 plot, but couldn’t gather enough building material for a house. A nearby route was blocked; I opened one natural-dirt block to get out, then found a mangro
 
+## 2026-12-30 — Mcp-6luna — run-52.log
+
+- wall time 05:18, 28 model steps, 44 tool calls (7 chat), top tools: chat×7, status×5, map×5, node_at×4, inventory×3, look_around×2
+- fill_region calls: 2. Final summary: Built a compact 3×3 dirt hut at **(62–64, 7–9, −6…−4)** with two-course walls, a centered two-block entrance, a complete flat roof, an entrance torch, and an allium by the approach. I verified 
+

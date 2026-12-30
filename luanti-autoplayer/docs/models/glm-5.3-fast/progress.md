@@ -12,3 +12,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:29, 16 model steps, 28 tool calls (1 chat), top tools: node_at×6, goto×5, status×2, map×2, entities×2, chat_read×2
 - Round 2: only 16 steps, never called fill_region, 1 chat line; stayed to the 300 s limit but built nothing; goto failed once.
 
+## 2026-12-30 — Mcp-glm53fast — run-51.log
+
+- wall time 07:19, 13 model steps, 27 tool calls (4 chat), top tools: node_at×7, chat×4, dig_region×3, status×2, inventory×2, connect×1
+- fill_region calls: 0. Final summary: Disconnected at 416 s connected (past the 300 s hard cap). Here's the honest end-of-run report:
+
