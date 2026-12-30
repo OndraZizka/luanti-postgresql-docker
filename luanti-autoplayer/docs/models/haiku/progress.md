@@ -7,3 +7,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 02:15, 20 model steps, 28 tool calls (2 chat), top tools: map×5, inventory×4, status×3, chat×2, find_blocks×2, goto×2
 - Quit after 2:15 of 5:00 with nothing built (violated the stay-until-timer rule); dug dirt gave no drops and dig hit OUT_OF_RANGE; 2 chat lines. Needs the MCP-enforced minimum session.
 
+## 2026-12-30 — Mcp-haiku — par-haiku2.log
+
+- wall time 05:38, 20 model steps, 30 tool calls (1 chat), top tools: status×5, inventory×4, goto×4, wait×3, map×2, dig_region×2
+- Round 2: stayed until the timer this time (the MCP refuses early disconnect); built a partial 3x3 one-course dirt ring near (-6,8,-12); 1 chat line; 1 fill_region and 2 dig_region calls.
+

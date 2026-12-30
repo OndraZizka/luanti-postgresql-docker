@@ -7,3 +7,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:12, 22 model steps, 40 tool calls (4 chat), top tools: map×10, node_at×7, status×4, chat×4, inventory×3, build_shelter×2
 - Built a 4x4 two-high ring with roof and torch via build_shelter (old tool); 4 chat lines; overran the 5 min timer by about a minute. (played as McpTest at the time)
 
+## 2026-12-30 — Mcp-deepseekv41flash — par-deepseek2.log
+
+- wall time 05:18, 28 model steps, 48 tool calls (1 chat), top tools: node_at×7, status×5, map×4, inventory×3, find_flat_patch×3, goto×3
+- Round 2 (region tools + stay-until-timer): 2 fill_region + 1 dig_region calls, 3 failed place calls, 1 chat line; stayed to the timer (5:18). House not completed.
+
