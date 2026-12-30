@@ -132,3 +132,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:14, 35 model steps, 46 tool calls (4 chat), top tools: status×13, wait×6, goto×5, chat×4, inventory×3, look_around×3
 - fill_region calls: 0. Final summary: Disconnected at 301 seconds. No house was built: I had only two map books, and repeated zombie encounters and fall damage interrupted the trip to a site. Respawn attempts timed out while automa
 
+## 2026-12-30 — Mcp-6luna-117 — run-117.log
+
+- wall time 05:13, 32 model steps, 42 tool calls (4 chat), top tools: status×8, inventory×5, chat×4, dig_batch×4, chat_read×3, node_at×3
+- fill_region calls: 1. Final summary: Built and verified a **3×2 raised dirt pad** on open ground. I didn’t have enough material for a house shell or roof; the harvest yielded only six dirt blocks. Health stayed at 20, and the vill
+
