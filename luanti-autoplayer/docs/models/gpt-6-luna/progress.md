@@ -12,3 +12,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:15, 35 model steps, 44 tool calls (2 chat), top tools: status×7, goto×7, dig_batch×5, inventory×3, fill_region×3, node_at×3
 - Round 3: BEST RESULT SO FAR. Moved away from spawn (x=46..48, z=1..3) and finished a dirt shelter with two-high walls, centred two-node entrance, full flat roof and a threshold step, using fill_region x3; ended at 17 HP; 35 steps, 2 chat lines, on time (5:15). No torches.
 
+## 2026-12-30 — Mcp-6luna — run-42.log
+
+- wall time 05:17, 41 model steps, 57 tool calls (2 chat), top tools: status×9, dig_batch×9, inventory×7, node_at×7, find_blocks×4, chat_read×3
+- fill_region calls: 2. Final summary: Built a compact 3×3 dirt hut with two-high walls, a flat roof, and a clear entrance. I patched a wall block I accidentally removed and relocated an allium beside the hut; a nearby torch provide
+
