@@ -47,3 +47,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:13, 39 model steps, 55 tool calls (7 chat), top tools: status×10, inventory×8, chat×7, dig_batch×6, find_blocks×4, wait×3
 - fill_region calls: 1. Final summary: Disconnected at the 300-second limit. I found a flat 5×5 site and gathered 7 dirt, but did not complete the house. I placed a 3×2 dirt screen against incoming arrows; the roof and entrance rema
 
+## 2026-12-30 — Mcp-6luna — run-63.log
+
+- wall time 05:16, 43 model steps, 63 tool calls (6 chat), top tools: node_at×11, dig_batch×9, status×7, chat×6, inventory×5, entities×3
+- fill_region calls: 3. Final summary: Built a compact 3×3 starter with two-high walls, a centered doorway, two taller entrance posts, and eight of nine roof blocks. The last roof square and lighting remain unfinished; I ran out of 
+
