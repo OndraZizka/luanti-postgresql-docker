@@ -72,3 +72,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:45, 72 model steps, 80 tool calls (1 chat), top tools: wait×31, status×9, goto×9, respawn×7, entities×5, map×4
 - fill_region calls: 0. Final summary: The run ended with no house built. I connected as `Mcp-haiku-b`, spent the full 5-minute session at night, and disconnected at 301 seconds connected.
 
+## 2026-12-30 — Mcp-haiku-b — run-97.log
+
+- wall time 02:18, 33 model steps, 46 tool calls (0 chat), top tools: status×9, respawn×6, goto×5, dig_batch×5, hold_keys×4, map×3
+- fill_region calls: 0. Final summary: I did not build the house. The avatar is stuck underground at about (-28, -7, 80), in a sand and water pocket, and it keeps dying there.
+

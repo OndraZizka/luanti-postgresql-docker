@@ -102,3 +102,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:13, 46 model steps, 54 tool calls (4 chat), top tools: status×10, goto×10, node_at×6, chat×4, dig_batch×4, dig×3
 - fill_region calls: 0. Final summary: I spawned embedded underground near lava and died twice while trying to escape; I respawned at full health. I cleared the embedded blocks and made a short supported passage west, but could not 
 
+## 2026-12-30 — Mcp-6luna — run-96.log
+
+- wall time 05:18, 29 model steps, 41 tool calls (5 chat), top tools: map×7, status×6, chat×5, goto×5, node_at×5, inventory×3
+- fill_region calls: 0. Final summary: Disconnected after 303 seconds, at full health. I couldn’t build the starter house: I spawned underground with no building materials or tools, and the surface route was blocked. I cleared a sma
+
