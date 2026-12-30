@@ -257,3 +257,24 @@ Do not issue slash commands unless the task explicitly allows it.
 Known differences a prompt may notice: positions in `status` are integers plus `exact_position`; `entities.hp` may
 be `null`; `place` refuses nothing silently (it fails with a reason); `connect` is idempotent; `goto` may explore
 unknown space instead of failing at the edge of the loaded map; tool results gain `ok`, `reason`, `detail` and `state`.
+
+## Traffic counters and throttling
+
+`status` carries a `traffic` object (`received` and `sent`: packets, packets/s, bytes/s and the busiest command types
+with counts) plus `send_interval_seconds`; a one-line summary is written to stderr when the avatar disconnects
+(`[ondra] traffic over ...`). Outgoing traffic is limited as a real client does it: at most one `PLAYERPOS` per
+server-announced interval (usually 0.05 s) unless the pressed keys change, a standing-still pose only once per second,
+and block acknowledgements (`GOTBLOCKS`) batched up to 255 per packet. Throttled poses are counted as
+`PLAYERPOS(throttled)` and excluded from the totals.
+
+## Geometry primitives
+
+The server has no game-policy tool such as "build a shelter"; composition is the caller's job, from three primitives.
+
+| Tool | Purpose |
+|------|---------|
+| `find_flat_patch` | Ranks `width` x `depth` patches near the avatar by flatness cost: solid nodes standing in the free volume (`height` above the floor) that must be removed, plus nodes missing under the floor, for the best floor level of each patch. Cost 0 is perfectly flat. Returns `floor` and `free_volume` corners for the following tools. Water and unloaded columns are rejected. |
+| `fill_region` | Places blocks in a cuboid between two corners; modes `solid`, `hollow`, `walls`, `floor`, `roof`; bottom layer first; skips solid nodes; reports `placed`, `remaining`, `short_by`, failures, and cells it could not fill because the avatar stands there. |
+| `dig_region` | Digs the selected cells of a cuboid, top layer first, nearest first, collecting drops; stops for low health, hostiles or the deadline. |
+
+Both region tools are jobs and cap a region at 600 nodes.

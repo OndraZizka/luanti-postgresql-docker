@@ -11,14 +11,14 @@ import kotlin.math.abs
 
 /** Short pre-planned sequences with the guards that stop them when the situation changes. */
 class Batches(private val live: Live) {
-    private fun hostileWithin(radius: Double): String? {
+    internal fun hostileWithin(radius: Double): String? {
         val me = live.body.state.position
         return live.session.entities.all()
             .filter { it.id != live.session.entities.selfId && live.profile.disposition(it) == Disposition.HOSTILE }
             .minByOrNull { live.dist(it.position, me) }?.takeIf { live.dist(it.position, me) <= radius }?.name
     }
 
-    private fun hazardBeside(p: NodePos): String? {
+    internal fun hazardBeside(p: NodePos): String? {
         val sides = listOf(p.offset(1, 0, 0), p.offset(-1, 0, 0), p.offset(0, 0, 1), p.offset(0, 0, -1), p.offset(0, 1, 0), p.offset(0, -1, 0))
         for (n in sides) {
             val d = live.session.map.node(n)?.let { live.data.nodes[it.content] } ?: continue

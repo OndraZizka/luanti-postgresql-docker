@@ -115,10 +115,14 @@ private fun parseOptions(args: Array<String>): Options {
         model = chooseFavoriteModel()
     }
 
+    if (username.equals("auto", ignoreCase = true)) {
+        username = PlayerNames.fromModel(model ?: error("--user=auto derives the name from --model"))
+    }
+
     require(host.isNotBlank()) { "--host cannot be empty" }
     require(port in 1..65535) { "--port must be between 1 and 65535" }
-    require(username.matches(Regex("[A-Za-z0-9_-]{1,30}"))) {
-        "--user must be 1..30 letters, numbers, underscores, or hyphens"
+    require(username.matches(Regex("[A-Za-z0-9_-]{1,20}"))) {
+        "--user must be 1..20 letters, numbers, underscores, or hyphens (Luanti's limit), or 'auto'"
     }
     require(turns in 1..MAX_TURNS) { "--turns must be between 1 and $MAX_TURNS" }
     val duration = parseDuration(durationText)
@@ -571,6 +575,12 @@ private fun buildPrompt(
         .bufferedReader(Charsets.UTF_8)
         .use { it.readText() }
         .trim()
+    val strategies = checkNotNull(
+        PromptResourceAnchor::class.java.getResourceAsStream("/common-minecraft-strategies.md")
+    ) { "Common Minecraft strategies resource is missing" }
+        .bufferedReader(Charsets.UTF_8)
+        .use { it.readText() }
+        .trim()
     val defaultPrompt = checkNotNull(
         PromptResourceAnchor::class.java.getResourceAsStream("/default-prompt.md")
     ) { "Default prompt resource default-prompt.md is missing" }
@@ -581,7 +591,7 @@ private fun buildPrompt(
         .replace("{{duration_seconds}}", durationSeconds.toString())
         .trim()
 
-    val prompt = mcp.render("$tutorial\n\n---\n\n${mcp.guide()}\n\n---\n\n$defaultPrompt")
+    val prompt = mcp.render("$tutorial\n\n---\n\n$strategies\n\n---\n\n${mcp.guide()}\n\n---\n\n$defaultPrompt")
     if (promptFile == null) return prompt
 
     val requestedPath = Path.of(promptFile)

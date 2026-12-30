@@ -141,6 +141,10 @@ class AvatarSession(
 
     private enum class Stage { IDLE, AWAIT_PEER, AWAIT_HELLO, AWAIT_SRP_B, AWAIT_ACCEPT, LOADING, IN_GAME, CLOSED }
 
+    /** True when the last login created the account (the server offered FIRST_SRP instead of SRP). */
+    @Volatile var registeredNewAccount = false
+        private set
+
     @Volatile
     private var stage = Stage.IDLE
 
@@ -152,6 +156,9 @@ class AvatarSession(
     private var gotItems = false
     private var readySent = false
     private var pendingBlocks = ArrayList<V3i>()
+
+    /** Packet counters for both directions; see [Traffic]. */
+    val traffic = Traffic()
 
     /** The pose the position pump sends; the control layer replaces it with its own tick loop's output. */
     @Volatile
@@ -216,6 +223,7 @@ class AvatarSession(
 
     private fun resetForNewConnection() {
         outcome = CompletableDeferred()
+        registeredNewAccount = false
         gotNodes = false
         gotItems = false
         readySent = false
@@ -232,8 +240,48 @@ class AvatarSession(
 
     suspend fun send(command: ToServerCommand) {
         val t = transport ?: return
+        if (command is PlayerPos && throttlePose(command.pose)) return
         val route = command.id.route()
-        t.send(route.channel, route.reliable, command.encode())
+        val bytes = command.encode()
+        traffic.sent(command.id.name, bytes.size)
+        t.send(route.channel, route.reliable, bytes)
+    }
+
+    private var lastPoseNanos = 0L
+    private var lastPoseKeys = -1
+    private var lastPose: PlayerPose? = null
+
+    /**
+     * Two loops (this session's pump and the body's tick) both produce poses. Real clients send at most one
+     * PLAYERPOS per server-announced interval, plus one at once when the pressed keys change; do the same. An
+     * unchanged (standing still) pose is repeated only once per second as a keep-alive.
+     */
+    private fun throttlePose(pose: PlayerPose): Boolean {
+        val now = System.nanoTime()
+        val minGap = (dataFlow.value.sendInterval * 0.9e9).toLong()
+        val idleKeepAlive = pose == lastPose && now - lastPoseNanos < 1_000_000_000L
+        if ((pose.keys == lastPoseKeys && now - lastPoseNanos < minGap) || idleKeepAlive) {
+            traffic.sent("PLAYERPOS(throttled)", 0)
+            return true
+        }
+        lastPoseNanos = now
+        lastPoseKeys = pose.keys
+        lastPose = pose
+        return false
+    }
+
+    private var lastAckNanos = 0L
+    private val blockAcks = java.util.concurrent.ConcurrentLinkedQueue<V3i>()
+
+    /** Sends the queued block acknowledgements as batched GOTBLOCKS packets (up to 255 positions each). */
+    private suspend fun flushBlockAcks() {
+        lastAckNanos = System.nanoTime()
+        while (true) {
+            val batch = ArrayList<V3i>()
+            while (batch.size < 255) batch += blockAcks.poll() ?: break
+            if (batch.isEmpty()) return
+            send(GotBlocks(batch))
+        }
     }
 
     private fun setLink(link: LinkState) {
@@ -264,6 +312,7 @@ class AvatarSession(
 
     private suspend fun onPayload(payload: ByteArray) {
         val cmd = ToClientDecoder.decode(payload)
+        traffic.received(if (cmd is ToClientCommand.Unhandled) "Unhandled#${cmd.id}" else cmd::class.simpleName ?: "?", payload.size)
         commandFlow.tryEmit(cmd)
         when (cmd) {
             is ServerHello -> onHello(cmd)
@@ -338,6 +387,8 @@ class AvatarSession(
             stage = Stage.AWAIT_SRP_B
             send(SrpBytesA(client.publicABytes))
         } else if (hello.offers(AuthMechanism.FIRST_SRP)) {
+            // The account does not exist yet: the login itself registers it with this password.
+            registeredNewAccount = true
             val salt = Srp.randomSalt()
             val verifier = Srp.verifier(salt, config.playerName, config.password)
             stage = Stage.AWAIT_ACCEPT
@@ -424,7 +475,9 @@ class AvatarSession(
         for ((index, meta) in block.meta) {
             nodeMeta[NodePos(origin.x + index % 16, origin.y + (index / 16) % 16, origin.z + index / 256)] = meta
         }
-        send(GotBlocks(listOf(block.pos)))
+        blockAcks.add(block.pos)
+        // An isolated block is acknowledged at once; blocks of a burst wait for the next pump tick and go as one packet.
+        if (System.nanoTime() - lastAckNanos > 50_000_000L) flushBlockAcks()
     }
 
     private fun onObjects(c: ObjectsAddRemove) {
@@ -486,6 +539,7 @@ class AvatarSession(
                 delay(interval)
                 if (stage != Stage.IN_GAME && stage != Stage.LOADING) continue
                 poseSupplier()?.let { send(PlayerPos(it)) }
+                flushBlockAcks()
             }
         }
     }

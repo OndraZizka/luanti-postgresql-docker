@@ -49,7 +49,7 @@ if [[ $user_info == *:* ]]; then
 else
     password=
 fi
-[[ $username =~ ^[A-Za-z0-9_-]{1,30}$ ]] || fail 'user must be 1..30 letters, numbers, underscores, or hyphens'
+[[ $username =~ ^[A-Za-z0-9_-]{1,20}$ ]] || fail 'user must be 1..20 letters, numbers, underscores, or hyphens (or auto: derived from --model)'
 
 host=$server
 port=$DEFAULT_PORT

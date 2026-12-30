@@ -126,6 +126,7 @@ class AvatarController(
             "blocks_loaded" to l.session.map.blockCount,
             "privileges" to l.data.privileges.sorted(),
             "greeting_sent" to greeted,
+            "registered_new_account" to l.session.registeredNewAccount,
             "link" to l.data.avatar.link.name,
             "server" to "${l.session.config.host}:${l.session.config.port}",
             "game" to l.profile.id,
@@ -139,6 +140,7 @@ class AvatarController(
 
     private fun disconnectLocked() {
         live?.let {
+            System.err.println("[ondra] " + it.session.traffic.line())
             it.reflexes.stop()
             it.body.stop()
             it.session.close()
@@ -230,8 +232,12 @@ class AvatarController(
         l.session.selectSlot(slot)
         return Outcome.done(mapOf("selected" to slot, "item" to l.inventory.stack("main", slot)?.toString()))
     }
-    override suspend fun buildShelter(size: Int, height: Int, item: String?, radius: Int, timeoutSeconds: Double, progress: Progress) =
-        live?.building?.buildShelter(size, height, item, radius, timeoutSeconds, progress) ?: off()
+    override suspend fun fillRegion(from: NodePos, to: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress) =
+        live?.regions?.fill(from, to, mode, item, timeoutSeconds, progress) ?: off()
+    override suspend fun digRegion(from: NodePos, to: NodePos, mode: String, timeoutSeconds: Double, progress: Progress) =
+        live?.regions?.dig(from, to, mode, timeoutSeconds, progress) ?: off()
+    override fun findFlatPatch(width: Int, depth: Int, height: Int, radius: Int, centre: NodePos?, limit: Int, maxCost: Int?) =
+        live?.regions?.findFlatPatch(width, depth, height, radius, centre, limit, maxCost) ?: off()
     override suspend fun moveItem(from: SlotRef, to: SlotRef, count: Int?, container: ContainerRef?) = live?.items?.moveItem(from, to, count, container) ?: off()
     override suspend fun craft(item: String, times: Int) = live?.items?.craft(item, times, Progress.NONE) ?: off()
     override suspend fun openCraftingTable(pos: NodePos) = live?.items?.openCraftingTable(pos) ?: off()

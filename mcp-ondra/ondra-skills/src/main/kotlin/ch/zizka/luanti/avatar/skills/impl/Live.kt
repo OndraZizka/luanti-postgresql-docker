@@ -10,6 +10,7 @@ import ch.zizka.luanti.avatar.world.geometry.NodePos
 import ch.zizka.luanti.avatar.world.geometry.Vec3d
 import kotlinx.coroutines.CoroutineScope
 import kotlin.math.floor
+import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
@@ -25,7 +26,28 @@ class Live(
     val world = MapWorldView(session.map) { session.data.value.nodes }
 
     /** The node cell the avatar's feet are in. Feet at y = 10.5 stand on node 10, so the cell is y = 11. */
-    fun feetCell(): NodePos = body.state.position.let { Vec3d(it.x, it.y + 0.05, it.z) }.toNodePos()
+    /**
+     * The node the avatar's feet are in. The body is 0.6 wide, so it can stand on the edge of a column and be held up
+     * by the neighbour (the rounded column then has a plant or air under it): in that case the neighbour is the cell.
+     */
+    fun feetCell(): NodePos {
+        val pos = body.state.position
+        val base = Vec3d(pos.x, pos.y + 0.05, pos.z).toNodePos()
+        fun walkable(c: NodePos) = session.map.node(c)?.let { data.nodes[it.content] }?.let { it.walkable && !it.isLiquid } == true
+        if (walkable(base.offset(0, -1, 0))) return base
+        var best: NodePos? = null
+        var bestDist = Double.MAX_VALUE
+        for (dx in -1..1) for (dz in -1..1) {
+            if (dx == 0 && dz == 0) continue
+            val c = base.offset(dx, 0, dz)
+            // does the 0.6 wide box overlap this column?
+            if (abs(pos.x - c.x) >= 0.8 || abs(pos.z - c.z) >= 0.8) continue
+            if (!walkable(c.offset(0, -1, 0)) || walkable(c) || walkable(c.offset(0, 1, 0))) continue
+            val d = (pos.x - c.x) * (pos.x - c.x) + (pos.z - c.z) * (pos.z - c.z)
+            if (d < bestDist) { bestDist = d; best = c }
+        }
+        return best ?: base
+    }
 
     fun itemDef(name: String): ItemDef? = data.items[name]
 
@@ -47,7 +69,7 @@ class Live(
     val batches by lazy { Batches(this) }
     val items by lazy { Items(this) }
     val combat by lazy { Combat(this) }
-    val building by lazy { Building(this) }
+    val regions by lazy { Regions(this) }
     val reflexes by lazy { Reflexes(this, scope) }
 }
 

@@ -16,7 +16,7 @@ once the compatibility tier is complete, which is the end of M6.
 | | Name | Adds | Days |
 |-|------|------|-----:|
 | M0 | Design and skeleton | these documents, eight modules, 45 tests, stdio MCP smoke test | done |
-| M1–M6 | Connect to fight | implemented and run live on Mineclonia: handshake, map, movement, dig/place, crafting, smelting, armor, containers, mining down; plus `build_shelter`, reflexes (fight/flee/respawn), `goto dig`; 23 play-test sessions with the AI autoplayer drove the fixes; `shoot` and `smelt` of multiple items remain lightly tested | usable |
+| M1–M6 | Connect to fight | implemented and run live on Mineclonia: handshake, map, movement, dig/place, crafting, smelting, armor, containers, mining down; plus `fill_region`/`dig_region`/`find_flat_patch`, reflexes (fight/flee/respawn), `goto dig`; 23 play-test sessions with the AI autoplayer drove the fixes; `shoot` and `smelt` of multiple items remain lightly tested | usable |
 | M1 | Connect and know | UDP transport, MTP reliability, handshake and SRP, definitions, session, reconnect | 6 |
 | M2 | See | map streaming, entities, queries | 5 |
 | M3 | Move | physics, tick loop, A*, control lease, jobs | 8 |

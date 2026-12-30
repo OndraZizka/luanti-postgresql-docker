@@ -42,6 +42,7 @@ class Observation(private val live: Live) {
                 "lowest_y_known" to live.session.map.lowestLoadedY(),
                 "hostiles_nearby" to hostile,
                 "reflex_log" to live.reflexes.recent(),
+                "traffic" to (live.session.traffic.summary() + ("send_interval_seconds" to data.sendInterval)),
                 "players_nearby" to players,
                 "time_of_day" to t,
                 "time_of_day_fraction" to round2(t / 24000.0),

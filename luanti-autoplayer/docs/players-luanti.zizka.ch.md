@@ -1,0 +1,30 @@
+# AI players registered on luanti.zizka.ch
+
+One account per model, so that each model's behaviour can be told apart in game and in the logs. The accounts were created
+on 2026-12-30 by logging in with a new name: the Luanti server offers `FIRST_SRP` for unknown names and the login itself
+creates the account (the `mcp-ondra` `connect` tool reports `registered_new_account`). They all use the shared test
+password; it is not stored here. None of them has extra privileges.
+
+Luanti limits names to 20 characters, so `McpTest-deepseek-v41-flash` is not possible. The name is `Mcp-` plus the model id
+without provider, variant, a leading `claude-` or `gpt-`, and all dots and dashes, cut to 20 characters. The autoplayer
+derives it itself: `sc/run.sh auto@luanti.zizka.ch --model=opencode-go/glm-5.3-fast` plays as `Mcp-glm53fast`
+(`PlayerNames.kt`).
+
+| Player | Model |
+|--------|-------|
+| `McpTest` | any (the original test account, used for the prompt-tuning runs; has `give`) |
+| `Mcp-deepseekv41flash` | `opencode-go/deepseek-v4.1-flash` |
+| `Mcp-glm53fast` | `opencode-go/glm-5.3-fast` |
+| `Mcp-kimik32flash` | `opencode-go/kimi-k3.2-flash` |
+| `Mcp-hy4flash` | `opencode-go/hy4-flash` |
+| `Mcp-haiku55` | `opencode/claude-haiku-5-5` |
+| `Mcp-6luna` | `opencode/gpt-6-luna` |
+| `Mcp-mimov26flashfree` | `opencode/mimo-v2.6-flash-free` |
+
+To register more accounts without playing:
+
+```shell
+cd mcp-ondra
+ONDRA_IT_HOST=luanti.zizka.ch ONDRA_IT_PASSWORD=... ONDRA_IT_USERS=Mcp-name1,Mcp-name2 \
+  mvn -q -pl ondra-skills -am test -Dtest=RegisterAccountsIT -Dsurefire.failIfNoSpecifiedTests=false
+```

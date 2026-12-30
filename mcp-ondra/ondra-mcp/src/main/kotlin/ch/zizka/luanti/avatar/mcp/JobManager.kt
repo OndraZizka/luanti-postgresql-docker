@@ -177,7 +177,7 @@ internal class JobManager(
         const val PROGRESS_INTERVAL_MILLIS = 2_000L
         val RESULT_RETENTION: Duration = Duration.ofMinutes(10)
         val MOVEMENT_TOOLS = setOf(
-            "goto", "dig_batch", "place_batch", "build_shelter", "mine_to_depth", "defend", "attack",
+            "goto", "dig_batch", "place_batch", "fill_region", "dig_region", "mine_to_depth", "defend", "attack",
             "recover_items", "batch", "craft", "give", "hold_keys",
         )
     }

@@ -266,13 +266,29 @@ internal class ToolHandlers(
                 a.bool("torches", true)
                 withProgress { progress -> avatar.mineToDepth(targetY, timeout, progress) }
             }
-            "build_shelter" -> {
-                val size = a.int("size", 5)!!
-                val height = a.int("height", 2)!!
+            "fill_region" -> {
+                val from = NodePos(a.requiredInt("x1"), a.requiredInt("y1"), a.requiredInt("z1"))
+                val to = NodePos(a.requiredInt("x2"), a.requiredInt("y2"), a.requiredInt("z2"))
+                val mode = a.string("mode") ?: "walls"
                 val item = a.string("item")
-                val radius = a.int("radius", 10)!!
-                val timeout = a.double("timeout", 150.0)!!
-                withProgress { progress -> avatar.buildShelter(size, height, item, radius, timeout, progress) }
+                val timeout = a.double("timeout", 120.0)!!
+                withProgress { progress -> avatar.fillRegion(from, to, mode, item, timeout, progress) }
+            }
+            "dig_region" -> {
+                val from = NodePos(a.requiredInt("x1"), a.requiredInt("y1"), a.requiredInt("z1"))
+                val to = NodePos(a.requiredInt("x2"), a.requiredInt("y2"), a.requiredInt("z2"))
+                val mode = a.string("mode") ?: "solid"
+                val timeout = a.double("timeout", 180.0)!!
+                withProgress { progress -> avatar.digRegion(from, to, mode, timeout, progress) }
+            }
+            "find_flat_patch" -> {
+                val centre = if (a.has("x") && a.has("z")) NodePos(a.requiredInt("x"), a.int("y", 0)!!, a.requiredInt("z")) else null
+                direct {
+                    avatar.findFlatPatch(
+                        a.int("width", 5)!!, a.int("depth", 5)!!, a.int("height", 2)!!, a.int("radius", 16)!!,
+                        centre, a.int("limit", 5)!!, a.int("max_cost"),
+                    )
+                }
             }
             "defend" -> {
                 val radius = a.double("radius", 8.0)!!

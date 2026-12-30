@@ -178,9 +178,17 @@ interface AvatarApi {
 
     suspend fun container(pos: NodePos, action: String, item: String? = null, count: Int? = null): Outcome
 
-    /** Builds a roofless walled ring on flat natural ground nearby, gathering dirt first when blocks are short. */
-    suspend fun buildShelter(size: Int, height: Int, item: String?, radius: Int, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
-        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "build_shelter is not implemented by this avatar")
+    /** Places blocks on the non-solid nodes of a cuboid (solid, hollow, walls, floor or roof), bottom layer first. */
+    suspend fun fillRegion(from: NodePos, to: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "fill_region is not implemented by this avatar")
+
+    /** Digs out the selected nodes of a cuboid, top layer first. */
+    suspend fun digRegion(from: NodePos, to: NodePos, mode: String, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "dig_region is not implemented by this avatar")
+
+    /** Ranks nearby patches by how many nodes must change to make them a flat floor with free headroom. */
+    fun findFlatPatch(width: Int, depth: Int, height: Int, radius: Int, centre: NodePos?, limit: Int, maxCost: Int?): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "find_flat_patch is not implemented by this avatar")
 
     suspend fun recoverItems(timeoutSeconds: Double = 60.0, progress: Progress = Progress.NONE): Outcome
 
