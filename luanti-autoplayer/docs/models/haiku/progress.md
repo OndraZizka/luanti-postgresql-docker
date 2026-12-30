@@ -17,3 +17,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:14, 30 model steps, 34 tool calls (2 chat), top tools: wait×5, status×4, place×4, find_flat_patch×3, map×3, goto×3
 - fill_region calls: 2. Final summary: I disconnected after about 301 seconds. The stone house was not built. What stands is a small one-layer dirt ring, not the planned 6x6 house.
 
+## 2026-12-30 — Mcp-haiku — run-49.log
+
+- wall time 05:16, 25 model steps, 34 tool calls (2 chat), top tools: inventory×4, status×3, dig_region×3, entities×3, disconnect×3, wait×3
+- fill_region calls: 2. Final summary: The house is not finished. I got a one-layer ring of dirt walls up, and the server refused the second layer. I disconnected at 304 seconds of connected time.
+

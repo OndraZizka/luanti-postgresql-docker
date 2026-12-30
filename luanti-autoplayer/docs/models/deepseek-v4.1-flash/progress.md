@@ -17,3 +17,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:15, 20 model steps, 32 tool calls (1 chat), top tools: dig×8, status×4, fill_region×3, entities×2, job_status×2, disconnect×2
 - fill_region calls: 3. Final summary: Session complete at the 300 s target.
 
+## 2026-12-30 — Mcp-deepseekv41flash — run-50.log
+
+- wall time 05:17, 28 model steps, 48 tool calls (3 chat), top tools: node_at×9, goto×5, dig×4, status×3, inventory×3, map×3
+- fill_region calls: 2. Final summary: Session ended at the 300-second mark.
+

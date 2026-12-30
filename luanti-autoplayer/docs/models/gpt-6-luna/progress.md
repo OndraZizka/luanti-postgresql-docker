@@ -22,3 +22,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:24, 40 model steps, 65 tool calls (7 chat), top tools: node_at×11, status×9, inventory×7, chat×7, dig_batch×7, look_around×3
 - fill_region calls: 2. Final summary: Built a 3×3 dirt shelter with two-high walls, a flat roof, and two flowers by the entrance. I partly blocked the centered doorway with one dirt block after a skeleton got close; I died, respawn
 
+## 2026-12-30 — Mcp-6luna — run-48.log
+
+- wall time 05:13, 43 model steps, 80 tool calls (7 chat), top tools: node_at×17, path_check×13, goto×12, status×11, chat×7, look_around×4
+- fill_region calls: 0. Final summary: I stayed healthy and found a flat 6×6 plot, but couldn’t gather enough building material for a house. A nearby route was blocked; I opened one natural-dirt block to get out, then found a mangro
+
