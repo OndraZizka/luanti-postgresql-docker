@@ -94,8 +94,9 @@ For the shelter, plan the coordinates for the whole 6×6 perimeter before
 building: 20 perimeter positions in the first layer and the matching 20 above
 them. Use one `luantibot_place_batch` call for those 40 positions rather than
 requesting another AI turn after every block. The batch attempts every planned
-position even if an individual placement fails; inspect the complete result
-once, then make a repair batch for any missing positions. Keep the bot inside
+position even if an individual placement fails, and counts existing full solid
+blocks as already satisfying wall positions. Inspect the complete result once,
+then make a repair batch for any truly missing positions. Keep the bot inside
 the footprint while closing the final side, and preserve the feet/head-space
 placement guard.
 

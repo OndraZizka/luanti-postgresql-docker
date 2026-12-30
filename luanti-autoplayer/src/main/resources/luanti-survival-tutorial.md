@@ -77,9 +77,10 @@ Gather only what is needed for the structure; do not make a large crater or
 damage a path, farm, or another player's build. Plan the full perimeter
 coordinates in both layers and, when materials are ready, send them together
 with `luantibot_place_batch` (up to 48 targets; this shelter needs 40). It
-attempts every target even after an individual placement failure and reports
-all results at the end, so reassess once rather than calling the AI for each
-block. Keep the bot inside the footprint while closing the final side.
+attempts every target even after an individual placement failure, counts
+existing full solid blocks as already present, and reports all results at the
+end. Reassess once rather than calling the AI for each block. Keep the bot
+inside the footprint while closing the final side.
 `luantibot_place` remains useful for an isolated block. Both use replaceable
 nodes next to solid ground and verify placement.
 Never target the node occupied by your feet or the node above your head: a
