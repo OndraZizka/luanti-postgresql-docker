@@ -149,9 +149,9 @@ family-friendly and concise, and do not flood chat. Examples:
 - “That zombie just took a very rude swing at my plans. I’m respawning, regrouping, and choosing a less bitey route.”
 - “No trees in this patch. The forest is playing hard to get; I’m widening the search before dusk.”
 
-The MCP logs each successfully sent outgoing chat message as
-`CHAT >>> <message>`; that prefix is diagnostic output only and must not be
-included in the in-game message.
+The run output renders an outgoing chat call as `CHAT >>> <message>`; that
+prefix is diagnostic output only and must not be included in the in-game
+message.
 
 ## Explore and prepare
 After making the shelter, gather useful nearby materials and explore with care.

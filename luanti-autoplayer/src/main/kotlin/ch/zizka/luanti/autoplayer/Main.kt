@@ -300,13 +300,62 @@ private fun streamOutput(
             lastOutputAt?.set(System.nanoTime())
             val safeLine = redact(line, password)
             val elapsed = TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - startedAt)
-            println("[$name +${elapsed}s] $safeLine")
+            val chatLine = formatChatLog(safeLine)
+            if (chatLine != null) {
+                println(chatLine)
+            } else {
+                println("[$name +${elapsed}s] $safeLine")
+            }
             System.out.flush()
         }
     }
 }, "$name-output").apply {
     isDaemon = true
     start()
+}
+
+private fun formatChatLog(line: String): String? {
+    val toolMarker = "luantibot_chat "
+    val toolStart = line.indexOf(toolMarker)
+    if (toolStart < 0) {
+        val directStart = line.indexOf("CHAT >>> ")
+        return if (directStart >= 0) line.substring(directStart) else null
+    }
+
+    val keyStart = line.indexOf("\"message\"", toolStart + toolMarker.length)
+    if (keyStart < 0) return null
+    val colon = line.indexOf(':', keyStart + "\"message\"".length)
+    if (colon < 0) return null
+    val quote = line.indexOf('"', colon + 1)
+    if (quote < 0) return null
+
+    val message = StringBuilder()
+    var index = quote + 1
+    while (index < line.length) {
+        val character = line[index++]
+        if (character == '"') return "CHAT >>> $message"
+        if (character != '\\') {
+            message.append(character)
+            continue
+        }
+        if (index >= line.length) return null
+        when (val escaped = line[index++]) {
+            '"', '\\', '/' -> message.append(escaped)
+            'b' -> message.append('\b')
+            'f' -> message.append('\u000c')
+            'n' -> message.append('\n')
+            'r' -> message.append('\r')
+            't' -> message.append('\t')
+            'u' -> {
+                if (index + 4 > line.length) return null
+                val codeUnit = line.substring(index, index + 4).toIntOrNull(16) ?: return null
+                message.append(codeUnit.toChar())
+                index += 4
+            }
+            else -> return null
+        }
+    }
+    return null
 }
 
 private fun stopProcess(process: Process) {
