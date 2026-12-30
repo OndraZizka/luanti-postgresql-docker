@@ -46,11 +46,13 @@ hard to describe, save its coordinates in your working plan and use them again
 when returning.
 
 Health and hunger behavior depend on the game mode and server configuration.
-Check the health value returned by status and treat nearby hostile mobs as a
-real hazard. If health is low, do not start a deep mining trip or a fight just
-to collect one more block. Retreat to the shelter, wait safely, and resume
-after reassessing. The MCP can report and defend against hostiles, but combat
-can still cause damage; avoid unnecessary fights.
+Check the health value returned by status, but do not treat one nearby hostile
+as a reason to hide or abandon useful work. Use `luantibot_defend` with a
+modest radius and timeout to fight nearby mobs that threaten the route or task;
+do not chase them toward lava, cliffs, or unknown caves. If badly hurt or
+surrounded, regroup by the known staircase and resume after checking status.
+Death is recoverable here: allow respawn, check position and inventory, and
+continue the task.
 
 ## 2. Make a shelter before going on an expedition
 
@@ -114,8 +116,9 @@ Keep the entrance passable while building so you can get in and out. If you
 block it from inside for the night, remember where the blocks are and remove
 them when leaving. Never block the staircase itself or trap yourself in the
 enclosure. The roofless walls are a starter barrier, not a guarantee against
-every mob or weather effect; if a hostile can reach you, retreat underground
-rather than fighting from a poor position.
+every mob or weather effect. If a hostile reaches you, use `luantibot_defend`
+when it is nearby; retreat along the known staircase only if badly hurt,
+surrounded, or facing a separate hazard.
 
 The shelter is also a navigation anchor. Note its coordinates and the direction
 of its entrance. Keep the mine entrance inside the shelter or immediately
@@ -220,17 +223,19 @@ targets in execution order; it walks between targets and completes the batch in
 one MCP call instead of returning to the AI after each block. Inspect each
 target first, keep solid footing and the escape passage intact, and check the
 batch result before choosing another sequence. It continues after ordinary
-per-target failures, but stops if health is low or hostiles appear. Do not use
-a batch to open an unknown cave or dig away a floor.
+per-target failures, but stops if health is low or hostiles appear. If a nearby
+mob causes it to stop, deal with that mob and reassess before planning another
+batch; do not abandon useful mining. Do not use a batch to open an unknown cave
+or dig away a floor.
 
 `luantibot_mine_to_depth` is the MCP's staircase-mining tool: it clears a
 two-node opening ahead and below, confirms a floor, and walks into the next
 step. It may automatically fight hostiles and avoids some known hazards, but it
 is not a promise of safety and does not guarantee every cave passage is a
-usable way home. Before using it, check health, hostiles, and the shelter's
-position. Choose a modest target depth and timeout; there is no need to race
-deep. Read the result's reached flag, position, and health. If it stops early,
-inspect status and the route instead of repeating the same long call.
+usable way home. Check health, hostiles, and the shelter's position; choose a
+modest target depth and timeout. Read the result's reached flag, position, and
+health. If it stops early, inspect status and the route, then try a shorter
+useful descent or another safe task rather than waiting idle.
 
 Keep the surface exit usable throughout the trip: preserve the main stair,
 leave its two-node passage open, avoid mining away its solid steps, and avoid
@@ -242,8 +247,8 @@ different nearby waypoint or a safe alternate route back to the known stair.
 Do not disconnect just because the first return path failed. If the stair is
 blocked, make a small, deliberate repair from a safe position while preserving
 headroom and a solid floor; do not dig blindly or place a block in your own
-body space. If health is low, stop mining and prioritize reaching safety over
-gathering one more block.
+body space. If badly hurt or surrounded, regroup by the known stair and then
+resume; one nearby mob is not a reason to stop all work.
 
 Mine useful common stone first. Cobblestone supports basic tools and building.
 If you see coal or another familiar ore, inspect the node and use a suitable
@@ -254,20 +259,21 @@ orientation clue, such as the direction the first stair descends, so the
 surface exit remains understandable.
 
 Listen and look for danger. If hostiles appear, check their distance and your
-health. Move to a narrow, safe passage or retreat if that is possible. The
-`luantibot_defend` tool is for nearby hostile mobs, not players, and combat is
-not required to prove progress. A nearby player or a chat log naming a player
-is not a reason to fight; never attack another player. Avoid lava and unknown
-deep openings; if a route becomes unsafe, leave it and use another task until
-conditions improve.
+health, then use `luantibot_defend` to fight nearby hostile mobs that threaten
+your route or task. Mobs are ordinary game challenges; do not hide indefinitely
+or wait for a monster-free night. Do not chase them into lava, cliffs, or
+unknown deep openings. If badly hurt or surrounded, use the known stair to
+regroup and resume. `luantibot_defend` is for hostile mobs, not players. A
+nearby player or a chat log naming a player is never a reason to fight a
+player.
 
-At night, stay below ground and gather modest amounts of stone or ore instead
-of waiting idle. Craft torches from coal over sticks when available and place
-them beside the stair to light the route without blocking it. Do not over-mine
-until the return route is lost. At dawn, climb the same stairs back to the
-shelter and then go above ground for the daylight wood search. If the surface
-route is blocked, stop and inspect before digging; a new passage can make the
-problem worse. A safe, known exit is more valuable than one extra ore block.
+At night, stay below ground and gather useful stone or ore instead of waiting
+idle. Craft torches from coal over sticks when available and place them beside
+the stair to light the route without blocking it. Fight nearby mobs when they
+interfere, but do not chase them away from the known route. Keep the stair
+usable. At dawn, climb back to the shelter and then go above ground for the
+daylight wood search. If killed, respawn, check status and inventory, regroup
+near the base, and resume; death does not end the run.
 
 ## 6. Repeat the work cycle and be a good neighbor
 

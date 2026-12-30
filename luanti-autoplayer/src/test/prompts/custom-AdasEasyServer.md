@@ -67,10 +67,13 @@ route or a nearer waypoint, and keep making progress. If several different
 approaches make no progress or the route is unsafe, choose a reachable safe
 place to explore, build a shelter, and mine instead.
 
-If killed, let the MCP's automatic respawn run and check status after waiting a
-few seconds. If still dead or disconnected, reconnect with
+Hostile mobs are ordinary game challenges: use `luantibot_defend` with a modest
+radius and timeout when one threatens your route or work. Do not hide
+indefinitely or wait for a monster-free night, and never attack players. If
+killed, let the MCP's automatic respawn run, wait a few seconds, then check
+status and inventory. If still dead or disconnected, reconnect with
 `luantibot_connect` and no arguments. A reconnect sends its own greeting, so do
-not duplicate it. After recovery, check your position and resume the goals.
-If away from `(0, 9, -100)`, try a sensible route back, adapting if it fails;
-do not let a failed route keep you from playing safely nearby. Continue for the
-full `{{duration}}` routine.
+not duplicate it. After recovery, regroup and resume the goals; death does not
+end the run. If away from `(0, 9, -100)`, try a sensible route back, adapting if
+it fails; do not let a failed route keep you from playing safely nearby.
+Continue for the full `{{duration}}` routine.
