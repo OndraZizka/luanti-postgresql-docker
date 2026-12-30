@@ -87,3 +87,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:18, 29 model steps, 48 tool calls (4 chat), top tools: node_at×9, status×8, map×5, goto×4, chat×4, inventory×3
 - fill_region calls: 0. Final summary: I connected for 305 seconds and finished a small 2×2×2 cave alcove. I couldn’t build the starter house: I had no building blocks, and attempts to reach the surface failed. I ended at full healt
 
+## 2026-12-30 — Mcp-6luna — run-87.log
+
+- wall time 05:17, 28 model steps, 57 tool calls (4 chat), top tools: status×11, goto×10, map×8, look_around×6, path_check×5, chat×4
+- fill_region calls: 0. Final summary: Disconnected at 302 seconds. I started underground at full health with no building materials, and did not build the house. I explored toward a nearby surface patch, but repeated `goto` attempts
+
