@@ -47,3 +47,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:16, 81 model steps, 110 tool calls (0 chat), top tools: wait×62, status×19, respawn×12, inventory×3, disconnect×3, node_at×2
 - fill_region calls: 0. Final summary: The session ran the full 300 s and I disconnected, but no house was built and the avatar spent almost the whole run dying or taking unexplained damage.
 
+## 2026-12-30 — Mcp-haiku-b — run-79.log
+
+- wall time 05:46, 29 model steps, 42 tool calls (3 chat), top tools: status×6, goto×6, wait×5, inventory×3, chat×3, look_around×2
+- fill_region calls: 0. Final summary: I disconnected at the session limit, but no house was built. The run ended with no structure, no materials, and no tools.
+
