@@ -47,3 +47,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:21, 19 model steps, 41 tool calls (4 chat), top tools: status×7, inventory×4, chat×4, batch×3, dig_region×2, find_blocks×2
 - persistent account; fill_region calls: 1. Final summary: ## Run summary (disconnected at `connected_for_seconds` = 304 of 300s)
 
+## 2026-12-31 — Mcp-kimik32flash-1 — run-141.log
+
+- wall time 05:15, 16 model steps, 30 tool calls (4 chat), top tools: status×4, chat×4, inventory×3, job_cancel×3, find_flat_patch×2, look_around×2
+- persistent account; fill_region calls: 2. Final summary: Disconnected at the 300s session limit (`connected_for_seconds: 302`).
+
