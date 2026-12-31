@@ -301,6 +301,31 @@ private fun startOpenCodeProcess(
     return process
 }
 
+/** Adds up the token usage of the model steps of one OpenCode process and reports every [STEP] tokens passed. */
+private class TokenMeter {
+    private val totals = LongArray(5) // input, output, reasoning, cache read, cache write
+    private var reported = 0L
+
+    /** Reads the `tokens` object of a step_finish event; returns the lines to print for each 100000-token mark crossed. */
+    fun add(json: String): List<String> {
+        val start = jsonObjectFieldStart(json, "tokens", jsonObjectFieldStart(json, "part") ?: return emptyList()) ?: return emptyList()
+        val tokens = json.substring(start)
+        fun num(key: String) = Regex("\"$key\":(\\d+)").find(tokens)?.groupValues?.get(1)?.toLong() ?: 0L
+        totals[0] += num("input"); totals[1] += num("output"); totals[2] += num("reasoning")
+        totals[3] += num("read"); totals[4] += num("write")
+        val sum = totals.sum()
+        val lines = ArrayList<String>()
+        while (reported + STEP <= sum) {
+            reported += STEP
+            lines += "TOKENS ${"%,d".format(reported)} passed (now ${"%,d".format(sum)}): input=${totals[0]} output=${totals[1]} " +
+                "reasoning=${totals[2]} cache_read=${totals[3]} cache_write=${totals[4]}"
+        }
+        return lines
+    }
+
+    companion object { const val STEP = 100_000L }
+}
+
 private fun streamOutput(
     process: Process,
     name: String,
@@ -308,6 +333,7 @@ private fun streamOutput(
     password: String,
     lastOutputAt: AtomicLong? = null,
 ): Thread = Thread({
+    val meter = TokenMeter()
     process.inputStream.bufferedReader(Charsets.UTF_8).useLines { lines ->
         lines.forEach { line ->
             lastOutputAt?.set(System.nanoTime())
@@ -315,6 +341,7 @@ private fun streamOutput(
             val elapsed = TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - startedAt)
             val aiLine = formatAiEvent(safeLine, password)
             val chatLine = if (aiLine == null) formatChatLog(safeLine) else null
+            if (safeLine.contains("\"type\":\"step_finish\"")) meter.add(safeLine).forEach { println(it) }
             if (aiLine != null) {
                 println(aiLine)
             } else if (chatLine != null) {
