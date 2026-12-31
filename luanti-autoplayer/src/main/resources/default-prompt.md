@@ -62,6 +62,9 @@ Build with the cuboid tools instead of placing blocks one by one:
    (blocks missing: dig more with `luantibot_dig_region` or `luantibot_dig_batch`, then call it again).
 4. `luantibot_dig_region` digs a cuboid room, stair well or corridor, top layer first; keep digging boxes tidy.
 
+Wood is one of your first priorities: logs are free to gather (no tool needed) and tools, a crafting table, sticks,
+torches and doors all start with them, so find a tree and collect 4 to 8 logs early, before mining or digging blocks.
+
 Craft tools before you dig in earnest. Mineclonia recipes (planks 4 per log; sticks 4 per 2 planks): crafting table = 4
 planks; wooden pickaxe = 3 planks + 2 sticks (needed to get cobblestone and ore: bare hands do not drop stone);
 wooden shovel = 1 plank + 2 sticks (dirt, sand, gravel dig several times faster); wooden axe = 3 planks + 2 sticks (logs).

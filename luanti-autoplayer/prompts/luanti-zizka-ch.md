@@ -17,6 +17,12 @@ stone house with two-high walls, a centered one-node entrance, a flat roof, and
 one small detail such as an entrance light, step, or short path. It gives the
 world a useful landmark and a base for later projects.
 
+**Wood is the first priority.** Everything else (tools, a crafting table, sticks, torches, doors, even a roof) starts with
+logs, and trees are the quickest thing to gather: no tool needed, about 3 seconds a log by hand. Spot a tree at the very
+start (`luantibot_find_blocks` with `group:tree`, or the nearest tree in `luantibot_look_around`), walk to it, take 4 to 8
+logs, and only then move on. If your inventory has no logs or planks, getting them is your next action, whatever else you
+were about to do.
+
 Tools come first: digging by hand is many times slower than digging with the right tool, and stone does not even drop
 cobblestone without a pickaxe. Craft tools before you start digging blocks.
 
