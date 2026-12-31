@@ -13,6 +13,34 @@ import ch.zizka.luanti.avatar.world.state.LinkState
 
 /** Read-only queries: nothing here sends a packet or moves the avatar. */
 class Observation(private val live: Live) {
+    /**
+     * Texts written on signs and similar labels near the avatar. A node counts as a label when it is a sign node or carries
+     * a `text` field in its metadata; the text comes from the metadata the server sent with the map block.
+     */
+    /** Mineclonia stores sign text as a serialized Lua table of code points, `return {72,105,...}`: turn it back into text. */
+    private fun decodeText(raw: String): String {
+        val body = raw.trim()
+        if (!body.startsWith("return {") || !body.endsWith("}")) return raw
+        return Regex("\\d+").findAll(body.substring(7)).map { it.value.toInt() }
+            .filter { it in 0..0x10FFFF }.joinToString("") { String(Character.toChars(it)) }
+    }
+
+    fun readSigns(radius: Int): Outcome {
+        if (radius !in 1..MAX_SIGN_RADIUS) return Outcome.fail(FailureReason.INVALID_ARGUMENT, "radius must be 1 to $MAX_SIGN_RADIUS")
+        val me = live.body.state.position
+        val found = live.session.nodeMeta.entries.mapNotNull { (pos, meta) ->
+            val name = live.nodeName(pos) ?: return@mapNotNull null
+            // Mineclonia keeps a sign's text in "utext" (unicode), older code in "text"; "infotext" is the hover text of other nodes.
+            val text = listOf("utext", "text").firstNotNullOfOrNull { k -> meta.fields[k]?.takeIf { it.isNotBlank() } }
+            val isSign = name.contains("sign")
+            if (!isSign && text == null) return@mapNotNull null
+            val distance = live.dist(me, ch.zizka.luanti.avatar.world.geometry.Vec3d(pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble()))
+            if (distance > radius) return@mapNotNull null
+            distance to mapOf("position" to cell(pos), "node" to name, "text" to decodeText(text ?: ""), "distance" to round1(distance))
+        }.sortedBy { it.first }.map { it.second }
+        return Outcome.done(mapOf("radius" to radius, "count" to found.size, "signs" to found, "position" to cell(live.feetCell()), "nodes_with_metadata_known" to live.session.nodeMeta.size))
+    }
+
     private val data get() = live.data
 
     fun status(): Outcome {
@@ -263,6 +291,7 @@ class Observation(private val live: Live) {
     private fun kind(type: Int) = when (type) { 0 -> "raw"; 1 -> "normal"; 2 -> "announce"; 3 -> "system"; else -> "other" }
 
     companion object {
+        const val MAX_SIGN_RADIUS = 10
         fun dayPhase(t: Int): String = when {
             t < 4500 || t >= 19500 -> "night"
             t < 6000 -> "dawn"

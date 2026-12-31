@@ -283,3 +283,11 @@ Both region tools are jobs and cap a region at 600 nodes.
 
 The server announces itself as `luantimcp`; opencode therefore exposes its tools as `luantimcp_<tool>`. The autoplayer rewrites
 the `luantibot_` prefix in its prompts to match (see `McpBackend`).
+
+## Signs
+
+`read_signs` (`radius` 1 to 10, default 10) lists the signs and other text labels around the avatar, nearest first, with
+position, node name, decoded text and distance. It reads the node metadata the server sends with the map blocks: Mineclonia
+keeps a sign's text in the `utext` field as a serialized Lua table of code points (`return {72,105,...}`), which is decoded
+back into text. Signs can be read only while their map block is loaded (a few dozen nodes around the avatar). Writing signs
+is not implemented yet (it needs the sign's edit formspec answered with `NodeMetaFields`).

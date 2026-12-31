@@ -232,6 +232,7 @@ class AvatarController(
         l.session.selectSlot(slot)
         return Outcome.done(mapOf("selected" to slot, "item" to l.inventory.stack("main", slot)?.toString()))
     }
+    override fun readSigns(radius: Int) = live?.observation?.readSigns(radius) ?: off()
     override suspend fun fillRegion(from: NodePos, to: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress) =
         live?.regions?.fill(from, to, mode, item, timeoutSeconds, progress) ?: off()
     override suspend fun digRegion(from: NodePos, to: NodePos, mode: String, timeoutSeconds: Double, progress: Progress) =

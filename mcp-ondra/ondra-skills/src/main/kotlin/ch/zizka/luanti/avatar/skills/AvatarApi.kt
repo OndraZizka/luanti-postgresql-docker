@@ -178,6 +178,10 @@ interface AvatarApi {
 
     suspend fun container(pos: NodePos, action: String, item: String? = null, count: Int? = null): Outcome
 
+    /** Reads the text of signs (and other text labels) within [radius] nodes (at most 10) of the avatar. */
+    fun readSigns(radius: Int): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "read_signs is not implemented by this avatar")
+
     /** Places blocks on the non-solid nodes of a cuboid (solid, hollow, walls, floor or roof), bottom layer first. */
     suspend fun fillRegion(from: NodePos, to: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "fill_region is not implemented by this avatar")

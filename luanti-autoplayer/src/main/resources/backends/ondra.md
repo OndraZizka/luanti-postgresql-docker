@@ -19,6 +19,7 @@ straighter walls, roofs, and excavations.
 | Craft and smelt | `luantibot_recipes` (what can I make), `luantibot_craft`, `luantibot_smelt`, `luantibot_container` |
 | Walls, floor, roof, any rectangular run of blocks | `luantibot_fill_region`: ONE call per wall set or roof, never one placement per block |
 | Place a single finishing block (torch, door step, repair) | `luantibot_place` (scattered cells: `luantibot_place_batch`) |
+| Read signs and labels around you (radius up to 10) | `luantibot_read_signs` |
 | Open or close a door | `luantibot_interact` on the door node |
 
 ## Build the starter house
