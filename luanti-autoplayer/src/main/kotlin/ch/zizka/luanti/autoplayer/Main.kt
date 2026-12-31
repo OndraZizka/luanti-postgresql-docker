@@ -386,7 +386,7 @@ private fun streamOutput(
             val chatLine = if (aiLine == null) formatChatLog(safeLine) else null
             if (safeLine.contains("\"type\":\"step_finish\"")) meter.add(safeLine).forEach { println(it) }
             if (aiLine != null) {
-                println(aiLine)
+                println(if (aiLine.startsWith("STEP ")) "$aiLine t=${elapsed}s" else aiLine)
             } else if (chatLine != null) {
                 println(chatLine)
             } else {
@@ -448,7 +448,7 @@ private fun formatAiEvent(line: String, password: String): String? {
             val reason = jsonStringField(json, "reason", partStart) ?: "?"
             val tokens = jsonObjectFieldStart(json, "tokens", partStart)?.let { json.substring(it) }.orEmpty()
             fun count(key: String) = Regex("\"$key\":(\\d+)").find(tokens)?.groupValues?.get(1) ?: "?"
-            "STEP finish ($reason) tokens in=${count("input")} out=${count("output")} reasoning=${count("reasoning")}"
+            "STEP finish ($reason) tokens in=${count("input")} out=${count("output")} reasoning=${count("reasoning")} cache_read=${count("read")} cache_write=${count("write")}"
         }
         else -> null
     }
