@@ -21,6 +21,7 @@ straighter walls, roofs, and excavations.
 | Place a single finishing block (torch, door step, repair) | `luantibot_place` (scattered cells: `luantibot_place_batch`) |
 | Read signs and labels around you (radius up to 10) | `luantibot_read_signs` |
 | Dump a structure as a blueprint (legend plus slices) to copy it | `luantibot_scan_region` |
+| Keep one-line notes between sessions (append, tail) | `luantibot_notes` |
 | Dig a straight 2x1 mining tunnel (stops at cavities, reports ores, torches on the right) | `luantibot_dig_forward` |
 | Open or close a door | `luantibot_interact` on the door node |
 

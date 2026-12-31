@@ -307,6 +307,11 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
     spec("job_cancel", "Cancel a running job.", listOf(
         "id" to stringField("Job id; omit to cancel the current running job."),
     )),
+    spec("notes", "Keep short notes between sessions. append: save one line (at most 200 characters) such as where your shelter, trees or ore are, what worked or failed. tail: read the last notes (default 15). Your notes are kept per player name without the account number.", listOf(
+        "action" to enumField("append or tail.", listOf("append", "tail")),
+        "text" to stringField("For append: the single-line note, at most 200 characters."),
+        "count" to intField("For tail: how many of the last notes, 1 to 200.", 15),
+    ), listOf("action")),
     spec("wiki", "Read guide pages (topics, blueprints/<id>, tools/<tool>); no pages lists them.", listOf(
         "pages" to stringArrayField("Page ids to read, up to 12, for example [\"shelter\", \"blueprints/house-roofed-5x5\", \"tools/fill_region\"]; omit to list.", "A page id."),
         "filter" to stringField("For the recipe lists mineclonia/recipes/all and mineclonia/recipes/craftable: only item ids containing this text."),

@@ -50,6 +50,7 @@ internal class ToolHandlers(
                 "job_cancel" -> jobCancel(args)
                 "wiki" -> wiki(args)
                 "blueprint" -> blueprint(args)
+                "notes" -> notes(args)
                 else -> handleAction(name, args, connection, progressToken)
             }
         } catch (invalid: InvalidArgumentException) {
@@ -187,6 +188,26 @@ internal class ToolHandlers(
         ))
         val completion = jobs.cancel(record)
         return envelope.result(completion.outcome, extra = mapOf("job" to jobs.snapshot(record)))
+    }
+
+    private val notesStore = Notes(java.nio.file.Path.of(System.getProperty("user.dir")))
+
+    private fun notes(args: JsonObject): CallToolResult {
+        val reader = Arguments(args)
+        val player = System.getenv("LUANTI_USER")?.takeIf { it.isNotBlank() } ?: "OndraBot"
+        return when (val action = reader.string("action") ?: throw InvalidArgumentException("Argument 'action' is required: append or tail.")) {
+            "append" -> {
+                val text = reader.string("text") ?: throw InvalidArgumentException("Argument 'text' is required for append.")
+                try { envelope.result(Outcome.done(notesStore.append(player, text))) }
+                catch (bad: IllegalArgumentException) { envelope.invalidArgument("Argument 'text': ${bad.message}") }
+            }
+            "tail" -> {
+                val count = reader.int("count", 15)!!
+                if (count !in 1..Notes.MAX_TAIL) throw InvalidArgumentException("Argument 'count' must be between 1 and ${Notes.MAX_TAIL}.")
+                envelope.result(Outcome.done(notesStore.tail(player, count)))
+            }
+            else -> throw InvalidArgumentException("Argument 'action' must be append or tail, not '$action'.")
+        }
     }
 
     private fun wiki(args: JsonObject): CallToolResult {

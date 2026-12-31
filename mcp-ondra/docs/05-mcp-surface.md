@@ -310,3 +310,9 @@ ahead at foot or head level: air, liquids, wood and dirt do not count.
 of param2 for facedir, wallmounted and 4dir nodes, 0 otherwise) and `slices` from the lowest y up. In a slice the first row is
 the northernmost z and the first column the westernmost x. Air and anything whose name contains an `ignore` part is `.`;
 `?` marks nodes not loaded yet. The caller chooses the corners so the box holds the structure and little ground.
+
+## notes
+
+`notes action=append text=<one line, at most 200 characters>` appends `- <text>` to `agents/<player>/notes.md` below the working
+directory of the MCP server; `notes action=tail count=15` returns the last notes (at most 200), oldest first. `<player>` is
+`LUANTI_USER` without its trailing account number (`Mcp-haiku-3` -> `Mcp-haiku`), so a replacement account keeps the notes.
