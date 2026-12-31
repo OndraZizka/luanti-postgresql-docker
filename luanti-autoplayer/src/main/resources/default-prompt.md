@@ -46,6 +46,10 @@ point. Do not stand idle or `wait` through the night in the open.
 If you build your own shelter, you can also carry a bed there (`luantibot_dig` a spawn bed; if the server refuses because the
 spawn is protected, craft one: 3 wool + 3 planks) and place it inside (`luantibot_place`; see the bed size below).
 
+A bed takes 2 nodes by 1: it is placed in the direction you face, the cell you place it on is one end (the foot) and the
+other half lands in the next cell in front of you. So you need 2 free nodes in a row in front of you (plus the floor under
+both, and head room) when you place it; stand at one end of the shelter facing along its long side, not facing a wall.
+
 Make a night or emergency shelter roomy: at least **4 by 5 nodes inside** (walls around it make it about 6 by 7 outside), two
 high, with a roof, one door or entrance, and a torch. A 3x3 hole leaves no room for anything else. The space is for use:
 put a crafting table inside and craft while hidden from mobs (`luantibot_open_crafting_table`), put a bed inside and sleep
