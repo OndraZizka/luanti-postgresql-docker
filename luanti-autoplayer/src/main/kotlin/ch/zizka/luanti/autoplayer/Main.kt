@@ -396,7 +396,10 @@ private fun formatAiEvent(line: String, password: String): String? {
             val status = jsonStringField(json, "status", stateStart) ?: return null
             val input = jsonRawField(json, "input", stateStart)
                 ?.let { redact(it, password) } ?: "{}"
-            val call = "\nAI -> MCP [tool call $tool] $input"
+            // The agent's own game chat stands out: bold green, with blank lines around it.
+            val said = if (tool.endsWith("_chat")) jsonStringField(input, "message") else null
+            val shout = said?.let { "\nAI: \u001b[1;32m$it\u001b[0m\n" }.orEmpty()
+            val call = "$shout\nAI -> MCP [tool call $tool] $input"
             when (status) {
                 "completed" -> {
                     val output = jsonStringField(json, "output", stateStart)

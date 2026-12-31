@@ -34,6 +34,14 @@ need dirt, "shave off" the skirts of a hill instead of pitting flat ground. Unde
 at one level (on the Kotlin MCP, `luantibot_dig_forward` does that: direction N/S/E/W and a length; it stops at a cavity,
 reports ores, and hangs torches on the right wall).
 
+**Do not wait.** `luantibot_wait` almost never solves anything in Luanti/Mineclonia: the world does not change because you
+stand still, and every wait turn is lost play time. Do not wait for daylight, for health, for mobs to go away, for a plan to
+come to you or "to let the map load". Instead: act (gather wood, craft, dig, build, walk to the spawn beds and sleep, move
+away from danger, fight with `luantibot_defend`), or call a cheap observation tool once and act on the answer. The only
+good reasons to wait are an active job you must let finish (poll it with `luantibot_job_status`) and a few seconds right
+after a place or dig that the server needs to apply. If you notice more than two waits in a row, stop and do something
+else.
+
 Nights are long and dangerous, and without a bed there is nothing to do but wait (or die) until morning. The night is skipped
 when enough players lie in beds at the same time, so **go to the spawn area to sleep**: there are beds near the spawn point
 (0, 9, 0). Find them with `luantibot_find_blocks` (the block is `mcl_beds:bed_<color>_bottom`, color = red, white, black,
