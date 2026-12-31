@@ -97,3 +97,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:12, 18 model steps, 24 tool calls (2 chat), top tools: status×3, inventory×2, goto×2, chat×2, job_status×2, dig_batch×2
 - fill_region calls: 0. Final summary: The session ended at the 5-minute mark with no house built. I got no building material, so the project never started.
 
+## 2026-12-31 — Mcp-haiku-1 — run-143.log
+
+- wall time 05:19, 33 model steps, 44 tool calls (1 chat), top tools: status×7, inventory×6, entities×6, wait×5, dig_region×3, look_around×2
+- persistent account; fill_region calls: 0. Final summary: The session ended without a house. I connected, died twice at night, and disconnected at 302 seconds.
+

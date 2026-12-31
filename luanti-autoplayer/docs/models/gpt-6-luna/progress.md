@@ -147,3 +147,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:16, 54 model steps, 78 tool calls (4 chat), top tools: status×16, node_at×11, goto×9, inventory×5, map×5, wait×5
 - fill_region calls: 0. Final summary: Disconnected at 302 seconds. I found flat ground, but a hostile interrupted gathering after only 2 dirt; repeated retreats and respawns left me trapped underground with drowned nearby. I recove
 
+## 2026-12-31 — Mcp-6luna-1 — run-142.log
+
+- wall time 05:21, 32 model steps, 58 tool calls (4 chat), top tools: status×11, inventory×7, map×6, node_at×6, goto×5, chat×4
+- persistent account; fill_region calls: 2. Final summary: Disconnected after 307 seconds. I didn’t finish a house: a zombie interrupted the dirt-gathering dig, and I died before automatically respawning at full health. I left one dirt block in the fir
+
