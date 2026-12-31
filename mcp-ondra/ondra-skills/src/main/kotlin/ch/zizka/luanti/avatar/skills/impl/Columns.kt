@@ -49,7 +49,13 @@ class Columns(private val live: Live) {
                 lease.release("jumped")
             }
             if (!risen) return Outcome.fail(FailureReason.NO_EFFECT, "could not jump higher (a block overhead?) at level $level", resultOf(built, start, item))
-            val placed = live.interaction.place(base, item, null, false, null)
+            var placed = live.interaction.place(base, item, null, false, null)
+            if (!placed.ok && placed.detail?.contains("is occupied by") == true) {
+                // A flower or grass plant in the feet cell: clear it, then place again.
+                live.interaction.dig(base, 6.0, null, true)
+                delay(250)
+                placed = live.interaction.place(base, item, null, false, null)
+            }
             if (!placed.ok) return Outcome.fail(FailureReason.NO_EFFECT, "could not place $item under the feet at level $level: ${placed.detail}", resultOf(built, start, item))
             built++
             if (level % 4 == 0) progress.report("column $level of $height")
