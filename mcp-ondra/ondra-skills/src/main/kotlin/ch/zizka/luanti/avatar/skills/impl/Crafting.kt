@@ -146,8 +146,9 @@ class Crafting(private val live: Live, private val inv: InventoryOps, private va
         val expected = plan.recipe.output.name
         if (!awaitPreview(expected)) {
             val seen = data.inventory["craftpreview"]?.slots?.firstOrNull()?.name
+            val grid = data.inventory[craftList]?.slots?.mapIndexedNotNull { i, st -> st?.let { "$i=${it.name}x${it.count}" } }.orEmpty()
             clearGrid()
-            return Outcome.fail(FailureReason.NO_EFFECT, "the grid did not produce $expected (preview: ${seen ?: "nothing"})${if (plan.needsTable) "; a crafting table must be within reach" else ""}")
+            return Outcome.fail(FailureReason.NO_EFFECT, "the grid (${grid.joinToString(" ")}) did not produce $expected (preview: ${seen ?: "nothing"})${if (plan.needsTable) "; a crafting table must be within reach" else ""}")
         }
         val before = data.inventory
         val beforeCount = inv.count(expected)
@@ -169,7 +170,8 @@ class Crafting(private val live: Live, private val inv: InventoryOps, private va
     }
 
     private suspend fun awaitPreview(name: String): Boolean {
-        val end = System.nanoTime() + 2_000_000_000L
+        // The server answers slowly when it lags (peaks of 2 s and more were seen), and the preview only appears after that.
+        val end = System.nanoTime() + 5_000_000_000L
         while (System.nanoTime() < end) {
             val p = data.inventory["craftpreview"]?.slots?.firstOrNull() ?: data.inventory["craftresult"]?.slots?.firstOrNull()
             if (p != null && live.data.items.resolve(p.name) == live.data.items.resolve(name)) return true
