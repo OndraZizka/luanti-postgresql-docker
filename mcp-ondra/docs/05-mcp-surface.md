@@ -324,3 +324,5 @@ directory of the MCP server; `notes action=tail count=15` returns the last notes
 which fall) and fails with `short_by` when there are fewer than `height`; the chosen stack is moved into the hotbar first. The
 result gives `base`, `top` and `column_cells` (a box for `dig_region`) so the column can be dug away from the top afterwards.
 `ThreatResponse`'s `build_column` strategy uses the same code.
+
+A column combined with ladders placed up its side is a reusable way up (to a roof, ledge or lookout); it should be removed when no longer in use.

@@ -65,7 +65,10 @@ trap of digging: being stuck at the bottom of your own hole or shaft.
   fails with `short_by` if not, so dig a stack of cobblestone first (a stack of 20+ is a good thing to carry anyway). Use it to
   get out of a pit, to reach something above (a floating tree, a roof, a ledge), or to get out of reach of ground mobs. A
   column is a scar on the landscape: when you no longer need it, stand next to it and dig it away from the top (the result
-  lists `column_cells` for `luantibot_dig_region`), and do not leave columns in front of the spawn.
+  lists `column_cells` for `luantibot_dig_region`), and do not leave columns in front of the spawn. **A column plus a ladder is a
+  reusable way up:** build the column next to a wall or a second column, then place ladders up its side (`luantibot_place`,
+  against the column), so you and your teammates can climb to the top and come back down at any time (a roof, a ledge, a
+  lookout, a floating tree). Such a stair-shaft is worth keeping while it is in use; dig it away when it no longer is.
 - **Boxed in a pit or shaft? Never wait there.** Waiting leaves you stuck until the session ends (a bot did exactly that
   with 100 s left). With ladders: stand against a wall, place a ladder on it at head height (`luantibot_place`, against the wall
   node), climb it, place the next one above, and repeat until you are out. With a pickaxe: dig a straight 2x1 tunnel up a hill
