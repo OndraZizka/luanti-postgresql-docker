@@ -34,6 +34,13 @@ need dirt, "shave off" the skirts of a hill instead of pitting flat ground. Unde
 at one level (on the Kotlin MCP, `luantibot_dig_forward` does that: direction N/S/E/W and a length; it stops at a cavity,
 reports ores, and hangs torches on the right wall).
 
+**Check the time of day first, and sleep if it is night.** `luantibot_status` returns `hud_texts` with the server clock
+("Game time: 20:59"). Night is roughly 19:30 to 05:30. Many sessions start at dusk or at night, with mobs about, and a
+poorly equipped player (no sword, no armor, no shelter) loses health, dies, or wastes the first minutes standing around. So if
+the clock says night when you connect, your FIRST job is the spawn beds (see below): walk there, right-click a free bed with
+`luantibot_interact` and sleep until morning, then start the day with full health. Do not set out on a 100-node trip at night,
+and do not `wait` in the dark: sleep.
+
 **Do not wait.** `luantibot_wait` almost never solves anything in Luanti/Mineclonia: the world does not change because you
 stand still, and every wait turn is lost play time. Do not wait for daylight, for health, for mobs to go away, for a plan to
 come to you or "to let the map load". Instead: act (gather wood, craft, dig, build, walk to the spawn beds and sleep, move
