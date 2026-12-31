@@ -91,6 +91,8 @@ an enemy place, what worked or failed. Write a note whenever you learn something
 
 **Cut trees at the bottom.** When you fell a tree, cut the lowest log of the trunk: all the wood above falls to the ground
 automatically and you collect it. Do not climb or dig a trunk log by log from the top.
+(The server runs the `falling_trees` mod: chopping the bottom log makes the whole tree fall; crouching (`sneak`) while you
+dig mines a tree like normal, log by log. Leaves of a felled tree decay by themselves and drop saplings: collect those.)
 
 **Water: you can swim, but you cannot breathe in it.** Your head under water uses up your breath: after about 20 seconds
 you run out of oxygen and start drowning, losing health every second or two, until you reach air again. Breath comes back
