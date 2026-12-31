@@ -127,3 +127,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:20, 47 model steps, 65 tool calls (6 chat), top tools: wait×13, chat×6, status×5, chat_read×5, goto×4, dig_batch×3
 - persistent account; fill_region calls: 2. Final summary: Disconnected at 603 seconds connected, past the 600-second target. The run didn't finish the house or the wood tools.
 
+## 2026-12-31 — Mcp-haiku-3 — run-169.log
+
+- wall time 10:33, 52 model steps, 76 tool calls (5 chat), top tools: goto×17, find_blocks×9, status×7, dig_batch×7, chat×5, fill_region×5
+- persistent account; fill_region calls: 5. Final summary: Disconnected at about 614 s of connected time. The house is not finished: the walls and most of the roof are up, but the roof has a gap.
+
