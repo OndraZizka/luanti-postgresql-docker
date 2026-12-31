@@ -59,6 +59,6 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 
 ## 2026-12-31 — Mcp-hy4flash-3 — run-153.log
 
-- wall time 10:26, 61 model steps, 0 tool calls (0 chat), top tools: 
-- persistent account; fill_region calls: 0. Final summary: Session ended at the 600-second limit as `Mcp-hy4flash-3`.
+- wall time 10:26, 61 model steps, 78 tool calls (2 chat), top tools: status×11, goto×7, inventory×5, map×4, find_blocks×4, recipes×4
+- 10-minute run, persistent account; fill_region calls: 0. Final summary: Session ended at the 600-second limit as `Mcp-hy4flash-3`.
 

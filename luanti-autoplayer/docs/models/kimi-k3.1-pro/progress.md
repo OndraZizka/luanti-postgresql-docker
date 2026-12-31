@@ -19,6 +19,6 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 
 ## 2026-12-31 — Mcp-kimik31pro-2 — run-149.log
 
-- wall time 10:25, 58 model steps, 0 tool calls (0 chat), top tools: 
-- persistent account; fill_region calls: 0. Final summary: ## Session summary
+- wall time 10:25, 58 model steps, 92 tool calls (9 chat), top tools: goto×10, find_blocks×10, map×9, chat×9, chat_read×8, status×7
+- 10-minute run, persistent account; fill_region calls: 0. Final summary: ## Session summary
 

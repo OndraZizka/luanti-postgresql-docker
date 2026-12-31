@@ -19,6 +19,6 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 
 ## 2026-12-31 — Mcp-glm53flash-2 — run-148.log
 
-- wall time 18:27, 35 model steps, 0 tool calls (0 chat), top tools: 
-- persistent account; fill_region calls: 0. Final summary: ## Session summary
+- wall time 18:27, 35 model steps, 43 tool calls (2 chat), top tools: goto×15, node_at×8, status×3, map×3, look_around×2, chat×2
+- 10-minute run, persistent account; fill_region calls: 0. Final summary: ## Session summary
 

@@ -154,6 +154,6 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 
 ## 2026-12-31 — Mcp-6luna-1 — run-150.log
 
-- wall time 10:18, 63 model steps, 0 tool calls (0 chat), top tools: 
-- persistent account; fill_region calls: 0. Final summary: Disconnected after 603 seconds. The house was **not completed**: `fill_region` placed 15 of 16 dirt wall blocks, but the doorway and roof were never finished. Repeated skeleton encounters cause
+- wall time 10:18, 63 model steps, 113 tool calls (14 chat), top tools: status×22, chat×14, node_at×11, goto×10, chat_read×9, map×8
+- 10-minute run, persistent account; fill_region calls: 1. Final summary: Disconnected after 603 seconds. The house was **not completed**: `fill_region` placed 15 of 16 dirt wall blocks, but the doorway and roof were never finished. Repeated skeleton encounters cause
 

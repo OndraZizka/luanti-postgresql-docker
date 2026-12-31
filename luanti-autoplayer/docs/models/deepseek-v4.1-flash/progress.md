@@ -99,6 +99,6 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 
 ## 2026-12-31 — Mcp-deepseekv41f-1 — run-152.log
 
-- wall time 10:26, 76 model steps, 0 tool calls (0 chat), top tools: 
-- persistent account; fill_region calls: 0. Final summary: Disconnected at the 600-second limit. Here's my honest session report.
+- wall time 10:26, 76 model steps, 126 tool calls (3 chat), top tools: hold_keys×22, stop×14, status×13, map×10, goto×10, find_blocks×7
+- 10-minute run, persistent account; fill_region calls: 0. Final summary: Disconnected at the 600-second limit. Here's my honest session report.
 
