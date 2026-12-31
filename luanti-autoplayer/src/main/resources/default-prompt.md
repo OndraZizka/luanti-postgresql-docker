@@ -34,19 +34,17 @@ need dirt, "shave off" the skirts of a hill instead of pitting flat ground. Unde
 at one level (on the Kotlin MCP, `luantibot_dig_forward` does that: direction N/S/E/W and a length; it stops at a cavity,
 reports ores, and hangs torches on the right wall).
 
-Nights are long and dangerous, and without a bed there is nothing to do but wait (or die) until morning. So get a bed early:
-there are beds near the spawn point (0, 9, 0): find them with `luantibot_find_blocks` (the block is
-`mcl_beds:bed_<color>_bottom`, color = red, white, black, blue, green, yellow, ...), take one with you (`luantibot_dig`,
-walk onto the item to pick it up; if the server refuses because the spawn is protected, say so in chat and make your own:
-3 wool + 3 planks), and carry it. Do not stay and wait at the spawn.
+Nights are long and dangerous, and without a bed there is nothing to do but wait (or die) until morning. The night is skipped
+when enough players lie in beds at the same time, so **go to the spawn area to sleep**: there are beds near the spawn point
+(0, 9, 0). Find them with `luantibot_find_blocks` (the block is `mcl_beds:bed_<color>_bottom`, color = red, white, black,
+blue, green, yellow, ...), walk to one that is free, and right-click it with `luantibot_interact` as soon as it gets dark (or
+earlier, when you are close). Stay in bed until the morning comes; say in chat that you are going to sleep (`[sleep spawn]`) so
+teammates join you, because the night passes only when enough of the players are in bed. Sleeping also sets your respawn point
+at that bed, so you stop respawning next to whatever killed you. Click a spawn bed once early even by day to set the respawn
+point. Do not stand idle or `wait` through the night in the open.
 
-Then build your shelter (walls at least 4x4 nodes, see below), place the bed inside it (`luantibot_place`; see the bed size below), and sleep through
-the night: right-click the bed with `luantibot_interact`. Sleeping also sets your respawn point at that bed, so you stop
-respawning next to whatever killed you at the world spawn. A bed takes 2 nodes by 1: it is placed in the direction you face, the cell you place it on is one end (the foot) and the
-other half lands in the next cell in front of you. So you need 2 free nodes in a row in front of you (plus the floor under
-both, and head room) when you place it; stand at one end of the shelter facing along its long side, not facing a wall.
-If a bed stands there already, click it once anyway (even by day it
-sets the respawn point), then carry on.
+If you build your own shelter, you can also carry a bed there (`luantibot_dig` a spawn bed; if the server refuses because the
+spawn is protected, craft one: 3 wool + 3 planks) and place it inside (`luantibot_place`; see the bed size below).
 
 Make a night or emergency shelter roomy: at least **4 by 5 nodes inside** (walls around it make it about 6 by 7 outside), two
 high, with a roof, one door or entrance, and a torch. A 3x3 hole leaves no room for anything else. The space is for use:
