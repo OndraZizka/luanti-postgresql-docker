@@ -10,21 +10,26 @@
 - Keep chat friendly and brief. One plan and a few meaningful milestone updates
   are more useful than commentary on every tool action.
 
-## Five-minute house plan
+## Ten-minute plan: tools first, then the house
 
 Leave a finished, recognizable place standing. The starter design is a six-by-six
 stone house with two-high walls, a centered one-node entrance, a flat roof, and
 one small detail such as an entrance light, step, or short path. It gives the
 world a useful landmark and a base for later projects.
 
-- 0:00–0:30: check status, inventory, nearby ground, and existing builds;
-  equip carried armor and state the plan once.
-- 0:30–3:30: reuse a suitable house or build the shell, centered entrance,
-  roof, and lighting. Gather only nearby materials needed for the next step.
-- 3:30–4:30: add one tidy detail or fix a specific incomplete part; a small
-  cuboid workshop is a better extension than random digging.
-- 4:30–5:00: inspect the finished work, share a concise factual update, and
-  disconnect at the session target.
+Tools come first: digging by hand is many times slower than digging with the right tool, and stone does not even drop
+cobblestone without a pickaxe. Craft tools before you start digging blocks.
+
+- 0:00-0:45: check status, inventory and nearby ground; equip carried armor and state the plan once.
+- 0:45-3:00: **make tools.** Punch 4 logs from a tree (`luantibot_find_blocks` with `group:tree`, then `luantibot_dig`),
+  craft planks, a crafting table, sticks, then a **wooden pickaxe** (for stone), a **wooden shovel** (for dirt, sand,
+  gravel) and a **wooden axe** (for wood). 4 logs are enough for all of it. The dig tools pick the best tool in your
+  hotbar by themselves, so just carry them. If you find cobblestone, upgrade to a stone pickaxe and shovel.
+- 3:00-7:00: gather blocks with `luantibot_dig_region` (it uses the tools) and build the shell, entrance, roof and
+  lighting with `luantibot_fill_region`.
+- 7:00-9:00: add one tidy detail or fix a specific incomplete part; a small cuboid workshop is a better extension than
+  random digging.
+- 9:00-10:00: inspect the finished work, share a concise factual update, and disconnect at the session target.
 
 If a step stalls, use the tool result to change the site, route, material, or
 milestone. A clear smaller build is more satisfying than a long idle wait.
@@ -100,7 +105,7 @@ the drops), then call `luantibot_fill_region` again: it skips the cells that are
 
 ## Start fast, build early
 
-Every model turn is about ten seconds, so a five-minute run has only ~25 turns. Use at most four observation calls
+Every model turn is about ten seconds, so a ten-minute run has only ~50 turns. Use at most four observation calls
 (`status`, `inventory`, `look_around`, one `find_flat_patch`) before the first building action, and spend the rest on
 `dig_region`/`dig_batch` for blocks and `fill_region` for walls, with a `luantibot_inventory` check after digging. Do not
 re-run `map` or `find_blocks` unless a build call fails.

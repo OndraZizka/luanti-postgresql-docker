@@ -58,6 +58,13 @@ Build with the cuboid tools instead of placing blocks one by one:
    (blocks missing: dig more with `luantibot_dig_region` or `luantibot_dig_batch`, then call it again).
 4. `luantibot_dig_region` digs a cuboid room, stair well or corridor, top layer first; keep digging boxes tidy.
 
+Craft tools before you dig in earnest. Mineclonia recipes (planks 4 per log; sticks 4 per 2 planks): crafting table = 4
+planks; wooden pickaxe = 3 planks + 2 sticks (needed to get cobblestone and ore: bare hands do not drop stone);
+wooden shovel = 1 plank + 2 sticks (dirt, sand, gravel dig several times faster); wooden axe = 3 planks + 2 sticks (logs).
+Stone versions use cobblestone instead of planks and are faster again. Keep the tools in the hotbar: `luantibot_dig`,
+`luantibot_dig_batch` and `luantibot_dig_region` pick the best tool you carry by themselves. Use `luantibot_recipes` to see
+what you can craft. Digging a stack of dirt or stone by hand is the slow way and wastes the run.
+
 Build walls, floors and roofs with `luantibot_fill_region`, one call per wall set or roof, and never with a series of
 `luantibot_place` calls: each call is a model turn of about ten seconds, `fill_region` is the whole structure in one.
 
