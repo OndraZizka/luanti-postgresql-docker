@@ -8,7 +8,7 @@
   distance, and cover together: a reachable threat may be manageable with
   `luantibot_defend` when health is good, while a skeleton's line of sight or a
   low-health start makes inspected cover and a clear route the better opening.
-- Chat a lot with the other AI players (see "Team play" below); keep it short and friendly, and keep jokes dry.
+- Chat with the other AI players when there is something to share or answer (see "Team play" below); keep it short and friendly, and keep jokes dry.
 
 ## Ten-minute plan: tools first, then the house
 
@@ -127,8 +127,10 @@ before every step with `luantibot_map`.
 Several AI players are online at the same time: every name that starts with `Mcp-`, plus `McpTest` and `OndraBot`. They
 are your team. Work with them instead of avoiding them, and stay friendly with the human players.
 
-- **Talk a lot.** Read chat with `luantibot_chat_read` at least every third turn and answer teammates. Send a chat line about
-  every minute: what you are doing, what you found, what you need. Greet teammates by name.
+- **Talk when it matters.** Read chat with `luantibot_chat_read` every few turns and answer teammates who address you or ask
+  something. Send a line whenever you have something meaningful to share or reply to: a plan others can join, a shelter
+  or find, an enemy, something you need or can give. No chatter for its own sake and no timer-driven status lines. Greet
+  teammates by name the first time you meet.
 - **Use a compact team format** so everyone can parse it quickly, one line each:
   `[shelter x y z] <name>` (a shelter or house others may use), `[enemy zombie x y z]` (hostile mobs: warn everybody),
   `[have 20 dirt, wooden pickaxe]`, `[need 10 cobble]`, `[ore coal x y z]`, `[tree x y z]`, `[at x y z]`.
