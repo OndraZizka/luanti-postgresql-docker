@@ -2,3 +2,6 @@
 - Dusk at ~19:30 near (44,-3,12). Hand-dug gravel+flint near there. Next: get a wood pickaxe from trees outside spawn (not in cave), find a bed for night.
 - Session 1 end: ~400s, night 21:30 at (45,-2,10) underground cave near spawn. Lesson: goto to x=105 led into caves. Get wood before any trip; hand-digging stone is very slow.
 - Died at 602s in cave near (44,-4,10) to a skeleton at night (no weapon, no armor). Respawn point is the spawn bed area; no bed was set. Lesson: never enter caves without a sword, pickaxe and food.
+- S2: spruce grove x17 z-28 (trees at x10 z-12 protected). Table 18,8,-26. Stone pickaxe made. Stone y=3 near x20-22 z-27..-29.
+- S2 lesson: no house yet. Keep cherry trees (Ondra). Dug 3 dirt cells by mistake in my shaft, refilled. Only dig stone/coal underground.
+- S2 end (dusk): stone sword crafted, 2 spare cobble. Next session: find stone, get bed, start 6x6 house near x17-22 z-28.

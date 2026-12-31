@@ -36,6 +36,7 @@ internal class ToolHandlers(
     private val envelope: Envelope,
 ) {
     private val logger = LoggerFactory.getLogger(ToolHandlers::class.java)
+    private val waits = java.util.concurrent.atomic.AtomicInteger()
     private val lastChat = AtomicReference<JsonElement>(buildJsonObject { put("messages", JsonArray(emptyList())) })
 
     suspend fun handle(
@@ -350,7 +351,13 @@ internal class ToolHandlers(
             "wait" -> {
                 val seconds = a.double("seconds", 10.0)!!
                 if (seconds !in 1.0..30.0) throw InvalidArgumentException("Argument 'seconds' must be from 1 to 30 seconds.")
-                direct { avatar.wait(seconds) }
+                val count = waits.incrementAndGet()
+                direct {
+                    val r = avatar.wait(seconds)
+                    if (!r.ok) r else Outcome.done(
+                        r.data + ("hint" to "wait call #$count this session. Waiting almost never helps here: dig stone or ore (luantibot_dig_forward, dig_region), craft the next tool, gather wood, or walk to the spawn beds and sleep if it is night."),
+                    )
+                }
             }
             "find_blocks" -> {
                 val nodeName = a.requiredString("name")

@@ -59,6 +59,13 @@ milestone. A clear smaller build is more satisfying than a long idle wait.
   reuse a safe, intact build. If the route is blocked by one of your own wall
   columns, inspect the exact nodes and open a neat one-column exit; this is
   faster and cleaner than rebuilding or repeatedly trying the same route.
+- **Wood is scarce near the spawn, because many trees are protected.** Seen in earlier runs: trees you can cut are the oak
+  stand around (30, 7, -13) with more oaks up the same column (y 7 to 12) and a crafting table at (29, 7, -12); a spruce at
+  about (17, ?, -28) gave 7 logs once (it may be gone). Protected, so do not try: the spruce at (1, ?, -28), the cherry trees
+  near (10, ?, -12) (Ondra's), and the trees at (80, 7, 48) inside the areas "Opicakovo" (owners Ondra and opicak). A refused
+  dig of a trunk means a protected tree: do not retry, move to the next stand. Plant saplings where you cut (see the survival
+  guide) so wood renews.
+- Stone: a shaft at about (20, 3, -28) under the dirt has stone, found by earlier bots.
 - Grass blocks (`mcl_core:dirt_with_grass`) can be dug by hand and drop `mcl_core:dirt`. Mineclonia puts
   dug items straight into your inventory, sometimes 1-2 s late (server lag), so a dig result can show empty
   `drops` while the item still arrives: check `luantibot_inventory` once before

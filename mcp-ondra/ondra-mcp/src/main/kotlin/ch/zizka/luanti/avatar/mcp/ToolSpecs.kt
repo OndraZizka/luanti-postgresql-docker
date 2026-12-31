@@ -100,7 +100,7 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "message" to stringField("Text to send in game chat."),
     ), listOf("message")),
     spec("chat_read", "Read unread chat lines.", emptyList()),
-    spec("wait", "Wait a few seconds in place.", listOf(
+    spec("wait", "Wait a few seconds in place. Rarely useful: prefer digging stone, crafting, gathering or sleeping in a bed.", listOf(
         "seconds" to numberField("How many seconds to wait, from 1 to 30.", 10),
     )),
     spec("find_blocks", "Find nearby nodes by name or group.", listOf(

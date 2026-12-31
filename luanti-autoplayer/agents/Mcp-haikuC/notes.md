@@ -1,0 +1,2 @@
+- Wood near spawn is protected (trees x8-17 z-16..6). Free single oaks at x2 z-47, x-9 z-23; spruce x1 z-28 is claimed (don't chop).
+- Made table at 29 6 -17, wood pickaxe + wood sword. Died once to a zombie while fleeing + crafting: fight with sword instead. Don't leave a craft mid-flee.
