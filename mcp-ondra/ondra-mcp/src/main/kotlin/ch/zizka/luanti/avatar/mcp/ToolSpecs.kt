@@ -158,7 +158,7 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "height" to intField("Free headroom above the floor, 1 to 8.", 2),
         "radius" to intField("Search radius in nodes around the avatar (or x, z), 1 to 32.", 16),
         "x" to intField("Optional search centre, east-west."),
-        "y" to intField("Optional search centre, vertical."),
+        "y" to intField("Optional level (needs x and z): the patch floor is then at most 2 nodes above or below this y. Omit it to let the floor follow the terrain around you."),
         "z" to intField("Optional search centre, north-south."),
         "limit" to intField("How many patches to return.", 5),
         "max_cost" to intField("Drop patches that would need more changes than this."),

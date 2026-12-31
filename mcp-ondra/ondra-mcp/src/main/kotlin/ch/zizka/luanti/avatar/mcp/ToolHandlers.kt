@@ -305,11 +305,11 @@ internal class ToolHandlers(
                 withProgress { progress -> avatar.digRegion(from, to, mode, timeout, progress) }
             }
             "find_flat_patch" -> {
-                val centre = if (a.has("x") && a.has("z")) NodePos(a.requiredInt("x"), a.int("y", 0)!!, a.requiredInt("z")) else null
+                val centre = if (a.has("x") && a.has("z")) NodePos(a.requiredInt("x"), a.int("y") ?: 0, a.requiredInt("z")) else null
                 direct {
                     avatar.findFlatPatch(
                         a.int("width", 5)!!, a.int("depth", 5)!!, a.int("height", 2)!!, a.int("radius", 16)!!,
-                        centre, a.int("limit", 5)!!, a.int("max_cost"),
+                        centre, a.int("limit", 5)!!, a.int("max_cost"), a.int("y"),
                     )
                 }
             }

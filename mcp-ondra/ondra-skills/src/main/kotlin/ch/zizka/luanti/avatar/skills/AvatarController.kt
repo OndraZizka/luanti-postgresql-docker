@@ -237,8 +237,8 @@ class AvatarController(
         live?.regions?.fill(from, to, mode, item, timeoutSeconds, progress) ?: off()
     override suspend fun digRegion(from: NodePos, to: NodePos, mode: String, timeoutSeconds: Double, progress: Progress) =
         live?.regions?.dig(from, to, mode, timeoutSeconds, progress) ?: off()
-    override fun findFlatPatch(width: Int, depth: Int, height: Int, radius: Int, centre: NodePos?, limit: Int, maxCost: Int?) =
-        live?.regions?.findFlatPatch(width, depth, height, radius, centre, limit, maxCost) ?: off()
+    override fun findFlatPatch(width: Int, depth: Int, height: Int, radius: Int, centre: NodePos?, limit: Int, maxCost: Int?, levelY: Int?) =
+        live?.regions?.findFlatPatch(width, depth, height, radius, centre, limit, maxCost, levelY) ?: off()
     override suspend fun moveItem(from: SlotRef, to: SlotRef, count: Int?, container: ContainerRef?) = live?.items?.moveItem(from, to, count, container) ?: off()
     override suspend fun craft(item: String, times: Int) = live?.items?.craft(item, times, Progress.NONE) ?: off()
     override suspend fun openCraftingTable(pos: NodePos) = live?.items?.openCraftingTable(pos) ?: off()

@@ -191,7 +191,7 @@ interface AvatarApi {
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "dig_region is not implemented by this avatar")
 
     /** Ranks nearby patches by how many nodes must change to make them a flat floor with free headroom. */
-    fun findFlatPatch(width: Int, depth: Int, height: Int, radius: Int, centre: NodePos?, limit: Int, maxCost: Int?): Outcome =
+    fun findFlatPatch(width: Int, depth: Int, height: Int, radius: Int, centre: NodePos?, limit: Int, maxCost: Int?, levelY: Int? = null): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "find_flat_patch is not implemented by this avatar")
 
     suspend fun recoverItems(timeoutSeconds: Double = 60.0, progress: Progress = Progress.NONE): Outcome

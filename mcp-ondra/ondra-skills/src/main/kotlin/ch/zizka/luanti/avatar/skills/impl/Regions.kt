@@ -209,12 +209,13 @@ class Regions(private val live: Live) {
      * level floor with [height] free nodes above it. The cost counts the solid nodes standing in the free volume
      * (to remove) plus the missing nodes between the ground and the chosen floor level (to fill).
      */
-    fun findFlatPatch(width: Int, depth: Int, height: Int, radius: Int, centre: NodePos?, limit: Int, maxCost: Int?): Outcome {
+    fun findFlatPatch(width: Int, depth: Int, height: Int, radius: Int, centre: NodePos?, limit: Int, maxCost: Int?, levelY: Int? = null): Outcome {
         if (data.avatar.hp <= 0) return Outcome.fail(FailureReason.DEAD, "the avatar is dead")
         if (width !in 1..16 || depth !in 1..16 || height !in 1..8 || radius !in 1..32) {
             return Outcome.fail(FailureReason.INVALID_ARGUMENT, "width and depth must be 1-16, height 1-8, radius 1-32")
         }
-        val me = centre ?: live.feetCell()
+        val me = centre?.let { NodePos(it.x, levelY ?: live.feetCell().y, it.z) } ?: live.feetCell()
+        // An explicit level y is honoured: the floor may differ from it by at most LEVEL_TOLERANCE nodes.
         val yLow = me.y - 12
         val yHigh = me.y + 12
         val cache = HashMap<Long, Column?>()
@@ -237,6 +238,7 @@ class Regions(private val live: Live) {
             if (bad) continue
             var best: Patch? = null
             for (level in tops.toSet()) {
+                if (levelY != null && abs(level - levelY) > LEVEL_TOLERANCE) continue
                 var remove = 0
                 var fill = 0
                 for (t in tops) {
@@ -284,6 +286,7 @@ class Regions(private val live: Live) {
 
     companion object {
         val FILL_MODES = setOf("solid", "hollow", "walls", "floor", "roof")
+        const val LEVEL_TOLERANCE = 2
         val DIG_MODES = setOf("solid", "hollow", "walls", "floor", "roof")
     }
 }
