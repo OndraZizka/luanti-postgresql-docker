@@ -335,7 +335,7 @@ private val LOG_LEVELS = listOf("DEBUG", "INFO", "WARN", "ERROR")
 private val MIN_LOG_LEVEL = LOG_LEVELS.indexOf((System.getenv("AUTOPLAYER_LOG_LEVEL") ?: "warn").uppercase().replace("WARNING", "WARN")).coerceAtLeast(0)
 private val OPENCODE_LOG_LINE = Regex("^timestamp=\\S+ level=([A-Za-z]+)\\b")
 
-private val LOG_FIELD = Regex("([A-Za-z][\\w.]*)=(\"(?:[^\"\\\\]|\\\\.)*\"|\\S+)")
+private val LOG_FIELD = Regex("([A-Za-z][\\w.]*)=(\"(?:[^\"\\\\]++|\\\\.)*+\"|\\S+)")
 private val LOG_TIME = java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")
 
 /** Shortens `timestamp=... level=WARN message="..." ...` to `HH:mm:ss WARN message: action [server=...]`, or null if it is no such line. */
@@ -352,7 +352,7 @@ private fun humanLogLine(line: String): String? {
         fields["cause"],
         fields["error"],
         fields["status.error"],
-        fields["errors"]?.let { Regex("\"message\":\"((?:[^\"\\\\]|\\\\.)*)\"").find(it)?.groupValues?.get(1)?.replace("\\\"", "\"") ?: it },
+        fields["errors"]?.let { Regex("\"message\":\"((?:[^\"\\\\]++|\\\\.)*+)\"").find(it)?.groupValues?.get(1)?.replace("\\\"", "\"") ?: it },
     ).distinct().joinToString("; ")
     val where = listOfNotNull(fields["server"]?.let { "server=$it" }, fields["model"]?.let { "model=$it" }, fields["path"]?.let { "path=$it" })
     return buildString {
@@ -390,7 +390,7 @@ private fun streamOutput(
             } else if (chatLine != null) {
                 println(chatLine)
             } else {
-                println(humanLogLine(safeLine) ?: "[$name +${elapsed}s] $safeLine")
+                println(try { humanLogLine(safeLine) } catch (e: Throwable) { null } ?: "[$name +${elapsed}s] $safeLine")
             }
             System.out.flush()
         }
