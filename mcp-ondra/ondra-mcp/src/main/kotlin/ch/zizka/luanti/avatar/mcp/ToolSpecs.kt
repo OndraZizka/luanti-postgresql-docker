@@ -78,7 +78,7 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "tool" to stringField("Optional item name to use as the digging tool."),
         "collect" to boolField("Wait for the drops to be collected.", true),
     ), listOf("x", "y", "z"), job = true),
-    spec("place", "Place an item into the requested cell.", listOf(
+    spec("place", "Place an item into the requested cell. For walls, floors, roofs or any run of blocks use fill_region instead: one call places the whole cuboid.", listOf(
         "x" to intField("Cell node coordinate, east-west."),
         "y" to intField("Cell node coordinate, vertical."),
         "z" to intField("Cell node coordinate, north-south."),
@@ -87,11 +87,11 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "sneak" to boolField("Sneak while placing against a node."),
         "facing" to numberField("Optional facing yaw in degrees."),
     ), listOf("x", "y", "z", "item")),
-    spec("dig_batch", "Dig 2 to 4 node positions in order, continuing after individual failures.", listOf(
+    spec("dig_batch", "Dig 2 to 4 node positions in order, continuing after individual failures. To clear a rectangular area (a room, pit, corridor, building plot) use dig_region.", listOf(
         "positions" to positionsField("Two to four [x, y, z] node positions, in order.", 2, 4),
         "timeout" to numberField("Deadline in seconds for each target.", 30),
     ), listOf("positions"), job = true),
-    spec("place_batch", "Place the requested item at 2 to 48 target cells in build order.", listOf(
+    spec("place_batch", "Place the requested item at 2 to 48 scattered target cells in build order. For a wall, floor, roof or any rectangular run use fill_region instead (one call, any size, support-aware order).", listOf(
         "positions" to positionsField("Two to 48 [x, y, z] node positions, in build order.", 2, 48),
         "item" to stringField("Item name to place at each cell."),
     ), listOf("positions", "item"), job = true),

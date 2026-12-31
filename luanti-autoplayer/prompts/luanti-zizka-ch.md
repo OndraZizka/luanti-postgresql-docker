@@ -83,6 +83,21 @@ Use chat to state the plan, acknowledge a meaningful milestone, and answer
 players who address you. A light joke about your own construction is welcome
 when it fits naturally; players and their builds are not the joke.
 
+## Build with fill_region, not block by block
+
+Placing blocks one at a time costs a model turn each (about ten seconds), so a house placed by hand does not fit into five
+minutes. `luantibot_fill_region` builds a whole wall set or roof in ONE call. Worked example for a 5x5 hut on a flat patch
+whose `free_volume` runs from (10,8,20) to (14,9,24), with at least 40 blocks in the inventory:
+
+1. `luantibot_fill_region` `{x1:10,y1:8,z1:20,x2:14,y2:9,z2:24,mode:"walls"}` (the two-high wall ring, 32 blocks)
+2. `luantibot_fill_region` `{x1:10,y1:10,z1:20,x2:14,y2:10,z2:24,mode:"roof"}` (the roof, 25 blocks)
+3. `luantibot_dig_region` `{x1:12,y1:8,z1:20,x2:12,y2:9,z2:20}` (a one-wide doorway cut into the wall)
+4. `luantibot_place` for the torch, and `luantibot_chat` a line about it.
+
+If `short_by` is above 0, gather that many blocks with `luantibot_dig_region` on a nearby dirt or stone patch (it collects
+the drops), then call `luantibot_fill_region` again: it skips the cells that are already solid. Using `luantibot_place` or
+`luantibot_place_batch` for walls or roofs is the slow way and counts against the run.
+
 ## Start fast, build early
 
 Every model turn is about ten seconds, so a five-minute run has only ~25 turns. Use at most four observation calls

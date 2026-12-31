@@ -17,7 +17,8 @@ straighter walls, roofs, and excavations.
 | Climb or descend | `luantibot_goto` (add `dig: true` to tunnel when no walkable route exists), `luantibot_mine_to_depth` |
 | Fight | `luantibot_defend`, `luantibot_attack`; the MCP also fights or flees by itself between your turns (see `reflex_log` in `luantibot_status`) |
 | Craft and smelt | `luantibot_recipes` (what can I make), `luantibot_craft`, `luantibot_smelt`, `luantibot_container` |
-| Place a finish or repair | `luantibot_place_batch` for a planned set, `luantibot_place` for a single node |
+| Walls, floor, roof, any rectangular run of blocks | `luantibot_fill_region`: ONE call per wall set or roof, never one placement per block |
+| Place a single finishing block (torch, door step, repair) | `luantibot_place` (scattered cells: `luantibot_place_batch`) |
 | Open or close a door | `luantibot_interact` on the door node |
 
 ## Build the starter house
