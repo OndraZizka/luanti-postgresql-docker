@@ -299,3 +299,6 @@ is not implemented yet (it needs the sign's edit formspec answered with `NodeMet
 above, a missing floor, a hazard beside the cell, a hostile mob, low health or the timeout. The result lists the ores seen in the
 walls (`ores`: node and position), the `collected` drops, and the torches hung on the right wall (relative to the digging
 direction) every `torch_every` nodes (0 disables; needs torches in the inventory). It runs as a background job like `dig_region`.
+
+`dig_forward` is rejected (`NO_SUCH_TARGET`) unless a node in the `pickaxey` group (stone, ores, ...) lies within the first 3 nodes
+ahead at foot or head level: air, liquids, wood and dirt do not count.

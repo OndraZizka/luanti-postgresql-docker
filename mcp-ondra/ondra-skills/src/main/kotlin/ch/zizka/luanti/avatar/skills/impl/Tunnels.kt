@@ -43,6 +43,18 @@ class Tunnels(private val live: Live) {
         var stopped: String? = null
         val torch = torchItem()
 
+        // Rejected unless something a pickaxe digs (stone, ore, ...) is within the first 3 nodes ahead: not air, water, lava, wood or dirt.
+        val pickable = (1..3).any { k ->
+            listOf(0, 1).any { y -> def(NodePos(start.x + dx * k, start.y + y, start.z + dz * k))?.let { d -> !d.isLiquid && d.diggable && d.group("pickaxey") > 0 } == true }
+        }
+        if (!pickable) {
+            return Outcome.fail(
+                FailureReason.NO_SUCH_TARGET,
+                "nothing a pickaxe digs (stone, ore) within 3 nodes ${direction.uppercase()} of ${cell(start)}: only air, liquid, wood, dirt or unloaded map. Walk to a rock face or a hillside first, or pick another direction",
+                mapOf("position" to cell(start)),
+            )
+        }
+
         fun scanOres(foot: NodePos) {
             for (y in 0..1) {
                 val c = foot.offset(0, y, 0)
