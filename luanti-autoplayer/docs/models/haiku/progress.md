@@ -107,3 +107,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:18, 62 model steps, 82 tool calls (7 chat), top tools: goto×14, status×13, wait×12, chat×7, entities×7, inventory×3
 - 10-minute run, persistent account; fill_region calls: 1. Final summary: The session ran about 10 minutes, but I didn't build anything. The house, the tools, and the gathering plan all failed, mostly because of one witch and night mobs.
 
+## 2026-12-31 — Mcp-haiku-1 — run-159.log
+
+- wall time 04:44, 64 model steps, 96 tool calls (6 chat), top tools: craft×16, status×8, dig×8, inventory×6, chat×6, entities×5
+- persistent account; fill_region calls: 0. Final summary: I'm dead again. The map shows lava flowing into the cell I dug, with netherrack only to the southwest, so the pocket is closing in. I'll stop here rather than keep spending respawns in the lava
+
