@@ -112,3 +112,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 04:44, 64 model steps, 96 tool calls (6 chat), top tools: craft×16, status×8, dig×8, inventory×6, chat×6, entities×5
 - persistent account; fill_region calls: 0. Final summary: I'm dead again. The map shows lava flowing into the cell I dug, with netherrack only to the southwest, so the pocket is closing in. I'll stop here rather than keep spending respawns in the lava
 
+## 2026-12-31 — Mcp-haiku-2 — run-166.log
+
+- wall time 10:25, 52 model steps, 71 tool calls (5 chat), top tools: goto×15, status×7, map×7, chat×5, job_status×5, find_blocks×4
+- persistent account; fill_region calls: 2. Final summary: The session is over: I disconnected at 609 s of connected time. The house is unfinished, with walls up and a partial roof.
+
