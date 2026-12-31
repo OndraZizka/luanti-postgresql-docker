@@ -140,6 +140,18 @@ whose `free_volume` runs from (10,8,20) to (14,9,24), with at least 40 blocks in
 3. `luantibot_dig_region` `{x1:12,y1:8,z1:20,x2:12,y2:9,z2:20}` (a one-wide doorway cut into the wall)
 4. `luantibot_place` for the torch, and `luantibot_chat` a line about it.
 
+**Roof in one call.** Never lay a roof ring by ring or block by block: the whole roof is one `fill_region` with `mode:"roof"`
+over the same x/z corners as the walls, at the y above the top wall layer. The same goes for the floor (`mode:"floor"`), a
+solid foundation, a stair-less platform and every other flat or box-shaped part. A rule for everything you build: whenever
+a structure is continuous (a wall, a row, a layer, a box, a pillar, a path), describe it as one cuboid and build it with
+one `fill_region` call; use `luantibot_place` only for single odd nodes (door, torch, bed, sign).
+
+**Count the material first, then gather it all at once.** Before you build, work out the blocks the whole shell needs and
+fetch them in one trip: a 6x6 house with two-high walls is 40 walls plus 36 roof, so about 76 planks (19 logs) or cobblestone,
+plus 1 to 2 for a door and torches. Take 20+ logs, not 4. Check `luantibot_inventory` and fill in `short_by` from the first
+`fill_region` answer to learn what is missing, and fetch exactly that in one go, preferably in one place, so you do not
+walk back and forth for 5 planks while the roof stays open.
+
 If `short_by` is above 0, gather that many blocks with `luantibot_dig_region` on a nearby dirt or stone patch (it collects
 the drops), then call `luantibot_fill_region` again: it skips the cells that are already solid. Using `luantibot_place` or
 `luantibot_place_batch` for walls or roofs is the slow way and counts against the run.

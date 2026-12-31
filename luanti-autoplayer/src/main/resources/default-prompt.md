@@ -117,6 +117,11 @@ Stone versions use cobblestone instead of planks and are faster again. Keep the 
 `luantibot_dig_batch` and `luantibot_dig_region` pick the best tool you carry by themselves. Use `luantibot_recipes` to see
 what you can craft. Digging a stack of dirt or stone by hand is the slow way and wastes the run.
 
+Whenever a structure is continuous (a wall, a row, a layer, a box, a roof, a floor, a path), describe it as one cuboid and
+build it with a single `luantibot_fill_region` call, never block by block or ring by ring; `luantibot_place` is for single odd
+nodes such as a door, torch, bed or sign. Count the blocks the whole build needs before you start (a 6x6 house with two-high
+walls and a roof is about 76 blocks) and gather them all in one trip, so the roof is not left open for lack of 5 planks.
+
 Build walls, floors and roofs with `luantibot_fill_region`, one call per wall set or roof, and never with a series of
 `luantibot_place` calls: each call is a model turn of about ten seconds, `fill_region` is the whole structure in one.
 
