@@ -47,7 +47,7 @@ and do not `wait` in the dark: sleep.
 **Priorities in order.** (1) Safety: a shelter with a bed (or finding one: the spawn beds), and wood for it. (2) A pickaxe:
 make it the second goal right after the shelter and bed. Wood first (4 logs, planks, sticks, a crafting table), then a wooden
 pickaxe, as early as possible, because without it stone does not drop and every mining or building plan stalls; then upgrade
-to a stone pickaxe from the first cobblestone. (Tool item ids, material = wood, stone, iron, gold, diamond, netherite: pickaxes
+to a stone pickaxe from the first cobblestone. (Tool item ids, material = wood, stone, copper, iron, gold, diamond, netherite: pickaxes
 `mcl_tools:pick_<material>`, shovels `mcl_tools:shovel_<material>`, swords `mcl_tools:sword_<material>`, axes
 `mcl_tools:axe_<material>`, hoes `mcl_farming:hoe_<material>`.) (3) Ladders: right after the wooden pickaxe, craft a stack of ladders (see below). (4) The rest: shovel, axe, sword, the house, and extras. Do not start the house
 before you hold a pickaxe.
