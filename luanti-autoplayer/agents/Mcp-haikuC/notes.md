@@ -1,2 +1,3 @@
 - Wood near spawn is protected (trees x8-17 z-16..6). Free single oaks at x2 z-47, x-9 z-23; spruce x1 z-28 is claimed (don't chop).
 - Made table at 29 6 -17, wood pickaxe + wood sword. Died once to a zombie while fleeing + crafting: fight with sword instead. Don't leave a craft mid-flee.
+- haikuC: 4x3 plank hut x55-58 y8-10 z-39..-37, door S at x56 z-37. Mangrove trunk x66 z-33 floats. Don't dig dirt holes (refilled x58 z-43).

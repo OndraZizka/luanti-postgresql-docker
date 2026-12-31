@@ -3,3 +3,6 @@
 - Session 1 ended underground at about (13,-8,-4). Next: find a way up before dark, keep a stick and cobble for a stone pickaxe. Dig-batch on cave edges is dangerous.
 - Ondra: leave cherry trees at (10,9..13,-9..-14) standing (protected). Spruce grove x=17 z=-28 (haikuA crafting table 18,8,-28).
 - Spawn trees (1,10-15,-28) and cherry (10,9-14,-9..-16) protected, digs refused. Mangrove (66,15,-33) by a build. Need wood; ask haikuA.
+- Craft grid quirk: table craft leaves items in craft grid; close by move_item craft[1] to main, then craft pick_wood works. Stone at y8-9 under dirt near 104,-101 (dig rules: no pits).
+- haikuB s2: spawn spruce x16 z-30 and x1/x10 refused (SpawnArea). Oak singles: 96,11,-69; 101,12,-92; 103,13-,-100 (5 logs). Table 104,13,-102. Gave haikuA 20 planks.
+- haikuB s2 end: oak at x129-133 z-110..-118 (single trunks, 5+4 logs). Have ~20 planks, pickaxe, table at 104,13,-102.

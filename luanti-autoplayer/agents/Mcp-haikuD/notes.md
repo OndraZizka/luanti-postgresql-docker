@@ -1,0 +1,1 @@
+- Oak cut at 119,12,-86 and 123,12,-83. Table at 124,12,-80. Diorite under 106-109,7-8,-99. mine_to_depth stair from 104,13 trapped me; use a real stair.

@@ -5,3 +5,7 @@
 - S2: spruce grove x17 z-28 (trees at x10 z-12 protected). Table 18,8,-26. Stone pickaxe made. Stone y=3 near x20-22 z-27..-29.
 - S2 lesson: no house yet. Keep cherry trees (Ondra). Dug 3 dirt cells by mistake in my shaft, refilled. Only dig stone/coal underground.
 - S2 end (dusk): stone sword crafted, 2 spare cobble. Next session: find stone, get bed, start 6x6 house near x17-22 z-28.
+- S3 (haikuA-2): spawn trees x1 z-28, x10 z-12..-7, x16 z-30 all protected (Ondra). Spawn beds (-3..-7, 9, 1..2) unreachable: walled plaza, copper door (10,9,-2) opens but goto fails.
+- S3: only unprotected trees found near x66 z-33, but trunk starts y15 (no jump tool to climb). Wood still missing; next try a different far area (east past x90) with a bed/house plan.
+- S3: oak tree unprotected at (128, 9, -52) (trunk, 4 logs dug). Found via east legs x92->x118 along z-30.
+- S3 end: oak grove unprotected at x138-142 z-77..-92 (y17-20), ~4 logs each. Carry ~40 planks + table. Camp: table in pack, sapling at 127,9,-53. Next: house site near x130 z-60 (no spawn zone).

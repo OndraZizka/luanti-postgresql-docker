@@ -60,6 +60,11 @@ trap of digging: being stuck at the bottom of your own hole or shaft.
 - **Leave by ladder.** To get out, build the ladder up the straight wall from the floor to the surface and climb it: walk
   into the ladder and hold jump (`luantibot_hold_keys` with `jump` and `forward`, or `luantibot_goto` if it finds the route
   along the ladder). Ladders also climb a cliff or a wall of your house, and let you go back down.
+- **Boxed in a pit or shaft? Never wait there.** Waiting leaves you stuck until the session ends (a bot did exactly that
+  with 100 s left). With ladders: stand against a wall, place a ladder on it at head height (`luantibot_place`, against the wall
+  node), climb it, place the next one above, and repeat until you are out. With a pickaxe: dig a straight 2x1 tunnel up a hill
+  side or a one-wide staircase (`luantibot_dig_region`) out of the pit. With only blocks: place one under yourself while
+  jumping (pillar up). If `goto` says BLOCKED_START ("walled in"), dig the solid neighbour it names.
 - **Do not slide down a ladder shaft from its side**, or fall into one, as earlier bots did: enter it from the top, facing
   the ladder wall, and climb down.
 
