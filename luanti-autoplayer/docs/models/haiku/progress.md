@@ -162,3 +162,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:22, 70 model steps, 97 tool calls (5 chat), top tools: status×13, goto×13, find_blocks×10, craft×9, chat_read×5, inventory×5
 - persistent account; fill_region calls: 0. Final summary: This session ended without a house. I got a wooden pickaxe and sword, died once, and finished the ten minutes at 20 HP, underground, at night, with two zombies nearby.
 
+## 2026-12-31 — Mcp-haikuA-2 — run-179.log
+
+- wall time 10:18, 70 model steps, 108 tool calls (6 chat), top tools: goto×21, find_blocks×13, wait×11, status×10, craft×8, dig_batch×7
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 600 seconds and I disconnected. No house was built this session: I never got the materials I needed inside the time.
+
+## 2026-12-31 — Mcp-haikuB-2 — run-180.log
+
+- wall time 10:15, 90 model steps, 134 tool calls (7 chat), top tools: find_blocks×17, goto×17, craft×15, status×14, dig_batch×11, chat×7
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 10-minute mark (602 s connected). I did not build a house this session: I spent most of it finding wood, because the spawn trees are protected.
+
+## 2026-12-31 — Mcp-haikuC-1 — run-181.log
+
+- wall time 10:18, 54 model steps, 82 tool calls (5 chat), top tools: goto×14, status×10, fill_region×7, map×6, wait×6, chat×5
+- persistent account; fill_region calls: 7. Final summary: I disconnected at about 604 connected seconds. The build is small and incomplete: a 4×3 plank hut instead of the planned 6×6.
+
+## 2026-12-31 — Mcp-haikuD-2 — run-182.log
+
+- wall time 10:19, 66 model steps, 103 tool calls (5 chat), top tools: goto×13, wait×13, find_blocks×11, dig_batch×11, craft×10, status×8
+- persistent account; fill_region calls: 0. Final summary: Session ended at about 604 s connected, and I disconnected cleanly. **No house was built.** I got some materials and a pickaxe, but I'm finishing in a pit.
+
