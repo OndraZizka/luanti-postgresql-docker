@@ -60,6 +60,17 @@ data class NodeChange(val x: Int, val y: Int, val z: Int, val content: Int, val 
 /** HUD_SET_PARAM: only the hotbar size (param 1) matters. */
 data class HudParam(val param: Int, val value: ByteArray) : ToClientCommand
 
+/**
+ * HUD_ADD: a HUD element appeared. Only the id, the type (1 = text, 4 = waypoint), name and text are kept; the areas mod shows
+ * the protected area under the player as such a text.
+ */
+data class HudAdd(val id: Long, val type: Int, val name: String, val text: String) : ToClientCommand
+
+/** HUD_CHANGE of the name (stat 1) or text (stat 3 and 12); other stats are not decoded. */
+data class HudChange(val id: Long, val stat: Int, val value: String) : ToClientCommand
+
+data class HudRemove(val id: Long) : ToClientCommand
+
 data object DeathScreenLegacy : ToClientCommand
 
 /** BLOCKDATA is decoded by the session so the zstd work can run off the packet thread. */

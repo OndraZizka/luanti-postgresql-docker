@@ -62,6 +62,10 @@ class Live(
 
     val hotbarSize: Int get() = data.hotbarSize
 
+    /** Texts of the server's HUD (type text or waypoint): the areas mod names the protected area under the player here. */
+    fun hudTexts(): List<String> = session.hud.values.filter { it.first == 1 || it.first == 4 }
+        .map { (_, name, text) -> listOf(name, text).filter { it.isNotBlank() }.joinToString(": ") }.map(::stripEscapes).filter { it.isNotBlank() }.distinct()
+
     val observation by lazy { Observation(this) }
     val movement by lazy { Movement(this) }
     val inventory by lazy { InventoryOps(this) }
@@ -81,3 +85,8 @@ internal fun round2(v: Double) = (v * 100).roundToInt() / 100.0
 internal fun cell(p: NodePos) = listOf(p.x, p.y, p.z)
 
 internal fun floorInt(v: Double) = floor(v).toInt()
+
+private val ESCAPES = Regex("\u001b\\([^)]*\\)|\u001b[A-Za-z]")
+
+/** Removes Luanti's translation and colour escape sequences (`ESC (T@mod)`, `ESC F`, `ESC E`) from a HUD text. */
+internal fun stripEscapes(text: String): String = text.replace(ESCAPES, "").trim()

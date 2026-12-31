@@ -143,6 +143,20 @@ object ToClientDecoder {
             ToClient.NODEDEF -> NodeDefsReceived(ch.zizka.luanti.avatar.protocol.defs.NodeDefParser.parse(raw.body))
             ToClient.ITEMDEF -> ItemDefsReceived(ch.zizka.luanti.avatar.protocol.defs.ItemDefParser.parse(raw.body))
             ToClient.HUD_SET_PARAM -> HudParam(raw.body.u16(), raw.body.bytes16())
+            ToClient.HUDADD -> {
+                val b = raw.body
+                val id = b.u32(); val type = b.u8()
+                b.f32(); b.f32()
+                val name = b.string16()
+                b.f32(); b.f32()
+                HudAdd(id, type, name, b.string16())
+            }
+            ToClient.HUDCHANGE -> {
+                val b = raw.body
+                val id = b.u32(); val stat = b.u8()
+                HudChange(id, stat, if (stat == 1 || stat == 3 || stat == 12) b.string16() else "")
+            }
+            ToClient.HUDRM -> HudRemove(raw.body.u32())
             ToClient.DEATHSCREEN_LEGACY -> DeathScreenLegacy
             ToClient.BLOCKDATA -> BlockDataRaw(raw.body.rest())
             ToClient.MOVEMENT -> MovementParams.read(raw.body)

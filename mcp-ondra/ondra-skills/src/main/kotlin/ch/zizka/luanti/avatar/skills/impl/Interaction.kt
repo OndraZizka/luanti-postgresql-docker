@@ -170,7 +170,7 @@ class Interaction(private val live: Live, private val movement: Movement, privat
             val now = live.nodeName(pos) ?: "unknown"
             // The server corrects a refused dig by resending the whole block, which restores the old node.
             if (now == was) {
-                return Outcome.fail(FailureReason.SERVER_REJECTED, "the server did not remove $was at ${cell(pos)} (too fast, out of reach, or protected)", mapOf("dug" to false, "was" to was, "now" to now))
+                return Outcome.fail(FailureReason.SERVER_REJECTED, "the server did not remove $was at ${cell(pos)} (too fast, out of reach, or protected)" + live.hudTexts().takeIf { it.isNotEmpty() }?.let { "; server HUD says: ${it.joinToString(" | ")}" }.orEmpty(), mapOf("dug" to false, "was" to was, "now" to now))
             }
             val gained = if (collect) collectDrops(pos, before) else emptyMap()
             return Outcome.done(

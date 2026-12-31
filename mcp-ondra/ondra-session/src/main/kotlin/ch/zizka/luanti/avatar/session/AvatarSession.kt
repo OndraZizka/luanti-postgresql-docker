@@ -15,7 +15,10 @@ import ch.zizka.luanti.avatar.protocol.command.DetachedInventory
 import ch.zizka.luanti.avatar.protocol.command.FirstSrp
 import ch.zizka.luanti.avatar.protocol.command.GotBlocks
 import ch.zizka.luanti.avatar.protocol.command.Hp
+import ch.zizka.luanti.avatar.protocol.command.HudAdd
+import ch.zizka.luanti.avatar.protocol.command.HudChange
 import ch.zizka.luanti.avatar.protocol.command.HudParam
+import ch.zizka.luanti.avatar.protocol.command.HudRemove
 import ch.zizka.luanti.avatar.protocol.command.Init2
 import ch.zizka.luanti.avatar.protocol.command.InventoryFields
 import ch.zizka.luanti.avatar.protocol.command.InventoryUpdate
@@ -131,6 +134,9 @@ class AvatarSession(
     val nodeMeta = java.util.concurrent.ConcurrentHashMap<NodePos, ch.zizka.luanti.avatar.protocol.map.NodeMeta>()
     val chat = ChatLog()
 
+    /** HUD elements by server id, as (type, name, text); the areas mod shows the protected area under the player this way. */
+    val hud = java.util.concurrent.ConcurrentHashMap<Long, Triple<Int, String, String>>()
+
     /** Detached inventories by name (creative lists, trade inventories), merged like the player's. */
     @Volatile
     var detached: Map<String, InventoryData> = emptyMap()
@@ -231,6 +237,7 @@ class AvatarSession(
         pendingBlocks = ArrayList()
         entities.clear()
         nodeMeta.clear()
+        hud.clear()
         map.clear()
         unhandled.clear()
         dataFlow.update {
@@ -359,6 +366,11 @@ class AvatarSession(
                 })
             }
             is ShowFormspec -> onFormspec(cmd)
+            is HudAdd -> hud[cmd.id] = Triple(cmd.type, cmd.name, cmd.text)
+            is HudRemove -> hud.remove(cmd.id)
+            is HudChange -> hud.computeIfPresent(cmd.id) { _, e ->
+                when (cmd.stat) { 1 -> Triple(e.first, cmd.value, e.third); 3, 12 -> Triple(e.first, e.second, cmd.value); else -> e }
+            }
             is HudParam -> if (cmd.param == 1 && cmd.value.size >= 4) {
                 val size = ByteBuffer.wrap(cmd.value).int
                 dataFlow.update { it.copy(hotbarSize = size.coerceIn(1, 32)) }
