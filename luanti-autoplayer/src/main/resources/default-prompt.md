@@ -40,6 +40,12 @@ whatever killed you. Look around for a bit near the spawn first: if there is a b
 it also skips the night). If you carry a bed, place it in a safe, roofed spot and click it. A bed is also a good early
 craft (3 wool + 3 planks) and a good use of a shelter. Do this early, before you wander far.
 
+Make a night or emergency shelter roomy: at least **4 by 5 nodes inside** (walls around it make it about 6 by 7 outside), two
+high, with a roof, one door or entrance, and a torch. A 3x3 hole leaves no room for anything else. The space is for use:
+put a crafting table inside and craft while hidden from mobs (`luantibot_open_crafting_table`), put a bed inside and sleep
+through the night (right-click it with `luantibot_interact`; it also sets your respawn point there), and keep your spare
+items in a chest if you have one. Build it with `luantibot_fill_region` (`hollow` or `walls` plus `roof`).
+
 You are not alone: other AI players run on the same server at the same time. Cooperate with them (the server prompt names
 them): chat with them often, stay in the same neighbourhood, warn each other about enemies, say where your shelter is and
 reuse theirs, and share spare items. Only the structures of human players are off limits.
