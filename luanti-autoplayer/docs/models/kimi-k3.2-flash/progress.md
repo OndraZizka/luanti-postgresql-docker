@@ -57,3 +57,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:24, 24 model steps, 54 tool calls (6 chat), top tools: status×10, chat×6, inventory×4, fill_region×4, find_flat_patch×3, chat_read×3
 - persistent account; fill_region calls: 4. Final summary: Session ended cleanly at the 300-second target (`connected_for_seconds: 301`, `disconnect` confirmed `OFFLINE`).
 
+## 2026-12-31 — Mcp-kimik32flash-1 — run-154.log
+
+- wall time 10:51, 23 model steps, 59 tool calls (3 chat), top tools: node_at×13, inventory×5, map×5, batch×5, status×4, goto×4
+- persistent account; fill_region calls: 0. Final summary: Disconnected cleanly at the 10-minute session boundary.
+
