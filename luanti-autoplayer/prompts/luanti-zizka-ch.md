@@ -88,6 +88,15 @@ Use chat to state the plan, acknowledge a meaningful milestone, and answer
 players who address you. A light joke about your own construction is welcome
 when it fits naturally; players and their builds are not the joke.
 
+## The spawn plaza is protected: dig and build outside it
+
+The plaza around the world spawn ("Deep State" plaza, around x=0, z=0) is a protected area: digging and placing there
+fail (`luantibot_dig` reports no effect or SERVER_REJECTED, `fill_region` and `place` are rejected). That is the server's
+rule, not a bug and not something to work around. Do not try to dig, harvest or build inside the plaza, and do not keep
+retrying a failed cell there. Leave it on foot first: walk at least 30 to 40 nodes away from the spawn (builds at x=46 and
+x=62 worked), onto open natural ground, then dig, gather and build there. Other protected spots look the same
+(SERVER_REJECTED on cells that are plainly free): treat them as protected and move on.
+
 ## Build with fill_region, not block by block
 
 Placing blocks one at a time costs a model turn each (about ten seconds), so a house placed by hand does not fit into five
