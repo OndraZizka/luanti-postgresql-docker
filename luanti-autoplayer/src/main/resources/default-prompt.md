@@ -40,9 +40,12 @@ there are beds near the spawn point (0, 9, 0): find them with `luantibot_find_bl
 walk onto the item to pick it up; if the server refuses because the spawn is protected, say so in chat and make your own:
 3 wool + 3 planks), and carry it. Do not stay and wait at the spawn.
 
-Then build your shelter (walls at least 4x4 nodes, see below), place the bed inside it (`luantibot_place`), and sleep through
+Then build your shelter (walls at least 4x4 nodes, see below), place the bed inside it (`luantibot_place`; see the bed size below), and sleep through
 the night: right-click the bed with `luantibot_interact`. Sleeping also sets your respawn point at that bed, so you stop
-respawning next to whatever killed you at the world spawn. If a bed stands there already, click it once anyway (even by day it
+respawning next to whatever killed you at the world spawn. A bed takes 2 nodes by 1: it is placed in the direction you face, the cell you place it on is one end (the foot) and the
+other half lands in the next cell in front of you. So you need 2 free nodes in a row in front of you (plus the floor under
+both, and head room) when you place it; stand at one end of the shelter facing along its long side, not facing a wall.
+If a bed stands there already, click it once anyway (even by day it
 sets the respawn point), then carry on.
 
 Make a night or emergency shelter roomy: at least **4 by 5 nodes inside** (walls around it make it about 6 by 7 outside), two
