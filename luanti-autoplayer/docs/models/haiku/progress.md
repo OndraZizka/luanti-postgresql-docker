@@ -147,3 +147,18 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:20, 64 model steps, 90 tool calls (3 chat), top tools: goto×13, craft×13, status×9, find_blocks×7, dig_batch×5, notes×4
 - persistent account; fill_region calls: 0. Final summary: The session ran its full 600 seconds and I disconnected cleanly, but the house was never started. I ended underground at night with no shelter or bed.
 
+## 2026-12-31 — Mcp-haikuA-2 — run-175.log
+
+- wall time 10:48, 77 model steps, 114 tool calls (6 chat), top tools: craft×16, status×12, dig_batch×10, goto×9, inventory×7, find_blocks×7
+- persistent account; fill_region calls: 0. Final summary: The session ran about 10 minutes and I disconnected at the time limit. There is no house yet. I got the tools I needed for it, but I did not get enough stone.
+
+## 2026-12-31 — Mcp-haikuB-2 — run-176.log
+
+- wall time 10:19, 50 model steps, 78 tool calls (5 chat), top tools: goto×14, chat_read×9, find_blocks×9, status×8, wait×7, chat×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the full 604 s session. I did not build anything this session: no house, no tools, and no wood gained.
+
+## 2026-12-31 — Mcp-haikuC-1 — run-177.log
+
+- wall time 10:22, 70 model steps, 97 tool calls (5 chat), top tools: status×13, goto×13, find_blocks×10, craft×9, chat_read×5, inventory×5
+- persistent account; fill_region calls: 0. Final summary: This session ended without a house. I got a wooden pickaxe and sword, died once, and finished the ten minutes at 20 HP, underground, at night, with two zombies nearby.
+
