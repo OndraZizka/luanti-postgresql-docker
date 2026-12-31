@@ -380,19 +380,19 @@ private fun formatAiEvent(line: String, password: String): String? {
             val status = jsonStringField(json, "status", stateStart) ?: return null
             val input = jsonRawField(json, "input", stateStart)
                 ?.let { redact(it, password) } ?: "{}"
-            val call = "AI >>> [tool call $tool] $input"
+            val call = "\nAI -> MCP [tool call $tool] $input"
             when (status) {
                 "completed" -> {
                     val output = jsonStringField(json, "output", stateStart)
                         ?.let { redact(it, password) }.orEmpty()
-                    "$call\nAI <<< [tool result $tool]\n$output"
+                    "$call\nAI <- MCP [tool result $tool]\n$output\n"
                 }
                 "error" -> {
                     val error = jsonStringField(json, "error", stateStart)
                         ?: jsonObjectFieldStart(json, "error", stateStart)
                             ?.let { jsonStringField(json, "message", it) }
                         ?.let { redact(it, password) }.orEmpty()
-                    "$call\nAI <<< [tool error $tool]\n$error"
+                    "$call\nAI <- MCP [tool error $tool]\n$error\n"
                 }
                 else -> call
             }
