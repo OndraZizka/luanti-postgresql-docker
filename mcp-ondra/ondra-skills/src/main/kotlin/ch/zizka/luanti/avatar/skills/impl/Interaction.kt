@@ -102,7 +102,19 @@ class Interaction(private val live: Live, private val movement: Movement, privat
 
     // ---- dig ----------------------------------------------------------------------------------------------
 
+    /**
+     * Digs one node. The server refuses a dig that completes sooner than it expects (network jitter included), so a first
+     * refusal is retried once with a wait that is clearly longer than the tool's dig time.
+     */
     suspend fun dig(pos: NodePos, timeoutSeconds: Double, tool: String?, collect: Boolean): Outcome {
+        val first = digOnce(pos, timeoutSeconds, tool, collect, 0L)
+        if (first.ok || first.reason != FailureReason.SERVER_REJECTED) return first
+        delay(300)
+        val retry = digOnce(pos, timeoutSeconds, tool, collect, SLOW_RETRY_EXTRA_MILLIS)
+        return if (retry.ok) retry else first
+    }
+
+    private suspend fun digOnce(pos: NodePos, timeoutSeconds: Double, tool: String?, collect: Boolean, extraMillis: Long): Outcome {
         dead()?.let { return it }
         val raw = map.node(pos) ?: return Outcome.fail(FailureReason.NO_SUCH_TARGET, "${cell(pos)} is not loaded yet; walk closer so the server sends it")
         val def = live.data.nodes[raw.content]
@@ -139,8 +151,9 @@ class Interaction(private val live: Live, private val movement: Movement, privat
             sendInteract(InteractAction.START_DIGGING, pointed, KeyBits.DIG)
             val seconds = params.seconds
             val deadline = System.nanoTime() + (timeoutSeconds * 1e9).toLong()
-            if (seconds > 0) {
-                val end = System.nanoTime() + (seconds * 1e9).toLong() + 80_000_000L
+            val minWait = if (extraMillis > 0) 0.25 else 0.0
+            if (seconds + minWait > 0) {
+                val end = System.nanoTime() + ((maxOf(seconds, 0.0) + minWait) * 1e9).toLong() + (120L + extraMillis) * 1_000_000L
                 while (System.nanoTime() < end) {
                     if (System.nanoTime() > deadline) return Outcome.fail(FailureReason.TIMEOUT, "digging $was takes ${"%.1f".format(seconds)} s, longer than the timeout", mapOf("dug" to false, "was" to was))
                     delay(50)
@@ -330,6 +343,7 @@ class Interaction(private val live: Live, private val movement: Movement, privat
     companion object {
         const val DEFAULT_REACH = 4.0
         const val SETTLE_MILLIS = 450L
+        const val SLOW_RETRY_EXTRA_MILLIS = 700L
         const val COLLECT_MILLIS = 4_000L
         const val APPEAR_MILLIS = 1_000L
         @Suppress("unused") private val unused = hypot(0.0, 0.0)
