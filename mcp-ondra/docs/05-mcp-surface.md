@@ -316,3 +316,11 @@ the northernmost z and the first column the westernmost x. Air and anything whos
 `notes action=append text=<one line, at most 200 characters>` appends `- <text>` to `agents/<player>/notes.md` below the working
 directory of the MCP server; `notes action=tail count=15` returns the last notes (at most 200), oldest first. `<player>` is
 `LUANTI_USER` without its trailing account number (`Mcp-haiku-3` -> `Mcp-haiku`), so a replacement account keeps the notes.
+
+## column
+
+`column height=4 [item]` builds a one-wide column under the avatar: jump, place a block where the feet were, repeat `height` times
+(1 to 32). Without `item` it takes the cheapest block it carries (cobblestone, dirt, deepslate, netherrack, ... never sand or gravel,
+which fall) and fails with `short_by` when there are fewer than `height`; the chosen stack is moved into the hotbar first. The
+result gives `base`, `top` and `column_cells` (a box for `dig_region`) so the column can be dug away from the top afterwards.
+`ThreatResponse`'s `build_column` strategy uses the same code.

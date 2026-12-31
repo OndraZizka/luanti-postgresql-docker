@@ -1,0 +1,83 @@
+package ch.zizka.luanti.avatar.skills.impl
+
+import ch.zizka.luanti.avatar.control.InputState
+import ch.zizka.luanti.avatar.skills.FailureReason
+import ch.zizka.luanti.avatar.skills.Outcome
+import ch.zizka.luanti.avatar.skills.Progress
+import ch.zizka.luanti.avatar.world.geometry.NodePos
+import kotlinx.coroutines.delay
+
+/**
+ * A one-wide column under the feet: jump, place a block where the feet were, repeat. Gets out of pits, reaches something above
+ * or puts the avatar out of reach of ground mobs. The column stays standing; the result lists the cells to dig away afterwards.
+ */
+class Columns(private val live: Live) {
+    /** The cheapest sensible building material in the main inventory: [preferred] order first, else the biggest stack. */
+    private fun chooseItem(requested: String?): String? {
+        val blocks = live.regions.blockCount().filterKeys { name -> GRAVITY.none { name.contains(it) } }
+        if (requested != null) return requested
+        for (cheap in CHEAP) blocks.keys.firstOrNull { it.endsWith(cheap) }?.let { return it }
+        return blocks.maxByOrNull { it.value }?.key
+    }
+
+    suspend fun build(height: Int, requested: String?, progress: Progress): Outcome {
+        if (live.data.avatar.hp <= 0) return Outcome.fail(FailureReason.DEAD, "the avatar is dead")
+        if (height !in 1..MAX_HEIGHT) return Outcome.fail(FailureReason.INVALID_ARGUMENT, "height must be 1 to $MAX_HEIGHT")
+        val item = chooseItem(requested) ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "no placeable blocks in the inventory; dig some cobblestone or dirt first")
+        val have = live.inventory.count(item)
+        if (have < height) {
+            return Outcome.fail(FailureReason.NO_SUCH_ITEM, "a column of $height needs $height $item and you carry $have; short_by ${height - have}: dig more (dig_region) or ask for a smaller height", mapOf("item" to item, "have" to have, "short_by" to height - have))
+        }
+        // Prepare the hotbar: wield moves the stack into a hotbar slot if it is not in one.
+        live.inventory.wield(item) ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "could not put $item into the hotbar")
+        delay(250) // let the server confirm the hotbar change before the first jump
+        val start = live.feetCell()
+        var built = 0
+        for (level in 1..height) {
+            if (live.data.avatar.hp <= 0) return stopped("dead", built, start, item)
+            val base = live.feetCell()
+            val lease = live.body.acquire("column") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with another action (stop it first)", resultOf(built, start, item))
+            var risen = false
+            try {
+                lease.input = InputState(jump = true)
+                val until = System.nanoTime() + 900_000_000L
+                while (System.nanoTime() < until) {
+                    if (live.body.state.position.y >= base.y + 0.5) { risen = true; break }
+                    delay(15)
+                }
+            } finally {
+                lease.release("jumped")
+            }
+            if (!risen) return Outcome.fail(FailureReason.NO_EFFECT, "could not jump higher (a block overhead?) at level $level", resultOf(built, start, item))
+            val placed = live.interaction.place(base, item, null, false, null)
+            if (!placed.ok) return Outcome.fail(FailureReason.NO_EFFECT, "could not place $item under the feet at level $level: ${placed.detail}", resultOf(built, start, item))
+            built++
+            if (level % 4 == 0) progress.report("column $level of $height")
+            val until = System.nanoTime() + 1_500_000_000L
+            while (live.feetCell().y <= base.y && System.nanoTime() < until) delay(50)
+            delay(150)
+        }
+        return Outcome.done(resultOf(built, start, item))
+    }
+
+    private fun stopped(why: String, built: Int, start: NodePos, item: String) = Outcome.done(resultOf(built, start, item) + ("stopped_reason" to why))
+
+    private fun resultOf(built: Int, start: NodePos, item: String): Map<String, Any?> = buildMap {
+        put("height", built)
+        put("item", item)
+        put("base", cell(start))
+        put("top", cell(live.feetCell()))
+        if (built > 0) {
+            put("column_cells", mapOf("from" to cell(start), "to" to listOf(start.x, start.y + built - 1, start.z)))
+            put("note", "the column stays: when you no longer need it, stand beside it and dig it away from the top with dig_region on column_cells (a tidy world is a welcome one)")
+        }
+    }
+
+    companion object {
+        const val MAX_HEIGHT = 32
+        /** Cheap, plentiful building blocks in order of preference. */
+        private val CHEAP = listOf(":cobble", ":dirt", ":cobbled_deepslate", ":netherrack", ":andesite", ":diorite", ":granite", ":stone")
+        /** Blocks that fall when the support goes. */
+        private val GRAVITY = listOf("sand", "gravel", "concrete_powder")
+    }
+}

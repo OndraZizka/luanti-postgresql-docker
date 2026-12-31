@@ -152,6 +152,10 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "item" to stringField("Block item; default is the most plentiful carried block."),
         "timeout" to numberField("Action deadline in seconds.", 120),
     ), listOf("x1", "y1", "z1", "x2", "y2", "z2"), job = true),
+    spec("column", "Build a one-wide column under yourself: jump and place a block where your feet were, height times. Uses cheap blocks (cobblestone, dirt, ...) and checks you carry enough, putting them in the hotbar. To get out of a pit, reach something above, or get out of reach of mobs. The column stays: dig it away with dig_region (its cells are in the result) when you no longer need it.", listOf(
+        "height" to intField("How many blocks high, 1 to 32.", 4),
+        "item" to stringField("Optional block to use; default the cheapest you have (cobblestone, dirt, ...)."),
+    ), emptyList(), job = true),
     spec("dig_forward", "Dig a straight 2-high tunnel.", listOf(
         "direction" to enumField("Compass direction: N (+z), S (-z), E (+x), W (-x).", listOf("N", "S", "E", "W"), "N"),
         "length" to intField("How many nodes to dig, 1 to 200.", 16),

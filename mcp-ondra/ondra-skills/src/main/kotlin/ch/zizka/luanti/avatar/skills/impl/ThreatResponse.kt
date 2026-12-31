@@ -228,34 +228,7 @@ class ThreatResponse(private val live: Live) {
     }
 
     /** Jumps and places a block under the feet, [COLUMN_HEIGHT] times, ending on top of a one-wide column. */
-    private suspend fun buildColumn(): Outcome {
-        var built = 0
-        repeat(COLUMN_HEIGHT) {
-            val base = live.feetCell()
-            val block = live.regions.blockCount().maxByOrNull { it.value }?.key
-                ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "ran out of blocks after $built", mapOf("height" to built))
-            val lease = live.body.acquire("column") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with another action", mapOf("height" to built))
-            var risen = false
-            try {
-                lease.input = InputState(jump = true)
-                val until = System.nanoTime() + 900_000_000L
-                while (System.nanoTime() < until) {
-                    if (live.body.state.position.y >= base.y + 0.5) { risen = true; break }
-                    delay(15)
-                }
-            } finally {
-                lease.release("jumped")
-            }
-            if (!risen) return Outcome.fail(FailureReason.NO_EFFECT, "could not jump high enough to place a block under the feet", mapOf("height" to built))
-            val placed = live.interaction.place(base, block, null, false, null)
-            if (!placed.ok) return Outcome.fail(FailureReason.NO_EFFECT, "could not place a block under the feet at level ${built + 1}: ${placed.detail}", mapOf("height" to built))
-            built++
-            val until = System.nanoTime() + 1_500_000_000L
-            while (live.feetCell().y <= base.y && System.nanoTime() < until) delay(50)
-            delay(150)
-        }
-        return Outcome.done(mapOf("height" to built, "top" to cell(live.feetCell())))
-    }
+    private suspend fun buildColumn(): Outcome = live.columns.build(COLUMN_HEIGHT, null, Progress.NONE)
 
     companion object {
         const val HIT_THEN_RUN = "hit_if_weapon_then_run"

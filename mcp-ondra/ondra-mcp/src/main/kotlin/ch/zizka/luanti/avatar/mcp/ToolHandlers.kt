@@ -409,6 +409,11 @@ internal class ToolHandlers(
                 val timeout = a.double("timeout", 120.0)!!
                 withProgress { progress -> avatar.fillRegion(from, to, mode, item, timeout, progress) }
             }
+            "column" -> {
+                val height = a.int("height", 4)!!
+                val item = a.string("item")
+                withProgress { progress -> avatar.column(height, item, progress) }
+            }
             "dig_forward" -> {
                 val direction = a.string("direction") ?: "N"
                 val length = a.int("length", 16)!!
