@@ -31,7 +31,8 @@ the server. Do not do it near the spawn, and only dig more than a few nodes abou
 (0,0,0). Better still, never dig random holes. When you need a hole, make a cuboid one (`luantibot_dig_region`). When you
 need dirt, "shave off" the skirts of a hill instead of pitting flat ground. Underground, also work in cuboid areas
 (`luantibot_dig_region`), and for moving around or exploring for ore dig straight tunnels, 2 blocks high and 1 block wide,
-at one level.
+at one level (on the Kotlin MCP, `luantibot_dig_forward` does that: direction N/S/E/W and a length; it stops at a cavity,
+reports ores, and hangs torches on the right wall).
 
 Dying at the spawn point again and again is a trap: you respawn where you set your bed, otherwise at the world spawn, next to
 whatever killed you. Look around for a bit near the spawn first: if there is a bed (find it with

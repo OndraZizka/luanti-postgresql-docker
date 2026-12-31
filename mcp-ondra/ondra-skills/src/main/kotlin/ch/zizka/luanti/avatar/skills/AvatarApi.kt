@@ -186,6 +186,10 @@ interface AvatarApi {
     suspend fun fillRegion(from: NodePos, to: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "fill_region is not implemented by this avatar")
 
+    /** Digs a straight tunnel (2 high, 1 wide) forward, reporting ores and hanging torches on the right wall. */
+    suspend fun digForward(direction: String, length: Int, torchEvery: Int, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "dig_forward is not implemented by this avatar")
+
     /** Digs out the selected nodes of a cuboid, top layer first. */
     suspend fun digRegion(from: NodePos, to: NodePos, mode: String, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "dig_region is not implemented by this avatar")

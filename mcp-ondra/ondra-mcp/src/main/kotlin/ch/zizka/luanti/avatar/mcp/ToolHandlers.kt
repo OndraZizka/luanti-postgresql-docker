@@ -297,6 +297,13 @@ internal class ToolHandlers(
                 val timeout = a.double("timeout", 120.0)!!
                 withProgress { progress -> avatar.fillRegion(from, to, mode, item, timeout, progress) }
             }
+            "dig_forward" -> {
+                val direction = a.string("direction") ?: "N"
+                val length = a.int("length", 16)!!
+                val torchEvery = a.int("torch_every", 16)!!
+                val timeout = a.double("timeout", 300.0)!!
+                withProgress { progress -> avatar.digForward(direction, length, torchEvery, timeout, progress) }
+            }
             "dig_region" -> {
                 val from = NodePos(a.requiredInt("x1"), a.requiredInt("y1"), a.requiredInt("z1"))
                 val to = NodePos(a.requiredInt("x2"), a.requiredInt("y2"), a.requiredInt("z2"))

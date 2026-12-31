@@ -20,6 +20,7 @@ straighter walls, roofs, and excavations.
 | Walls, floor, roof, any rectangular run of blocks | `luantibot_fill_region`: ONE call per wall set or roof, never one placement per block |
 | Place a single finishing block (torch, door step, repair) | `luantibot_place` (scattered cells: `luantibot_place_batch`) |
 | Read signs and labels around you (radius up to 10) | `luantibot_read_signs` |
+| Dig a straight 2x1 mining tunnel (stops at cavities, reports ores, torches on the right) | `luantibot_dig_forward` |
 | Open or close a door | `luantibot_interact` on the door node |
 
 ## Build the starter house

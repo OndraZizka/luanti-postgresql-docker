@@ -291,3 +291,11 @@ position, node name, decoded text and distance. It reads the node metadata the s
 keeps a sign's text in the `utext` field as a serialized Lua table of code points (`return {72,105,...}`), which is decoded
 back into text. Signs can be read only while their map block is loaded (a few dozen nodes around the avatar). Writing signs
 is not implemented yet (it needs the sign's edit formspec answered with `NodeMetaFields`).
+
+## dig_forward
+
+`dig_forward direction=N|S|E|W length=16 torch_every=16`: digs a straight tunnel, 2 high and 1 wide, at the level of the feet
+(N is +z, E is +x), walking into it. It stops, with a `stopped_reason`, at a cavity (both cells already open), liquid ahead or
+above, a missing floor, a hazard beside the cell, a hostile mob, low health or the timeout. The result lists the ores seen in the
+walls (`ores`: node and position), the `collected` drops, and the torches hung on the right wall (relative to the digging
+direction) every `torch_every` nodes (0 disables; needs torches in the inventory). It runs as a background job like `dig_region`.

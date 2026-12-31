@@ -235,6 +235,8 @@ class AvatarController(
     override fun readSigns(radius: Int) = live?.observation?.readSigns(radius) ?: off()
     override suspend fun fillRegion(from: NodePos, to: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress) =
         live?.regions?.fill(from, to, mode, item, timeoutSeconds, progress) ?: off()
+    override suspend fun digForward(direction: String, length: Int, torchEvery: Int, timeoutSeconds: Double, progress: Progress) =
+        live?.tunnels?.digForward(direction, length, torchEvery, timeoutSeconds, progress) ?: off()
     override suspend fun digRegion(from: NodePos, to: NodePos, mode: String, timeoutSeconds: Double, progress: Progress) =
         live?.regions?.dig(from, to, mode, timeoutSeconds, progress) ?: off()
     override fun findFlatPatch(width: Int, depth: Int, height: Int, radius: Int, centre: NodePos?, limit: Int, maxCost: Int?, levelY: Int?) =

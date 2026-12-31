@@ -146,6 +146,12 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "item" to stringField("Block item; default is the most plentiful carried block."),
         "timeout" to numberField("Action deadline in seconds.", 120),
     ), listOf("x1", "y1", "z1", "x2", "y2", "z2"), job = true),
+    spec("dig_forward", "Dig a straight mining tunnel, 2 nodes high and 1 wide, at the level of your feet, in a compass direction (N is +z, E is +x), walking into it as it goes. Stops by itself at a cavity, liquid, a drop below, a hazard, a hostile mob, low health or the timeout, and says why. Reports the ores seen in the walls and the nodes collected, and hangs a torch on the RIGHT wall (in the direction of digging) every torch_every nodes if you carry torches. Use this instead of digging holes by hand to explore underground.", listOf(
+        "direction" to enumField("Compass direction: N (+z), S (-z), E (+x), W (-x).", listOf("N", "S", "E", "W"), "N"),
+        "length" to intField("How many nodes to dig, 1 to 200.", 16),
+        "torch_every" to intField("Hang a torch every this many nodes (0 = none).", 16),
+        "timeout" to numberField("Action deadline in seconds.", 300),
+    ), listOf("direction"), job = true),
     spec("dig_region", "Dig out a cuboid between two opposite corners (inclusive), top layer first, collecting drops. Modes as for fill_region (solid digs the whole box: a room, a pit, a corridor). Stops for low health, hostiles or the deadline. Keep rooms rectangular: flat floor, straight walls.", listOf(
         "x1" to intField("First corner, east-west."), "y1" to intField("First corner, vertical."), "z1" to intField("First corner, north-south."),
         "x2" to intField("Opposite corner, east-west."), "y2" to intField("Opposite corner, vertical."), "z2" to intField("Opposite corner, north-south."),
