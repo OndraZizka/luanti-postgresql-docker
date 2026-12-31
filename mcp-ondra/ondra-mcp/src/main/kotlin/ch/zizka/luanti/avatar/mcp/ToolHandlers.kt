@@ -365,6 +365,13 @@ internal class ToolHandlers(
                 a.bool("torches", true)
                 withProgress { progress -> avatar.mineToDepth(targetY, timeout, progress) }
             }
+            "scan_region" -> direct {
+                avatar.scanRegion(
+                    NodePos(a.requiredInt("x1"), a.requiredInt("y1"), a.requiredInt("z1")),
+                    NodePos(a.requiredInt("x2"), a.requiredInt("y2"), a.requiredInt("z2")),
+                    a.strings("ignore").orEmpty(),
+                )
+            }
             "read_signs" -> direct { avatar.readSigns(a.int("radius", 10)!!) }
             "fill_region" -> {
                 val from = NodePos(a.requiredInt("x1"), a.requiredInt("y1"), a.requiredInt("z1"))

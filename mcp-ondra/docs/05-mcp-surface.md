@@ -302,3 +302,11 @@ direction) every `torch_every` nodes (0 disables; needs torches in the inventory
 
 `dig_forward` is rejected (`NO_SUCH_TARGET`) unless a node in the `pickaxey` group (stone, ores, ...) lies within the first 3 nodes
 ahead at foot or head level: air, liquids, wood and dirt do not count.
+
+## scan_region
+
+`scan_region x1 y1 z1 x2 y2 z2 [ignore=[...]]` dumps a cuboid (at most 32 per side, 8000 nodes, map loaded) as a blueprint: a
+`legend` of lines `<char> <material id> <orientation>` (one character per material and facing; orientation is the facing part
+of param2 for facedir, wallmounted and 4dir nodes, 0 otherwise) and `slices` from the lowest y up. In a slice the first row is
+the northernmost z and the first column the westernmost x. Air and anything whose name contains an `ignore` part is `.`;
+`?` marks nodes not loaded yet. The caller chooses the corners so the box holds the structure and little ground.

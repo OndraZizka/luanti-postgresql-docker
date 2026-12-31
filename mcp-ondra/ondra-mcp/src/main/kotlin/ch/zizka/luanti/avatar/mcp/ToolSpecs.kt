@@ -137,6 +137,11 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "timeout" to numberField("Action deadline in seconds.", 900),
         "torches" to boolField("Place torches while descending.", true),
     ), listOf("target_y"), job = true),
+    spec("scan_region", "Dump a structure as text to copy it: a legend of lines `<char> <material id> <orientation>` and the slices from the bottom to the top (rows north to south, columns west to east). Choose the corners so the box holds the house and as little ground as you can, and list ground and plants in ignore to drop them. At most 32 per side and 8000 nodes; the map must be loaded, so stand within a few dozen nodes.", listOf(
+        "x1" to intField("First corner, east-west."), "y1" to intField("First corner, vertical."), "z1" to intField("First corner, north-south."),
+        "x2" to intField("Opposite corner, east-west."), "y2" to intField("Opposite corner, vertical."), "z2" to intField("Opposite corner, north-south."),
+        "ignore" to stringArrayField("Name parts to leave out as air, for example [\"dirt\", \"grass\", \"stone\", \"sand\", \"leaves\", \"flowers\", \"water\"].", "A part of a material id."),
+    ), listOf("x1", "y1", "z1", "x2", "y2", "z2")),
     spec("read_signs", "Read nearby signs.", listOf(
         "radius" to intField("Search radius in nodes, 1 to 10.", 10),
     ), emptyList()),

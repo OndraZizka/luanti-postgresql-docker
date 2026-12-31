@@ -197,6 +197,10 @@ interface AvatarApi {
     fun readSigns(radius: Int): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "read_signs is not implemented by this avatar")
 
+    /** Dumps a cuboid as a material legend plus slices from the bottom to the top (a blueprint of what stands there). */
+    fun scanRegion(from: NodePos, to: NodePos, ignore: List<String>): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "scan_region is not implemented by this avatar")
+
     /** Places blocks on the non-solid nodes of a cuboid (solid, hollow, walls, floor or roof), bottom layer first. */
     suspend fun fillRegion(from: NodePos, to: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "fill_region is not implemented by this avatar")

@@ -25,6 +25,64 @@ class Observation(private val live: Live) {
             .filter { it in 0..0x10FFFF }.joinToString("") { String(Character.toChars(it)) }
     }
 
+    /**
+     * Dumps the cuboid between [a] and [b] as text, so a structure can be copied. Every distinct (material, orientation) pair
+     * gets one character; the legend lines read `<char> <material id> <orientation>` (orientation is the node's param2).
+     * Slices go from the lowest y to the highest; within a slice the first row is the northernmost z (+z) and the first
+     * column the westernmost x. Nodes whose name contains one of [ignore] (ground, grass, ...) are written as air.
+     */
+    fun scanRegion(a: NodePos, b: NodePos, ignore: List<String>): Outcome {
+        val x0 = minOf(a.x, b.x); val x1 = maxOf(a.x, b.x)
+        val y0 = minOf(a.y, b.y); val y1 = maxOf(a.y, b.y)
+        val z0 = minOf(a.z, b.z); val z1 = maxOf(a.z, b.z)
+        val sx = x1 - x0 + 1; val sy = y1 - y0 + 1; val sz = z1 - z0 + 1
+        if (sx > MAX_SCAN_SIDE || sy > MAX_SCAN_SIDE || sz > MAX_SCAN_SIDE || sx * sy * sz > MAX_SCAN_VOLUME) {
+            return Outcome.fail(FailureReason.INVALID_ARGUMENT, "the region is ${sx}x${sy}x$sz; at most $MAX_SCAN_SIDE per side and $MAX_SCAN_VOLUME nodes: scan it in parts")
+        }
+        val chars = LinkedHashMap<Pair<String, Int>, Char>()
+        val pool = (('A'..'Z') + ('a'..'z') + ('0'..'9') + "#%&*+=@$^".toList()).toMutableList()
+        var unknown = 0
+        val slices = ArrayList<Map<String, Any?>>()
+        for (y in y0..y1) {
+            val rows = ArrayList<String>()
+            for (z in z1 downTo z0) {
+                val row = StringBuilder()
+                for (x in x0..x1) {
+                    val node = live.session.map.node(NodePos(x, y, z))
+                    if (node == null) { row.append('?'); unknown++; continue }
+                    val def = live.data.nodes[node.content]
+                    val name = def?.name ?: "unknown"
+                    if (name == "air" || ignore.any { it.isNotBlank() && name.contains(it) }) { row.append('.'); continue }
+                    row.append(chars.getOrPut(name to orientation(def?.paramType2 ?: 0, node.param2)) { if (pool.isEmpty()) '!' else pool.removeAt(0) })
+                }
+                rows += row.toString()
+            }
+            if (rows.any { r -> r.any { it != '.' } }) slices += mapOf("y" to y, "rows" to rows)
+        }
+        val legend = listOf(". air (or ignored)") + (if (unknown > 0) listOf("? not loaded yet (walk closer)") else emptyList()) +
+            chars.map { (k, c) -> "$c ${k.first} ${k.second}" }
+        return Outcome.done(
+            mapOf(
+                "region" to mapOf("from" to listOf(x0, y0, z0), "to" to listOf(x1, y1, z1), "size" to listOf(sx, sy, sz)),
+                "layout" to "slices go from the lowest y up; in a slice the first row is the northernmost z=$z1 and the last row z=$z0; columns run west x=$x0 to east x=$x1",
+                "legend" to legend,
+                "slices" to slices,
+                "empty_slices_skipped" to (sy - slices.size),
+                "not_loaded" to unknown,
+            ),
+        )
+    }
+
+    /** The facing part of param2: only for node kinds where it is a direction (colour, leaf and liquid bits are dropped). */
+    private fun orientation(paramType2: Int, param2: Int): Int = when (paramType2) {
+        3, 6 -> param2          // facedir, degrotate
+        9, 12 -> param2 and 0x1f // colored facedir, colored degrotate
+        4 -> param2             // wallmounted
+        10 -> param2 and 7      // colored wallmounted
+        13, 14 -> param2 and 3  // 4dir, colored 4dir
+        else -> 0
+    }
+
     fun readSigns(radius: Int): Outcome {
         if (radius !in 1..MAX_SIGN_RADIUS) return Outcome.fail(FailureReason.INVALID_ARGUMENT, "radius must be 1 to $MAX_SIGN_RADIUS")
         val me = live.body.state.position
@@ -293,6 +351,8 @@ class Observation(private val live: Live) {
 
     companion object {
         const val MAX_SIGN_RADIUS = 10
+        const val MAX_SCAN_SIDE = 32
+        const val MAX_SCAN_VOLUME = 8000
         fun dayPhase(t: Int): String = when {
             t < 4500 || t >= 19500 -> "night"
             t < 6000 -> "dawn"

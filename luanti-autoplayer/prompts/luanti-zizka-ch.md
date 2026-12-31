@@ -98,11 +98,13 @@ when it fits naturally; players and their builds are not the joke.
 ## A model house to copy: the wooden hut at (230, 19, 125)
 
 There is a nice wooden house at about x=230, y=19, z=125 (east of spawn, so it also fits the "build far away" rule). Use it as
-a blueprint: walk to about 10 nodes from it, then study it layer by layer with `luantibot_map` (`view=top` for the footprint at
-several `y` values, `view=slice_x` and `view=slice_z` for the walls, door and roof), `luantibot_look_around` and
-`luantibot_node_at` for single cells. Write down in chat or in your notes the size, the wall and roof materials, the door
-and window positions, and the lights. Then build your own copy a good distance away with `luantibot_fill_region`: do not dig
-out, take blocks from or alter the original; it belongs to the server.
+a blueprint. Walk to about 10 nodes from it (the map must be loaded), look at it with `luantibot_map` and
+`luantibot_look_around`, decide which box holds the house and as little ground as possible, and dump it with
+`luantibot_scan_region` (corners x1 y1 z1 and x2 y2 z2; put ground and plants such as `dirt`, `grass`, `leaves`, `flowers`
+in `ignore`). The result is a legend `<char> <material id> <orientation>` plus the slices from the bottom to the top, so you can
+read exactly what the house is made of. The same goes for any structure that Ondra (the admin) points you to by coordinates:
+scan it, then build your own copy a good distance away with `luantibot_fill_region`, taking the same materials, size, door and
+window positions. Do not dig out, take blocks from or alter the original; it belongs to the server.
 
 ## Build far from the spawn, and not out of dirt
 
