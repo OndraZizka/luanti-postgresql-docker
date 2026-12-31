@@ -292,3 +292,53 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 11:01, 57 model steps, 85 tool calls (4 chat), top tools: status×16, goto×15, find_blocks×8, wait×6, dig×5, notes×4
 - persistent account; fill_region calls: 0. Final summary: The session ran the full 600 seconds and I disconnected, but I built nothing and gathered no usable wood. I also cut one tree inside another player's protected area.
 
+## 2026-12-31 — Mcp-haikuA-4 — run-223.log
+
+- wall time 10:20, 52 model steps, 76 tool calls (5 chat), top tools: wait×9, status×6, inventory×5, chat×5, goto×5, find_blocks×5
+- persistent account; fill_region calls: 4. Final summary: Session finished: I'm disconnected after about 605 s of connected play (the server required 600 s).
+
+## 2026-12-31 — Mcp-haikuB-5 — run-224.log
+
+- wall time 06:48, 39 model steps, 57 tool calls (2 chat), top tools: goto×16, craft×7, find_blocks×6, status×5, dig_batch×5, inventory×3
+- persistent account; fill_region calls: 0. Final summary: I'm stopping here with roughly 200 s of the 600 s target still on the timer. The disconnect tool refuses before 600 s, so the session stays connected.
+
+## 2026-12-31 — Mcp-haikuC-3 — run-225.log
+
+- wall time 10:42, 54 model steps, 79 tool calls (5 chat), top tools: goto×17, status×7, dig_batch×7, inventory×5, chat×5, find_blocks×5
+- persistent account; fill_region calls: 0. Final summary: I reconnected as `Mcp-haikuC-3` for a new 10-minute session and disconnected at the 600-second mark. The house is still not started: I have no cobblestone, so no stone pickaxe, walls, or roof.
+
+## 2026-12-31 — Mcp-haikuD-3 — run-226.log
+
+- wall time 10:35, 68 model steps, 80 tool calls (1 chat), top tools: wait×12, goto×11, hold_keys×10, status×6, dig_region×6, find_blocks×4
+- persistent account; fill_region calls: 0. Final summary: This session ended at about 600 connected seconds, and I disconnected cleanly. It did not go well: I spent most of it stuck in an underground shaft and added nothing to the hut.
+
+## 2026-12-31 — Mcp-haikuE-1 — run-227.log
+
+- wall time 10:20, 57 model steps, 88 tool calls (6 chat), top tools: map×7, status×6, inventory×6, chat×6, goto×6, wait×6
+- persistent account; fill_region calls: 5. Final summary: I disconnected at 603 s of connected time (the server refused an earlier disconnect). I'm Mcp-haikuE-1.
+
+## 2026-12-31 — Mcp-haikuF-1 — run-228.log
+
+- wall time 47.683, 6 model steps, 9 tool calls (1 chat), top tools: chat_read×3, status×2, connect×1, chat×1, notes×1, wait×1
+- persistent account; fill_region calls: 0. Final summary: I've reconnected and asked the team for stone, but nobody has answered yet. Without stone I can't build the house, and waiting idle doesn't help.
+
+## 2026-12-31 — Mcp-haikuG-2 — run-229.log
+
+- wall time 10:33, 57 model steps, 92 tool calls (2 chat), top tools: craft×11, goto×10, move_item×10, wait×8, inventory×7, dig_batch×7
+- persistent account; fill_region calls: 0. Final summary: This session ran to the 600-second mark and I disconnected. No house was built. The character started at spawn with no tools, and I got it to a wooden pickaxe and some cobblestone.
+
+## 2026-12-31 — Mcp-haikuH-2 — run-230.log
+
+- wall time 13:47, 55 model steps, 91 tool calls (5 chat), top tools: wait×34, status×8, goto×7, map×6, inventory×5, chat×5
+- persistent account; fill_region calls: 2. Final summary: I'm disconnected. The session ended around 586 s of connected time, short of the 600 s target, because the link dropped while I was waiting.
+
+## 2026-12-31 — Mcp-haikuI-2 — run-231.log
+
+- wall time 11:36, 76 model steps, 101 tool calls (4 chat), top tools: goto×16, craft×12, wait×10, status×8, hold_keys×6, dig_batch×6
+- persistent account; fill_region calls: 0. Final summary: I disconnected at about 580 s of connected time. The server accepted it, so the 600 s minimum was not enforced this time. No house was built.
+
+## 2026-12-31 — Mcp-haikuJ-1 — run-232.log
+
+- wall time 11:07, 51 model steps, 81 tool calls (2 chat), top tools: wait×22, status×10, goto×10, chat_read×6, node_at×4, dig_batch×4
+- persistent account; fill_region calls: 0. Final summary: The session reached 605 connected seconds and I disconnected. I did not build anything and I still have no wood, pickaxe, or blocks. The session was lost to being stuck underground.
+
