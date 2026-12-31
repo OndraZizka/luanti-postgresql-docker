@@ -32,6 +32,18 @@ class Columns(private val live: Live) {
         live.inventory.wield(item) ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "could not put $item into the hotbar")
         delay(250) // let the server confirm the hotbar change before the first jump
         val start = live.feetCell()
+        // Headroom: the head (feet + 1) must stay under the ceiling, so the top feet cell is at most 2 below the lowest solid node above.
+        val ceiling = ceilingAbove(start, height + 3)
+        if (ceiling != null) {
+            val maxHeight = ceiling - start.y - 2
+            if (height > maxHeight) {
+                return Outcome.fail(
+                    FailureReason.NO_EFFECT,
+                    "a column of $height does not fit: a solid node ${ceiling - start.y} above the feet at ${cell(NodePos(start.x, ceiling, start.z))} leaves room for $maxHeight. Ask for height $maxHeight or less, or dig the blocks above away first (dig_region, or open a trapdoor with interact), then build the next column",
+                    mapOf("ceiling_y" to ceiling, "max_height" to maxHeight.coerceAtLeast(0), "feet_y" to start.y),
+                )
+            }
+        }
         var built = 0
         for (level in 1..height) {
             if (live.data.avatar.hp <= 0) return stopped("dead", built, start, item)
@@ -64,6 +76,16 @@ class Columns(private val live: Live) {
             delay(150)
         }
         return Outcome.done(resultOf(built, start, item))
+    }
+
+    /** The y of the lowest walkable (solid or closed trapdoor) node in the column above the feet within [reach] nodes, or null. */
+    private fun ceilingAbove(start: NodePos, reach: Int): Int? {
+        for (dy in 2..reach) {
+            val p = NodePos(start.x, start.y + dy, start.z)
+            val def = live.session.map.node(p)?.let { live.data.nodes[it.content] } ?: continue
+            if (def.walkable && !def.isLiquid) return p.y
+        }
+        return null
     }
 
     private fun stopped(why: String, built: Int, start: NodePos, item: String) = Outcome.done(resultOf(built, start, item) + ("stopped_reason" to why))

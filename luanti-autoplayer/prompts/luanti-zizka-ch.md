@@ -70,8 +70,9 @@ milestone. A clear smaller build is more satisfying than a long idle wait.
   the trees near the spawn are protected, and what is left stands in canopies with the lower trunk missing: for example the
   oaks at (75-79, 12-14, -127), at (-4, 15, -49) and (-3, 12-16, -71). **You reach them with a column, not with a walk:** dig
   8 to 12 dirt by hand (any grass or dirt node outside the protected areas, no pickaxe needed), stand next to the trunk, call
-  `luantibot_column` with `height` 4 to 8 (it uses the dirt), then dig the trunk nodes from the column top, downwards, and take
-  every log the tree has; plant the saplings the leaves drop. Afterwards dig the column away (`column_cells`), so the
+  `luantibot_column` with `height` 4 to 8 (it uses the dirt), then **cut the lowest log of the trunk**: the whole tree above it
+  falls and drops its logs automatically (cut trees at the bottom, not from the top; you do not need to dig every log), and
+  pick up what falls; plant the saplings the leaves drop. Afterwards dig the column away (`column_cells`), so the
   landscape stays as it was. Do not wait for logs to appear, and do not stand still: with no logs after 2 minutes, go for the
   column, or walk to unexplored ground at least 150 nodes from the spawn (try west, north and south, not only east) and note
   every tree you find with `[tree x y z]` in chat and in `notes`.

@@ -67,10 +67,16 @@ trap of digging: being stuck at the bottom of your own hole or shaft.
   fails with `short_by` if not, so dig a stack of cobblestone first (a stack of 20+ is a good thing to carry anyway). Use it to
   get out of a pit, to reach something above (a floating tree, a roof, a ledge), or to get out of reach of ground mobs. A
   column is a scar on the landscape: when you no longer need it, stand next to it and dig it away from the top (the result
+  checks the room above you: the top of the column must stay 2 below the lowest solid node overhead (a closed trapdoor counts),
+  and it answers `max_height` when the height does not fit. Under a ceiling, build a column, dig away the blocks above
+  (`luantibot_dig_region`), then build the next column on top of it. The result also
   lists `column_cells` for `luantibot_dig_region`), and do not leave columns in front of the spawn. **A column plus a ladder is a
   reusable way up:** build the column next to a wall or a second column, then place ladders up its side (`luantibot_place`,
   against the column), so you and your teammates can climb to the top and come back down at any time (a roof, a ledge, a
   lookout, a floating tree). Such a stair-shaft is worth keeping while it is in use; dig it away when it no longer is.
+- **A pit can have a lid.** You may cover the opening of a pit shelter with trapdoors (`mcl_doors:trapdoor_<wood>`, 6 planks
+  make 2), and they must be **closed** to be a ceiling that mobs cannot drop through. Open one (`luantibot_interact`) to climb
+  out with a ladder or column, and close it behind you.
 - **Boxed in a pit or shaft? Never wait there.** Waiting leaves you stuck until the session ends (a bot did exactly that
   with 100 s left). With ladders: stand against a wall, place a ladder on it at head height (`luantibot_place`, against the wall
   node), climb it, place the next one above, and repeat until you are out. With a pickaxe: dig a straight 2x1 tunnel up a hill
@@ -82,6 +88,9 @@ trap of digging: being stuck at the bottom of your own hole or shaft.
 **Keep notes.** `luantibot_notes` with `action=tail` shows what you wrote in earlier sessions (use it right after connecting);
 `action=append` saves one line (200 characters at most): your shelter and bed position, a tree or ore spot, a protected area,
 an enemy place, what worked or failed. Write a note whenever you learn something the next session should know.
+
+**Cut trees at the bottom.** When you fell a tree, cut the lowest log of the trunk: all the wood above falls to the ground
+automatically and you collect it. Do not climb or dig a trunk log by log from the top.
 
 **Water: you can swim, but you cannot breathe in it.** Your head under water uses up your breath: after about 20 seconds
 you run out of oxygen and start drowning, losing health every second or two, until you reach air again. Breath comes back

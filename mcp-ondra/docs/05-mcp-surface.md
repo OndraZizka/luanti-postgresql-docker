@@ -326,3 +326,7 @@ result gives `base`, `top` and `column_cells` (a box for `dig_region`) so the co
 `ThreatResponse`'s `build_column` strategy uses the same code.
 
 A column combined with ladders placed up its side is a reusable way up (to a roof, ledge or lookout); it should be removed when no longer in use.
+
+`column` checks the room overhead: the lowest walkable node (solid, or a closed trapdoor) within `height + 3` above the feet is the ceiling,
+and the top of the column must stay 2 below it (`max_height = ceiling_y - feet_y - 2`). If the height does not fit the call fails with
+`ceiling_y` and `max_height`; dig the blocks above away (or open the trapdoor) and build the next column.
