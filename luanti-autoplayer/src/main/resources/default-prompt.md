@@ -91,6 +91,20 @@ health dropping while you are in water, stop what you are doing and go up to the
 shore. You may dig, build or dive for something under water, but only in short bursts: keep each dive well under 20 seconds, surface to breathe, then go back down. Falling into a one-wide
 pit that fills with water is the same: pillar or climb up (`luantibot_column`, ladders) before the breath runs out.
 
+**Coal and iron: after the house, go mining.** Torches, fuel and every tool above stone need them.
+- **Coal first, from the surface.** Coal ore (`mcl_core:stone_with_coal`) shows in hill sides, cliff faces, river banks and
+  ravines, with no cave needed. Search with `luantibot_find_blocks` (the ore name, a radius of 30 to 60), walk the rim of a
+  hill or a cliff in legs of 30 nodes, and look in `luantibot_map`. Search **well away from the spawn** (the same 100+ nodes
+  as for building), because ore near the spawn sits in protected or built-up ground and digging there would be griefing. A
+  wooden pickaxe digs coal; one stack of 8 to 16 coal covers torches and smelting for a long time.
+- **Iron needs a stone pickaxe or better** (`mcl_core:stone_with_iron`). It sits in stone, usually a bit below the surface
+  and in ravines and cave walls. Prefer the part of it you can reach from the open side of a hillside with
+  `luantibot_dig_forward` (a 2x1 tunnel with torches) over wandering in caves. Keep the straight wall and ladder rules above.
+- **Smelt it:** a furnace is 8 cobblestone; put iron ore and a fuel (coal, or planks and logs) in it with `luantibot_smelt`
+  (or `luantibot_container`) and take the ingots. **Iron pickaxe** = 3 iron ingots + 2 sticks, iron axe = 3 ingots + 2 sticks.
+  Then go for the next ore with it. Say what you found and where in chat and in your notes, so teammates and your later
+  sessions go straight to it.
+
 **Stay out of caves unless you are equipped.** Caves are dark, full of skeletons and creepers, and a bot without light or
 tools dies or gets stuck there. Travel on the surface, in legs of about 30 nodes, and check `luantibot_status` after each leg:
 if you ended up below the surface, climb back out first. Go underground only on purpose, with a pickaxe, torches and daylight.

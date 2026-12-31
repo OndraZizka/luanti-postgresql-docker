@@ -39,16 +39,22 @@ another path. Enter caves and tunnels only on purpose: with a pickaxe, torches, 
 Tools come first: digging by hand is many times slower than digging with the right tool, and stone does not even drop
 cobblestone without a pickaxe. Craft tools before you start digging blocks.
 
-- 0:00-0:45: check status, inventory and nearby ground; equip carried armor and state the plan once.
-- 0:45-3:00: **make tools.** Punch 4 logs from a tree (`luantibot_find_blocks` with `group:tree`, then `luantibot_dig`),
-  craft planks, a crafting table, sticks, then a **wooden pickaxe** (for stone), a **wooden shovel** (for dirt, sand,
-  gravel) and a **wooden axe** (for wood). 4 logs are enough for all of it. The dig tools pick the best tool in your
-  hotbar by themselves, so just carry them. If you find cobblestone, upgrade to a stone pickaxe and shovel.
-- 3:00-7:00: gather blocks with `luantibot_dig_region` (it uses the tools) and build the shell, entrance, roof and
-  lighting with `luantibot_fill_region`.
-- 7:00-9:00: add one tidy detail or fix a specific incomplete part; a small cuboid workshop is a better extension than
-  random digging.
-- 9:00-10:00: inspect the finished work, share a concise factual update, and disconnect at the session target.
+- 0:00-0:30: `notes tail`, status, inventory, one look around; say the plan in one chat line. No more observation calls than that.
+- 0:30-2:30: **wood and the first tools.** Go straight to the oak stand (about 30, 7, -13), take **8 or more logs**
+  (`luantibot_dig` on `group:tree` nodes, one trunk after another), craft planks, a crafting table, sticks, then a
+  **wooden pickaxe and a wooden axe** (`luantibot_craft` with `item` and `times`; it walks to the table by itself). You can
+  dig the crafting table up again with the axe and carry it, so you never have to walk back to it.
+- 2:30-4:00: with the pickaxe, take the first 10 or more cobblestone from the stone shaft near (20, 3, -28) (or any stone
+  edge outside the protected areas) and craft a **stone pickaxe and a stone axe**; plus a furnace (8 cobblestone) if you can.
+  Then craft the ladders and a few torches (coal, see below, or charcoal).
+- 4:00-5:00: leave on foot, on the surface, 100 or more nodes east of the spawn, to open ground. Take logs on the way for the
+  house (a 6x6 hut needs about 19 logs, or 76 planks: carry what you can).
+- 5:00-8:00: build the decent house at the new site with a few `luantibot_fill_region` calls (floor, walls, roof as one
+  cuboid each), a door, a bed if you have wool, torches. Do not start it before you have the pickaxe, the axe and the
+  material; a house of 4x4 with a roof beats a half-built 6x6.
+- 8:00-10:00 (and every later session): **go mining for coal and iron** (see "Coal and iron" in the general prompt): coal on
+  the surface first, iron with the stone pickaxe, then furnace and ingots, and an iron pickaxe as the next big goal. Write the
+  place of every find with `notes` and tell the team (`[ore coal x y z]`).
 
 If a step stalls, use the tool result to change the site, route, material, or
 milestone. A clear smaller build is more satisfying than a long idle wait.
