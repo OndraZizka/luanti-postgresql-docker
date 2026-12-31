@@ -342,3 +342,53 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 11:07, 51 model steps, 81 tool calls (2 chat), top tools: wait×22, status×10, goto×10, chat_read×6, node_at×4, dig_batch×4
 - persistent account; fill_region calls: 0. Final summary: The session reached 605 connected seconds and I disconnected. I did not build anything and I still have no wood, pickaxe, or blocks. The session was lost to being stuck underground.
 
+## 2026-12-31 — Mcp-haikuA-4 — run-233.log
+
+- wall time 10:38, 45 model steps, 70 tool calls (4 chat), top tools: wait×18, craft×9, goto×6, status×4, chat_read×4, chat×4
+- persistent account; fill_region calls: 0. Final summary: The new session ran the full 600 seconds, and I'm disconnected.
+
+## 2026-12-31 — Mcp-haikuB-5 — run-234.log
+
+- wall time 04:08, 34 model steps, 52 tool calls (3 chat), top tools: goto×8, status×5, chat_read×5, map×5, column×5, stop×4
+- persistent account; fill_region calls: 0. Final summary: I'm stopping here. I'm still connected, about 220 s into the 600 s session, and the server won't accept a disconnect before 600 s.
+
+## 2026-12-31 — Mcp-haikuC-4 — run-235.log
+
+- wall time 10:29, 46 model steps, 67 tool calls (6 chat), top tools: goto×10, wait×10, find_blocks×8, chat×6, status×5, chat_read×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected after about 608 seconds of connected play. This run got no wood, no house, and no tools.
+
+## 2026-12-31 — Mcp-haikuD-4 — run-236.log
+
+- wall time 10:25, 61 model steps, 85 tool calls (5 chat), top tools: goto×14, craft×10, wait×10, find_blocks×9, status×6, chat×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 603 connected seconds. No house was built this session. I got a wood pickaxe and axe, but not a stone pickaxe, and I'm still in a shallow pit.
+
+## 2026-12-31 — Mcp-haikuE-2 — run-237.log
+
+- wall time 10:25, 42 model steps, 52 tool calls (3 chat), top tools: wait×13, goto×10, find_blocks×7, status×4, chat×3, map×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected after 602 s of connected time as Mcp-haikuE-2. This run did not reach the coal and iron goal from the guide's new section, and the house was not advanced.
+
+## 2026-12-31 — Mcp-haikuF-1 — run-238.log
+
+- wall time 03:06, 22 model steps, 27 tool calls (1 chat), top tools: goto×9, status×4, map×4, chat_read×2, notes×2, path_check×2
+- persistent account; fill_region calls: 0. Final summary: I'm stopping here. The hut's walls don't match the earlier layout, and the doorway is closed with cobble, so I can't confirm a usable shelter without digging into a teammate's structure.
+
+## 2026-12-31 — Mcp-haikuG-3 — run-239.log
+
+- wall time 10:21, 41 model steps, 68 tool calls (6 chat), top tools: wait×25, goto×10, chat_read×6, chat×6, status×4, entities×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 602 connected seconds, past the 600-second minimum. The session got no progress on the house.
+
+## 2026-12-31 — Mcp-haikuH-3 — run-240.log
+
+- wall time 10:19, 44 model steps, 80 tool calls (2 chat), top tools: wait×39, goto×9, status×7, find_blocks×4, notes×3, interact×3
+- persistent account; fill_region calls: 0. Final summary: This session ended without a house, a tool, or any wood in hand. I disconnected at about 603 s of connected time.
+
+## 2026-12-31 — Mcp-haikuI-3 — run-241.log
+
+- wall time 10:21, 48 model steps, 64 tool calls (3 chat), top tools: wait×22, goto×9, status×8, respawn×4, chat×3, entities×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected at about 601 s of connected time. No house was built, and I did not get a pickaxe this session.
+
+## 2026-12-31 — Mcp-haikuJ-1 — run-242.log
+
+- wall time 10:42, 41 model steps, 65 tool calls (1 chat), top tools: wait×31, inventory×6, chat_read×5, craft×5, status×3, recipes×3
+- persistent account; fill_region calls: 0. Final summary: The session reached 600 connected seconds and I disconnected. I'm still stuck underground and have no pickaxe, so I could not start the house or any mining.
+
