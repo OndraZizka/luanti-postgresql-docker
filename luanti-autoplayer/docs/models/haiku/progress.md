@@ -232,3 +232,18 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:46, 51 model steps, 73 tool calls (4 chat), top tools: wait×17, find_blocks×11, goto×10, status×7, chat_read×4, inventory×4
 - persistent account; fill_region calls: 0. Final summary: Session over: I disconnected after about 618 seconds connected, and I have no house, no tools, and no wood.
 
+## 2026-12-31 — Mcp-haikuE-1 — run-207.log
+
+- wall time 10:36, 77 model steps, 106 tool calls (8 chat), top tools: goto×14, dig_batch×10, wait×9, status×8, chat×8, chat_read×7
+- persistent account; fill_region calls: 3. Final summary: I disconnected at the 600-second limit. The session ended without stone or a bed, so the house is a basic plank hut.
+
+## 2026-12-31 — Mcp-haikuF-1 — run-208.log
+
+- wall time 10:41, 69 model steps, 99 tool calls (8 chat), top tools: goto×12, chat_read×9, find_blocks×9, inventory×8, chat×8, wait×8
+- persistent account; fill_region calls: 0. Final summary: I disconnected after 604 s of connected time. No house got built this session, and I didn't get any stone.
+
+## 2026-12-31 — Mcp-haikuG-1 — run-209.log
+
+- wall time 10:41, 82 model steps, 139 tool calls (8 chat), top tools: inventory×16, goto×16, craft×15, wait×15, find_blocks×10, chat×8
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 600 seconds and I disconnected. No house was built this session.
+
