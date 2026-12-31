@@ -129,6 +129,14 @@ or long job rather than assuming the earlier status still applies.
 Choose materials that solve a visible need: blocks for the next wall or roof
 row, planks for a door or trim, and coal plus sticks for a light. A nearby tree
 is a useful source of logs, but a long search can cost more time than it saves.
+
+Wood renews itself in Mineclonia, so harvest trees sustainably. Breaking the leaves of a tree (a few swings with any tool;
+shears or a hoe are faster) sometimes drops a sapling (`mcl_trees:sapling_<tree>`, for example `sapling_oak`) and
+sometimes an apple. After you have chopped a tree, collect 1 or 2 saplings from its leaves and plant them on dirt or grass
+near the stump with `luantibot_place` (a sapling needs light; keep the cell above it free). Each grows into a new tree
+after a while, so a later visit, or a teammate, finds wood again. Do not clear-cut a whole grove, and never chop the logs
+under a sapling you just planted. Planting two is cheap: it takes one turn each, much less than walking to a far tree.
+
 Gather from reachable natural nodes and leave paths, farms, and other players'
 builds intact.
 
