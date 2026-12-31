@@ -148,6 +148,7 @@ class Regions(private val live: Live) {
         var stopped: String? = null
         val collected = HashMap<String, Int>()
         val deferred = ArrayList<NodePos>()
+        var consecutiveFailures = 0
         val todo = nearestFirst(all.filter { diggable(it) }, descending = true)
         for ((i, p) in todo.withIndex()) {
             if (System.nanoTime() > deadline) { stopped = "timeout"; break }
@@ -162,7 +163,13 @@ class Regions(private val live: Live) {
             if (r.ok) {
                 dug++
                 (r.data["drops"] as? Map<*, *>)?.forEach { (k, v) -> collected.merge(k as String, (v as? Int) ?: 0, Int::plus) }
-            } else failures += "${cell(p)}: ${r.detail}"
+            } else {
+                failures += "${cell(p)}: ${r.detail}"
+                // The server refusing removals one after another (and nothing dug yet) means a protected area or a rate limit.
+                consecutiveFailures++
+                if (dug == 0 && consecutiveFailures >= 4) { stopped = "protected_area_suspected: the server refused the first $consecutiveFailures removals; walk 30+ nodes away from the spawn plaza and dig there"; break }
+            }
+            if (r.ok) consecutiveFailures = 0
         }
         val remaining = all.count { diggable(it) }
         return Outcome.done(

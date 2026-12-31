@@ -93,8 +93,12 @@ when it fits naturally; players and their builds are not the joke.
 The plaza around the world spawn ("Deep State" plaza, around x=0, z=0) is a protected area: digging and placing there
 fail (`luantibot_dig` reports no effect or SERVER_REJECTED, `fill_region` and `place` are rejected). That is the server's
 rule, not a bug and not something to work around. Do not try to dig, harvest or build inside the plaza, and do not keep
-retrying a failed cell there. Leave it on foot first: walk at least 30 to 40 nodes away from the spawn (builds at x=46 and
-x=62 worked), onto open natural ground, then dig, gather and build there. Other protected spots look the same
+retrying a failed cell there. Protection reaches well beyond the plaza walls: digs failed 15 to 20 nodes from the spawn ("the server did not remove ...
+(too fast, out of reach, or protected)"), while builds at x=46 and x=62 worked. Leave on foot first: walk at least
+45 to 50 nodes away from the spawn (east worked), onto open natural ground, then dig, gather and build there. Test with one
+`luantibot_dig` of a single dirt node before you start a large `luantibot_dig_region`: if the single dig is refused, move
+farther out. `luantibot_dig_region` now stops by itself after four refused removals with `protected_area_suspected`.
+Other protected spots look the same
 (SERVER_REJECTED on cells that are plainly free): treat them as protected and move on.
 
 ## Build with fill_region, not block by block

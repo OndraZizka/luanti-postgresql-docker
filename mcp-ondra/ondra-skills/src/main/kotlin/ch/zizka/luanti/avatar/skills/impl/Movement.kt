@@ -180,11 +180,25 @@ class Movement(private val live: Live) {
             // Long digs explode the search space: tunnel towards the goal in legs of at most 14 nodes.
             val here = live.feetCell()
             val d = hypot((goal.x - here.x).toDouble(), (goal.z - here.z).toDouble())
-            val leg = if (d <= 14.0) goal else NodePos(here.x + ((goal.x - here.x) / d * 14).roundToInt(), minOf(maxOf(goal.y, here.y - 3), here.y + 3), here.z + ((goal.z - here.z) / d * 14).roundToInt())
-            val path = pathfinder.findPath(
+            // Legs of at most 14 nodes sideways and 4 up or down, so a climb of 12 nodes becomes a staircase of legs.
+            val dy = (goal.y - here.y).coerceIn(-4, 4)
+            val ratio = if (d < 1.0) 0.0 else minOf(d, 14.0) / d
+            val leg = if (d <= 14.0 && abs(goal.y - here.y) <= 4) goal
+            else NodePos(here.x + ((goal.x - here.x) * ratio).roundToInt(), here.y + dy, here.z + ((goal.z - here.z) * ratio).roundToInt())
+            var path = pathfinder.findPath(
                 live.feetCell(), leg, live.world, strict = false, maxExpansions = 40_000,
                 breakable = { _, def -> if (def.diggable && !def.isLiquid) 3.0 else null },
             )
+            if (path.waypoints.isEmpty() && path.failureReason?.name == "BLOCKED_GOAL") {
+                // The leg end sits in a bad cell (inside a tree, over air): try a cell a little higher or lower.
+                for (shift in listOf(1, -1, 2)) {
+                    val alt = pathfinder.findPath(
+                        live.feetCell(), leg.offset(0, shift, 0), live.world, strict = false, maxExpansions = 40_000,
+                        breakable = { _, def -> if (def.diggable && !def.isLiquid) 3.0 else null },
+                    )
+                    if (alt.waypoints.isNotEmpty()) { path = alt; break }
+                }
+            }
             if (path.waypoints.isEmpty()) {
                 return Outcome.fail(FailureReason.UNREACHABLE, "no route to ${cell(goal)} even through diggable blocks (${path.failureReason})", mapOf("position" to cell(live.feetCell()), "blocks_dug" to dug))
             }
