@@ -1,7 +1,8 @@
 {
   "mcp": {
     "servers": {
-      "luantibot": {
+      "luantibot": { "disabled": true },
+      "luantimcp": {
         "type": "local",
         "command": ["@ONDRA_MCP@"],
         "environment": {
@@ -16,6 +17,15 @@
         "disabled": false,
         "timeout": { "startup": 30000, "catalog": 30000, "execution": 1200000 }
       }
+    }
+  },
+  "agents": {
+    "autoplayer": {
+      "system": @SYSTEM@,
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "luantimcp_*", "resource": "*", "effect": "allow" }
+      ]
     }
   }
 }

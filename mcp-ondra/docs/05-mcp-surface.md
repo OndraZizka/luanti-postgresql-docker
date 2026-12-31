@@ -278,3 +278,8 @@ The server has no game-policy tool such as "build a shelter"; composition is the
 | `dig_region` | Digs the selected cells of a cuboid, top layer first, nearest first, collecting drops; stops for low health, hostiles or the deadline. |
 
 Both region tools are jobs and cap a region at 600 nodes.
+
+## Name
+
+The server announces itself as `luantimcp`; opencode therefore exposes its tools as `luantimcp_<tool>`. The autoplayer rewrites
+the `luantibot_` prefix in its prompts to match (see `McpBackend`).

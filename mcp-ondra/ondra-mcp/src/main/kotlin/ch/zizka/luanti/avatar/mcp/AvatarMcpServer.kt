@@ -16,7 +16,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import java.time.Clock
 
-private const val SERVER_NAME = "ondra-luanti-avatar"
+private const val SERVER_NAME = "luantimcp"
 private const val SERVER_VERSION = "0.1.0"
 
 /**

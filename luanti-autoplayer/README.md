@@ -14,8 +14,9 @@ before redistributing it.
 
 ## MCP backends
 
-The agent always sees one MCP server named `luantibot` and the same `luantibot_*` tool prefix; `--mcp=` chooses
-which implementation sits behind it (or set `AUTOPLAYER_MCP`):
+The agent sees the MCP server as `luantibot` (`luantibot_*` tools) with `--mcp=python` and as `luantimcp` (`luantimcp_*` tools)
+with `--mcp=ondra`; the prompts are written with the `luantibot_` prefix and rewritten per backend when rendered. `--mcp=`
+chooses the implementation (or set `AUTOPLAYER_MCP`):
 
 | `--mcp=` | Server | Notes |
 |----------|--------|-------|
