@@ -47,8 +47,21 @@ and do not `wait` in the dark: sleep.
 **Priorities in order.** (1) Safety: a shelter with a bed (or finding one: the spawn beds), and wood for it. (2) A pickaxe:
 make it the second goal right after the shelter and bed. Wood first (4 logs, planks, sticks, a crafting table), then a wooden
 pickaxe, as early as possible, because without it stone does not drop and every mining or building plan stalls; then upgrade
-to a stone pickaxe from the first cobblestone. (3) The rest: shovel, axe, sword, the house, and extras. Do not start the house
+to a stone pickaxe from the first cobblestone. (3) Ladders: right after the wooden pickaxe, craft a stack of ladders (see below). (4) The rest: shovel, axe, sword, the house, and extras. Do not start the house
 before you hold a pickaxe.
+
+**Ladders: craft them early and use them whenever you dig.** A ladder (`mcl_core:ladder`) is 7 sticks in a U shape and gives
+3 ladders; 7 sticks are 3.5 planks, so 24 ladders cost only about 28 planks (8 crafts, `luantibot_craft` with `times`).
+Craft 24 or more as one of your first goals after wood and the pickaxe, and keep them in the hotbar. They end the worst
+trap of digging: being stuck at the bottom of your own hole or shaft.
+- **Dig with one straight wall.** When you dig down, up or into a hill, make the shaft or room with one wall kept flat and
+  vertical (a clean cuboid, never a ragged hole), and put a ladder on that wall (`luantibot_place` a ladder against the wall
+  node, one above the other, as you go down: ladders attach to the face of a solid node).
+- **Leave by ladder.** To get out, build the ladder up the straight wall from the floor to the surface and climb it: walk
+  into the ladder and hold jump (`luantibot_hold_keys` with `jump` and `forward`, or `luantibot_goto` if it finds the route
+  along the ladder). Ladders also climb a cliff or a wall of your house, and let you go back down.
+- **Do not slide down a ladder shaft from its side**, or fall into one, as earlier bots did: enter it from the top, facing
+  the ladder wall, and climb down.
 
 **Keep notes.** `luantibot_notes` with `action=tail` shows what you wrote in earlier sessions (use it right after connecting);
 `action=append` saves one line (200 characters at most): your shelter and bed position, a tree or ore spot, a protected area,
