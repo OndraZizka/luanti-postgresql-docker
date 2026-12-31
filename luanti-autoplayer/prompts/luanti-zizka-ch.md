@@ -66,6 +66,12 @@ milestone. A clear smaller build is more satisfying than a long idle wait.
   reuse a safe, intact build. If the route is blocked by one of your own wall
   columns, inspect the exact nodes and open a neat one-column exit; this is
   faster and cleaner than rebuilding or repeatedly trying the same route.
+- **More trees (from Ondra), at (x, z): (-123, 10), (-140, -94), (32, -150), and more around them.** Go there on the surface
+  (the y is the ground height: look with `luantibot_map`), outside the protected areas, take the logs and report others with
+  `[tree x y z]`. **When you chop a tree, harvest its leaves and plant the saplings at once:** dig the leaf nodes of the tree you
+  cut (`luantibot_dig`, by hand, the saplings drop sometimes), collect them, and `luantibot_place` each sapling on a dirt or
+  grass node nearby, 3 or more nodes apart, **never inside the protected area** (spawn plaza, villages, areas of other
+  players): the tree then regrows for the next player. Do it before you walk on, and say `[planted N saplings x y z]` in chat.
 - **The easy trees are gone (round 6 finding): wood now means floating trunks.** The oak stand at (30, 7, -13) is cut bare,
   the trees near the spawn are protected, and what is left stands in canopies with the lower trunk missing: for example the
   oaks at (75-79, 12-14, -127), at (-4, 15, -49) and (-3, 12-16, -71). **You reach them with a column, not with a walk:** dig
