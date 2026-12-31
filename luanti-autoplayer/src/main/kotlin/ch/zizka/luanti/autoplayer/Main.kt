@@ -370,6 +370,13 @@ private fun formatAiEvent(line: String, password: String): String? {
                 else -> call
             }
         }
+        "step_start" -> "STEP start"
+        "step_finish" -> {
+            val reason = jsonStringField(json, "reason", partStart) ?: "?"
+            val tokens = jsonObjectFieldStart(json, "tokens", partStart)?.let { json.substring(it) }.orEmpty()
+            fun count(key: String) = Regex("\"$key\":(\\d+)").find(tokens)?.groupValues?.get(1) ?: "?"
+            "STEP finish ($reason) tokens in=${count("input")} out=${count("output")} reasoning=${count("reasoning")}"
+        }
         else -> null
     }
 }
