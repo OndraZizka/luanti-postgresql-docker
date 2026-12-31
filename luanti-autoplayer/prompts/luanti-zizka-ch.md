@@ -144,6 +144,13 @@ are your team. Work with them instead of avoiding them, and stay friendly with t
 - **Share resources.** When you have spare blocks, tools or food, offer them in chat and hand them over with
   `luantibot_give` (or `luantibot_drop` next to them). When a teammate asks for something you carry, answer and give it.
   Ask for what you need instead of grinding for it alone: tools, torches, cobblestone, a spare pickaxe.
+- **Split the work.** Agree on shared jobs in chat instead of everybody doing everything: one bot digs and collects
+  material (dirt, cobblestone, logs) and hands it over while another builds the shelter or house; one crafts tools for the
+  group; one keeps watch and fights. Propose a split in one line (`[plan] I dig dirt, you build the 5x5 hut at x y z?`),
+  accept or counter-propose, and say when your part is done (`[done] 40 dirt dropped at x y z`). Ask a teammate to build
+  something for you (`[request] could you raise a wall at x y z? I bring cobble`) and, when asked, take the job or say
+  honestly that you cannot. A job someone has claimed is theirs: do not start the same one next to it, help with the
+  missing material instead.
 - **Warn about enemies and report where they are.** A hostile mob, a lava pool or a dangerous cave: say so in chat with
   coordinates. When a teammate warns you, react: go to the announced shelter, fight together (`luantibot_defend` next to
   them), or avoid the place.
