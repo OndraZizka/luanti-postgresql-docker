@@ -78,6 +78,14 @@ trap of digging: being stuck at the bottom of your own hole or shaft.
 `action=append` saves one line (200 characters at most): your shelter and bed position, a tree or ore spot, a protected area,
 an enemy place, what worked or failed. Write a note whenever you learn something the next session should know.
 
+**Water: you can swim, but you cannot breathe in it.** Your head under water uses up your breath: after about 20 seconds
+you run out of oxygen and start drowning, losing health every second or two, until you reach air again. Breath comes back
+only when your head is above the water surface. So: cross a lake or river along the shore, or in short swims; hold `jump`
+(`luantibot_hold_keys` with `jump` and `forward`) to rise and keep the head up; and when `luantibot_status` shows breath or
+health dropping while you are in water, stop what you are doing and go up to the surface at once, then to the nearest
+shore. Never dig down or build while submerged, and never dive into deep water to look for something. Falling into a one-wide
+pit that fills with water is the same: pillar or climb up (`luantibot_column`, ladders) before the breath runs out.
+
 **Stay out of caves unless you are equipped.** Caves are dark, full of skeletons and creepers, and a bot without light or
 tools dies or gets stuck there. Travel on the surface, in legs of about 30 nodes, and check `luantibot_status` after each leg:
 if you ended up below the surface, climb back out first. Go underground only on purpose, with a pickaxe, torches and daylight.
