@@ -335,6 +335,33 @@ private val LOG_LEVELS = listOf("DEBUG", "INFO", "WARN", "ERROR")
 private val MIN_LOG_LEVEL = LOG_LEVELS.indexOf((System.getenv("AUTOPLAYER_LOG_LEVEL") ?: "warn").uppercase().replace("WARNING", "WARN")).coerceAtLeast(0)
 private val OPENCODE_LOG_LINE = Regex("^timestamp=\\S+ level=([A-Za-z]+)\\b")
 
+private val LOG_FIELD = Regex("([A-Za-z][\\w.]*)=(\"(?:[^\"\\\\]|\\\\.)*\"|\\S+)")
+private val LOG_TIME = java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")
+
+/** Shortens `timestamp=... level=WARN message="..." ...` to `HH:mm:ss WARN message: action [server=...]`, or null if it is no such line. */
+private fun humanLogLine(line: String): String? {
+    if (System.getenv("AUTOPLAYER_LOG_RAW") != null || !OPENCODE_LOG_LINE.containsMatchIn(line)) return null
+    val fields = LOG_FIELD.findAll(line).associate { m ->
+        val raw = m.groupValues[2]
+        m.groupValues[1] to if (raw.startsWith("\"")) raw.substring(1, raw.length - 1).replace("\\\"", "\"").replace("\\\\", "\\") else raw
+    }
+    val time = fields["timestamp"]?.let { runCatching { java.time.Instant.parse(it).atZone(java.time.ZoneId.systemDefault()).format(LOG_TIME) }.getOrNull() } ?: return null
+    val level = (fields["level"] ?: "INFO").uppercase().padEnd(5)
+    val detail = listOfNotNull(
+        fields["action"],
+        fields["cause"],
+        fields["error"],
+        fields["status.error"],
+        fields["errors"]?.let { Regex("\"message\":\"((?:[^\"\\\\]|\\\\.)*)\"").find(it)?.groupValues?.get(1)?.replace("\\\"", "\"") ?: it },
+    ).distinct().joinToString("; ")
+    val where = listOfNotNull(fields["server"]?.let { "server=$it" }, fields["model"]?.let { "model=$it" }, fields["path"]?.let { "path=$it" })
+    return buildString {
+        append(time).append(' ').append(level).append(' ').append(fields["message"] ?: "")
+        if (detail.isNotEmpty()) append(": ").append(detail)
+        if (where.isNotEmpty()) append("  [").append(where.joinToString(" ")).append(']')
+    }
+}
+
 private fun hiddenByLogLevel(line: String): Boolean {
     val level = OPENCODE_LOG_LINE.find(line)?.groupValues?.get(1)?.uppercase() ?: return false
     val rank = LOG_LEVELS.indexOf(level)
@@ -363,7 +390,7 @@ private fun streamOutput(
             } else if (chatLine != null) {
                 println(chatLine)
             } else {
-                println("[$name +${elapsed}s] $safeLine")
+                println(humanLogLine(safeLine) ?: "[$name +${elapsed}s] $safeLine")
             }
             System.out.flush()
         }
