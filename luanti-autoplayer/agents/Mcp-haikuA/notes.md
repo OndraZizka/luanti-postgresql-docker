@@ -1,0 +1,4 @@
+- Spawn trees and plaza are protected. goto x=105 failed (stuck); walked to cave at (39,-5,9) underground. Ground near (47,-6,16) is cave/gravel/stone; no pickaxe, no tools, no bed yet.
+- Dusk at ~19:30 near (44,-3,12). Hand-dug gravel+flint near there. Next: get a wood pickaxe from trees outside spawn (not in cave), find a bed for night.
+- Session 1 end: ~400s, night 21:30 at (45,-2,10) underground cave near spawn. Lesson: goto to x=105 led into caves. Get wood before any trip; hand-digging stone is very slow.
+- Died at 602s in cave near (44,-4,10) to a skeleton at night (no weapon, no armor). Respawn point is the spawn bed area; no bed was set. Lesson: never enter caves without a sword, pickaxe and food.

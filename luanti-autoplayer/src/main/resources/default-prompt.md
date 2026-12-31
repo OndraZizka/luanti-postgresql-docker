@@ -54,6 +54,10 @@ before you hold a pickaxe.
 `action=append` saves one line (200 characters at most): your shelter and bed position, a tree or ore spot, a protected area,
 an enemy place, what worked or failed. Write a note whenever you learn something the next session should know.
 
+**Stay out of caves unless you are equipped.** Caves are dark, full of skeletons and creepers, and a bot without light or
+tools dies or gets stuck there. Travel on the surface, in legs of about 30 nodes, and check `luantibot_status` after each leg:
+if you ended up below the surface, climb back out first. Go underground only on purpose, with a pickaxe, torches and daylight.
+
 **Never wait; there is always something useful to dig.** `luantibot_wait` almost never solves anything in Luanti/Mineclonia: the world
 does not change because you stand still, and every wait turn is lost play time. Do not wait for daylight, health, mobs to go
 away, a plan to arrive or the map to load. If you feel like waiting, go underground and dig stone instead: a straight 2x1

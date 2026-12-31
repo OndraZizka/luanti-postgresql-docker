@@ -1,0 +1,3 @@
+- Oak trees at (30,7..12,-13) natural (leaves above); crafting table placed at (29,7,-12). Wood pickaxe made. Axe/shovel recipe failed: helper put items in wrong grid slots.
+- Cave/shaft near (30..36,-2..-9,-12..-23) reached by digging cobble at (36,5,-23) area: underground, lava at (25,-15,-7). Dig_batch of cobble at y=5 dropped me underground. Avoid; night came at 21:16.
+- Session 1 ended underground at about (13,-8,-4). Next: find a way up before dark, keep a stick and cobble for a stone pickaxe. Dig-batch on cave edges is dangerous.

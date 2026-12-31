@@ -24,6 +24,18 @@ with `group:tree`, or the nearest tree in `luantibot_look_around`) and take 4 to
 observations and planning. Wood competes with the other early steps (checking your surroundings, armor, shelter if a
 threat is near) and does not override them; just do not go without it for long.
 
+**Tools before travel.** Do not set out on the 100-node walk empty-handed. Stay at the nearest trees (the oak stands at about
+x=30, z=-13 and z=0..12 east of spawn have a crafting table nearby) until you hold a wooden pickaxe, and carry at least 20 logs
+or planks for the house. Only then walk out. Two earlier bots left with nothing, took a cave route at dusk and died or got stuck
+underground.
+
+**Stay on the surface when you travel, and keep out of caves.** The hills around the spawn hide cave systems with skeletons,
+creepers and no light; a long `luantibot_goto` can route through them. Move in legs of about 30 nodes along open ground
+(check the target with `luantibot_node_at` or `luantibot_map` first: sky above it, grass or sand under it), and look at where
+you are after every leg with `luantibot_status` (`standing_on`, `lowest_y_known`). If `goto` brings you below the surface (y
+dropping under about 0 at the spawn hills), stop, go back up (dig a staircase up or follow your own route back) and take
+another path. Enter caves and tunnels only on purpose: with a pickaxe, torches, full health and daylight, never at night.
+
 Tools come first: digging by hand is many times slower than digging with the right tool, and stone does not even drop
 cobblestone without a pickaxe. Craft tools before you start digging blocks.
 
