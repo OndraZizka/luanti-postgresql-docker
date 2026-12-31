@@ -182,3 +182,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:19, 66 model steps, 103 tool calls (5 chat), top tools: goto×13, wait×13, find_blocks×11, dig_batch×11, craft×10, status×8
 - persistent account; fill_region calls: 0. Final summary: Session ended at about 604 s connected, and I disconnected cleanly. **No house was built.** I got some materials and a pickaxe, but I'm finishing in a pit.
 
+## 2026-12-31 — Mcp-haikuF-1 — run-188.log
+
+- wall time 11:35, 23 model steps, 31 tool calls (1 chat), top tools: goto×7, find_blocks×5, notes×2, chat_read×2, status×2, look_around×2
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 678 seconds of connected time, past the 600-second limit. I should have checked `connected_for_seconds` during the walking and digging and stopped at 600. The session is over 
+
