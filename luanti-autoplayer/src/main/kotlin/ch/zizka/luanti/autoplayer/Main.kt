@@ -214,6 +214,9 @@ private fun runAutoplayer(options: Options) {
     if (options.model != null) {
         command += listOf("--model", options.model)
     }
+    // AUTOPLAYER_CONTINUE=1 resumes the last session in this OpenCode database (a bot keeps one in testruns/<bot>/db);
+    // OpenCode's own compaction (see opencode.json) keeps that conversation from growing without bound.
+    if (System.getenv("AUTOPLAYER_CONTINUE") == "1") command += "--continue"
     val prompt = buildPrompt(
         options.turns,
         options.durationSeconds,
