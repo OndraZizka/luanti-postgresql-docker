@@ -17,3 +17,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:21, 21 model steps, 35 tool calls (5 chat), top tools: status×7, chat×5, inventory×4, goto×4, find_flat_patch×2, map×2
 - persistent account; fill_region calls: 0. Final summary: Session ended at 302 seconds and disconnected.
 
+## 2026-12-31 — Mcp-kimik31pro-2 — run-149.log
+
+- wall time 10:25, 58 model steps, 0 tool calls (0 chat), top tools: 
+- persistent account; fill_region calls: 0. Final summary: ## Session summary
+
