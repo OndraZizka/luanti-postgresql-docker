@@ -326,6 +326,21 @@ private class TokenMeter {
     companion object { const val STEP = 100_000L }
 }
 
+/**
+ * OpenCode's own log lines (`timestamp=... level=INFO ...`) are shown only from this level up; the default is WARN, so file
+ * watchers, HTTP spans and events stay hidden. Set `AUTOPLAYER_LOG_LEVEL=debug` (or `info`) to see them. Other lines
+ * (the AI conversation, tool calls, chat, errors without a level) are always shown.
+ */
+private val LOG_LEVELS = listOf("DEBUG", "INFO", "WARN", "ERROR")
+private val MIN_LOG_LEVEL = LOG_LEVELS.indexOf((System.getenv("AUTOPLAYER_LOG_LEVEL") ?: "warn").uppercase().replace("WARNING", "WARN")).coerceAtLeast(0)
+private val OPENCODE_LOG_LINE = Regex("^timestamp=\\S+ level=([A-Za-z]+)\\b")
+
+private fun hiddenByLogLevel(line: String): Boolean {
+    val level = OPENCODE_LOG_LINE.find(line)?.groupValues?.get(1)?.uppercase() ?: return false
+    val rank = LOG_LEVELS.indexOf(level)
+    return rank in 0 until MIN_LOG_LEVEL
+}
+
 private fun streamOutput(
     process: Process,
     name: String,
@@ -338,6 +353,7 @@ private fun streamOutput(
         lines.forEach { line ->
             lastOutputAt?.set(System.nanoTime())
             val safeLine = redact(line, password)
+            if (hiddenByLogLevel(safeLine)) return@forEach
             val elapsed = TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - startedAt)
             val aiLine = formatAiEvent(safeLine, password)
             val chatLine = if (aiLine == null) formatChatLog(safeLine) else null
@@ -666,6 +682,7 @@ private fun printUsage() {
           --opencode=PATH               OpenCode executable (default: OPENCODE_BIN or opencode)
           --prompt-file=PATH            Append a custom prompt file (relative to this module or absolute)
           --mcp=python|ondra            Game-control MCP backend (default: AUTOPLAYER_MCP or python)
+          (env) AUTOPLAYER_LOG_LEVEL=debug|info|warn|error   Show OpenCode's own log lines from this level up (default: warn)
           --help                        Show this help
 
         LUANTI_PASSWORD may be used instead of --password=PASSWORD.
