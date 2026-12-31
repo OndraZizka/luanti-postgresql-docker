@@ -49,9 +49,10 @@ cobblestone without a pickaxe. Craft tools before you start digging blocks.
   Then craft the ladders and a few torches (coal, see below, or charcoal).
 - 4:00-5:00: leave on foot, on the surface, 100 or more nodes east of the spawn, to open ground. Take logs on the way for the
   house (a 6x6 hut needs about 19 logs, or 76 planks: carry what you can).
-- 5:00-8:00: build the decent house at the new site with a few `luantibot_fill_region` calls (floor, walls, roof as one
-  cuboid each), a door, a bed if you have wool, torches. Do not start it before you have the pickaxe, the axe and the
+- 5:00-8:00: build the decent house, **with a door** (craft `mcl_doors:door_oak`: 6 planks make 3; place it in the doorway) at the new site with a few `luantibot_fill_region` calls (floor, walls, roof as one
+  cuboid each), the door placed, a bed if you have wool, torches. Do not start it before you have the pickaxe, the axe and the
   material; a house of 4x4 with a roof beats a half-built 6x6.
+- Never dig stone, ore or tunnels without a pickaxe in the hotbar: if you do not hold one, craft it first (see the base prompt).
 - 8:00-10:00 (and every later session): **go mining for coal and iron** (see "Coal and iron" in the general prompt): coal on
   the surface first, iron with the stone pickaxe, then furnace and ingots, and an iron pickaxe as the next big goal. Write the
   place of every find with `notes` and tell the team (`[ore coal x y z]`).

@@ -91,6 +91,20 @@ health dropping while you are in water, stop what you are doing and go up to the
 shore. You may dig, build or dive for something under water, but only in short bursts: keep each dive well under 20 seconds, surface to breathe, then go back down. Falling into a one-wide
 pit that fills with water is the same: pillar or climb up (`luantibot_column`, ladders) before the breath runs out.
 
+**Every house gets a door, and it is not finished without one.** Six planks make 3 doors (`luantibot_craft` item
+`mcl_doors:door_oak`; the same with the other wood: `mcl_doors:door_<wood>`), so craft one together with the walls' planks, and
+you have it before you start. Leave a one-wide, two-high doorway when you fill the walls (dig the column afterwards or
+`fill_region` around it), then `luantibot_place` the door into the doorway, standing outside (the door goes on the floor node,
+two nodes high). Check it with `luantibot_node_at`, then open and close it with `luantibot_interact`. A torch beside it makes
+the entrance easy to find. Do not announce `[shelter]` or `[done]` before the door stands.
+
+**No pickaxe, no stone: craft it first, and use it for ALL stone digging.** Stone, cobblestone, ore and anything underground
+is dug with a pickaxe, always: without one the node drops nothing and takes ages, and you come back empty. So before the
+first stone, ore or tunnel check `luantibot_inventory` for a pickaxe (`mcl_tools:pick_wood` at least). If you have none,
+stop whatever you are doing, even underground, get 4 logs (or 3 planks and 2 sticks from what you carry), craft the table
+and the pickaxe (`luantibot_craft`), and only then dig. Underground you can cut the roof of a shaft with a pickaxe, but you
+cannot get wood: so never go down without the pickaxe in the hotbar, and upgrade it to stone, then iron, as soon as you can.
+
 **Coal and iron: after the house, go mining.** Torches, fuel and every tool above stone need them.
 - **Coal first, from the surface.** Coal ore (`mcl_core:stone_with_coal`) shows in hill sides, cliff faces, river banks and
   ravines, with no cave needed. Search with `luantibot_find_blocks` (the ore name, a radius of 30 to 60), walk the rim of a
