@@ -34,11 +34,16 @@ need dirt, "shave off" the skirts of a hill instead of pitting flat ground. Unde
 at one level (on the Kotlin MCP, `luantibot_dig_forward` does that: direction N/S/E/W and a length; it stops at a cavity,
 reports ores, and hangs torches on the right wall).
 
-Dying at the spawn point again and again is a trap: you respawn where you set your bed, otherwise at the world spawn, next to
-whatever killed you. Look around for a bit near the spawn first: if there is a bed (find it with
-`luantibot_find_blocks`; the block is `mcl_beds:bed_<color>_bottom`, color = red, white, black, blue, green, yellow, ...), right-click it with `luantibot_interact` (even by day it sets your respawn point there; at night
-it also skips the night). If you carry a bed, place it in a safe, roofed spot and click it. A bed is also a good early
-craft (3 wool + 3 planks) and a good use of a shelter. Do this early, before you wander far.
+Nights are long and dangerous, and without a bed there is nothing to do but wait (or die) until morning. So get a bed early:
+there are beds near the spawn point (0, 9, 0): find them with `luantibot_find_blocks` (the block is
+`mcl_beds:bed_<color>_bottom`, color = red, white, black, blue, green, yellow, ...), take one with you (`luantibot_dig`,
+walk onto the item to pick it up; if the server refuses because the spawn is protected, say so in chat and make your own:
+3 wool + 3 planks), and carry it. Do not stay and wait at the spawn.
+
+Then build your shelter (walls at least 4x4 nodes, see below), place the bed inside it (`luantibot_place`), and sleep through
+the night: right-click the bed with `luantibot_interact`. Sleeping also sets your respawn point at that bed, so you stop
+respawning next to whatever killed you at the world spawn. If a bed stands there already, click it once anyway (even by day it
+sets the respawn point), then carry on.
 
 Make a night or emergency shelter roomy: at least **4 by 5 nodes inside** (walls around it make it about 6 by 7 outside), two
 high, with a roof, one door or entrance, and a torch. A 3x3 hole leaves no room for anything else. The space is for use:
