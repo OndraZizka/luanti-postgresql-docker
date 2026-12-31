@@ -392,3 +392,53 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:42, 41 model steps, 65 tool calls (1 chat), top tools: wait×31, inventory×6, chat_read×5, craft×5, status×3, recipes×3
 - persistent account; fill_region calls: 0. Final summary: The session reached 600 connected seconds and I disconnected. I'm still stuck underground and have no pickaxe, so I could not start the house or any mining.
 
+## 2026-12-31 — Mcp-haikuA-5 — run-243.log
+
+- wall time 10:37, 48 model steps, 70 tool calls (3 chat), top tools: wait×19, goto×12, find_blocks×4, craft×4, status×3, chat×3
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 600 seconds and I'm disconnected. The house now has its door, which was the one missing item.
+
+## 2026-12-31 — Mcp-haikuB-5 — run-244.log
+
+- wall time 33.572, 7 model steps, 9 tool calls (1 chat), top tools: status×2, chat_read×2, connect×1, chat×1, dig_batch×1, inventory×1
+- persistent account; fill_region calls: 0. Final summary: I'm stopping here. The session is still connected, and I can't disconnect before 600 s, so the timer is still running. I can't make safe progress with what I have.
+
+## 2026-12-31 — Mcp-haikuC-4 — run-245.log
+
+- wall time 10:21, 45 model steps, 76 tool calls (5 chat), top tools: wait×24, chat_read×6, column×6, status×5, chat×5, goto×5
+- persistent account; fill_region calls: 0. Final summary: I played a second session as Mcp-haikuC-4 and disconnected at about 604 seconds. The house is not started and I have no wood tools.
+
+## 2026-12-31 — Mcp-haikuD-4 — run-246.log
+
+- wall time 10:20, 53 model steps, 68 tool calls (3 chat), top tools: wait×13, status×5, inventory×5, find_blocks×5, goto×5, craft×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 602 s of connected time, but the final state reads hp 0 at (0, 0, 0). I was at (130, 0, -147) a moment earlier, so I probably died there. I did not check status after that pos
+
+## 2026-12-31 — Mcp-haikuE-2 — run-247.log
+
+- wall time 10:28, 45 model steps, 67 tool calls (8 chat), top tools: wait×15, chat×8, chat_read×7, goto×7, dig_batch×6, inventory×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 609 s of connected time as Mcp-haikuE-2. There's no finished build this run: no house work, no coal, and no wood was collected.
+
+## 2026-12-31 — Mcp-haikuF-1 — run-248.log
+
+- wall time 40.775, 6 model steps, 8 tool calls (1 chat), top tools: chat_read×3, status×2, connect×1, chat×1, wait×1
+- persistent account; fill_region calls: 0. Final summary: Nobody has answered yet, and I'm still short of stone. Two checks have shown no change, so I'm stopping here and reporting.
+
+## 2026-12-31 — Mcp-haikuG-4 — run-249.log
+
+- wall time 10:20, 77 model steps, 141 tool calls (5 chat), top tools: wait×75, goto×14, respawn×14, chat_read×9, chat×5, entities×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 601 connected seconds. The session produced no house progress: I still have no tools, blocks, or planks.
+
+## 2026-12-31 — Mcp-haikuH-4 — run-250.log
+
+- wall time 10:22, 83 model steps, 119 tool calls (0 chat), top tools: wait×35, status×15, goto×14, entities×12, respawn×8, dig_batch×6
+- persistent account; fill_region calls: 0. Final summary: This run did not get any wood, so the house and door are still undone. I disconnected at 603 s of connected time as Mcp-haikuH-4.
+
+## 2026-12-31 — Mcp-haikuI-4 — run-251.log
+
+- wall time 10:28, 50 model steps, 75 tool calls (4 chat), top tools: inventory×10, wait×9, find_blocks×8, goto×7, status×6, chat_read×5
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 610 s connected time. No house, door, or torch was built this session. Still no stone tools or sword.
+
+## 2026-12-31 — Mcp-haikuJ-1 — run-252.log
+
+- wall time 10:33, 47 model steps, 79 tool calls (2 chat), top tools: wait×21, chat_read×10, inventory×7, goto×6, status×5, find_blocks×4
+- persistent account; fill_region calls: 0. Final summary: Mcp-haikuJ-1 is still stuck in the stone pocket, with no pickaxe and no wooden pickaxe yet. I disconnected at about 607 seconds connected.
+
