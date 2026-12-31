@@ -32,3 +32,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:47, 15 model steps, 28 tool calls (3 chat), top tools: map×5, status×3, chat×3, find_flat_patch×2, batch×2, dig_region×2
 - persistent account; fill_region calls: 1. Final summary: Disconnected. Here's what actually happened.
 
+## 2026-12-31 — Mcp-minimaxm4-1 — run-147.log
+
+- wall time 05:55, 18 model steps, 27 tool calls (4 chat), top tools: status×5, chat×4, inventory×3, map×3, goto×2, entities×2
+- persistent account; fill_region calls: 2. Final summary: ## Session summary
+
