@@ -137,3 +137,13 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:18, 51 model steps, 74 tool calls (3 chat), top tools: goto×13, status×10, find_blocks×10, wait×8, chat_read×5, map×4
 - persistent account; fill_region calls: 0. Final summary: The session ran the full 600 s and I disconnected cleanly. No house was built: I never got a usable wood supply.
 
+## 2026-12-31 — Mcp-haikuA-1 — run-171.log
+
+- wall time 10:18, 47 model steps, 67 tool calls (6 chat), top tools: status×12, goto×12, chat×6, wait×6, notes×5, map×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 602 s, but the run failed: no house, no tools, no bed. My character died to a skeleton in a cave at night.
+
+## 2026-12-31 — Mcp-haikuB-1 — run-172.log
+
+- wall time 10:20, 64 model steps, 90 tool calls (3 chat), top tools: goto×13, craft×13, status×9, find_blocks×7, dig_batch×5, notes×4
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 600 seconds and I disconnected cleanly, but the house was never started. I ended underground at night with no shelter or bed.
+
