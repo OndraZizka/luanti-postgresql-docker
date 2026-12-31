@@ -49,6 +49,7 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
                     }
                     deadSince = 0L
                     unbury()
+                    if (applyPolicy()) continue
                     if (data.avatar.hp <= FIGHT_MIN_HP) continue
                     val me = live.body.state.position
                     val threat = live.session.entities.all()
@@ -76,6 +77,35 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
 
     fun stop() {
         job?.cancel()
+    }
+
+    /** A standing order from the `entities` tool: for a while, answer close hostile mobs with these strategies instead of the default reflex. */
+    class Policy(val strategies: List<String>, val triggerDistance: Double, val untilNanos: Long)
+
+    @Volatile
+    private var policy: Policy? = null
+    private var lastPolicyRun = 0L
+
+    /** Arms the standing order for [seconds]; it replaces the default melee reflex while it lasts. */
+    fun watch(strategies: List<String>, triggerDistance: Double, seconds: Double) {
+        policy = Policy(strategies, triggerDistance, System.nanoTime() + (seconds * 1e9).toLong())
+        note("watching for hostile mobs within $triggerDistance nodes for ${seconds.toInt()} s, strategies ${strategies.joinToString()}")
+    }
+
+    /** Runs the standing order if it is armed and a mob is close; true when it acted, so the default reflex is skipped this round. */
+    private suspend fun applyPolicy(): Boolean {
+        val p = policy ?: return false
+        val now = System.nanoTime()
+        if (now > p.untilNanos) {
+            policy = null
+            note("watch ended")
+            return false
+        }
+        if (now - lastPolicyRun < POLICY_PAUSE_NANOS || live.threatResponse.threats(p.triggerDistance).isEmpty()) return false
+        lastPolicyRun = now
+        val r = live.threatResponse.react(p.strategies, p.triggerDistance)
+        note(if (r.ok) "watch: ${r.data["strategy"]} against ${r.data["mobs"]}: ${r.data["result"]}" else "watch: nothing worked: ${r.detail}")
+        return true
     }
 
     /** True when the avatar's head or feet node is solid: it is buried (typically after respawning inside rock) and suffocating. */
@@ -109,6 +139,7 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
         const val FIGHT_MIN_HP = 7
         const val ARMED_SCORE = 4.0
         const val RESPAWN_AFTER_NANOS = 2_000_000_000L
+        const val POLICY_PAUSE_NANOS = 4_000_000_000L
         val RANGED = listOf("skeleton", "stray", "blaze", "ghast", "creeper", "witch", "pillager", "ender")
     }
 }

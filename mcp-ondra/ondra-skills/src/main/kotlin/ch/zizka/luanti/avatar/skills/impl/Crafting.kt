@@ -26,6 +26,28 @@ class Crafting(private val live: Live, private val inv: InventoryOps, private va
         return m
     }
 
+    /**
+     * For each set of materials (`item` or `group:a,b` to count), whether the carried items cover it. Exact items are
+     * taken first, then groups from the largest matching stock, so one stack is never counted for two needs.
+     */
+    fun covers(needs: List<Map<String, Int>>): List<Boolean> {
+        val have = carried()
+        return needs.map { need ->
+            val remaining = HashMap(have)
+            need.entries.sortedBy { Ingredient(it.key).isGroup }.all { (spec, count) ->
+                val ingredient = Ingredient(spec)
+                var left = count
+                for ((name, stock) in remaining.filter { (n, c) -> c > 0 && ingredient.matches(n, data.items) }.entries.sortedByDescending { it.value }) {
+                    val taken = minOf(left, stock)
+                    remaining[name] = stock - taken
+                    left -= taken
+                    if (left == 0) break
+                }
+                left == 0
+            }
+        }
+    }
+
     /** Names of recipes' outputs to try for a user-given name (full name, or a short name like `stick`). */
     private fun resolveOutputs(name: String): List<String> {
         val book = profile.recipes

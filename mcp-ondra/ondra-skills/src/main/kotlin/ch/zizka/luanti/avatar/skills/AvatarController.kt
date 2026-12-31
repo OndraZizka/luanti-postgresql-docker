@@ -164,6 +164,14 @@ class AvatarController(
 
     override fun entities(radius: Double) = withLive({ it.observation.entities(radius) }, { off() })
 
+    override suspend fun reactToThreats(strategies: List<String>, triggerDistance: Double, watchSeconds: Double): Outcome {
+        val l = live ?: return off()
+        val watching = watchSeconds > 0 && defaults.reflexes
+        if (watching) l.reflexes.watch(strategies, triggerDistance, watchSeconds)
+        val result = l.threatResponse.react(strategies, triggerDistance)
+        return result.copy(data = result.data + ("watching" to watching))
+    }
+
     override fun nodeAt(pos: NodePos) = withLive({ it.observation.nodeAt(pos) }, { off() })
 
     override fun findBlocks(name: String, radius: Int, limit: Int) = withLive({ it.observation.findBlocks(name, radius, limit) }, { off() })
@@ -177,6 +185,8 @@ class AvatarController(
     override fun recipes(output: String?, ingredient: String?, craftableOnly: Boolean) = withLive({ it.items.recipes(output, ingredient, craftableOnly) }, { off() })
 
     override fun describe(item: String) = withLive({ it.items.describe(item) }, { off() })
+
+    override fun covers(needs: List<Map<String, Int>>) = withLive({ it.items.covers(needs) }, { off() })
 
     override fun chatRead() = withLive({ it.observation.chatRead(chatReadSeq) }, { off() })
 
@@ -251,6 +261,7 @@ class AvatarController(
     override suspend fun drop(item: String, count: Int?, all: Boolean) = live?.items?.drop(item, count, all) ?: off()
     override suspend fun give(player: String, item: String, count: Int?, timeoutSeconds: Double, progress: Progress) = live?.items?.give(player, item, count, timeoutSeconds, progress) ?: off()
     override suspend fun container(pos: NodePos, action: String, item: String?, count: Int?) = live?.items?.container(pos, action, item, count) ?: off()
+    override suspend fun containers(positions: List<NodePos>?, radius: Double, action: String) = live?.items?.containers(positions, radius, action) ?: off()
     override suspend fun recoverItems(timeoutSeconds: Double, progress: Progress) = live?.items?.recoverItems(timeoutSeconds, progress) ?: off()
     override suspend fun attack(entityId: Int?, name: String?, hits: Int, timeoutSeconds: Double, retreatHp: Int, progress: Progress) = live?.combat?.attack(entityId, name, hits, timeoutSeconds, retreatHp, progress) ?: off()
     override suspend fun shoot(entityId: Int?, target: NodePos?, weapon: String?, charge: Double) = live?.combat?.shoot(entityId, target, weapon, charge) ?: off()

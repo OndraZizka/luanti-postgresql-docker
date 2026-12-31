@@ -1,0 +1,17 @@
+---
+item: mcl_stairs:stair_red_planks
+recipes: 1
+recipe: produces=4 station=crafting_table needs=mcl_decor:wood_red*6
+---
+
+# mcl_stairs:stair_red_planks
+
+Red Planks Stair
+
+## Recipe 1: crafting table, makes 4
+
+```
+. | . | wood_red
+. | wood_red | wood_red
+wood_red | wood_red | wood_red
+```

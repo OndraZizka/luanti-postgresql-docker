@@ -27,6 +27,18 @@ internal class Arguments(private val values: JsonObject) {
         return primitive.content
     }
 
+    /** A list of strings; a single string is split at commas. Null when the argument is absent. */
+    fun strings(name: String): List<String>? {
+        val value = values[name] ?: return null
+        if (value == JsonNull) return null
+        val items = when (value) {
+            is JsonArray -> value.map { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content ?: invalid(name, "must be a list of strings") }
+            is JsonPrimitive -> if (value.isString) value.content.split(',') else invalid(name, "must be a list of strings")
+            else -> invalid(name, "must be a list of strings")
+        }
+        return items.map { it.trim() }.filter { it.isNotEmpty() }
+    }
+
     fun requiredInt(name: String): Int = int(name) ?: invalid(name, "is required")
 
     fun int(name: String, default: Int? = null): Int? {

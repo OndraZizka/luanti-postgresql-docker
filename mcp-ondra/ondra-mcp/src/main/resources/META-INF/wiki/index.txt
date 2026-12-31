@@ -1,0 +1,9 @@
+shelter: build the 5x5 two-high starter ring with one call; placement rules
+daynight: day_phase values and what to do at night, dawn, day and dusk
+crafting: logs to planks to sticks to table to pickaxe; torch and stone-tool recipes
+mining: safe staircase digging, dig_batch, mine_to_depth, torches, coming back up
+combat: defend, reflexes, creepers, low health, dying and respawning
+navigation: reading the map, goto failures, getting out when walled in or underground
+chat: chat etiquette, who to obey, the /give exception, humor
+session: timer, status checks, disconnecting and the final summary
+mineclonia/recipes/index: the 40 key recipes; also mineclonia/recipes/<item-id>, .../all and .../craftable (what you can make now)

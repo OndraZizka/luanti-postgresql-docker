@@ -44,7 +44,7 @@ class ToolSurfaceTest {
             "smelt", "mine_to_depth", "fill_region", "dig_region", "find_flat_patch", "read_signs", "dig_forward", "defend", "entities", "batch", "interact", "use_item", "eat", "drop",
             "give", "select_slot", "respawn", "recover_items", "move_item", "container", "equip_armor", "recipes",
             "describe", "attack", "shoot", "look", "hold_keys", "stop", "map", "look_around", "path_check",
-            "job_status", "job_cancel",
+            "job_status", "job_cancel", "wiki", "blueprint",
         )
         assertEquals(expected, TOOL_SPEC_BY_NAME.keys)
         assertTrue(TOOL_SPECS.all { it.inputSchema.type == "object" })
@@ -286,6 +286,8 @@ class ToolSurfaceTest {
             called("mine_to_depth", targetY, timeoutSeconds)
         override suspend fun defend(radius: Double, timeoutSeconds: Double, progress: Progress) =
             called("defend", radius, timeoutSeconds)
+        override suspend fun reactToThreats(strategies: List<String>, triggerDistance: Double, watchSeconds: Double) =
+            called("react_to_threats", strategies, triggerDistance, watchSeconds)
     }
 
     private companion object {

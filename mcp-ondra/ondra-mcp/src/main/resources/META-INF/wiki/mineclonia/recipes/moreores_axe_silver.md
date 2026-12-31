@@ -1,0 +1,17 @@
+---
+item: moreores:axe_silver
+recipes: 1
+recipe: produces=1 station=crafting_table needs=group:stick*2,moreores:silver_ingot*3
+---
+
+# moreores:axe_silver
+
+Silver Axe
+
+## Recipe 1: crafting table, makes 1
+
+```
+silver_ingot | silver_ingot
+silver_ingot | group:stick
+. | group:stick
+```

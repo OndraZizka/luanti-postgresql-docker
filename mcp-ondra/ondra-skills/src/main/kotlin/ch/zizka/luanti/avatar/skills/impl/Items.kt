@@ -30,6 +30,9 @@ class Items(private val live: Live) {
 
     suspend fun craft(item: String, times: Int, progress: Progress) = crafting.craft(item, times, progress)
 
+    /** For each set of materials, whether the carried items cover it (see [Crafting.covers]). */
+    fun covers(needs: List<Map<String, Int>>): Outcome = Outcome.done(mapOf("covered" to crafting.covers(needs)))
+
     fun recipes(output: String?, ingredient: String?, craftableOnly: Boolean): Outcome {
         val book = profile.recipes
         if (book.all.isEmpty()) return Outcome.fail(FailureReason.NOT_IMPLEMENTED, "no recipe knowledge loaded; run scripts/dump-knowledge.sh or set ONDRA_KNOWLEDGE_DIR")
@@ -337,6 +340,125 @@ class Items(private val live: Live) {
         }
     }
 
+    /**
+     * Opens each of the containers at [positions], or every chest-like container within [radius] nodes of the avatar
+     * when [positions] is null (nearest first, at most [MAX_CONTAINERS]), and returns what is inside all of them plus
+     * the totals per item. With action `sort` each container's `main` list is tidied first: partial stacks of the same
+     * item are merged and the stacks packed to the front. Containers that cannot be opened are reported in `failed`.
+     */
+    suspend fun containers(positions: List<NodePos>?, radius: Double, action: String): Outcome {
+        if (action != "list" && action != "sort" && action != "organize") return Outcome.fail(FailureReason.INVALID_ARGUMENT, "action must be list, sort or organize for several containers")
+        val found = (positions ?: containersAround(radius)).take(MAX_CONTAINERS)
+        if (found.isEmpty()) return Outcome.fail(FailureReason.NO_SUCH_TARGET, "no container within ${round1(radius)} nodes of ${cell(live.feetCell())}")
+        val gathered = if (action == "organize") consolidate(found) else null
+        val result = containersListed(positions ?: found, radius, if (action == "organize") "sort" else action)
+        if (gathered == null) return result
+        return result.copy(data = result.data + ("organized" to gathered))
+    }
+
+    /** Moves every item type into one of the chests at [found] (see [planConsolidation]); reports what was done. */
+    private suspend fun consolidate(found: List<NodePos>): Map<String, Any?> {
+        val maxOf = { name: String -> live.itemDef(name)?.stackMax ?: 64 }
+        val usable = ArrayList<NodePos>()
+        val contents = ArrayList<List<ch.zizka.luanti.avatar.protocol.defs.ItemStack?>>()
+        for (pos in found) {
+            val name = live.nodeName(pos) ?: continue
+            if (!profile.isContainer(name) || !live.interaction.interact(pos, false, null).ok) continue
+            delay(250)
+            try {
+                val main = live.session.nodeMeta[pos]?.inventory?.lists?.get("main") ?: continue
+                usable += pos
+                contents += main.slots.toList()
+            } finally {
+                closeForm()
+            }
+        }
+        val moves = planConsolidation(contents, maxOf)
+        for (m in moves) {
+            val a = usable[m.from]
+            val b = usable[m.to]
+            inv.move("main", m.fromSlot, "main", m.toSlot, m.count, "nodemeta:${a.x},${a.y},${a.z}", "nodemeta:${b.x},${b.y},${b.z}")
+            delay(130)
+        }
+        delay(250)
+        return mapOf("chests" to usable.size, "moves" to moves.size)
+    }
+
+    private suspend fun containersListed(found: List<NodePos>, radius: Double, action: String): Outcome {
+        val entries = ArrayList<Map<String, Any?>>()
+        val failed = ArrayList<Map<String, Any?>>()
+        val totals = LinkedHashMap<String, Int>()
+        for (pos in found.take(MAX_CONTAINERS)) {
+            val name = live.nodeName(pos)
+            if (name == null || !profile.isContainer(name)) {
+                failed += mapOf("position" to cell(pos), "detail" to (if (name == null) "not loaded" else "$name is not a container"))
+                continue
+            }
+            val opened = live.interaction.interact(pos, false, null)
+            if (!opened.ok) {
+                failed += mapOf("position" to cell(pos), "name" to name, "detail" to (opened.detail ?: opened.reason?.name))
+                continue
+            }
+            delay(250)
+            try {
+                var lists = live.session.nodeMeta[pos]?.inventory?.lists.orEmpty()
+                val entry = linkedMapOf<String, Any?>("position" to cell(pos), "name" to name)
+                if (action == "sort") {
+                    val main = lists["main"]
+                    if (main == null) {
+                        entry["sorted"] = false
+                        entry["note"] = "no main list, left alone"
+                    } else {
+                        val moves = planStacking(main.slots) { live.itemDef(it)?.stackMax ?: 64 }
+                        val spec = "nodemeta:${pos.x},${pos.y},${pos.z}"
+                        for (m in moves) {
+                            inv.move("main", m.from, "main", m.to, m.count, spec, spec)
+                            delay(130)
+                        }
+                        delay(250)
+                        entry["sorted"] = true
+                        entry["moves"] = moves.size
+                        entry["stacks_before"] = main.slots.count { it != null }
+                        lists = live.session.nodeMeta[pos]?.inventory?.lists ?: lists
+                    }
+                }
+                lists["main"]?.let { main ->
+                    entry["stacks"] = main.slots.count { it != null }
+                    entry["free_slots"] = main.slots.count { it == null }
+                }
+                entry.putAll(listing(lists))
+                lists.values.forEach { l -> l.slots.filterNotNull().forEach { totals.merge(it.name, it.count, Int::plus) } }
+                entries += entry
+            } finally {
+                closeForm()
+            }
+        }
+        val data = buildMap<String, Any?> {
+            put("count", entries.size)
+            put("containers", entries)
+            put("totals", totals.entries.sortedByDescending { it.value }.associate { it.key to it.value })
+            if (failed.isNotEmpty()) put("failed", failed)
+            if (found.size > MAX_CONTAINERS) put("skipped", found.size - MAX_CONTAINERS)
+        }
+        return if (entries.isEmpty()) Outcome.fail(FailureReason.NO_SUCH_TARGET, "none of the ${failed.size} containers could be opened", data) else Outcome.done(data)
+    }
+
+    /** Chest-like containers (not furnaces) within [radius] nodes of the avatar, nearest first. */
+    private fun containersAround(radius: Double): List<NodePos> {
+        val centre = live.feetCell()
+        val reach = radius.toInt().coerceIn(1, 16)
+        val up = minOf(reach, 6)
+        val found = ArrayList<Pair<NodePos, Double>>()
+        for (dx in -reach..reach) for (dz in -reach..reach) for (dy in -up..up) {
+            val d = Math.sqrt((dx * dx + dy * dy + dz * dz).toDouble())
+            if (d > radius) continue
+            val p = centre.offset(dx, dy, dz)
+            val n = live.nodeName(p) ?: continue
+            if (profile.isContainer(n) && profile.furnace(n) == null) found += p to d
+        }
+        return found.sortedBy { it.second }.map { it.first }
+    }
+
     private fun listing(lists: Map<String, ch.zizka.luanti.avatar.protocol.defs.InvList>): Map<String, Any?> =
         mapOf("lists" to lists.mapValues { (_, l) -> l.slots.mapIndexedNotNull { i, s -> s?.let { mapOf("slot" to i, "name" to it.name, "count" to it.count) } } })
 
@@ -402,6 +524,7 @@ class Items(private val live: Live) {
 
     companion object {
         const val EAT_SECONDS = 2.2
+        const val MAX_CONTAINERS = 12
         @Suppress("unused") private val unusedVec = Vec3d.ZERO
     }
 }

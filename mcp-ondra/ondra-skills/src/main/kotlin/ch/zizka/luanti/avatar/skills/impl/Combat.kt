@@ -79,16 +79,29 @@ class Combat(private val live: Live) {
         data.inventory["main"]?.slots.orEmpty().filterNotNull().mapNotNull { s -> live.itemDef(s.name)?.takeIf { it.tool != null }?.let { live.profile.weaponScore(it) } }.maxOrNull() ?: 1.0
 
     /** Runs away from [from] for a few seconds: sprinting, hopping over small obstacles. */
-    suspend fun flee(from: Entity, seconds: Double): Outcome {
+    suspend fun flee(from: Entity, seconds: Double): Outcome = fleeFrom(listOf(from), seconds)
+
+    /** Runs away from all of [mobs] at once: the heading is the sum of the directions away from each, nearer mobs counting more. */
+    suspend fun fleeFrom(mobs: List<Entity>, seconds: Double): Outcome {
         val lease = live.body.acquire("flee") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it)")
         val end = System.nanoTime() + (seconds * 1e9).toLong()
         var lastHop = 0L
         try {
             while (System.nanoTime() < end && data.avatar.hp > 0) {
-                val t = live.session.entities[from.id] ?: break
-                val ax = me.x - t.position.x
-                val az = me.z - t.position.z
-                if (Math.hypot(ax, az) > 14.0) break
+                val current = mobs.mapNotNull { live.session.entities[it.id] }
+                if (current.isEmpty()) break
+                var ax = 0.0
+                var az = 0.0
+                var nearest = Double.MAX_VALUE
+                for (t in current) {
+                    val dx = me.x - t.position.x
+                    val dz = me.z - t.position.z
+                    val d = Math.hypot(dx, dz).coerceAtLeast(0.3)
+                    ax += dx / d / d
+                    az += dz / d / d
+                    nearest = minOf(nearest, d)
+                }
+                if (nearest > 14.0) break
                 live.body.face(Math.toDegrees(Math.atan2(-ax, az)), 0.0)
                 val now = System.nanoTime()
                 val hop = now - lastHop > 700_000_000L
@@ -99,7 +112,8 @@ class Combat(private val live: Live) {
         } finally {
             lease.release("flee ended")
         }
-        return Outcome.done(mapOf("fled_from" to from.name, "distance" to round1(live.session.entities[from.id]?.let { live.dist(it.position, me) } ?: 99.0)))
+        val distance = mobs.mapNotNull { m -> live.session.entities[m.id]?.let { live.dist(it.position, me) } }.minOrNull() ?: 99.0
+        return Outcome.done(mapOf("fled_from" to mobs.map { it.name }.distinct().joinToString(", "), "distance" to round1(distance)))
     }
 
     suspend fun shoot(entityId: Int?, target: NodePos?, weapon: String?, charge: Double): Outcome {

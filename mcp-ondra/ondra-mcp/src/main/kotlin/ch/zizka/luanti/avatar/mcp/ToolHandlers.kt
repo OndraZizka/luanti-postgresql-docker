@@ -6,6 +6,7 @@ import ch.zizka.luanti.avatar.skills.FailureReason
 import ch.zizka.luanti.avatar.skills.MapView
 import ch.zizka.luanti.avatar.skills.Outcome
 import ch.zizka.luanti.avatar.skills.Progress
+import ch.zizka.luanti.avatar.skills.impl.ThreatResponse
 import ch.zizka.luanti.avatar.world.geometry.NodePos
 import io.modelcontextprotocol.kotlin.sdk.server.ClientConnection
 import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
@@ -47,6 +48,8 @@ internal class ToolHandlers(
             when (name) {
                 "job_status" -> jobStatus(args)
                 "job_cancel" -> jobCancel(args)
+                "wiki" -> wiki(args)
+                "blueprint" -> blueprint(args)
                 else -> handleAction(name, args, connection, progressToken)
             }
         } catch (invalid: InvalidArgumentException) {
@@ -184,6 +187,80 @@ internal class ToolHandlers(
         ))
         val completion = jobs.cancel(record)
         return envelope.result(completion.outcome, extra = mapOf("job" to jobs.snapshot(record)))
+    }
+
+    private fun wiki(args: JsonObject): CallToolResult {
+        val requested = wikiPageIds(args)
+        if (requested.isEmpty()) {
+            return envelope.result(Outcome.done(mapOf(
+                "topics" to Wiki.topics.map { (name, line) -> "$name: $line" },
+                "blueprints" to Blueprints.descriptions.map { (id, purpose) -> "blueprints/$id: $purpose" },
+                "tools" to "tools/<tool> for each tool: ${TOOL_SPECS.joinToString(", ") { it.name }}",
+                "recipes" to "mineclonia/recipes/index (20 key recipes), mineclonia/recipes/<item-id>, mineclonia/recipes/all, mineclonia/recipes/craftable (needs the carried materials); filter and limit narrow the last two",
+            )))
+        }
+        val reader = Arguments(args)
+        val filter = reader.string("filter")
+        val limit = reader.int("limit", 60)!!.also { if (it !in 1..300) throw InvalidArgumentException("Argument 'limit' must be between 1 and 300.") }
+        val found = linkedMapOf<String, Map<String, Any?>>()
+        val missing = mutableListOf<String>()
+        for (id in requested.map(Wiki::canonicalId).distinct()) {
+            val page = recipeListing(id, filter, limit) ?: Wiki.page(id)?.let { mapOf("id" to id, "text" to it) }
+            if (page == null) missing += id else found[id] = page
+        }
+        if (found.isEmpty()) {
+            return envelope.result(Outcome.fail(
+                FailureReason.NO_SUCH_TARGET,
+                "No wiki page ${missing.joinToString(", ") { "'$it'" }}. Call wiki without pages to list topics, blueprints/<id>, tools/<tool> and recipes.",
+            ))
+        }
+        val data = mutableMapOf<String, Any?>("pages" to found.values.toList())
+        if (missing.isNotEmpty()) data["missing"] = missing
+        return envelope.result(Outcome.done(data))
+    }
+
+    /** The generated pages `mineclonia/recipes/all` and `.../craftable` (null for any other id). */
+    private fun recipeListing(id: String, filter: String?, limit: Int): Map<String, Any?>? {
+        val craftable = when (id) {
+            RecipePages.ALL -> false
+            RecipePages.CRAFTABLE -> true
+            else -> return null
+        }
+        val listing = RecipePages.listing(filter, limit, if (craftable) { needs -> (avatar.covers(needs).data["covered"] as? List<*>)?.map { it == true } } else null)
+        val title = if (craftable) "Recipes you can make from what you carry now" else "All known recipes"
+        val text = if (listing.unavailable) {
+            "$title: unavailable, the carried items are not known (not connected to the game)."
+        } else {
+            "$title" + (filter?.let { " (item ids containing '$it')" } ?: "") + ": ${listing.total}" + (if (listing.truncated) ", first ${listing.lines.size} shown; narrow with filter or raise limit" else "") +
+                "\nFormat: item xCOUNT [station] materials*count. Station none = the 2x2 hand grid; a crafting table or furnace must stand nearby" +
+                (if (craftable) ". Materials only are checked, not the station." else ".") + "\n" + listing.lines.joinToString("\n")
+        }
+        return mapOf("id" to id, "text" to text, "count" to listing.total, "truncated" to listing.truncated)
+    }
+
+    /** Accepts `pages` as a list of ids, or a single string with ids separated by commas or whitespace. */
+    private fun wikiPageIds(args: JsonObject): List<String> {
+        val raw = Arguments(args).raw("pages") ?: return emptyList()
+        val ids = when (raw) {
+            is JsonArray -> raw.map { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content ?: throw InvalidArgumentException("Argument 'pages' must be a list of page id strings.") }
+            is JsonPrimitive -> if (raw.isString) raw.content.split(',', ' ', '\n') else emptyList()
+            else -> throw InvalidArgumentException("Argument 'pages' must be a list of page id strings.")
+        }.filter { it.isNotBlank() }
+        if (ids.size > MAX_WIKI_PAGES) throw InvalidArgumentException("Request at most $MAX_WIKI_PAGES wiki pages per call.")
+        return ids
+    }
+
+    private fun blueprint(args: JsonObject): CallToolResult {
+        val id = Arguments(args).string("id")?.takeIf { it.isNotBlank() }
+        val blueprints = Blueprints.descriptions
+        if (id == null) {
+            return envelope.result(Outcome.done(mapOf("blueprints" to blueprints.map { (name, purpose) -> "$name: $purpose" })))
+        }
+        val text = Blueprints.get(id) ?: return envelope.result(Outcome.fail(
+            FailureReason.NO_SUCH_TARGET,
+            "No blueprint '$id'. Available ids: ${blueprints.keys.joinToString(", ")}.",
+        ))
+        return envelope.result(Outcome.done(mapOf("id" to id.trim().lowercase(), "text" to text)))
     }
 
     /**
@@ -329,7 +406,24 @@ internal class ToolHandlers(
                 val radius = a.double("radius", 24.0)!!
                 val kind = a.enum("kind", setOf("mob", "item", "player"))
                 val hostile = if (a.has("hostile")) a.bool("hostile") else null
-                direct { filterEntities(avatar.entities(radius), kind, hostile) }
+                val strategies = a.strings("on_threat")?.map { name ->
+                    ThreatResponse.normalize(name).also {
+                        if (it !in ThreatResponse.STRATEGIES) throw InvalidArgumentException("Unknown strategy '$name' in 'on_threat'; use ${ThreatResponse.STRATEGIES.joinToString(", ")}.")
+                    }
+                }
+                val trigger = a.double("trigger_distance", 6.0)!!
+                val watch = a.double("watch_seconds", 0.0)!!
+                if (trigger <= 0.0 || trigger > 32.0) throw InvalidArgumentException("Argument 'trigger_distance' must be between 0 and 32 nodes.")
+                if (watch < 0.0 || watch > 600.0) throw InvalidArgumentException("Argument 'watch_seconds' must be between 0 and 600.")
+                if (strategies.isNullOrEmpty()) {
+                    direct { filterEntities(avatar.entities(radius), kind, hostile) }
+                } else {
+                    direct {
+                        val reaction = avatar.reactToThreats(strategies, trigger, watch)
+                        val listing = filterEntities(avatar.entities(radius), kind, hostile)
+                        listing.copy(data = listing.data + ("reaction" to (reaction.data + mapOf("ok" to reaction.ok, "detail" to reaction.detail))))
+                    }
+                }
             }
             "batch" -> {
                 val steps = a.raw("steps") as? JsonArray
@@ -413,11 +507,21 @@ internal class ToolHandlers(
                 direct { avatar.moveItem(from, to, count, container) }
             }
             "container" -> {
-                val position = a.position()
-                val action = a.requiredEnum("action", setOf("list", "take", "put", "close"))
+                val action = a.requiredEnum("action", setOf("list", "sort", "organize", "take", "put", "close"))
                 val item = a.string("item")
                 val count = a.int("count")
-                direct { avatar.container(position, action, item, count) }
+                if (a.has("x") || a.has("y") || a.has("z")) {
+                    val position = a.position()
+                    if (action == "sort") direct { avatar.containers(listOf(position), 0.0, "sort") }
+                    else if (action == "organize") throw InvalidArgumentException("Action 'organize' works on several chests: omit x, y, z and give positions or a radius.")
+                    else direct { avatar.container(position, action, item, count) }
+                } else {
+                    if (action != "list" && action != "sort" && action != "organize") throw InvalidArgumentException("Action '$action' needs x, y and z; without them only list, sort and organize work on several containers.")
+                    val positions = if (a.has("positions")) a.positions("positions", 1, 12) else null
+                    val radius = a.double("radius", 8.0)!!
+                    if (radius < 1.0 || radius > 16.0) throw InvalidArgumentException("Argument 'radius' must be between 1 and 16 nodes.")
+                    direct { avatar.containers(positions, radius, action) }
+                }
             }
             "equip_armor" -> {
                 val item = a.string("item")
@@ -594,6 +698,7 @@ internal class ToolHandlers(
 
     private companion object {
         const val DEFAULT_NEW_JOB_WAIT_SECONDS = 60.0
+        const val MAX_WIKI_PAGES = 12
         const val COMPATIBILITY_WAIT_GRACE_SECONDS = 5.0
         val BATCH_ALLOWED_TOOLS = setOf("dig", "place", "goto", "interact", "select_slot", "move_item", "craft", "wait")
     }

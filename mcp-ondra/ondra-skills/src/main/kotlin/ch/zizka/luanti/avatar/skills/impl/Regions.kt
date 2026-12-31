@@ -47,7 +47,8 @@ class Regions(private val live: Live) {
         return out
     }
 
-    private fun blockCount(): Map<String, Int> {
+    /** Carried full blocks that can be placed, by item name. */
+    internal fun blockCount(): Map<String, Int> {
         val out = LinkedHashMap<String, Int>()
         for (s in data.inventory["main"]?.slots.orEmpty().filterNotNull()) {
             val d = data.nodes.byName(s.name) ?: continue

@@ -116,6 +116,13 @@ interface AvatarApi {
 
     fun describe(item: String): Outcome
 
+    /**
+     * For each set of materials (`item` or `group:name` mapped to a count) whether the carried items cover it:
+     * `data["covered"]` is a list of booleans in the same order.
+     */
+    fun covers(needs: List<Map<String, Int>>): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "covers is not implemented by this avatar")
+
     /** Drains unread chat lines (at most 100). */
     fun chatRead(): Outcome
 
@@ -178,6 +185,14 @@ interface AvatarApi {
 
     suspend fun container(pos: NodePos, action: String, item: String? = null, count: Int? = null): Outcome
 
+    /**
+     * Opens several containers (the given [positions], or every chest within [radius] nodes when null) and returns the
+     * contents of all of them at once with totals per item. [action] is `list`, or `sort` to merge partial stacks
+     * of the same item and pack the stacks to the front of each container first.
+     */
+    suspend fun containers(positions: List<NodePos>? = null, radius: Double = 8.0, action: String = "list"): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "containers is not implemented by this avatar")
+
     /** Reads the text of signs (and other text labels) within [radius] nodes (at most 10) of the avatar. */
     fun readSigns(radius: Int): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "read_signs is not implemented by this avatar")
@@ -206,4 +221,12 @@ interface AvatarApi {
     suspend fun shoot(entityId: Int? = null, target: NodePos? = null, weapon: String? = null, charge: Double = 1.0): Outcome
 
     suspend fun defend(radius: Double = 8.0, timeoutSeconds: Double = 60.0, progress: Progress = Progress.NONE): Outcome
+
+    /**
+     * If a hostile mob is within [triggerDistance], performs the first of [strategies] that is possible now
+     * (hit_if_weapon_then_run, run_away, call_for_help, build_wall, dig_and_hide, build_column). With
+     * [watchSeconds] > 0 the same order also stays armed as a reflex for that long.
+     */
+    suspend fun reactToThreats(strategies: List<String>, triggerDistance: Double = 6.0, watchSeconds: Double = 0.0): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "threat strategies are not implemented by this avatar")
 }
