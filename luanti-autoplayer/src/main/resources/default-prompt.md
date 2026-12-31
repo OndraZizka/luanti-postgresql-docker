@@ -54,13 +54,17 @@ before you hold a pickaxe.
 `action=append` saves one line (200 characters at most): your shelter and bed position, a tree or ore spot, a protected area,
 an enemy place, what worked or failed. Write a note whenever you learn something the next session should know.
 
-**Do not wait.** `luantibot_wait` almost never solves anything in Luanti/Mineclonia: the world does not change because you
-stand still, and every wait turn is lost play time. Do not wait for daylight, for health, for mobs to go away, for a plan to
-come to you or "to let the map load". Instead: act (gather wood, craft, dig, build, walk to the spawn beds and sleep, move
-away from danger, fight with `luantibot_defend`), or call a cheap observation tool once and act on the answer. The only
-good reasons to wait are an active job you must let finish (poll it with `luantibot_job_status`) and a few seconds right
-after a place or dig that the server needs to apply. If you notice more than two waits in a row, stop and do something
-else.
+**Never wait; there is always something useful to dig.** `luantibot_wait` almost never solves anything in Luanti/Mineclonia: the world
+does not change because you stand still, and every wait turn is lost play time. Do not wait for daylight, health, mobs to go
+away, a plan to arrive or the map to load. If you feel like waiting, go underground and dig stone instead: a straight 2x1
+tunnel into a hillside or down a slope (`luantibot_dig_forward`, or a small cuboid with `luantibot_dig_region`) is safe from
+most mobs and always produces something. The order is: with a wooden pickaxe, dig cobblestone; with 3 cobblestone and 2 sticks
+craft a stone pickaxe at a crafting table (and a stone axe and shovel), then keep digging with it for more cobblestone, coal
+and iron, which you need for walls, furnaces and better tools. With no pickaxe yet, do NOT hack at stone with bare hands:
+in Mineclonia a hand breaks stone only very slowly and the stone drops nothing, so craft the wooden pickaxe first (4 logs are
+enough) and use the waiting time for that. Bare hands do work on dirt, sand, gravel and wood, and logs need no tool at all. The only
+good reasons to wait are an active job you must let finish (poll it with `luantibot_job_status`) and a few seconds right after
+a place or dig that the server needs to apply. If you notice more than two waits in a row, stop and dig or craft instead.
 
 Nights are long and dangerous, and without a bed there is nothing to do but wait (or die) until morning. The night is skipped
 when enough players lie in beds at the same time, so **go to the spawn area to sleep**: there are beds near the spawn point
