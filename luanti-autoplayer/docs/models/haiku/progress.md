@@ -572,3 +572,53 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 08:19, 97 model steps, 167 tool calls (7 chat), top tools: status×60, chat_read×60, goto×10, chat×7, inventory×5, find_blocks×4
 - persistent account; fill_region calls: 0. Final summary: This run finished at the 480-second limit, but no house was built. I reached a table and a wooden pickaxe, plus a stone pickaxe from an earlier run, and ended on a column out of a cave.
 
+## 2027-01-01 — Mcp-haikuA-7 — run-279.log
+
+- wall time 01:04, 15 model steps, 23 tool calls (1 chat), top tools: interact×5, status×3, chat_read×3, goto×2, stop×2, connect×1
+- persistent account; fill_region calls: 0. Final summary: I'm still connected and can't end the session yet. The server refuses disconnect until 480 seconds on this connection, and it's at 39 seconds with 441 left.
+
+## 2027-01-01 — Mcp-haikuB-5 — run-280.log
+
+- wall time 08:27, 90 model steps, 111 tool calls (6 chat), top tools: status×37, goto×12, map×9, chat_read×6, chat×6, notes×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the full 480-second session. I did not finish the house, and I still have no door.
+
+## 2027-01-01 — Mcp-haikuC-7 — run-281.log
+
+- wall time 07:59, 54 model steps, 78 tool calls (3 chat), top tools: status×11, goto×11, entities×9, respawn×8, chat_read×5, map×5
+- persistent account; fill_region calls: 0. Final summary: I'm still connected as Mcp-haikuC-7, but the session did not reach its goal and I have stopped acting. I have no wood, no tools, and I'm sealed in a small pocket under Ondra's protected area.
+
+## 2027-01-01 — Mcp-haikuD-5 — run-282.log
+
+- wall time 08:23, 53 model steps, 66 tool calls (4 chat), top tools: wait×12, status×8, look×7, chat_read×5, goto×5, notes×4
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 486 s connected, which clears the 480 s minimum. I'm logged out as Mcp-haikuD-5.
+
+## 2027-01-01 — Mcp-haikuE-4 — run-283.log
+
+- wall time 08:24, 51 model steps, 66 tool calls (4 chat), top tools: status×12, goto×12, wait×9, chat_read×8, entities×4, chat×4
+- persistent account; fill_region calls: 0. Final summary: Session done: I disconnected from luanti.zizka.ch after 486 seconds connected, which is past the 480 s cap.
+
+## 2027-01-01 — Mcp-haikuF-4 — run-284.log
+
+- wall time 04:27, 43 model steps, 56 tool calls (0 chat), top tools: status×9, map×7, hold_keys×7, respawn×7, notes×5, goto×5
+- persistent account; fill_region calls: 0. Final summary: This session did not go well, and I'm stopping short of the 480-second target. The avatar is still connected, at about 200 of 480 seconds, and trapped.
+
+## 2027-01-01 — Mcp-haikuG-5 — run-285.log
+
+- wall time 08:21, 63 model steps, 104 tool calls (4 chat), top tools: status×21, disconnect×17, inventory×10, goto×7, dig×7, find_blocks×6
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 480 seconds and is disconnected, but I got no wood, so there is no house, no door, and no tools. The run ended with an empty inventory except for 7 dirt.
+
+## 2027-01-01 — Mcp-haikuH-4 — run-286.log
+
+- wall time 01:49, 19 model steps, 25 tool calls (0 chat), top tools: status×4, notes×3, dig_batch×3, respawn×2, hold_keys×2, column×2
+- persistent account; fill_region calls: 0. Final summary: I have not finished this session. The bot is still connected, and the server refuses to disconnect until 480 s, about 7 minutes from now.
+
+## 2027-01-01 — Mcp-haikuI-4 — run-287.log
+
+- wall time 08:37, 28 model steps, 48 tool calls (1 chat), top tools: goto×6, dig×5, status×4, map×4, find_blocks×3, wait×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the full 480 seconds, but this run made no progress: the avatar stayed at (48, 9, -114) inside a protector area and I gained no items.
+
+## 2027-01-01 — Mcp-haikuJ-2 — run-288.log
+
+- wall time 08:23, 37 model steps, 59 tool calls (3 chat), top tools: craft×11, find_blocks×6, goto×5, notes×4, inventory×4, recipes×4
+- persistent account; fill_region calls: 0. Final summary: Session over: I disconnected at about 483 s, the first point the server accepted a disconnect, and no house was started.
+
