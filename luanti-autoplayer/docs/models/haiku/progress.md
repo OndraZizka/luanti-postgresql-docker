@@ -1582,3 +1582,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:17, 93 model steps, 119 tool calls (3 chat), top tools: status×19, map×13, wait×10, chat_read×9, place×8, goto×7
 - persistent account; fill_region calls: 3. Final summary: The session ran its full 600 seconds, but I built nothing and gathered no wood. I spent the whole session stuck underground beside a lake, drowning and respawning in the same pocket.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-493.log
+
+- wall time 10:14, 43 model steps, 55 tool calls (3 chat), top tools: status×7, goto×6, chat_read×5, find_blocks×5, wait×5, notes×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 10-minute session limit (602 s connected). The bot is still without wood, a pickaxe, or a house, and it never got out of the underground area near spawn.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-494.log
+
+- wall time 10:16, 82 model steps, 93 tool calls (2 chat), top tools: column×13, status×9, hold_keys×8, respawn×7, stop×6, place×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 10-minute mark. No house was built this session. The bot spent the whole run trapped in a flooded shaft and died repeatedly, then got out by digging south and climbing up 
+
+## 2027-01-01 — Mcp-haikuF-3 — run-495.log
+
+- wall time 10:20, 35 model steps, 42 tool calls (2 chat), top tools: wait×8, goto×6, set_respawn×3, status×3, notes×3, place×3
+- persistent account; fill_region calls: 1. Final summary: I disconnected at the 600-second mark, with the session ending on time. The only lasting progress is the shelter; the bed still won't take a respawn point.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-496.log
+
+- wall time 10:19, 109 model steps, 157 tool calls (2 chat), top tools: status×31, map×19, place×17, goto×13, stop×12, wait×11
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 600 seconds, but I built nothing. I spent it trapped in a flooded lake area near (-44, -5, -34), drowning about 10 times, and I'm disconnected now.
+
