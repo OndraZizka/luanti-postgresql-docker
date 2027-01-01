@@ -17,7 +17,7 @@ Find your situation, read the ways out in order, use the tools named. Read it wi
 4. Skeleton arrows: break line of sight behind a full block. Spiders climb: a roof of blocks stops them.
 5. **Genuinely stuck for a whole round** (nothing above worked): chat once `[TELEPORT] I am really stuck and tried to dig out or column up, but can't find a way, please teleport me to the spawn.` and keep digging while you wait.
 6. **Died twice within a minute (a death loop):** the respawn puts you back near the same mob. Do not fight unarmed and do not stay to look. Sprint away first (`hold_keys` `forward` and `sprint`, facing away from the mob, 3 s), then column up with dirt (8 dirt make a 6 high pillar) or dig a one-wide hole down 3 nodes and cover it, and stay out of reach until the morning (`status` `day_phase`). A wooden sword (2 planks + 1 stick) is the first thing to craft after the pickaxe.
-6. Warn the team in chat `[enemy zombie x y z]`. After a death, `respawn`, check `status`, do not return the same way.
+7. Warn the team in chat `[enemy zombie x y z]`. After a death, `respawn`, check `status`, do not return the same way.
 
 ## Need to craft something
 1. `recipes output=<item>` (what makes it), `recipes craftable=true` (what you can make now), `wiki pages=["crafting"]`.
