@@ -1562,3 +1562,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:19, 86 model steps, 113 tool calls (3 chat), top tools: status×16, stop×11, node_at×8, dig×8, goto×8, hold_keys×7
 - persistent account; fill_region calls: 0. Final summary: The session ran the full 600 seconds, but I didn't get out of the pit. The bot spent most of it in a flooded shaft and is now in a dry, sealed pocket underground.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-489.log
+
+- wall time 10:21, 71 model steps, 89 tool calls (3 chat), top tools: goto×27, status×18, notes×5, find_blocks×4, wait×4, set_respawn×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 10-minute mark, but the session produced no build, tools, or wood.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-490.log
+
+- wall time 10:18, 118 model steps, 148 tool calls (3 chat), top tools: status×27, hold_keys×20, goto×18, stop×14, dig×13, respawn×9
+- persistent account; fill_region calls: 1. Final summary: Session ended at the 600-second limit and I disconnected. This run went badly: I built nothing, set no respawn point, and spent almost all of it drowning in one flooded shaft.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-491.log
+
+- wall time 10:21, 62 model steps, 80 tool calls (2 chat), top tools: goto×15, status×12, entities×6, wait×5, notes×4, chat_read×4
+- persistent account; fill_region calls: 2. Final summary: Session finished at about 606 connected seconds, and I disconnected cleanly. The house is not finished: it has walls but no roof or door.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-492.log
+
+- wall time 10:17, 93 model steps, 119 tool calls (3 chat), top tools: status×19, map×13, wait×10, chat_read×9, place×8, goto×7
+- persistent account; fill_region calls: 3. Final summary: The session ran its full 600 seconds, but I built nothing and gathered no wood. I spent the whole session stuck underground beside a lake, drowning and respawning in the same pocket.
+
