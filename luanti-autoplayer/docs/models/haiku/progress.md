@@ -962,3 +962,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:34, 55 model steps, 73 tool calls (4 chat), top tools: status×12, find_blocks×11, dig_batch×8, wait×7, map×5, chat×4
 - persistent account; fill_region calls: 0. Final summary: This session ended at about 357 s connected, and I disconnected. I have no pickaxe yet, and the avatar is still underground.
 
+## 2027-01-01 — Mcp-haikuA-16 — run-359.log
+
+- wall time 06:27, 34 model steps, 38 tool calls (0 chat), top tools: status×13, dig_batch×6, chop_tree×3, goto×3, job_status×2, craft×2
+- persistent account; fill_region calls: 0. Final summary: Session complete: connected for 368 seconds as `Mcp-haikuA-16`, then disconnected. No door, table, pickaxe or iron this session.
+
+## 2027-01-01 — Mcp-haikuB-12 — run-360.log
+
+- wall time 06:17, 51 model steps, 59 tool calls (3 chat), top tools: status×18, hold_keys×10, goto×6, chat_read×4, wait×4, respawn×4
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 361 s connected.
+
+## 2027-01-01 — Mcp-haikuC-14 — run-361.log
+
+- wall time 06:19, 67 model steps, 86 tool calls (3 chat), top tools: goto×17, status×14, entities×10, respawn×9, disconnect×6, dig×6
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the 360-second minimum, with the link reported as OFFLINE and the disconnect returning ok.
+
+## 2027-01-01 — Mcp-haikuD-13 — run-362.log
+
+- wall time 06:12, 59 model steps, 92 tool calls (1 chat), top tools: wait×16, look×13, respawn×11, status×10, column×8, disconnect×7
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 355 connected seconds. I got no wood, tools, door or torches this session.
+
+## 2027-01-01 — Mcp-haikuE-10 — run-363.log
+
+- wall time 06:23, 74 model steps, 86 tool calls (2 chat), top tools: find_blocks×20, dig_batch×17, status×15, goto×7, craft×6, inventory×4
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 363 seconds and I disconnected. I'm still underground, at night, and have no coal, so no torches yet.
+
