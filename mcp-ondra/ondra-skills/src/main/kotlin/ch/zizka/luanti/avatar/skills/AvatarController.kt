@@ -131,7 +131,7 @@ class AvatarController(
             "server" to "${l.session.config.host}:${l.session.config.port}",
             "game" to l.profile.id,
             "nearest_beds" to nearestBeds(l),
-            "bed_hint" to "right-click a bed with interact to set your respawn point; without one the server respawns you at random",
+            "bed_hint" to "call set_respawn NOW (first action): it walks to the nearest bed and clicks it to set your respawn point; without one the server respawns you at random, often in a hole",
         ),
     )
 

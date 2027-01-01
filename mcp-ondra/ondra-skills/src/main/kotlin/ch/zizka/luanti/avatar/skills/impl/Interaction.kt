@@ -334,7 +334,11 @@ class Interaction(private val live: Live, private val movement: Movement, privat
         for (bed in beds.take(3)) {
             val r = interact(bed, false, null)
             last = r
-            if (!r.ok) continue
+            if (!r.ok) {
+                val below = bed.y - me.y
+                if (below >= 4) return Outcome.fail(r.reason ?: FailureReason.OUT_OF_RANGE, "the nearest bed ${cell(bed)} is $below nodes above you (you are at ${cell(me)}, probably underground or in a pit) and there is no walkable route: get out first (column up with `column`, or dig a stair/tunnel toward the bed with `dig_region`, or walk out along open ground), then call set_respawn again. Detail: ${r.detail}")
+                continue
+            }
             delay(1500)
             val said = live.session.chat.since(seq, 50).map { it.text }.filter { it.contains("respawn", ignoreCase = true) || it.contains("sleep", ignoreCase = true) || it.contains("bed", ignoreCase = true) }
             if (said.any { it.contains("respawn", ignoreCase = true) }) return Outcome.done(mapOf("bed" to cell(bed), "server_said" to said, "respawn_set" to true))
