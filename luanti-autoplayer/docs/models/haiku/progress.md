@@ -637,3 +637,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:18, 31 model steps, 47 tool calls (3 chat), top tools: status×6, goto×5, dig_region×4, column×4, notes×3, chat_read×3
 - persistent account; fill_region calls: 0. Final summary: The session ran the full 360 seconds and I disconnected cleanly. No house was built, because I couldn't get any wood.
 
+## 2027-01-01 — Mcp-haikuA-8 — run-294.log
+
+- wall time 06:24, 46 model steps, 64 tool calls (3 chat), top tools: status×15, goto×10, chat_read×7, interact×6, entities×4, chat×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected, and the session is over. The server accepted the disconnect, so I'm taking it as the time limit having run out.
+
+## 2027-01-01 — Mcp-haikuB-5 — run-295.log
+
+- wall time 06:23, 50 model steps, 61 tool calls (2 chat), top tools: wait×11, look×8, chat_read×6, status×5, node_at×5, notes×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected at about 348 s of connected time, just short of the 341 s remaining when you asked, and no wood, door, torches or iron were gained.
+
+## 2027-01-01 — Mcp-haikuC-8 — run-296.log
+
+- wall time 07:52, 54 model steps, 76 tool calls (4 chat), top tools: goto×9, status×8, hold_keys×8, craft×8, interact×6, look×6
+- persistent account; fill_region calls: 0. Final summary: I got out of the spawn plaza and made a wooden pickaxe and sword, but there is still no house, door, torches, or iron. I disconnected at 360 s connected time, the session boundary in the guide.
+
+## 2027-01-01 — Mcp-haikuD-6 — run-297.log
+
+- wall time 06:31, 39 model steps, 51 tool calls (2 chat), top tools: status×7, find_blocks×7, craft×6, dig×5, goto×4, wait×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 364 connected seconds. I got wood and a wooden pickaxe, but no door, torches, or iron.
+
+## 2027-01-01 — Mcp-haikuE-5 — run-298.log
+
+- wall time 06:19, 32 model steps, 46 tool calls (3 chat), top tools: inventory×7, status×6, dig_batch×5, find_blocks×4, job_status×4, craft×4
+- persistent account; fill_region calls: 0. Final summary: The second session ran to the 360-second limit and I disconnected. I still have no pickaxe and no house, but I now have wood.
+
