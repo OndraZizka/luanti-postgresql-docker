@@ -22,3 +22,7 @@
 - s10 end: out at (40,5,-23) on surface, dawn. Spawn beds (-3,9,1) still UNREACHABLE by goto from cave side (unloaded map). Next: walk surface by hand-checked legs, find a tree for a door.
 - s10: stone dug at (37..39,4..5,-21..-20) gave NO drops: Protector Area HUD near spawn (~45 from 0,0). Don't dig here; go 100+ nodes out for cobble.
 - s10 end: haikuE dropped 2 oak doors at 41,0,-22 (cave floor below my column). Haiku D shelter doors 51/52,9,-139 (not mine). Need wood for a door + cobble out of protected spawn area.
+- s11: reconnected (40,5,-23) day. Cave column now (40,2..5,-22) sand+cobble, exit to surface. Doors at 41,0,-22 not visible/reachable. Trees 16,8..12,-30 protected. Asked team for a door/3 planks.
+- s11 end: still at column top 40,5,-22 (day). No door, no wood. Offered 3 planks to E. Plan next: wood outside protected zone (not 16,8..12,-30).
+- s11 wrap-up: 360s session complete, disconnected from column top (40,5,-22). Still no door/wood; next session: go 100+ nodes out for trees and cobble.
+- s12: night reconnect. goto to 32,5,-150 and -120,10,10 UNREACHABLE from cave. Stone 44,1,-22 no drop (protected). Logs 39,-2..1,-20 protected.

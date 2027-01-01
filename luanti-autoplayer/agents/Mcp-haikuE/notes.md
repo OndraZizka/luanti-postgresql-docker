@@ -15,3 +15,7 @@
 - Run 9 (8m): oak at 27,8,-142 free (4 logs). 28/35/39/46 trees -131..-152 PROTECTED. Dropped 19 planks at 21,7,-18 for stuck C/A at spawn plaza.
 - Run 10 night: died twice: 22,-75 (zombies+spider) and -2,-45 (creeper+spiders). Trees 16,8..15,-30 protected (Ondra spawn area). Kept inventory.
 - Run 10 (day 2): went back to B's cave area 41,0,-22 at full HP. Dropped 2 doors there (B could not reach column top at 41,5,-23). Kept 1 door + table. Ondra left at ~356s.
+- Run 11: no trees near 41,-22. Goto to 41,1,-22 routed into caves (y-9); climbed out via dig-goto at 16,2,7.
+- Run 12: wood trip west. Free oak trunk at -78,5,3 (cut bottom, fell: 5 logs). Mangrove at -69..-74,4..9,1..7 gave 4 logs. Goto to -120,10,10 got stuck at -45,5,12.
+- Run 13: wood pickaxe at -74,4,8 table. Stone only at y2 under grass around -80..-95,-2..-11 (garden near -80,5,1: do not dig). Dug 2 dirt by mistake, filled with planks.
+- Run 13: far west (-185,17,-20): netherrack, magma and LAVA at x-182..-176, z-22..-12. Avoid. Flat stone only at y2-3 under grass along x -80..-160.

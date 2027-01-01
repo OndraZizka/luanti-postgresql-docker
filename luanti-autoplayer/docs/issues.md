@@ -19,6 +19,7 @@ Newest at the bottom of each group. `fixed` means committed, not necessarily ver
 | Bots end their turn early ("I cannot disconnect yet", trapped, "stopped acting") | round 12: 5 of 10 runs | fixed: the autoplayer resumes the model with `--continue` and a follow-up prompt when it ends with 45+ s left (up to 4 times) |
 | NOT_CONNECTED errors after a resume or drop (14 in round 2/20) | round 2 of the 20 | fixed: the MCP connects by itself (LUANTI_* env) when a tool needs the game |
 | `goto` "kept getting stuck on the way to" (8 of 13 UNREACHABLE) | rounds 1-2 | open: look at where (protected area edges? fences? leaves) |
+| `column` refused under a leaf canopy (leaves counted as a ceiling) in 3 of 5 runs | round 3 of the 20 | fixed: leaves are ignored as a ceiling and dug away before each jump |
 | Ladders never crafted, coal/iron/smelting never reached | rounds 4-11 | faster start plan; more wood; see prompt timeline |
 
 ## Tool ideas (not built)

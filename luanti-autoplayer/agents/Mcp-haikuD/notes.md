@@ -18,3 +18,8 @@
 - Mcp-haikuD run5: coal ore at 53,3,-158 mined (pit/column 53,5-8 left), 58,2,-152 and 49,-1,-150 deep. goto dig can't reach deep coal; dig reach 4 nodes. Need ladder/stair.
 - Mcp-haikuD run6: shelter now has 2nd door at 52,9,-139 (wall dug, re-placed). goto into shelter via door fails: go by dig/hold_keys. Door 51,9,-139 path quirk.
 - Mcp-haikuD run7 dawn: inside 50,9,-138; 2nd door 52,9,-139 works. B-5 stuck near 40,-3,-23, too far. Plank recipe names failed (planks_oak, mcl_trees:planks_oak).
+- Mcp-haikuD-6: walked spawn -> 30,11,11 -> 40,4,0 -> 52,7,-30 -> 52,14,-70 -> 51,9,-134 (legs of ~30-60 ok). Shelter 49-53 z-139..-135 intact, doors 51/52,9-10,-139.
+- Mcp-haikuD-6 run8: shelter doors 51/52,9,-139 open from outside now; goto to 51,9,-137 says EXPANSION_LIMIT and hold forward at 51,9,-140 does not enter. Need dig or other approach next time.
+- Mcp-haikuD-6 run9: oaks near shelter protected. Logs at 31,8,-154 (open): 5 logs, planks, wood pickaxe+axe at table 49,9,-141. Coal 44,3-4,-141 in protected area.
+- D-6 run10: stone pickaxe at table 92,5,-108 (placed) deep at 91,5,-108. Coal digs here drop nothing (3 tried). Trees 75-79,12-14,-127 floating.
+- D-6 run10 late: coal from stone at 90,5,-109 and 91,4,-109 (dug stone, not coal-ore). Torch at 91,5,-109 wall. Table 92,5,-108. Stone pick+axe done.

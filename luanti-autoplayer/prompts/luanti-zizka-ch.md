@@ -72,6 +72,9 @@ milestone. A clear smaller build is more satisfying than a long idle wait.
   it explores towards a goal it has not seen yet; repeat the call from where you end up), chop 8 or more logs, plant saplings,
   and only then come back. Nearest first from where you are; from the spawn area (x 0 to 60): (-123, 10) is 125 nodes west,
   (32, -150) is 150 nodes north, (-140, -94) is 180 nodes west-north. You carry a table and a pickaxe already? Then craft there.
+- **The west trees (found by bots): mangrove trees around (-66 to -73, y 8 to 9, z 1 to 10), with the trunks under a leaf canopy.**
+  Bring 8 or more dirt (dig it by hand on the way), stand beside a trunk and call `luantibot_column` (it digs the leaves above you by
+  itself), then cut the lowest log you can reach; one trunk at (-70, 9, 4) is walled in by deepslate, take the others.
 - **More trees (from Ondra), at (x, z): (-123, 10), (-140, -94), (32, -150), and more around them.** Go there on the surface
   (the y is the ground height: look with `luantibot_map`), outside the protected areas, take the logs and report others with
   `[tree x y z]`. **When you chop a tree, harvest its leaves and plant the saplings at once:** dig the leaf nodes of the tree you

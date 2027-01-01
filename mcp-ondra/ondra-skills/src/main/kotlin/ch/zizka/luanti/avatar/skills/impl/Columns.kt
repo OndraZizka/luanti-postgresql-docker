@@ -48,6 +48,7 @@ class Columns(private val live: Live) {
         for (level in 1..height) {
             if (live.data.avatar.hp <= 0) return stopped("dead", built, start, item)
             val base = live.feetCell()
+            clearLeavesAbove(base)
             val lease = live.body.acquire("column") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with another action (stop it first)", resultOf(built, start, item))
             var risen = false
             try {
@@ -83,9 +84,21 @@ class Columns(private val live: Live) {
         for (dy in 2..reach) {
             val p = NodePos(start.x, start.y + dy, start.z)
             val def = live.session.map.node(p)?.let { live.data.nodes[it.content] } ?: continue
-            if (def.walkable && !def.isLiquid) return p.y
+            if (def.walkable && !def.isLiquid && def.group("leaves") == 0) return p.y
         }
         return null
+    }
+
+    /** Leaves of a canopy overhead stop the jump: dig the ones in the two cells above the head first. */
+    private suspend fun clearLeavesAbove(base: NodePos) {
+        for (dy in 1..2) {
+            val p = base.offset(0, dy, 0)
+            val def = live.session.map.node(p)?.let { live.data.nodes[it.content] } ?: continue
+            if (def.group("leaves") > 0) {
+                live.interaction.dig(p, 6.0, null, true)
+                delay(150)
+            }
+        }
     }
 
     private fun stopped(why: String, built: Int, start: NodePos, item: String) = Outcome.done(resultOf(built, start, item) + ("stopped_reason" to why))

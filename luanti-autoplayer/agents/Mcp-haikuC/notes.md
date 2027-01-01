@@ -18,3 +18,7 @@
 - haikuC run10: boxed in spawn plaza at 9,9,-1 (fence cell, soul lantern above). Copper door 10,9,-2 opens. Goto routes stall inside plaza. Asked Ondra for help; E has planks for me.
 - haikuC run11: night spider deaths x6 near plaza -8..9,9,-10..5. Ended in dirt pocket -4,7,-7 (Ondra's protected area), day, 20 HP, no tools.
 - haikuC run11 end: killed repeatedly by Ondra at -4,7,-7 (sealed pocket, Ondra's area). Did not retaliate. Asked Ondra in chat.
+- haikuC run12: back at plaza 9,9,-2 (east gate, copper doors 10,9,-2/-3). Goto stalls there. No wood, no tools. Asked Ondra for help in chat.
+- haikuC run13: slept-attempt at bed -3,9,1 (day came fast). Still stuck at plaza east gate 9,9,-2; goto to 13,9,-3 times out. Waiting on Ondra for a route or tools.
+- haikuC run14: exited plaza west side via goto to -53,5,12 (ended -27,8,9). Got 3 mangrove logs at -72,7,8; table, wood pickaxe, wood sword at -72,7,8. Trees -70,9,4 and -68,12,0 protected.
+- haikuC run15: 5 mangrove logs from canopy at -76,7,-7 (dig leaves above -76,4,-7). Doors x3 crafted at table -72,7,8. Stone shelf at -72,0..1,9 is andesite only. Gave 4 planks to A-9.

@@ -25,3 +25,9 @@
 - S13 haikuA-6: connected 1,9,1 at night 00:01 with EMPTY pack (only map books). Slept in red bed (-3,9,1) -> respawn set, woke at 06:13 day.
 - S13 end: pack empty. Plaza east door 10,9,-2 opens, goto cannot route out; stuck 9,9,-1. Plaza protected, no digging. Ask Ondra for exit.
 - S14 haikuA-7: reconnected at spawn night 22:43, bed -3,9,1 respawn set 23:24. Pack still empty. Plaza exit was blocked last session; ask Ondra.
+- S15 haikuA-8: night 21:30 slept in red bed -3,9,1 (respawn set), woke 06:18. Goto to 14,9,-2 still times out at 9,9,-4 (plaza exit). Pack empty.
+- S16 haikuA-8: plaza exit worked via goto -123,10,10 (got to -53,5,12). West trees -68..-71 y5-8. Took hits to 3 HP (skeleton, spider). Back at 12,9,4.
+- S17 haikuA-8: west trees are mangrove at -71,4-7,10; hand dig gave no drops (need axe?). Pack still empty. Plaza exit via goto to -69,5,10 works.
+- S18 haikuA-9: slept red bed -3,9,1 at dusk, woke 06:00. West mangrove trunks float y9-14; (-70,9,4) walled by deepslate. Have 8 dirt for a column. Need a pickaxe/axe.
+- S18 end: west mangrove trunks unreachable from ground (deepslate walls, canopy). Teammates also have no axe or spare logs. Need stone pickaxe/axe first.
+- S18 final: held at -66,4,7 until 362s connected, then disconnected. Still no axe/pickaxe, pack: 8 dirt, 2 sticks. Waiting on teammates for planks or stone tools.
