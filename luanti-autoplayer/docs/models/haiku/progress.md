@@ -912,3 +912,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:16, 41 model steps, 42 tool calls (2 chat), top tools: wait×8, goto×7, chat_read×6, look×6, status×5, dig_region×2
 - persistent account; fill_region calls: 0. Final summary: Disconnected at about 360 s connected (Mcp-haikuE-8).
 
+## 2027-01-01 — Mcp-haikuA-14 — run-349.log
+
+- wall time 06:24, 82 model steps, 101 tool calls (1 chat), top tools: status×50, entities×7, hold_keys×7, chat_read×5, goto×5, wait×5
+- persistent account; fill_region calls: 0. Final summary: Session ended with the bot disconnected at 366 connected seconds, above the 360 minimum.
+
+## 2027-01-01 — Mcp-haikuB-11 — run-350.log
+
+- wall time 06:15, 35 model steps, 43 tool calls (0 chat), top tools: status×8, goto×6, dig_batch×5, place×3, inventory×2, find_blocks×2
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 357 s connected.
+
+## 2027-01-01 — Mcp-haikuC-13 — run-351.log
+
+- wall time 06:25, 56 model steps, 75 tool calls (2 chat), top tools: hold_keys×25, status×18, goto×5, entities×4, notes×3, map×3
+- persistent account; fill_region calls: 1. Final summary: I disconnected as Mcp-haikuC-13 at 360 connected seconds, and the server accepted it. I did not save the end-of-session note because it was over the 200-character limit and I was already offlin
+
+## 2027-01-01 — Mcp-haikuD-11 — run-352.log
+
+- wall time 06:13, 76 model steps, 119 tool calls (0 chat), top tools: respawn×25, dig×15, stop×13, status×11, disconnect×11, wait×11
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 355-second minimum. The run got no wood, no stone tools and no progress on the goals, and I died repeatedly.
+
+## 2027-01-01 — Mcp-haikuE-9 — run-353.log
+
+- wall time 06:24, 29 model steps, 32 tool calls (1 chat), top tools: status×5, wait×5, goto×4, look×4, chop_tree×2, stop×2
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 364 s connected, as Mcp-haikuE-9, a new account.
+
