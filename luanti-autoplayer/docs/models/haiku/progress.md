@@ -622,3 +622,18 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 08:23, 37 model steps, 59 tool calls (3 chat), top tools: craft×11, find_blocks×6, goto×5, notes×4, inventory×4, recipes×4
 - persistent account; fill_region calls: 0. Final summary: Session over: I disconnected at about 483 s, the first point the server accepted a disconnect, and no house was started.
 
+## 2027-01-01 — Mcp-haikuB-5 — run-290.log
+
+- wall time 06:18, 147 model steps, 229 tool calls (6 chat), top tools: chat_read×84, entities×76, status×39, chat×6, goto×4, notes×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the full 360-second session. The house is still not started: I have no door and no usable wood or cobblestone.
+
+## 2027-01-01 — Mcp-haikuD-6 — run-292.log
+
+- wall time 06:26, 36 model steps, 51 tool calls (2 chat), top tools: goto×11, status×5, wait×5, chat_read×4, notes×3, map×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected after 368 connected seconds. I didn't build or craft anything: I arrived with an empty inventory and no materials, so I reused the existing shelter and walked there.
+
+## 2027-01-01 — Mcp-haikuE-4 — run-293.log
+
+- wall time 06:18, 31 model steps, 47 tool calls (3 chat), top tools: status×6, goto×5, dig_region×4, column×4, notes×3, chat_read×3
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 360 seconds and I disconnected cleanly. No house was built, because I couldn't get any wood.
+
