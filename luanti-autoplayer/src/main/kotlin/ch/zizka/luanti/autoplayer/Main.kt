@@ -253,7 +253,7 @@ private fun runAutoplayer(options: Options) {
 
     fun runOnce(cmd: List<String>, minSessionSeconds: Long) {
         val processStartedAt = System.nanoTime()
-        val process = startOpenCodeProcess(options, projectDir, cmd, minSessionSeconds)
+        val process = startOpenCodeProcess(options, projectDir, cmd, minSessionSeconds, systemExtra, promptFile)
         log("OpenCode process started (pid=${process.pid()}); waiting for model and tool startup.")
 
         val lastOutputAt = AtomicLong(processStartedAt)
@@ -318,6 +318,8 @@ private fun startOpenCodeProcess(
     projectDir: Path,
     command: List<String>,
     minSessionSeconds: Long = options.durationSeconds,
+    systemExtra: String? = null,
+    promptFile: Path? = null,
 ): Process {
     val process = ProcessBuilder(command)
         .directory(projectDir.toFile())
