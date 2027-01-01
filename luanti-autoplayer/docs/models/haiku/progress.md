@@ -1807,3 +1807,18 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:29, 49 model steps, 63 tool calls (3 chat), top tools: dig×11, goto×9, notes×5, status×4, chat_read×4, job_status×4
 - persistent account; fill_region calls: 0. Final summary: The session ended at the 600-second mark and I disconnected. I did not reach the surface or start a house.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-539.log
+
+- wall time 10:14, 146 model steps, 173 tool calls (5 chat), top tools: status×36, look_around×36, disconnect×17, goto×16, entities×11, place_batch×6
+- persistent account; fill_region calls: 2. Final summary: I disconnected at the 600 s mark. The session ended with a roofed plank house but no bed, so the respawn point is still unset.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-540.log
+
+- wall time 10:22, 152 model steps, 175 tool calls (9 chat), top tools: status×63, chat_read×16, goto×12, chat×9, map×9, wait×8
+- persistent account; fill_region calls: 3. Final summary: I disconnected after the full 600 seconds. The respawn point is still unset, and the rescue for Mcp-haikuB-15 did not succeed.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-541.log
+
+- wall time 10:34, 77 model steps, 120 tool calls (7 chat), top tools: dig×22, chat_read×21, column×18, status×12, job_status×9, chat×7
+- persistent account; fill_region calls: 0. Final summary: Session ended after about 10 minutes. I'm disconnected, and I did not build anything.
+
