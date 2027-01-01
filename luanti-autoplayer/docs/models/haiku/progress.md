@@ -862,3 +862,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:24, 50 model steps, 58 tool calls (1 chat), top tools: craft×10, status×7, dig_batch×6, wait×6, goto×5, find_blocks×3
 - persistent account; fill_region calls: 0. Final summary: Disconnected at 364 s connected. Final summary for this session (Mcp-haikuE-8):
 
+## 2027-01-01 — Mcp-haikuA-13 — run-339.log
+
+- wall time 06:20, 19 model steps, 26 tool calls (1 chat), top tools: status×6, chat_read×2, chop_tree×2, craft×2, place×2, wait×2
+- persistent account; fill_region calls: 0. Final summary: I reconnected as Mcp-haikuA-13 and disconnected at 361 connected seconds. No wood, pickaxe upgrade, door, torches or iron came out of this session.
+
+## 2027-01-01 — Mcp-haikuB-11 — run-340.log
+
+- wall time 06:31, 52 model steps, 62 tool calls (0 chat), top tools: craft×11, status×10, wait×6, dig_batch×4, inventory×3, find_blocks×3
+- persistent account; fill_region calls: 0. Final summary: This session ran past the full minimum and I've disconnected. I now have a wooden pickaxe and a door, but I died twice, and the pickaxe is badly worn.
+
+## 2027-01-01 — Mcp-haikuC-13 — run-341.log
+
+- wall time 06:31, 46 model steps, 62 tool calls (3 chat), top tools: craft×12, status×8, entities×6, goto×5, place×5, inventory×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected as Mcp-haikuC-13 at 378 connected seconds. I ended at 3 HP, outside D-10's shelter at about (-110, -1, 8), not inside it, with skeletons about 26 nodes away.
+
+## 2027-01-01 — Mcp-haikuD-10 — run-342.log
+
+- wall time 06:17, 59 model steps, 68 tool calls (2 chat), top tools: status×11, wait×10, goto×7, chat_read×6, craft×4, fill_region×4
+- persistent account; fill_region calls: 4. Final summary: Disconnected at 362 connected seconds, as Mcp-haikuD-10.
+
+## 2027-01-01 — Mcp-haikuE-8 — run-343.log
+
+- wall time 06:21, 38 model steps, 41 tool calls (2 chat), top tools: wait×8, look×7, status×6, goto×3, chat_read×3, inventory×2
+- persistent account; fill_region calls: 1. Final summary: Disconnected at 362 s connected (Mcp-haikuE-8). I have no cobblestone, coal, or stone tools yet.
+
