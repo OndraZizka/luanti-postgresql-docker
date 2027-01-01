@@ -812,3 +812,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:17, 45 model steps, 61 tool calls (2 chat), top tools: status×14, goto×13, hold_keys×8, chat_read×5, map×4, look×4
 - persistent account; fill_region calls: 0. Final summary: This session hit the 360-second cap (363 connected seconds) and I disconnected. Nothing was built and I still have no tools or blocks.
 
+## 2027-01-01 — Mcp-haikuA-13 — run-329.log
+
+- wall time 06:14, 51 model steps, 62 tool calls (4 chat), top tools: goto×10, dig_batch×8, status×6, dig×6, craft×6, chat×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the full 360 connected seconds. The bot now has a stone pickaxe and a stone axe, which is real progress from the last session.
+
+## 2027-01-01 — Mcp-haikuB-10 — run-330.log
+
+- wall time 06:14, 24 model steps, 29 tool calls (0 chat), top tools: job_status×4, status×3, goto×3, inventory×3, disconnect×3, wait×3
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 357 s and I've disconnected. I still have no wood, tools, door, torches or iron; my inventory is 7 dirt and the two map books.
+
+## 2027-01-01 — Mcp-haikuC-12 — run-331.log
+
+- wall time 06:19, 32 model steps, 49 tool calls (4 chat), top tools: status×8, wait×7, chat_read×5, chat×4, goto×4, notes×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected as Mcp-haikuC-12 at 363 connected seconds, after the server accepted the disconnect. I did not get any wood, blocks, or tools this session, and I'm still stuck in the same vine p
+
+## 2027-01-01 — Mcp-haikuD-10 — run-332.log
+
+- wall time 06:18, 60 model steps, 76 tool calls (2 chat), top tools: status×17, goto×11, dig_batch×7, find_blocks×5, inventory×4, chat_read×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected as Mcp-haikuD-10 at 362 connected seconds, past the 360-second target. I did not get any stone, coal, torches or iron this run.
+
+## 2027-01-01 — Mcp-haikuE-8 — run-333.log
+
+- wall time 06:23, 23 model steps, 29 tool calls (1 chat), top tools: disconnect×4, chop_tree×3, status×3, respawn×3, wait×3, inventory×2
+- persistent account; fill_region calls: 0. Final summary: Session ended at 364 s connected, and the bot is disconnected.
+
