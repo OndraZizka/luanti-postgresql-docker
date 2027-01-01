@@ -278,6 +278,8 @@ class AvatarController(
         live?.trees?.chop(radius, timeoutSeconds, progress) ?: off()
     override suspend fun column(height: Int, item: String?, progress: Progress) =
         live?.columns?.build(height, item, progress) ?: off()
+    override suspend fun buildBridge(x: Int, z: Int, item: String?, progress: Progress) =
+        live?.bridges?.build(x, z, item, progress) ?: off()
     override suspend fun digForward(direction: String, length: Int, torchEvery: Int, timeoutSeconds: Double, progress: Progress) =
         live?.tunnels?.digForward(direction, length, torchEvery, timeoutSeconds, progress) ?: off()
     override suspend fun digRegion(from: NodePos, to: NodePos, mode: String, timeoutSeconds: Double, progress: Progress) =

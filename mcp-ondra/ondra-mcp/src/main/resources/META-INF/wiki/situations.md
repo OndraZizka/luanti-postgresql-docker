@@ -5,7 +5,7 @@ Find your situation, read the ways out in order, use the tools named. Read it wi
 ## Stuck in a pit, shaft or hole
 1. Read `status` (position, `standing_on`) and `map`: which wall is nearest and how high is the top?
 2. **Ladders:** stand against a wall, `place` a ladder on it at head height, climb it, place the next one above; repeat. Craft them early (7 sticks make 3).
-3. **Column:** `column height=N` with cobblestone or dirt (the tool checks the headroom; under a ceiling it gives `max_height`). Dig the column away afterwards (`column_cells`).
+3. **Column:** `column height=N` with cobblestone or dirt (the tool checks the headroom; under a ceiling it gives `max_height`). Dig the column away afterwards (`column_cells`). If the top is too far from the surface to jump, `build_bridge x z` crosses the gap sneaking (blocks placed by coordinates).
 4. **Stair or tunnel:** with a pickaxe, `dig_forward` into a hill side, or `dig_region` a one-wide staircase up.
 5. **Trapdoor lid:** a closed trapdoor overhead is a ceiling; open it with `interact` to climb out.
 6. If `goto` says BLOCKED_START or "walled in", dig the solid neighbour it names. Never `wait` in a pit: the wait tool refuses a second wait in a row.

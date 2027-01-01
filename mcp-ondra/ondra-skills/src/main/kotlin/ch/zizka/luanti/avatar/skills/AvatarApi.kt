@@ -222,6 +222,10 @@ interface AvatarApi {
     suspend fun column(height: Int, item: String?, progress: Progress = Progress.NONE): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "column is not implemented by this avatar")
 
+    /** Bridges a gap at the level of the feet to x,z (x first, then z): sneaks and places blocks ahead by coordinates, stepping onto each. */
+    suspend fun buildBridge(x: Int, z: Int, item: String?, progress: Progress = Progress.NONE): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "build_bridge is not implemented by this avatar")
+
     /** Digs a straight tunnel (2 high, 1 wide) forward, reporting ores and hanging torches on the right wall. */
     suspend fun digForward(direction: String, length: Int, torchEvery: Int, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "dig_forward is not implemented by this avatar")

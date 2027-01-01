@@ -460,6 +460,12 @@ internal class ToolHandlers(
                 val item = a.string("item")
                 withProgress { progress -> avatar.column(height, item, progress) }
             }
+            "build_bridge" -> {
+                val x = a.int("x") ?: throw InvalidArgumentException("x is required")
+                val z = a.int("z") ?: throw InvalidArgumentException("z is required")
+                val item = a.string("item")
+                withProgress { progress -> avatar.buildBridge(x, z, item, progress) }
+            }
             "dig_forward" -> {
                 val direction = a.string("direction") ?: "N"
                 val length = a.int("length", 16)!!

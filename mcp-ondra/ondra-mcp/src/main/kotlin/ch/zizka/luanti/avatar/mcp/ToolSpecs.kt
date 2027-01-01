@@ -172,6 +172,11 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "height" to intField("How many blocks high, 1 to 32.", 4),
         "item" to stringField("Optional block to use; default the cheapest you have (cobblestone, dirt, ...)."),
     ), emptyList(), job = true),
+    spec("build_bridge", "Cross a gap at the level of your feet: sneaks (you cannot fall off), places a block ahead next to the one you stand on, steps onto it, repeats until x,z (x first, then z; at most 32 nodes). Use it when a column from a pit leaves you too far from the surface to jump, or any gap in your way. Stand at the edge first (on a solid block, at the height you want to cross at; area_heightmap shows the gap). Needs enough blocks (cobblestone, dirt, ...; the result says short_by). Stops at anything solid in the route: dig it away first. The bridge stays.", listOf(
+        "x" to intField("Target x."),
+        "z" to intField("Target z."),
+        "item" to stringField("Optional block to use; default the cheapest you have."),
+    ), listOf("x", "z"), job = true),
     spec("dig_forward", "Dig a straight 2-high tunnel.", listOf(
         "direction" to enumField("Compass direction: N (+z), S (-z), E (+x), W (-x).", listOf("N", "S", "E", "W"), "N"),
         "length" to intField("How many nodes to dig, 1 to 200.", 16),

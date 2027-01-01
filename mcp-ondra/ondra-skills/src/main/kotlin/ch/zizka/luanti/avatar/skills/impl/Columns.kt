@@ -13,7 +13,7 @@ import kotlinx.coroutines.delay
  */
 class Columns(private val live: Live) {
     /** The cheapest sensible building material in the main inventory: [preferred] order first, else the biggest stack. */
-    private fun chooseItem(requested: String?): String? {
+    fun chooseItem(requested: String?): String? {
         val blocks = live.regions.blockCount().filterKeys { name -> GRAVITY.none { name.contains(it) } }
         if (requested != null) return requested
         for (cheap in CHEAP) blocks.keys.firstOrNull { it.endsWith(cheap) }?.let { return it }

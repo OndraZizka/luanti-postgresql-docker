@@ -76,6 +76,7 @@ class Live(
     val regions by lazy { Regions(this) }
     val tunnels by lazy { Tunnels(this) }
     val columns by lazy { Columns(this) }
+    val bridges by lazy { Bridges(this) }
     val trees by lazy { Trees(this) }
     val threatResponse by lazy { ThreatResponse(this) }
     val reflexes by lazy { Reflexes(this, scope) }
