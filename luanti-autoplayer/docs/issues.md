@@ -23,6 +23,7 @@ Newest at the bottom of each group. `fixed` means committed, not necessarily ver
 | Death loop at dusk: 13 deaths in one run (spider, drowned) | round 4 of the 20 | situations page: sprint away, column or hole, sword first; open: keep count of deaths in status |
 | `goto` routes through caves (a bot ended at y=-22 while walking on the surface) | round 6 of the 20 | fixed: planner limits routes to 5 below the lower of start and goal; falls back to unlimited only when no route exists |
 | `chop_tree` returned "still running" (60 s default wait) and tried protected spawn trees first | round 6 | fixed: waits timeout+5; trunks within 70 nodes of (0,0) sort last |
+| `chop_tree` first real successes (D-10: 2 of 3 calls ok, then pickaxe, axe, 3 doors); A-12 also got pick + 3 doors | round 8 of the 20 | good: keep; bots passing `async`/`wait` still see "still running" |
 | Ladders never crafted, coal/iron/smelting never reached | rounds 4-11 | faster start plan; more wood; see prompt timeline |
 
 ## Tool ideas (not built)
