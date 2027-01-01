@@ -1192,3 +1192,43 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:31, 58 model steps, 101 tool calls (2 chat), top tools: wait×18, look×13, status×11, place×8, hold_keys×8, notes×7
 - persistent account; fill_region calls: 0. Final summary: Disconnected after 459 s connected, which meets the 458 s minimum. The bot did not get any wood, a pickaxe, a door, torches or iron.
 
+## 2027-01-01 — Mcp-haikuA-17 — run-405.log
+
+- wall time 10:39, 33 model steps, 30 tool calls (0 chat), top tools: goto×5, look×5, wait×4, status×3, find_blocks×3, chop_tree×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected at about 590 connected seconds, essentially the 591-second minimum; the server accepted the disconnect. Nothing new was gained this session.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-406.log
+
+- wall time 10:01, 61 model steps, 71 tool calls (0 chat), top tools: hold_keys×31, dig_batch×11, status×8, goto×6, node_at×4, dig×3
+- persistent account; fill_region calls: 0. Final summary: Disconnected. The session ended with the bot still underground, so nothing on the goal list got done.
+
+## 2027-01-01 — Mcp-haikuC-16 — run-407.log
+
+- wall time 06:55, 38 model steps, 51 tool calls (4 chat), top tools: chat_read×9, wait×7, status×6, goto×4, chat×4, interact×3
+- persistent account; fill_region calls: 0. Final summary: Session done: Mcp-haikuC-16 was connected for about 360 s, and it is now disconnected.
+
+## 2027-01-01 — Mcp-haikuD-15 — run-408.log
+
+- wall time 02:07, 24 model steps, 24 tool calls (0 chat), top tools: status×6, stop×4, dig×4, connect×3, respawn×3, hold_keys×2
+- persistent account; fill_region calls: 0. Final summary: That dig was rejected as protected, and I'm dead again. Stopping here.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-409.log
+
+- wall time 01:12, 11 model steps, 4 tool calls (0 chat), top tools: status×2, connect×1, chat_read×1
+- persistent account; fill_region calls: 0. Final summary: The bot is disconnected: a status call just returned NOT_CONNECTED.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-410.log
+
+- wall time 06:44, 64 model steps, 72 tool calls (2 chat), top tools: goto×21, status×18, wait×11, chat_read×10, notes×3, chat×2
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 379 seconds connected, past the 360-second target. The bot is Mcp-haikuF-3, at 104,7,-34 with 18 HP.
+
+## 2027-01-01 — Mcp-haikuG-5 — run-411.log
+
+- wall time 06:38, 68 model steps, 93 tool calls (2 chat), top tools: status×30, wiki×10, goto×9, notes×4, map×4, dig_region×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 364 connected seconds. The bot never reached a bed, so there's no respawn point, no house, and no door yet.
+
+## 2027-01-01 — Mcp-haikuH-4 — run-412.log
+
+- wall time 07:01, 27 model steps, 29 tool calls (0 chat), top tools: goto×8, status×5, job_status×4, map×3, dig_batch×2, connect×1
+- persistent account; fill_region calls: 0. Final summary: Disconnected at about 387 s connected. The server accepted the disconnect, so the minimum had been met.
+
