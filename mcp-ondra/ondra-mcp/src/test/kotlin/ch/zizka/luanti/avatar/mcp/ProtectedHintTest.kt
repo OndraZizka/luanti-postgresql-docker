@@ -17,5 +17,7 @@ class ProtectedHintTest {
     fun `the generic could-be-protected text does not`() {
         assertFalse(looksProtected(Outcome.fail(FailureReason.SERVER_REJECTED, "the server did not remove stone (too fast, out of reach, or protected)")))
         assertFalse(looksProtected(Outcome.done(mapOf("dug" to true))))
+        // a successful status call that lists the area the avatar stands in
+        assertFalse(looksProtected(Outcome.done(mapOf("hud_texts" to listOf("Areas:\nSpawnArea [1] (Ondra)")))))
     }
 }

@@ -121,9 +121,9 @@ private val ENVELOPE_KEYS = setOf("ok", "reason", "detail", "state")
 
 private val PROTECTED_PATTERN = Regex("Areas:|SpawnArea|protected_area|is protected|protected by|protected area|protected land", RegexOption.IGNORE_CASE)
 
-/** The server's areas mod names a protected area in the HUD text, or the refusal text itself says so; the generic "(too fast, out of reach, or protected)" does not count. */
+/** Only failed results count (a status call lists the HUD area the bot merely stands in). The server's areas mod names a protected area in the HUD text, or the refusal text itself says so; the generic "(too fast, out of reach, or protected)" does not count. */
 internal fun looksProtected(outcome: Outcome): Boolean =
-    PROTECTED_PATTERN.containsMatchIn(outcome.detail.orEmpty()) || PROTECTED_PATTERN.containsMatchIn(outcome.data.values.joinToString(" ") { it.toString() })
+    !outcome.ok && (PROTECTED_PATTERN.containsMatchIn(outcome.detail.orEmpty()) || PROTECTED_PATTERN.containsMatchIn(outcome.data.values.joinToString(" ") { it.toString() }))
 
 internal const val PROTECTED_HINT = "blocked by a protected area: the spawn area reaches far beyond the plaza (trees and stone near (0, 0) are mostly protected). " +
     "Walk further away from the spawn (70+ nodes from (0, 0), any direction) and work there: there are enough trees and stone outside. Do not retry here."

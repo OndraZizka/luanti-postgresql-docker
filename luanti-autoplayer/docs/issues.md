@@ -67,3 +67,13 @@ Newest at the bottom of each group. `fixed` means committed, not necessarily ver
 | Protected-area refusals (chop_tree on spawn trees: HUD "SpawnArea") | any result whose detail names the areas mod / protected area gets `protected_hint`: go 70+ nodes from (0, 0); situations page section | bots walk away instead of retrying |
 | 542/543: many `goto` UNREACHABLE around own shelters (sealed in with walls+roof; "could not tunnel") | DoorIT run: passes; jumps do not slow searches much (PathPerfTest) | none found |
 | `dig_region` refused without a shovel/pickaxe (by design), seen in 542 | | check the bot then crafts the tool |
+
+### Cycle 3 (runs 545-547)
+| Problem seen | Change | Expected effect / what to check next cycle |
+|---|---|---|
+| Pit escape now works in batches: B-15 ("545") used `dig_batch` of 3-4 nodes + `column_below` height 3-4, 8 rounds (cycle 1: 22 single digs) | (verified: the concrete hints and the pit text worked; `hint_shaft` seen once) | keep |
+| `protected_hint` appeared 10-19 times per bot, on `status` calls (the HUD lists the area the bot stands in) | only failed results count; test for the status case | hint only after refused actions |
+| `chop_tree` still ran 100+ s (547: 3 trunks, 2 calls); user: chopping and picking up must take at most 10 s, walking is separate and queued by the bot | split: `goto_tree` (only the walk, timeout covers it) and `chop_tree` (no walking, 10 s hard limit, radius 6); wiki, prompt, tool pages updated | `goto_tree` then `chop_tree` pairs in the next logs; no chop job over 15 s |
+| `dig_region` refused without shovel/pickaxe (by design); bots fell back to `dig_batch` (hand digs dirt) | refusals recommend `dig_batch` of the same column twice for a 2x1 entrance | fewer dead ends after a refusal |
+| `set_respawn` failed in 3/3 runs (no reachable bed) | ticket `docs/tickets/mcp-feature-reachable-bed.md` | server-side ground-level beds or `find_beds` |
+| wiki read 0-1 times per bot | (observed only) | |
