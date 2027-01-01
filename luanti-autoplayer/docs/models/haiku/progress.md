@@ -1452,3 +1452,43 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:21, 44 model steps, 61 tool calls (2 chat), top tools: map×8, goto×8, status×6, batch×6, notes×5, dig×4
 - persistent account; fill_region calls: 0. Final summary: The session ended without progress toward the house. I never got out of the underground pocket, and I drowned at the end.
 
+## 2027-01-01 — Mcp-haikuA-17 — run-467.log
+
+- wall time 10:17, 110 model steps, 135 tool calls (4 chat), top tools: status×19, stop×14, respawn×12, goto×11, wait×9, map×8
+- persistent account; fill_region calls: 0. Final summary: I disconnected at about 603 connected seconds, so the 10-minute session ended. No house was built, and no respawn point was set. I spent the whole session trying to survive rather than building
+
+## 2027-01-01 — Mcp-haikuB-15 — run-468.log
+
+- wall time 10:21, 95 model steps, 105 tool calls (4 chat), top tools: status×25, dig_batch×11, column×10, look_around×8, chat_read×7, map×6
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 10 minutes, but I didn't finish a house or set a respawn point. I'm still underground, and I disconnected at about 602 seconds.
+
+## 2027-01-01 — Mcp-haikuC-16 — run-469.log
+
+- wall time 10:17, 87 model steps, 103 tool calls (3 chat), top tools: status×24, chat_read×13, column×8, wait×8, goto×5, dig×5
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 10 minutes (602 s connected) and I disconnected. The bot never got out of the cave under spawn, so there's no house, no bed respawn point, and no wood or tools.
+
+## 2027-01-01 — Mcp-haikuD-15 — run-470.log
+
+- wall time 10:17, 47 model steps, 60 tool calls (3 chat), top tools: status×11, job_status×6, defend×6, notes×4, map×4, goto×4
+- persistent account; fill_region calls: 0. Final summary: The session ended at the 10-minute limit without a house or any finished build. I spent the run trapped underground and never got to the surface.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-471.log
+
+- wall time 10:19, 74 model steps, 100 tool calls (6 chat), top tools: status×12, goto×10, wait×7, chat×6, fill_region×6, notes×5
+- persistent account; fill_region calls: 6. Final summary: Disconnected at the 600-second limit. The session was mostly spent surviving the night and getting back into the old hut; no house was finished.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-472.log
+
+- wall time 10:36, 72 model steps, 104 tool calls (4 chat), top tools: hold_keys×25, status×15, chat_read×8, map×7, goto×7, wait×7
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 600 seconds and I disconnected, but I built nothing and did not set a respawn point.
+
+## 2027-01-01 — Mcp-haikuG-5 — run-473.log
+
+- wall time 10:23, 55 model steps, 66 tool calls (4 chat), top tools: status×12, dig_batch×10, goto×9, notes×5, column×5, chat×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 600-second limit, but I never got out of the underground pocket and did not finish any build.
+
+## 2027-01-01 — Mcp-haikuH-4 — run-474.log
+
+- wall time 10:23, 106 model steps, 127 tool calls (3 chat), top tools: status×22, hold_keys×16, goto×12, stop×9, dig×9, map×7
+- persistent account; fill_region calls: 0. Final summary: The session ended at the 600-second limit with no house built. The bot spent almost all of it trapped in flooded caves, and it never got to the surface.
+
