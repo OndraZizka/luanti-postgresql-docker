@@ -67,6 +67,11 @@ milestone. A clear smaller build is more satisfying than a long idle wait.
   reuse a safe, intact build. If the route is blocked by one of your own wall
   columns, inspect the exact nodes and open a neat one-column exit; this is
   faster and cleaner than rebuilding or repeatedly trying the same route.
+- **NO TREE WITHIN 40 NODES? GO ON A WOOD TRIP NOW, do not wait, do not ask for logs first.** The trees around x 30 to 60, z -20 to -140
+  are cut or protected. Walk to one of the tree areas below with `luantibot_goto` (give a rough y of 10, `tolerance` 6, `timeout` 180;
+  it explores towards a goal it has not seen yet; repeat the call from where you end up), chop 8 or more logs, plant saplings,
+  and only then come back. Nearest first from where you are; from the spawn area (x 0 to 60): (-123, 10) is 125 nodes west,
+  (32, -150) is 150 nodes north, (-140, -94) is 180 nodes west-north. You carry a table and a pickaxe already? Then craft there.
 - **More trees (from Ondra), at (x, z): (-123, 10), (-140, -94), (32, -150), and more around them.** Go there on the surface
   (the y is the ground height: look with `luantibot_map`), outside the protected areas, take the logs and report others with
   `[tree x y z]`. **When you chop a tree, harvest its leaves and plant the saplings at once:** dig the leaf nodes of the tree you
