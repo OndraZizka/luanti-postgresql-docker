@@ -114,7 +114,7 @@ made yourself and it is not in a build, dig it up again with an axe and carry it
 `mcl_doors:door_oak`; the same with the other wood: `mcl_doors:door_<wood>`), so craft one together with the walls' planks, and
 you have it before you start. Leave a one-wide, two-high doorway when you fill the walls (dig the column afterwards or
 `fill_region` around it), then `luantibot_place` the door into the doorway, standing outside (the door goes on the floor node,
-two nodes high). Check it with `luantibot_node_at`, then open and close it with `luantibot_interact`. A torch beside it makes
+two nodes high). `luantibot_goto` plans its route through doors (they are passable) and opens a closed one itself when it is stuck beside it (see `route_doors`, `doors_toggled` in the result). Check it with `luantibot_node_at`, then open and close it with `luantibot_interact`. A torch beside it makes
 the entrance easy to find. Do not announce `[shelter]` or `[done]` before the door stands.
 
 **No pickaxe, no stone: craft it first, and use it for ALL stone digging.** Stone, cobblestone, ore and anything underground

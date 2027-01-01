@@ -335,6 +335,22 @@ class PhysicsAndPathTest {
         assertFalse(arrived.input.moving)
     }
 
+    @Test
+    fun `a closed door is a passable step and is listed in the path data`() {
+        val world = flatWorld()
+        val door = NodeDef(9, "door_b_1", groups = mapOf("door" to 1), walkable = true, collisionBoxes = listOf(Box.FULL))
+        for (z in -5..15) for (y in 1..2) world.put(NodePos(5, y, z), solid("wall"))
+        world.put(NodePos(5, 1, 3), door)
+        world.put(NodePos(5, 2, 3), door)
+        val start = NodePos(0, 1, 3)
+        val goal = NodePos(10, 1, 3)
+        val blocked = Pathfinder().findPath(start, goal, world, maxExpansions = 5_000)
+        assertFalse(blocked.complete)
+        val through = Pathfinder().findPath(start, goal, world, maxExpansions = 5_000, openable = { it.group("door") > 0 })
+        assertTrue(through.complete)
+        assertEquals(setOf(NodePos(5, 1, 3), NodePos(5, 2, 3)), through.doors.toSet())
+    }
+
     private fun flatWorld(
         minX: Int = -5,
         maxX: Int = 15,

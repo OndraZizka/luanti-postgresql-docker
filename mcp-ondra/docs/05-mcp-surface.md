@@ -334,3 +334,10 @@ and the top of the column must stay 2 below it (`max_height = ceiling_y - feet_y
 ## wait
 
 A second `wait` in a row fails with `INVALID_ARGUMENT` ("wait refused ...") and a list of things to do instead. Observation calls (`status`, `chat_read`, `inventory`, `map`, `notes`, ...) do not reset the streak; any other tool call does.
+
+## goto and doors
+
+The route planner treats doors and fence gates (node groups `door`, `fence_gate`) as passable, at a small extra cost, and lists them in the path
+data. `goto` cannot see whether a door is open (that is node metadata), so when it gets stuck beside a door of its route it toggles that
+door once or twice with an interaction and walks on. A successful result carries `route_doors` (the door nodes on the last route) and
+`doors_toggled` (the ones it interacted with).

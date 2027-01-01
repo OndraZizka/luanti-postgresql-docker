@@ -17,6 +17,8 @@ data class PathResult(
     val expansions: Int,
     val failureReason: PathFailure? = null,
     val digFlags: List<Boolean> = List(waypoints.size) { false },
+    /** Door-like nodes the route passes through (from the `openable` predicate): closed ones must be interacted with before walking through. */
+    val doors: List<NodePos> = emptyList(),
 )
 
 /** Why a requested route could not be completed. */
@@ -52,15 +54,16 @@ class Pathfinder {
         breakable: ((NodePos, NodeDef) -> Double?)? = null,
         waterCost: Double = 3.0,
         unknownCost: Double = 5.0,
+        openable: ((NodeDef) -> Boolean)? = null,
     ): PathResult {
         require(maxDrop >= 0) { "maxDrop must not be negative" }
         require(maxExpansions > 0) { "maxExpansions must be positive" }
 
         val avoided = if (avoid.isEmpty()) emptySet() else avoid.toHashSet()
-        val startInfo = cellInfo(start, world, strict, breakable, waterCost, unknownCost)
+        val startInfo = cellInfo(start, world, strict, breakable, waterCost, unknownCost, openable)
         if (!startInfo.walkable) return failed(PathFailure.BLOCKED_START)
         if (start == goal) return PathResult(emptyList(), true, false, 0.0, 0)
-        val goalInfo = cellInfo(goal, world, strict, breakable, waterCost, unknownCost)
+        val goalInfo = cellInfo(goal, world, strict, breakable, waterCost, unknownCost, openable)
         if (!goalInfo.walkable) {
             val reason = if (goalInfo.unknown && strict) PathFailure.UNKNOWN_GOAL else PathFailure.BLOCKED_GOAL
             return failed(reason)
@@ -72,6 +75,7 @@ class Pathfinder {
         val edgeDig = HashMap<NodePos, Boolean>()
         val edgeUnknown = HashMap<NodePos, Boolean>()
         val edgeCosts = HashMap<NodePos, Double>()
+        val edgeDoors = HashMap<NodePos, List<NodePos>>()
         var insertionOrder = 0L
         costs[start] = 0.0
         queue += OpenNode(start, 0.0, heuristic(start, goal, diagonal), insertionOrder++)
@@ -83,12 +87,12 @@ class Pathfinder {
             if (current.g > bestKnown + 1e-9) continue
             if (current.pos == goal) {
                 return resultFor(
-                    start, goal, parents, edgeDig, edgeUnknown, edgeCosts, world, strict, current.g, expansions,
+                    start, goal, parents, edgeDig, edgeUnknown, edgeCosts, edgeDoors, world, strict, current.g, expansions,
                 )
             }
             expansions++
 
-            val here = cellInfo(current.pos, world, strict, breakable, waterCost, unknownCost)
+            val here = cellInfo(current.pos, world, strict, breakable, waterCost, unknownCost, openable)
             for (dx in -1..1) {
                 for (dz in -1..1) {
                     if (dx == 0 && dz == 0) continue
@@ -96,7 +100,7 @@ class Pathfinder {
                     for (dy in -maxDrop..1) {
                         val next = current.pos.offset(dx, dy, dz)
                         if (next in avoided) continue
-                        var nextInfo = cellInfo(next, world, strict, breakable, waterCost, unknownCost)
+                        var nextInfo = cellInfo(next, world, strict, breakable, waterCost, unknownCost, openable)
                         if (!nextInfo.walkable) continue
                         if (dy < -1) {
                             var clearanceCost = 0.0
@@ -128,8 +132,8 @@ class Pathfinder {
                             )
                         }
                         if (dx != 0 && dz != 0) {
-                            val sideX = cellInfo(current.pos.offset(dx, dy, 0), world, strict, breakable, waterCost, unknownCost)
-                            val sideZ = cellInfo(current.pos.offset(0, dy, dz), world, strict, breakable, waterCost, unknownCost)
+                            val sideX = cellInfo(current.pos.offset(dx, dy, 0), world, strict, breakable, waterCost, unknownCost, openable)
+                            val sideZ = cellInfo(current.pos.offset(0, dy, dz), world, strict, breakable, waterCost, unknownCost, openable)
                             if (!sideX.walkable || !sideZ.walkable) continue
                         }
                         val stepCost = transitionCost(dx, dy, dz, nextInfo)
@@ -138,6 +142,7 @@ class Pathfinder {
                         costs[next] = tentative
                         parents[next] = current.pos
                         edgeDig[next] = nextInfo.dig
+                        if (nextInfo.doors.isNotEmpty()) edgeDoors[next] = nextInfo.doors else edgeDoors.remove(next)
                         edgeUnknown[next] = nextInfo.unknown
                         edgeCosts[next] = stepCost
                         queue += OpenNode(next, tentative, tentative + heuristic(next, goal, diagonal), insertionOrder++)
@@ -149,7 +154,7 @@ class Pathfinder {
                 for (dy in listOf(-1, 1)) {
                     val next = current.pos.offset(0, dy, 0)
                     if (next in avoided) continue
-                    val nextInfo = cellInfo(next, world, strict, breakable, waterCost, unknownCost)
+                    val nextInfo = cellInfo(next, world, strict, breakable, waterCost, unknownCost, openable)
                     if (!nextInfo.walkable || (!nextInfo.climbable && !here.climbable)) continue
                     relax(
                         current, next, nextInfo, goal, diagonal, queue, costs, parents, edgeDig, edgeUnknown, edgeCosts,
@@ -170,12 +175,14 @@ class Pathfinder {
         breakable: ((NodePos, NodeDef) -> Double?)?,
         waterCost: Double,
         unknownCost: Double,
+        openable: ((NodeDef) -> Boolean)? = null,
     ): CellInfo {
         var unknown = false
         var dig = false
         var extraCost = 0.0
         var ladder = false
         var water = false
+        val doors = ArrayList<NodePos>(2)
 
         fun clear(nodePos: NodePos): Boolean {
             val node = world.node(nodePos) ?: run {
@@ -185,6 +192,12 @@ class Pathfinder {
             ladder = ladder || node.climbable
             if (node.collisionBoxes.isEmpty() && node.damagePerSecond <= 0 && !isLava(node)) {
                 water = water || node.isLiquid
+                return true
+            }
+            if (openable?.invoke(node) == true) {
+                // A door or gate: passable, but a closed one has to be opened by interacting with it.
+                doors += nodePos
+                extraCost += DOOR_COST
                 return true
             }
             val digCost = breakable?.invoke(nodePos, node) ?: return false
@@ -210,7 +223,7 @@ class Pathfinder {
         if (!supported && !hasLadder) return CellInfo(false, unknown, dig, hasLadder, 0.0)
         if (unknown) extraCost += unknownCost
         if (water) extraCost += waterCost
-        return CellInfo(true, unknown, dig, hasLadder, extraCost)
+        return CellInfo(true, unknown, dig, hasLadder, extraCost, doors)
     }
 
     private fun clearanceInfo(
@@ -291,6 +304,7 @@ class Pathfinder {
         edgeDig: Map<NodePos, Boolean>,
         edgeUnknown: Map<NodePos, Boolean>,
         edgeCosts: Map<NodePos, Double>,
+        edgeDoors: Map<NodePos, List<NodePos>>,
         world: WorldView,
         strict: Boolean,
         totalCost: Double,
@@ -308,6 +322,7 @@ class Pathfinder {
         var cost = 0.0
         val waypoints = ArrayList<NodePos>(reversed.size)
         val digFlags = ArrayList<Boolean>(reversed.size)
+        val doorList = LinkedHashSet<NodePos>()
         for (pos in reversed) {
             val unknown = world.node(pos) == null || world.node(pos.offset(0, 1, 0)) == null ||
                 world.node(pos.offset(0, -1, 0)) == null
@@ -318,6 +333,7 @@ class Pathfinder {
             waypoints += pos
             digFlags += edgeDig[pos] ?: false
             cost += edgeCosts[pos] ?: 0.0
+            edgeDoors[pos]?.let { doorList += it }
         }
         val complete = !reachedFrontier && waypoints.lastOrNull() == goal
         return PathResult(
@@ -328,6 +344,7 @@ class Pathfinder {
             expansions = expansions,
             failureReason = null,
             digFlags = digFlags,
+            doors = doorList.toList(),
         )
     }
 
@@ -351,7 +368,10 @@ class Pathfinder {
         val dig: Boolean,
         val climbable: Boolean,
         val extraCost: Double,
+        val doors: List<NodePos> = emptyList(),
     )
+
+    private companion object { const val DOOR_COST = 2.0 }
 
     private data class OpenNode(val pos: NodePos, val g: Double, val f: Double, val order: Long)
 }

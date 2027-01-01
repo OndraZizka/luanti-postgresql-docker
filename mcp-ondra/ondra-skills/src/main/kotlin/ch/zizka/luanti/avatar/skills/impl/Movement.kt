@@ -106,13 +106,15 @@ class Movement(private val live: Live) {
         var framesStuck = 0
         var unstick = 0
         val avoid = HashSet<NodePos>()
+        val doorTries = HashMap<NodePos, Int>()
+        val openedDoors = LinkedHashSet<NodePos>()
         var lastPath: PathResult? = null
         try {
             val result = withTimeoutOrNull((timeoutSeconds * 1000).toLong()) {
                 while (true) {
                     if (live.data.avatar.link == LinkState.DEAD) return@withTimeoutOrNull Outcome.fail(FailureReason.DEAD, "died while walking")
                     settle()
-                    if (arrived(goal, tolerance)) return@withTimeoutOrNull arrivedOutcome()
+                    if (arrived(goal, tolerance)) return@withTimeoutOrNull arrivedOutcome(lastPath?.doors, openedDoors)
                     var subGoal = goal
                     var path = planTo(goal, avoid)
                     if (!path.complete && path.waypoints.isEmpty()) {
@@ -120,7 +122,7 @@ class Movement(private val live: Live) {
                         val step = exploreStep(goal)
                         if (step != null) {
                             subGoal = step
-                            path = pathfinder.findPath(live.feetCell(), step, live.world, strict = true, maxExpansions = 15_000, avoid = avoid)
+                            path = pathfinder.findPath(live.feetCell(), step, live.world, strict = true, maxExpansions = 15_000, avoid = avoid, openable = IS_DOOR)
                         }
                     }
                     lastPath = path
@@ -141,8 +143,20 @@ class Movement(private val live: Live) {
                     }
                     val end = followSegment(lease, path, goal, tolerance, started, progress) { lastReport = it }
                     when (end) {
-                        "arrived" -> if (subGoal == goal || arrived(goal, tolerance)) return@withTimeoutOrNull arrivedOutcome()
+                        "arrived" -> if (subGoal == goal || arrived(goal, tolerance)) return@withTimeoutOrNull arrivedOutcome(lastPath?.doors, openedDoors)
                         "stuck" -> {
+                            val door = lastPath?.doors?.firstOrNull { d ->
+                                val me = body.state.position
+                                hypot(d.x - me.x, d.z - me.z) <= 2.6 && abs(d.y - live.feetCell().y) <= 2 && doorTries.getOrDefault(d, 0) < 2
+                            }
+                            if (door != null) {
+                                // Stuck beside a door of the route: it is probably closed (its state is not visible to us), so toggle it and walk on.
+                                doorTries.merge(door, 1, Int::plus)
+                                openedDoors += door
+                                live.interaction.interact(door, false, null)
+                                delay(500)
+                                continue
+                            }
                             framesStuck++
                             // Whatever we bumped into is not what the map says: keep the next steps of that route out of the next plan.
                             val me = body.state.position
@@ -232,12 +246,12 @@ class Movement(private val live: Live) {
 
     /** Strict route over known ground first; failing that, an optimistic one that may cross unexplored space. */
     private fun planTo(goal: NodePos, avoid: Collection<NodePos>): PathResult {
-        val strict = pathfinder.findPath(live.feetCell(), goal, live.world, strict = true, maxExpansions = 15_000, avoid = avoid)
+        val strict = pathfinder.findPath(live.feetCell(), goal, live.world, strict = true, maxExpansions = 15_000, avoid = avoid, openable = IS_DOOR)
         if (strict.complete) return strict
-        val loose = pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 8_000, avoid = avoid)
+        val loose = pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 8_000, avoid = avoid, openable = IS_DOOR)
         if (loose.complete || loose.failureReason?.name != "EXPANSION_LIMIT") return loose
         // A far goal: search again with a much larger budget before giving up.
-        return pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 60_000, avoid = avoid)
+        return pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 60_000, avoid = avoid, openable = IS_DOOR)
     }
 
     private fun distanceTo(goal: NodePos): Double {
@@ -251,8 +265,12 @@ class Movement(private val live: Live) {
         return horizontal <= tolerance.coerceAtLeast(0.6) && abs(p.y - (goal.y - 0.5)) <= 1.2 && body.state.onGround
     }
 
-    private fun arrivedOutcome() = Outcome.done(
-        mapOf("arrived" to true, "position" to cell(live.feetCell()), "hp" to live.data.avatar.hp),
+    private fun arrivedOutcome(doors: List<NodePos>? = null, opened: Collection<NodePos> = emptyList()) = Outcome.done(
+        buildMap {
+            put("arrived", true); put("position", cell(live.feetCell())); put("hp", live.data.avatar.hp)
+            if (!doors.isNullOrEmpty()) put("route_doors", doors.map { cell(it) })
+            if (opened.isNotEmpty()) put("doors_toggled", opened.map { cell(it) })
+        },
     )
 
     private suspend fun followSegment(
@@ -383,6 +401,8 @@ class Movement(private val live: Live) {
     }
 
     companion object {
+        /** Doors and fence gates are passable for the route planner; a closed one is opened by interacting with it. */
+        val IS_DOOR: (ch.zizka.luanti.avatar.protocol.defs.NodeDef) -> Boolean = { it.group("door") > 0 || it.group("fence_gate") > 0 }
         private const val GOAL_SEARCH_RADIUS = 6
         private const val EXPLORE_STEP = 18
         private const val MAX_STUCK = 4
