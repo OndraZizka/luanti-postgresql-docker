@@ -1642,3 +1642,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:24, 72 model steps, 90 tool calls (2 chat), top tools: goto×12, wait×10, status×8, map×7, entities×7, fill_region×7
 - persistent account; fill_region calls: 7. Final summary: Disconnected at 605 connected seconds. The house is not finished: the walls are up, but the roof was refused.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-505.log
+
+- wall time 10:30, 81 model steps, 110 tool calls (3 chat), top tools: goto×22, respawn×13, status×11, chat_read×11, node_at×9, hold_keys×7
+- persistent account; fill_region calls: 0. Final summary: Session ended at about 600 seconds with no build progress. I never got a bed, wood, a pickaxe, or any part of the house. I was stuck for almost the whole session at (-4, 9, -88).
+
+## 2027-01-01 — Mcp-haikuE-12 — run-506.log
+
+- wall time 10:18, 73 model steps, 90 tool calls (3 chat), top tools: status×17, goto×11, chat_read×7, map×6, set_respawn×5, entities×5
+- persistent account; fill_region calls: 1. Final summary: I disconnected at the 600-second mark, but the session produced no house, no respawn point, and no wood. I spent most of it getting out of pits and ran into protected ground.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-507.log
+
+- wall time 10:21, 27 model steps, 36 tool calls (2 chat), top tools: dig_batch×4, craft×4, status×3, job_status×3, goto×3, notes×2
+- persistent account; fill_region calls: 0. Final summary: I connected as Mcp-haikuF-3 and disconnected at 604 s. The house is not finished, and I did not get a respawn point set.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-508.log
+
+- wall time 10:21, 79 model steps, 113 tool calls (4 chat), top tools: status×19, wait×11, node_at×10, look×7, stop×6, chat_read×5
+- persistent account; fill_region calls: 0. Final summary: Session over: I disconnected at 606 s of the 600 s minimum. I did not build anything, gained no logs, and never got out of the lake.
+
