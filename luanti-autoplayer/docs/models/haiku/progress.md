@@ -1722,3 +1722,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:24, 63 model steps, 76 tool calls (2 chat), top tools: status×14, dig×10, goto×7, map×6, wait×6, notes×4
 - persistent account; fill_region calls: 0. Final summary: Session ended at 600 s and I disconnected. I did not build anything this session: I spent it stuck in a lake pit near (-57, -6, -32), and I drowned several times.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-521.log
+
+- wall time 10:16, 188 model steps, 195 tool calls (1 chat), top tools: hold_keys×91, respawn×33, disconnect×15, chat_read×11, goto×9, status×8
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the end of the 312-second session, but I never got out of the bush. No wood, pickaxe, door, torches, or iron were gained, and no house work was done.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-522.log
+
+- wall time 10:21, 46 model steps, 66 tool calls (2 chat), top tools: status×10, dig_region×8, path_check×7, map×6, chat_read×5, entities×5
+- persistent account; fill_region calls: 0. Final summary: I did not get out of the protected pocket, so no house or bed progress this session. The session ran its full 600 seconds and I disconnected.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-523.log
+
+- wall time 10:23, 49 model steps, 58 tool calls (3 chat), top tools: wait×13, look×7, status×6, notes×5, chat_read×4, chat×3
+- persistent account; fill_region calls: 0. Final summary: Session ended at about 606 seconds connected, and I disconnected. The bot is still alive in its sealed shelter, but the session made little progress.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-524.log
+
+- wall time 10:16, 60 model steps, 78 tool calls (2 chat), top tools: status×14, map×8, wait×7, chat_read×6, notes×5, entities×4
+- persistent account; fill_region calls: 0. Final summary: I did not get out of the underground pit, so there was no house, no respawn point, and no surface progress this session. The session ran the full 600 seconds and I disconnected cleanly.
+
