@@ -53,6 +53,7 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
                     deadSince = 0L
                     unbury()
                     surface()
+                    leaveBush()
                     if (policy.tick()) continue
                     if (applyPolicy()) continue
                     if (policy.setting.kind != CombatPolicy.Kind.DEFAULT) continue
@@ -151,6 +152,45 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
             lease.release("surfaced")
         }
         note("head under water with breath ${live.data.avatar.breath}: swam up from y=$startY to ${live.feetCell().y}")
+    }
+
+    private fun isBush(p: ch.zizka.luanti.avatar.world.geometry.NodePos) =
+        live.session.map.node(p)?.let { live.data.nodes[it.content] }?.name?.contains("sweet_berry_bush") == true
+
+    private var lastBush = 0L
+
+    /** Standing in a sweet berry bush (it pricks every tick, and respawning into one can kill in a loop): strike it down, else walk out of it. */
+    private suspend fun leaveBush() {
+        val f = live.feetCell()
+        if (System.nanoTime() - lastBush < 1_000_000_000L || !(isBush(f) || isBush(f.offset(0, 1, 0)))) return
+        lastBush = System.nanoTime()
+        var struck = 0
+        for (c in listOf(f, f.offset(0, 1, 0))) if (isBush(c) && live.interaction.dig(c, 6.0, null, false).ok) struck++
+        if (struck > 0 && !isBush(live.feetCell())) { note("stood in a sweet berry bush; struck $struck bush node(s) down"); return }
+        // Digging refused (protected land): walk to the nearest free cell around.
+        fun free(p: ch.zizka.luanti.avatar.world.geometry.NodePos): Boolean {
+            val d = live.session.map.node(p)?.let { live.data.nodes[it.content] } ?: return false
+            val below = live.session.map.node(p.offset(0, -1, 0))?.let { live.data.nodes[it.content] }
+            return !d.walkable && !d.isLiquid && !isBush(p) && !isBush(p.offset(0, 1, 0)) && live.session.map.node(p.offset(0, 1, 0))?.let { live.data.nodes[it.content]?.walkable } != true && below?.walkable == true
+        }
+        val target = (1..3).firstNotNullOfOrNull { r ->
+            (-r..r).flatMap { dx -> (-r..r).flatMap { dz -> (-1..1).map { dy -> f.offset(dx, dy, dz) } } }
+                .filter { free(it) }.minByOrNull { (it.x - f.x) * (it.x - f.x) + (it.z - f.z) * (it.z - f.z) + Math.abs(it.y - f.y) }
+        }
+        if (target == null) { note("stood in a sweet berry bush and found no free cell nearby"); return }
+        val lease = live.body.acquire("leave_bush", preempt = true) ?: return
+        try {
+            val end = System.nanoTime() + 4_000_000_000L
+            while (System.nanoTime() < end && live.data.avatar.hp > 0 && (isBush(live.feetCell()) || isBush(live.feetCell().offset(0, 1, 0)))) {
+                val me = live.body.state.position
+                live.body.face(Math.toDegrees(Math.atan2(-(target.x - me.x), target.z - me.z)), 0.0)
+                lease.input = ch.zizka.luanti.avatar.control.InputState(moving = true, jump = target.y > live.feetCell().y)
+                delay(100)
+            }
+        } finally {
+            lease.release("left the bush")
+        }
+        note("stood in a sweet berry bush; walked out towards ${target.x},${target.y},${target.z}")
     }
 
     private var lastUnbury = 0L

@@ -19,6 +19,11 @@ Find your situation, read the ways out in order, use the tools named. Read it wi
 6. **Died twice within a minute (a death loop):** the respawn puts you back near the same mob. Do not fight unarmed and do not stay to look. Sprint away first (`hold_keys` `forward` and `sprint`, facing away from the mob, 3 s), then column up with dirt (8 dirt make a 6 high pillar) or dig a one-wide hole down 3 nodes and cover it, and stay out of reach until the morning (`status` `day_phase`). A wooden sword (2 planks + 1 stick) is the first thing to craft after the pickaxe.
 7. Warn the team in chat `[enemy zombie x y z]`. After a death, `respawn`, check `status`, do not return the same way.
 
+## Standing in a sweet berry bush (it pricks you every moment)
+1. The MCP reflex strikes the bush down by itself, or walks you out when digging is refused (protected land). Read `reflex_log` in `status`.
+2. Do it yourself too: `dig` the bush node you stand in (feet and head, bushes break instantly by hand), then move away; never cross a bush field, `goto` routes around bushes.
+3. If both fail (protected area and boxed in by bushes), chat `[TELEPORT]` with the position and what you tried.
+
 ## Need to craft something
 1. `recipes output=<item>` (what makes it), `recipes craftable=true` (what you can make now), `wiki pages=["crafting"]`.
 2. `craft item=<id> times=N`: it places the ingredients itself and walks to a crafting table within 32 nodes. Look for a table first (`find_blocks`), place one only if none is near.

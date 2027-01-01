@@ -192,7 +192,7 @@ class Pathfinder {
                 return !strict
             }
             ladder = ladder || node.climbable
-            if (node.collisionBoxes.isEmpty() && node.damagePerSecond <= 0 && !isLava(node)) {
+            if (node.collisionBoxes.isEmpty() && node.damagePerSecond <= 0 && !isLava(node) && !isHarmful(node)) {
                 water = water || node.isLiquid
                 return true
             }
@@ -247,7 +247,7 @@ class Pathfinder {
                 if (strict) return CellInfo(false, true, dig, false, 0.0)
                 continue
             }
-            if (node.collisionBoxes.isEmpty() && node.damagePerSecond <= 0 && !isLava(node)) {
+            if (node.collisionBoxes.isEmpty() && node.damagePerSecond <= 0 && !isLava(node) && !isHarmful(node)) {
                 water = water || node.isLiquid
                 continue
             }
@@ -260,6 +260,9 @@ class Pathfinder {
         if (water) extraCost += waterCost
         return CellInfo(true, unknown, dig, false, extraCost)
     }
+
+    /** Walk-through nodes that still hurt whoever stands in them: a sweet berry bush pricks every tick. They count as solid for routing, so a route goes around them or, when digging is allowed, strikes them down. */
+    private fun isHarmful(node: NodeDef) = node.name.contains("sweet_berry_bush") || node.name.contains("wither_rose")
 
     private fun isLava(node: NodeDef) =
         node.isLiquid && (node.name.contains("lava", ignoreCase = true) || node.damagePerSecond > 0)

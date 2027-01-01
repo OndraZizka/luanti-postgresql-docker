@@ -351,6 +351,19 @@ class PhysicsAndPathTest {
         assertEquals(setOf(NodePos(5, 1, 3), NodePos(5, 2, 3)), through.doors.toSet())
     }
 
+    @Test
+    fun `a sweet berry bush is a wall for routing unless digging is allowed`() {
+        val world = flatWorld()
+        val bush = NodeDef(10, "mcl_farming:sweet_berry_bush_3", groups = mapOf("dig_immediate" to 3), walkable = false, collisionBoxes = emptyList())
+        for (z in -5..15) world.put(NodePos(5, 1, z), bush)
+        val start = NodePos(0, 1, 3)
+        val goal = NodePos(10, 1, 3)
+        assertFalse(Pathfinder().findPath(start, goal, world, maxExpansions = 5_000).complete)
+        val dug = Pathfinder().findPath(start, goal, world, maxExpansions = 5_000, breakable = { _, n -> if (n.name.contains("sweet_berry")) 1.0 else null })
+        assertTrue(dug.complete)
+        assertTrue(dug.digFlags.any { it })
+    }
+
     private fun flatWorld(
         minX: Int = -5,
         maxX: Int = 15,

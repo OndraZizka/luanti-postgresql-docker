@@ -57,6 +57,7 @@ collect and plant them.
 **Animals and wool:** wiki `animals`. **Stuck or in trouble:** wiki `situations` (pit, mobs, crafting, low health, night, no wood,
 no stone, lost, water): read it early and whenever something fails twice.
 
+**Never walk over or stand in sweet berry bushes** (`mcl_farming:sweet_berry_bush_*`, low green bushes with red berries): they prick every tick and have killed bots that respawned in one. `goto` routes around them (and refuses to path through them unless `dig` is true, when it strikes them down). If you stand in one, strike it with `luantibot_dig` at once (the MCP also does this by itself, or walks you out).
 **Do not fall into holes or enter caves without torches AND a pickaxe.** They are dark, monsters spawn there, lava and water are
 invisible, falling hurts, and without a pickaxe you cannot dig out. Walk around holes, check the next nodes with `luantibot_map`
 before a `goto` over unknown ground, never dig down under your feet; if you are below the surface without both, climb out first.
