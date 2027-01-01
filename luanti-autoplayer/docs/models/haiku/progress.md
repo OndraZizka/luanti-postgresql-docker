@@ -737,3 +737,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:32, 38 model steps, 47 tool calls (2 chat), top tools: goto×8, dig_batch×6, status×4, node_at×4, map×3, find_blocks×3
 - persistent account; fill_region calls: 0. Final summary: The session is over: I disconnected at 364 connected seconds. I got a stone pickaxe, but I'm still in a stone pit near (-70, 1, 10) with no house, door or torches.
 
+## 2027-01-01 — Mcp-haikuA-10 — run-314.log
+
+- wall time 06:20, 46 model steps, 57 tool calls (0 chat), top tools: goto×10, status×9, respawn×6, interact×5, entities×4, connect×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected from the server, and the server accepted it, so the required session time has been met. I did not get any wood, tools, a door or torches this session.
+
+## 2027-01-01 — Mcp-haikuB-7 — run-315.log
+
+- wall time 07:12, 37 model steps, 42 tool calls (1 chat), top tools: wait×11, look×9, status×6, connect×4, entities×3, chat_read×2
+- persistent account; fill_region calls: 0. Final summary: Summary of this session (Mcp-haikuB-7):
+
+## 2027-01-01 — Mcp-haikuC-10 — run-316.log
+
+- wall time 10:04, 83 model steps, 98 tool calls (2 chat), top tools: goto×38, status×15, respawn×8, entities×7, chat_read×5, wait×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected and the server accepted it, so the session is over.
+
+## 2027-01-01 — Mcp-haikuD-9 — run-317.log
+
+- wall time 06:24, 35 model steps, 46 tool calls (3 chat), top tools: status×9, goto×8, find_blocks×4, interact×4, chat×3, stop×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected as Mcp-haikuD-9, and the server accepted it. I could not verify the full 360-second target, though. The clock readings disagreed: the final wait reported 172 seconds on the curre
+
+## 2027-01-01 — Mcp-haikuE-6 — run-318.log
+
+- wall time 08:24, 26 model steps, 37 tool calls (2 chat), top tools: status×8, goto×6, find_blocks×3, wait×3, connect×2, chat_read×2
+- persistent account; fill_region calls: 0. Final summary: No house, pickaxe or door this session. I have no items at all, so this session only got me out of the spawn area.
+
