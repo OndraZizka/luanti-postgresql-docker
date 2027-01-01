@@ -61,6 +61,32 @@ enum class McpBackend(val id: String, val toolPrefix: String) {
         }
     }
 
+    /**
+     * The MCP's own wiki index (page ids with their one-line summaries, the blueprints and the tool pages), read from the built MCP jar, so the
+     * prompt lists exactly the pages that exist. Null for backends without one or when the jar cannot be read.
+     */
+    fun wikiIndex(projectDir: Path): String? {
+        if (this != ONDRA) return null
+        val lib = projectDir.resolve("../mcp-ondra/ondra-app/target/lib").normalize()
+        val jar = runCatching { Files.list(lib).use { s -> s.filter { it.fileName.toString().startsWith("ondra-mcp-") }.findFirst().orElse(null) } }.getOrNull() ?: return null
+        return runCatching {
+            java.util.zip.ZipFile(jar.toFile()).use { zip ->
+                val root = "META-INF/wiki/"
+                val index = zip.getEntry(root + "index.txt")?.let { zip.getInputStream(it).bufferedReader().readText() } ?: return null
+                fun names(dir: String, suffix: String) = zip.entries().asSequence().map { it.name }
+                    .filter { it.startsWith(root + dir) && it.endsWith(suffix) && it.removePrefix(root + dir).count { c -> c == '/' } == 0 }
+                    .map { it.removePrefix(root + dir).removeSuffix(suffix) }.sorted().toList()
+                buildString {
+                    appendLine("## Wiki pages (the complete list, generated from the MCP): `luantibot_wiki` with `pages=[\"<id>\"]`, at most 12 per call")
+                    appendLine()
+                    index.lines().filter { it.isNotBlank() }.forEach { appendLine("- `" + it.substringBefore(':') + "`:" + it.substringAfter(':')) }
+                    appendLine("- Blueprints `blueprints/<id>`: " + names("blueprints/", ".blueprint.md").joinToString(", "))
+                    appendLine("- Tool pages `tools/<name>` (arguments and failures of each tool): " + names("mcp/luanti/tools/", ".md").joinToString(", "))
+                }.trim()
+            }
+        }.getOrNull()
+    }
+
     fun guide(): String = resource("/backends/$id.md").trim()
 
     /** Keeps `{{#id}}...{{/id}}` blocks of this backend (without the markers) and drops those of the others. */

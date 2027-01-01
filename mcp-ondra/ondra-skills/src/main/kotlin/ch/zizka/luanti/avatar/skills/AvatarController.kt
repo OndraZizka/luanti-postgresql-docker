@@ -131,17 +131,9 @@ class AvatarController(
             "server" to "${l.session.config.host}:${l.session.config.port}",
             "game" to l.profile.id,
             "nearest_beds" to nearestBeds(l),
-            *promptEntry(),
             "bed_hint" to "call set_respawn NOW (first action): it walks to the nearest bed and clicks it to set your respawn point; without one the server respawns you at random, often in a hole",
         ),
     )
-
-    /** The run\'s prompt (rules, server notes, plan) when the launcher provides a file: repeated on every connect so it is fresh in the context. */
-    private fun promptEntry(): Array<Pair<String, Any?>> {
-        val path = System.getenv("ONDRA_PROMPT_FILE")?.takeIf { it.isNotBlank() } ?: return emptyArray()
-        val text = runCatching { java.nio.file.Files.readString(java.nio.file.Path.of(path)) }.getOrNull() ?: return emptyArray()
-        return arrayOf("instructions" to text)
-    }
 
     /** The three nearest beds in the loaded map (the bottom half of each), nearest first, so a new avatar can set its respawn point at once. */
     private fun nearestBeds(l: Live): List<Map<String, Any?>> {

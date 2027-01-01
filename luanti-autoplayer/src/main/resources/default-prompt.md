@@ -84,6 +84,7 @@ at least 4x5 inside, two high, roof, one door, a torch, table and bed inside (`l
 theirs, share spare items. Only human players' structures are off limits. Announce progress with `luantibot_chat`: one short, dry
 line per milestone, at least four per run; a chat call costs no game time, so send it with your next action.
 
+{{#python}}
 ## Wiki index: `luantibot_wiki` with `pages=["<id>"]`
 
 - **Skills:** `skills/wood`, `skills/first-torch`, `skills/first-stone-pickaxe`, `skills/ladders`, `skills/mining`, `skills/water`, `skills/houses`, `skills/animals` (lure, fence, shear sheep for wool).
@@ -91,6 +92,7 @@ line per milestone, at least four per run; a chat call costs no game time, so se
 - **Recipes:** `mineclonia/recipes/index`, `mineclonia/recipes/<item-id>`, `mineclonia/recipes/craftable` (what you can make now).
 - **Blueprints** `blueprints/<id>`: `house-cabin-7x7`, `house-roofed-5x5`, `shelter-ring-5x5`, `dugout-stone-room`, `staircase-mine`, `mob-barrier-wall`.
 - **Tools:** `tools/<name>`: arguments and failures of each `luantibot_*` tool (e.g. `tools/column`, `tools/chop_tree`). No `pages` lists the topics.
+{{/python}}
 
 ## Connect and greet
 

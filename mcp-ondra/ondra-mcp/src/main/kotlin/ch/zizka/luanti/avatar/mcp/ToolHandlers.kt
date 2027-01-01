@@ -315,7 +315,12 @@ internal class ToolHandlers(
                 val username = a.string("username") ?: System.getenv("LUANTI_USER")
                 val password = a.string("password") ?: System.getenv("LUANTI_PASSWORD")
                 val wait = a.double("wait_for_map", 15.0)!!
-                direct { avatar.connect(ConnectRequest(host, port, username, password, wait)) }
+                direct {
+                    val r = avatar.connect(ConnectRequest(host, port, username, password, wait))
+                    // A short reminder of the rules that matter most (the full prompt is in the system prompt, which gets little attention late in a session).
+                    val reminder = WikiResources.read("connect-reminder.md")
+                    if (r.ok && reminder != null) r.copy(data = r.data + ("reminder" to reminder)) else r
+                }
             }
             "disconnect" -> direct { avatar.disconnect() }
             "status" -> direct { avatar.status() }
