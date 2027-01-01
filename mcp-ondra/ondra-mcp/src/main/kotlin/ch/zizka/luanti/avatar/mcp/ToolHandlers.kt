@@ -151,6 +151,7 @@ internal class ToolHandlers(
             return explicit
         }
         if (name == "chop_tree") return 15.0
+        if (name == "goto_tree") return (reader.double("timeout", 60.0) ?: 60.0) + 5.0
         if (!TOOL_SPEC_BY_NAME.getValue(name).compatibility) return DEFAULT_NEW_JOB_WAIT_SECONDS
         if (name == "craft") return DEFAULT_NEW_JOB_WAIT_SECONDS
         val timeoutDefault = when (name) {
@@ -457,9 +458,13 @@ internal class ToolHandlers(
                 withProgress { progress -> avatar.fillRegion(from, to, mode, item, timeout, progress) }
             }
             "chop_tree" -> {
+                val radius = a.int("radius", 6)!!
+                withProgress { progress -> avatar.chopTree(radius, 10.0, progress) }
+            }
+            "goto_tree" -> {
                 val radius = a.int("radius", 40)!!
-                val timeout = a.double("timeout", 10.0)!!
-                withProgress { progress -> avatar.chopTree(radius, timeout, progress) }
+                val timeout = a.double("timeout", 60.0)!!
+                withProgress { progress -> avatar.gotoTree(radius, timeout, progress) }
             }
             "column_below" -> {
                 val height = a.int("height", 4)!!

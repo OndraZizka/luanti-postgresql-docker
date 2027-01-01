@@ -1,4 +1,4 @@
-skills/wood: getting wood: chop_tree, the wood trip, first tools (read first)
+skills/wood: getting wood: goto_tree + chop_tree, the wood trip, first tools (read first)
 skills/first-torch: the first torch: coal from a shallow tunnel under the dirt, or charcoal
 skills/first-stone-pickaxe: cobblestone from unprotected stone, the recipe, what to craft next
 skills/ladders: craft, place and use ladders; shafts, climbing out, stairs (read before digging up or down)

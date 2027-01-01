@@ -7,9 +7,9 @@ import ch.zizka.luanti.avatar.world.geometry.NodePos
 import kotlinx.coroutines.delay
 
 /**
- * Gets logs from the nearest reachable tree: finds the lowest log of each trunk nearby, walks up to it and cuts it (on a server with a
- * falling-trees mod the whole tree drops), and collects what fell. A trunk that floats above the ground is reached with a column of
- * the cheapest blocks carried. Tries a few trunks until logs arrive.
+ * Two separate actions, queued by the bot: [approach] walks next to the nearest reachable tree, [chop] cuts the nearest trunk in reach (on a server
+ * with a falling-trees mod the whole tree drops) and collects what fell, in at most 10 seconds. A trunk that floats above the ground is reached with a
+ * column of the cheapest blocks carried.
  */
 class Trees(private val live: Live) {
     private fun logCount(): Int = live.data.inventory["main"]?.slots.orEmpty().filterNotNull()
@@ -20,63 +20,100 @@ class Trees(private val live: Live) {
     private fun solid(p: NodePos) = def(p)?.let { it.walkable && !it.isLiquid } ?: false
     private fun standable(p: NodePos) = passable(p) && passable(p.offset(0, 1, 0)) && solid(p.offset(0, -1, 0))
 
-    suspend fun chop(radius: Int, timeoutSeconds: Double, progress: Progress): Outcome {
-        if (live.data.avatar.hp <= 0) return Outcome.fail(FailureReason.DEAD, "the avatar is dead")
+    /** The lowest log of each trunk within [radius] of the feet, nearest first; trees near the world spawn (mostly protected) last. Null with the failure when none. */
+    private fun trunksAround(radius: Int): Pair<List<NodePos>, Outcome?> {
+        if (live.data.avatar.hp <= 0) return emptyList<NodePos>() to Outcome.fail(FailureReason.DEAD, "the avatar is dead")
         val ids = live.observation.idsFor("group:tree")
-        if (ids.isEmpty()) return Outcome.fail(FailureReason.NOT_IMPLEMENTED, "this game has no tree nodes")
+        if (ids.isEmpty()) return emptyList<NodePos>() to Outcome.fail(FailureReason.NOT_IMPLEMENTED, "this game has no tree nodes")
         val me = live.feetCell()
-        val logs = live.session.map.find(ids, me, radius.coerceIn(4, 64), 400).positions
-        if (logs.isEmpty()) return Outcome.fail(FailureReason.NO_SUCH_TARGET, "no tree within $radius nodes of $me (unknown_fraction of the map may be high: walk 30 nodes and call again, or go to the tree areas in your notes)")
+        val logs = live.session.map.find(ids, me, radius.coerceIn(2, 64), 400).positions
+        if (logs.isEmpty()) return emptyList<NodePos>() to Outcome.fail(
+            FailureReason.NO_SUCH_TARGET,
+            "no tree within $radius nodes of ${cell(me)} (unknown_fraction of the map may be high): walk 30 nodes and call again, or go to the tree areas listed in the server notes. Trees within 70 nodes of (0, 0) are mostly protected.",
+        )
         val trunks = logs.groupBy { it.x to it.z }.values.map { col -> col.minBy { it.y } }
             .sortedBy { t ->
                 val d = (t.x - me.x) * (t.x - me.x) + (t.z - me.z) * (t.z - me.z) + (t.y - me.y) * (t.y - me.y)
-                // Trees near the world spawn (0, 0) mostly sit in protected areas: try the others first.
                 if (kotlin.math.hypot(t.x.toDouble(), t.z.toDouble()) < SPAWN_PROTECTED_RADIUS) d + 40_000 else d
             }
+        return trunks to null
+    }
+
+    /**
+     * Walks to the ground beside the nearest reachable tree (up to three trunks are tried) and reports the trunk, so that `chop_tree` can be queued
+     * right after. Only the walking: the deadline is [timeoutSeconds].
+     */
+    suspend fun approach(radius: Int, timeoutSeconds: Double, progress: Progress): Outcome {
+        val (trunks, failure) = trunksAround(radius)
+        if (failure != null) return failure
+        val end = System.nanoTime() + (timeoutSeconds.coerceIn(5.0, MAX_TOTAL_SECONDS) * 1e9).toLong()
+        val tried = ArrayList<String>()
+        for (trunk in trunks.take(3)) {
+            if (secondsLeft(end) < MIN_TRUNK_SECONDS || live.data.avatar.hp <= 0) break
+            progress.report("walking to the tree at ${cell(trunk)}")
+            val base = groundCellBelow(trunk)
+            if (base == null) { tried += "${cell(trunk)}: no standable ground beside it"; continue }
+            val walk = live.movement.goto(base, 1.5, minOf(45.0, secondsLeft(end) - 1.0), false, Progress.NONE)
+            if (!walk.ok) { tried += "${cell(trunk)}: could not walk to ${cell(base)}: ${walk.detail}"; continue }
+            return Outcome.done(mapOf(
+                "trunk" to cell(trunk), "standing_at" to cell(live.feetCell()), "floats_above_ground" to (trunk.y - 1 - base.y).coerceAtLeast(0),
+                "next" to "chop_tree (queue it right after this, e.g. with batch): it only cuts, it does not walk",
+            ))
+        }
+        return Outcome.fail(
+            FailureReason.NO_EFFECT,
+            "could not get next to any of the ${tried.size} nearest trees: ${tried.joinToString("; ")}. Do not repeat from here: walk 30+ nodes to another grove (flat ground, away from the spawn area and cliffs) and call again.",
+            mapOf("tried" to tried),
+        )
+    }
+
+    /**
+     * Cuts the nearest trunk within [radius] (default 6: the bot stands next to it) and picks up the logs, in at most [CHOP_MILLIS] in total. It does
+     * not walk: `goto_tree` does that. A trunk floating above the ground is reached with a column.
+     */
+    suspend fun chop(radius: Int, progress: Progress): Outcome {
+        val (trunks, failure) = trunksAround(radius)
+        if (failure != null) return failure
         val before = logCount()
-        val end = System.nanoTime() + (timeoutSeconds.coerceIn(2.0, MAX_SECONDS) * 1e9).toLong()
         val tried = ArrayList<Map<String, Any?>>()
-        // A hard stop: the walk inside a dig or a path search must not stretch the call beyond its time.
-        val limitMillis = ((timeoutSeconds.coerceIn(2.0, MAX_SECONDS) + 0.1) * 1000).toLong()
-        val finished = kotlinx.coroutines.withTimeoutOrNull(limitMillis) {
+        val finished = kotlinx.coroutines.withTimeoutOrNull(CHOP_MILLIS) {
             for (trunk in trunks.take(MAX_TRUNKS)) {
-                if (secondsLeft(end) < MIN_TRUNK_SECONDS || live.data.avatar.hp <= 0) break
-                // Walking speed is 4 nodes/s: a trunk that cannot be reached, cut and picked up in the time left is skipped, not started.
-                val far = kotlin.math.hypot((trunk.x - me.x).toDouble(), (trunk.z - me.z).toDouble())
-                if (far / 4.0 + MIN_TRUNK_SECONDS > secondsLeft(end)) { tried += mapOf("at" to cell(trunk), "result" to "too far for the time left (${far.toInt()} nodes)"); continue }
-                progress.report("tree at ${cell(trunk)}: ${logCount() - before} logs so far")
-                val result = tryTrunk(trunk, end)
+                if (live.data.avatar.hp <= 0) break
+                progress.report("cutting the tree at ${cell(trunk)}")
+                val result = tryCut(trunk)
                 tried += mapOf("at" to cell(trunk), "result" to result)
                 if (logCount() > before) break
             }
             true
         }
-        if (finished == null) tried += mapOf("at" to "-", "result" to "out of time (10 s limit)")
+        if (finished == null) tried += mapOf("at" to "-", "result" to "out of time (10 s limit for chopping and picking up)")
         val gained = logCount() - before
         val data = mapOf("logs_gained" to gained, "logs_now" to logCount(), "tried" to tried)
-        if (gained <= 0) return Outcome.fail(FailureReason.NO_EFFECT, "no log gained from ${tried.size} trunks: ${tried.joinToString("; ") { "${it["at"]}: ${it["result"]}" }}" + ". Do not call chop_tree again from here: walk 30+ nodes to another grove (on flat ground, away from the spawn area and from cliffs) and call it there; or dig_region the trunk's lowest logs from the side.", data)
+        if (gained <= 0) return Outcome.fail(
+            FailureReason.NO_EFFECT,
+            "no log gained from ${tried.size} trunks: ${tried.joinToString("; ") { "${it["at"]}: ${it["result"]}" }}. chop_tree does not walk: be next to the tree first (goto_tree, or goto the ground beside the trunk), or go to another grove 30+ nodes away.",
+            data,
+        )
         return Outcome.done(data + ("note" to "plant the saplings the leaves drop (place a sapling on dirt or grass); dig a column you built away when done"))
     }
 
     private fun secondsLeft(end: Long) = ((end - System.nanoTime()) / 1e9).coerceAtLeast(1.0)
 
-    private suspend fun tryTrunk(trunk: NodePos, end: Long): String {
-        var cut = live.interaction.dig(trunk, minOf(4.0, secondsLeft(end)), null, true)
+    private suspend fun tryCut(trunk: NodePos): String {
+        var cut = live.interaction.dig(trunk, 4.0, null, true)
         if (!cut.ok) {
-            val base = groundCellBelow(trunk) ?: return "cannot reach it: ${cut.detail}"
-            val height = trunk.y - 1 - base.y
+            val ground = groundCellBelow(trunk) ?: return "cannot reach it: ${cut.detail}"
+            val height = trunk.y - 1 - ground.y
             if (height > MAX_COLUMN) return "floats $height nodes up: too high for a column"
-            val walk = live.movement.goto(base, 1.5, secondsLeft(end) - 2.0, false, Progress.NONE)
-            if (!walk.ok) return "cannot walk to the ground below it at ${cell(base)}: ${walk.detail}"
             if (height >= 1) {
                 val column = live.columns.build(height, null, Progress.NONE)
                 if (!column.ok) return "column of $height failed: ${column.detail}"
             }
-            cut = live.interaction.dig(trunk, minOf(4.0, secondsLeft(end)), null, true)
+            cut = live.interaction.dig(trunk, 4.0, null, true)
             if (!cut.ok) return "dig failed after the column: ${cut.detail}"
         }
         delay(700)
-        live.items.recoverItems(minOf(3.0, secondsLeft(end) + 1.0), Progress.NONE)
+        live.items.recoverItems(3.0, Progress.NONE)
         return "cut"
     }
 
@@ -98,8 +135,9 @@ class Trees(private val live: Live) {
 
     companion object {
         const val MAX_TRUNKS = 5
-        /** The whole call, walking, cutting and picking up, is over in this many seconds. */
-        const val MAX_SECONDS = 10.0
+        /** Chopping and picking up the logs of one tree is over in this many milliseconds; the walk to the tree is not counted. */
+        const val CHOP_MILLIS = 10_000L
+        const val MAX_TOTAL_SECONDS = 120.0
         const val MIN_TRUNK_SECONDS = 3.0
         const val SPAWN_PROTECTED_RADIUS = 70.0
         const val MAX_COLUMN = 8

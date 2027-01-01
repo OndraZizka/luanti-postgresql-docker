@@ -55,10 +55,10 @@ on the surface; ore only with pickaxe, torches and a way back (`skills/mining`).
 **Keep notes.** `luantibot_notes` `action=tail` right after connecting; `action=append` one line (max 200 characters): shelter and bed
 position, a tree or ore spot, a protected area, what worked. Write when you learn something the next session needs.
 
-**Wood.** `luantibot_chop_tree` (radius 40; at most 10 seconds per call, so be within about 15 nodes of a tree) finds the nearest trees, cuts the lowest log (the whole tree falls; the server has
-`falling_trees`), collects, and reaches a floating trunk with a dirt column (carry 8 dirt). Call it when trees are within 40 nodes
-and after each walk toward the tree areas; "no tree" means walk 30 nodes on and call again. Leaves of a felled tree drop saplings:
-collect and plant them.
+**Wood: two steps, queued.** `luantibot_goto_tree` (radius 40) walks next to the nearest reachable tree; `luantibot_chop_tree` then cuts the lowest log
+(the whole tree falls; the server has `falling_trees`) and collects, in at most 10 seconds, and reaches a floating trunk with a dirt column (carry 8 dirt).
+Queue the pair with `luantibot_batch` or call them in turn. "No tree" means walk 30 nodes on and call `goto_tree` again; trees near the spawn are protected.
+Leaves of a felled tree drop saplings: collect and plant them.
 
 **Animals and wool:** wiki `animals`. **Stuck or in trouble:** wiki `situations` (pit, mobs, crafting, low health, night, no wood,
 no stone, lost, water): read it early and whenever something fails twice.

@@ -275,7 +275,9 @@ class AvatarController(
     override suspend fun fillRegion(from: NodePos, to: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress) =
         live?.regions?.fill(from, to, mode, item, timeoutSeconds, progress) ?: off()
     override suspend fun chopTree(radius: Int, timeoutSeconds: Double, progress: Progress) =
-        live?.trees?.chop(radius, timeoutSeconds, progress) ?: off()
+        live?.trees?.chop(radius, progress) ?: off()
+    override suspend fun gotoTree(radius: Int, timeoutSeconds: Double, progress: Progress) =
+        live?.trees?.approach(radius, timeoutSeconds, progress) ?: off()
     override suspend fun columnBelow(height: Int, item: String?, progress: Progress) =
         live?.columns?.build(height, item, progress) ?: off()
     override suspend fun buildBridge(x: Int, z: Int, item: String?, progress: Progress) =

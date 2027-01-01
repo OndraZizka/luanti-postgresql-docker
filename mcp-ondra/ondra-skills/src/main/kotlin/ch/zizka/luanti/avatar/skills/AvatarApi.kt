@@ -215,6 +215,10 @@ interface AvatarApi {
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "fill_region is not implemented by this avatar")
 
     /** Gets logs from the nearest reachable tree (walks up, cuts the lowest log, collects; a dirt column for a floating trunk). */
+    /** Walks next to the nearest reachable tree (only the walking). */
+    suspend fun gotoTree(radius: Int, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "goto_tree is not implemented by this avatar")
+
     suspend fun chopTree(radius: Int, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "chop_tree is not implemented by this avatar")
 

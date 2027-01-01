@@ -164,9 +164,12 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "item" to stringField("Block item; default is the most plentiful carried block."),
         "timeout" to numberField("Action deadline in seconds.", 120),
     ), listOf("x1", "y1", "z1", "x2", "y2", "z2"), job = true),
-    spec("chop_tree", "Get logs: find the nearest trees, walk to the lowest log of a trunk and cut it (the whole tree falls on a server with the falling_trees mod), collect the drops. A trunk that floats above the ground is reached with a column of the cheapest blocks you carry (dirt is enough: dig some first). The whole call takes at most 10 seconds (walking, cutting, picking up): only a trunk you can reach that quickly is tried, so stand within about 15 nodes of a tree; call it again after walking closer. Leaves are not harvested: dig leaves for saplings and plant them.", listOf(
-        "radius" to intField("Search radius in nodes, 4 to 64.", 40),
-        "timeout" to numberField("Action deadline in seconds, 2 to 10 (10 is the maximum).", 10),
+    spec("goto_tree", "Walk to the ground beside the nearest reachable tree (tries up to 3 trunks) and report the trunk. Only the walking; cut it with chop_tree, which you queue right after (batch). Trees within 70 nodes of (0, 0) are mostly protected: prefer groves further out.", listOf(
+        "radius" to intField("Search radius in nodes, 2 to 64.", 40),
+        "timeout" to numberField("Deadline in seconds for the walk (5 to 120).", 60),
+    ), emptyList(), job = true),
+    spec("chop_tree", "Get logs from the tree you stand next to: cut the lowest log of the nearest trunk within radius (the whole tree falls on a server with the falling_trees mod) and pick up the drops, in at most 10 seconds. It does not walk: get next to the tree first (goto_tree, or goto) and queue the two. A trunk that floats above the ground is reached with a column of the cheapest blocks you carry (dirt is enough: dig some first). Leaves are not harvested: dig leaves for saplings and plant them.", listOf(
+        "radius" to intField("Search radius in nodes, 2 to 64; the default 6 is for standing next to the tree.", 6),
     ), emptyList(), job = true),
     spec("column_below", "Build a one-wide column under yourself: jump and place a block where your feet were, height times. Uses cheap blocks (cobblestone, dirt, ...) and checks you carry enough, putting them in the hotbar. To get out of a pit, reach something above, or get out of reach of mobs. The column stays: dig it away with dig_region (its cells are in the result) when you no longer need it. Leaves overhead are dug away by the tool itself. Add ladders up its side and it becomes a reusable way up. It refuses a height that would put your head into a ceiling (the top must stay 2 below the lowest solid node above, a closed trapdoor counts; the error gives max_height): build a column, dig away the blocks above, then build the next one.", listOf(
         "height" to intField("How many blocks high, 1 to 32.", 4),
