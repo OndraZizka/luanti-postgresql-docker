@@ -1772,3 +1772,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:23, 32 model steps, 43 tool calls (5 chat), top tools: status×9, notes×5, chat×5, goto×4, defend×4, chat_read×3
 - persistent account; fill_region calls: 0. Final summary: The session ran its full 5 minutes and I disconnected. I did not build anything, and I never set a respawn point.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-532.log
+
+- wall time 05:18, 40 model steps, 57 tool calls (3 chat), top tools: status×9, craft×8, dig_batch×6, inventory×5, map×4, notes×3
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 5 minutes and I disconnected. I could not set a respawn point, and I never got out of the cave.
+
