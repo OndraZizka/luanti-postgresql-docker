@@ -25,6 +25,11 @@ import kotlinx.serialization.json.put
 import org.slf4j.LoggerFactory
 import java.util.concurrent.atomic.AtomicReference
 
+/** Single digs leave ragged holes: every dig result reminds to plan the space and use `dig_region` for it. */
+private const val DIG_REGION_HINT = "digging node by node? Consider dig_region for the whole space: give the two corners of a cuboid (a tidy room, a 2x1 corridor, a staircase step by step) and it digs it cleanly, with no ragged holes and no single calls. Wiki tools/dig_region."
+
+private fun Outcome.withDigHint(): Outcome = copy(data = data + ("hint_dig_region" to DIG_REGION_HINT))
+
 private fun direct(block: suspend () -> Outcome): suspend (Progress) -> Outcome = { block() }
 
 private fun withProgress(block: suspend (Progress) -> Outcome): suspend (Progress) -> Outcome = block
@@ -343,7 +348,7 @@ internal class ToolHandlers(
                 val timeout = a.double("timeout", 30.0)!!
                 val tool = a.string("tool")
                 val collect = a.bool("collect", true)
-                withProgress { progress -> avatar.dig(position, timeout, tool, collect, progress) }
+                withProgress { progress -> avatar.dig(position, timeout, tool, collect, progress).withDigHint() }
             }
             "place" -> {
                 val position = a.position()
@@ -357,7 +362,7 @@ internal class ToolHandlers(
                 val positions = a.positions("positions", 2, 4)
                 val timeout = a.double("timeout", 30.0)!!
                 if (timeout !in 1.0..60.0) throw InvalidArgumentException("Argument 'timeout' must be from 1 to 60 seconds per target.")
-                withProgress { progress -> avatar.digBatch(positions, timeout, progress) }
+                withProgress { progress -> avatar.digBatch(positions, timeout, progress).withDigHint() }
             }
             "place_batch" -> {
                 val positions = a.positions("positions", 2, 48)
