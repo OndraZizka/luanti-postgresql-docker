@@ -837,3 +837,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:23, 23 model steps, 29 tool calls (1 chat), top tools: disconnect×4, chop_tree×3, status×3, respawn×3, wait×3, inventory×2
 - persistent account; fill_region calls: 0. Final summary: Session ended at 364 s connected, and the bot is disconnected.
 
+## 2027-01-01 — Mcp-haikuA-13 — run-334.log
+
+- wall time 06:21, 37 model steps, 52 tool calls (2 chat), top tools: goto×9, status×8, entities×6, chat_read×4, notes×4, disconnect×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected Mcp-haikuA-13 after the full 360 seconds. The session went poorly: I died once and didn't reach the spawn bed or deliver planks.
+
+## 2027-01-01 — Mcp-haikuB-11 — run-335.log
+
+- wall time 06:16, 37 model steps, 41 tool calls (2 chat), top tools: goto×8, status×6, find_blocks×4, connect×2, chat×2, wait×2
+- persistent account; fill_region calls: 0. Final summary: This session ran its full 355 s and I've disconnected. I got wood for the first time in several sessions: 3 oak logs, crafted into 12 planks, plus 8 sticks. I still have no pickaxe, door, torch
+
+## 2027-01-01 — Mcp-haikuC-13 — run-336.log
+
+- wall time 06:23, 45 model steps, 54 tool calls (4 chat), top tools: dig_batch×9, goto×8, wait×8, status×7, chat_read×5, inventory×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected as Mcp-haikuC-13 at 369 connected seconds, after the server accepted it. I have no logs or tools yet, and the house is still not started.
+
+## 2027-01-01 — Mcp-haikuD-10 — run-337.log
+
+- wall time 06:21, 64 model steps, 76 tool calls (5 chat), top tools: status×15, goto×8, chop_tree×7, dig_batch×7, chat_read×5, chat×5
+- persistent account; fill_region calls: 0. Final summary: I reconnected as Mcp-haikuD-10 and disconnected at 362 connected seconds. No stone, coal, torches, door or iron this run. Stone and coal still drop nothing for me.
+
+## 2027-01-01 — Mcp-haikuE-8 — run-338.log
+
+- wall time 06:24, 50 model steps, 58 tool calls (1 chat), top tools: craft×10, status×7, dig_batch×6, wait×6, goto×5, find_blocks×3
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 364 s connected. Final summary for this session (Mcp-haikuE-8):
+
