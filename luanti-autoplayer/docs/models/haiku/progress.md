@@ -1682,3 +1682,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:17, 78 model steps, 101 tool calls (3 chat), top tools: hold_keys×20, status×19, stop×8, chat_read×7, batch×6, notes×5
 - persistent account; fill_region calls: 0. Final summary: Session over: I disconnected at about 602 seconds, and I never got out of the lake pit. I did not reach a bed, so my respawn point is still not set.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-513.log
+
+- wall time 10:15, 90 model steps, 146 tool calls (3 chat), top tools: hold_keys×45, chat_read×37, status×16, look_around×10, respawn×6, wait×6
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 600 seconds, but the bot never got out of the spot it respawns into. No house, tools, or wood were gained.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-514.log
+
+- wall time 10:18, 105 model steps, 114 tool calls (3 chat), top tools: status×38, dig_batch×12, chat_read×11, goto×7, notes×6, wait×6
+- persistent account; fill_region calls: 0. Final summary: I'm disconnected after the full 600-second session, and I did not get out of the protected pocket, so the bed respawn point is still unset.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-515.log
+
+- wall time 10:20, 100 model steps, 123 tool calls (3 chat), top tools: hold_keys×29, status×15, goto×15, stop×12, dig×9, map×7
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 10 minutes (603 s connected), and I disconnected. No house progress this session. I ended up in a flooded pit at 212,13,140 with 3 HP, and the avatar was still down the
+
+## 2027-01-01 — Mcp-haikuB-15 — run-516.log
+
+- wall time 10:24, 109 model steps, 132 tool calls (3 chat), top tools: hold_keys×23, status×18, stop×12, dig×10, chat_read×8, map×7
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 10 minutes and I disconnected, but I built nothing. I spent it trapped in a flooded pit near (-56, -3, -32) and dying to drowning.
+
