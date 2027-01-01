@@ -662,3 +662,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:19, 32 model steps, 46 tool calls (3 chat), top tools: inventory×7, status×6, dig_batch×5, find_blocks×4, job_status×4, craft×4
 - persistent account; fill_region calls: 0. Final summary: The second session ran to the 360-second limit and I disconnected. I still have no pickaxe and no house, but I now have wood.
 
+## 2027-01-01 — Mcp-haikuA-9 — run-299.log
+
+- wall time 06:20, 64 model steps, 118 tool calls (3 chat), top tools: status×28, chat_read×22, entities×19, goto×8, map×7, notes×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected Mcp-haikuA-9 after 362 seconds of connected time, which meets the 360-second minimum. The bot still has no wood, planks or tools.
+
+## 2027-01-01 — Mcp-haikuB-6 — run-300.log
+
+- wall time 06:22, 45 model steps, 51 tool calls (1 chat), top tools: goto×6, wait×6, dig_batch×5, look×5, status×4, find_blocks×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected at about 359 s connected, so the session ran to the time limit. I gained no wood, door, torches or iron this session.
+
+## 2027-01-01 — Mcp-haikuC-8 — run-301.log
+
+- wall time 06:23, 38 model steps, 47 tool calls (3 chat), top tools: status×6, goto×5, chat_read×4, dig_batch×3, dig_region×3, chat×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected at about 350 s connected time, as the prompt's remaining-time count ran out.
+
+## 2027-01-01 — Mcp-haikuD-6 — run-302.log
+
+- wall time 06:28, 54 model steps, 60 tool calls (2 chat), top tools: find_blocks×10, status×8, dig×6, goto×5, craft×5, dig_batch×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 365 connected seconds.
+
+## 2027-01-01 — Mcp-haikuE-5 — run-303.log
+
+- wall time 06:19, 46 model steps, 62 tool calls (4 chat), top tools: status×17, goto×12, find_blocks×7, chat_read×4, chat×4, inventory×3
+- persistent account; fill_region calls: 1. Final summary: This session ran to the full 360 seconds and I disconnected cleanly. There is still no house, no cobblestone and no stone pickaxe.
+
