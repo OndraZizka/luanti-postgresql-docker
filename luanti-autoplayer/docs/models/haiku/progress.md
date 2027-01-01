@@ -1852,3 +1852,18 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:23, 55 model steps, 70 tool calls (3 chat), top tools: status×11, place×7, fill_region×7, craft×6, notes×5, chat×3
 - persistent account; fill_region calls: 7. Final summary: The session ran the full 600 seconds and I disconnected at 603s. I ended with a sealed, unfinished cobble hut and no bed.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-548.log
+
+- wall time 10:27, 74 model steps, 84 tool calls (4 chat), top tools: status×34, chat_read×9, goto×9, notes×7, entities×5, chat×4
+- persistent account; fill_region calls: 0. Final summary: The 10-minute session is over and I've disconnected. I did not set a respawn point and did not finish a bed, so this session was mostly travel and planting.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-549.log
+
+- wall time 10:22, 70 model steps, 82 tool calls (3 chat), top tools: goto×22, status×17, wait×6, notes×5, map×4, chat_read×4
+- persistent account; fill_region calls: 0. Final summary: Session finished: connected for the full 600 s, then disconnected. The house was not started this session.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-550.log
+
+- wall time 10:17, 56 model steps, 73 tool calls (5 chat), top tools: goto×12, status×10, dig_batch×6, wait×6, notes×5, chat×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 601 seconds of connected play. The hut now has a working door, but I did not get a bed or a respawn point.
+
