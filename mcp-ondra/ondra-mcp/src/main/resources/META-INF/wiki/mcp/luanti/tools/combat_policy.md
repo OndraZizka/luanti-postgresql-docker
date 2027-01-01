@@ -6,6 +6,8 @@ Sets the standing combat policy. The avatar then carries it out by itself, withi
 
 ## Policies
 
+After connecting, the policy is `ATTACK_APPROACHING` with distance 5 until you set another. Unarmed (no sword or axe), you run from anything but a lone zombie or spider, when health is 12 or less, or when two or more hostiles come, whatever the policy (except `ATTACK_ON_SPOT`).
+
 - `ATTACK_ON_SPOT` (`distance` N, default 4): attack any mob within N nodes, even animals and villagers, never players. Use it to hunt, or when everything around you is meant to die.
 - `ATTACK_ENEMIES` (N, default 16): attack every hostile mob that can hurt you within N nodes, chasing it.
 - `ATTACK_APPROACHING` (N, default 5): fight back only against a hostile mob that comes closer and is within N nodes. Good while working: it does not chase.

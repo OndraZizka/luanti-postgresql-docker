@@ -128,18 +128,29 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
         return solid(f.offset(0, 1, 0)) || solid(f)
     }
 
-    private var lastSurface = 0L
-
-    /** Head under water and the breath running out: swim up (hold jump) for a moment, so a flooded pit does not drown the avatar while the model thinks. */
-    private suspend fun surface() {
-        val a = live.data.avatar
-        if (a.breath > SURFACE_BREATH || System.nanoTime() - lastSurface < 1_200_000_000L) return
+    private fun headInWater(): Boolean {
         val head = live.feetCell().offset(0, 1, 0)
-        val water = live.session.map.node(head)?.let { live.data.nodes[it.content] }?.isLiquid == true
-        if (!water) return
-        lastSurface = System.nanoTime()
-        val r = live.movement.holdKeys(setOf("jump"), 1.0)
-        if (r.reason != ch.zizka.luanti.avatar.skills.FailureReason.BUSY) note("head under water with breath ${a.breath}: swam up for a second, now at ${live.feetCell().y}")
+        return live.session.map.node(head)?.let { live.data.nodes[it.content] }?.isLiquid == true
+    }
+
+    /**
+     * Head under water and the breath running out: take the body (from any running action) and hold jump until the head is out of the water,
+     * so a flooded pit does not drown the avatar while the model thinks. Gives up after 8 seconds.
+     */
+    private suspend fun surface() {
+        if (live.data.avatar.breath > SURFACE_BREATH || !headInWater()) return
+        val lease = live.body.acquire("surface", preempt = true) ?: return
+        val startY = live.feetCell().y
+        val end = System.nanoTime() + 8_000_000_000L
+        try {
+            while (System.nanoTime() < end && live.data.avatar.hp > 0 && headInWater()) {
+                lease.input = ch.zizka.luanti.avatar.control.InputState(jump = true)
+                delay(100)
+            }
+        } finally {
+            lease.release("surfaced")
+        }
+        note("head under water with breath ${live.data.avatar.breath}: swam up from y=$startY to ${live.feetCell().y}")
     }
 
     private var lastUnbury = 0L

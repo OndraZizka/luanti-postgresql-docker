@@ -28,7 +28,7 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
     data class Setting(val kind: Kind, val distance: Double, val retreatHp: Int)
 
     @Volatile
-    var setting = Setting(Kind.DEFAULT, 0.0, 0)
+    var setting = Setting(Kind.ATTACK_APPROACHING, 5.0, DEFAULT_RETREAT_HP)
         private set
 
     private val pathfinder = Pathfinder()
@@ -224,7 +224,9 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
                     continue
                 }
                 val lowHp = s.retreatHp > 0 && live.data.avatar.hp <= s.retreatHp
-                val flee = s.kind == Kind.RUN_AWAY || lowHp || (creeper(nearest) && s.kind != Kind.ATTACK_ON_SPOT) ||
+                val unarmedWeak = s.kind != Kind.ATTACK_ON_SPOT && live.combat.bestWeaponScore() < Reflexes.ARMED_SCORE &&
+                    (live.data.avatar.hp <= UNARMED_SAFE_HP || ts.size >= 2 || WEAK.none { name(nearest).contains(it) })
+                val flee = s.kind == Kind.RUN_AWAY || lowHp || unarmedWeak || (creeper(nearest) && s.kind != Kind.ATTACK_ON_SPOT) ||
                     (ts.count { live.profile.isHostile(it) } >= 4 && live.combat.bestWeaponScore() < Reflexes.ARMED_SCORE)
                 if (flee) {
                     fled++
@@ -268,6 +270,8 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
         const val ROUTE_CACHE_NANOS = 1_500_000_000L
         const val ROUTE_EXPANSIONS = 2500
         const val UNCERTAIN_RANGE = 8.0
+        const val UNARMED_SAFE_HP = 12
+        val WEAK = listOf("zombie", "spider", "husk")
         const val STALL_NANOS = 6_000_000_000L
         const val IGNORE_NANOS = 30_000_000_000L
         const val GRACE_NANOS = 900_000_000L
