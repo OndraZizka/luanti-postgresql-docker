@@ -224,6 +224,10 @@ interface AvatarApi {
     suspend fun recoverItems(timeoutSeconds: Double = 60.0, progress: Progress = Progress.NONE): Outcome
 
     // ---- fighting -------------------------------------------------------------------------------------------
+    /** Right-clicks an entity with the wielded item (shear a sheep, feed an animal). */
+    suspend fun useEntity(entityId: Int?, name: String?, item: String?): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "use_entity is not implemented by this avatar")
+
     suspend fun attack(entityId: Int? = null, name: String? = null, hits: Int = 20, timeoutSeconds: Double = 30.0, retreatHp: Int = 6, progress: Progress = Progress.NONE): Outcome
 
     suspend fun shoot(entityId: Int? = null, target: NodePos? = null, weapon: String? = null, charge: Double = 1.0): Outcome

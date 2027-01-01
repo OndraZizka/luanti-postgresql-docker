@@ -586,6 +586,13 @@ internal class ToolHandlers(
                 if ((item == null) == (node == null)) throw InvalidArgumentException("Provide exactly one of 'item' or 'node'.")
                 direct { avatar.describe(item ?: node!!) }
             }
+            "use_entity" -> {
+                val entity = a.int("entity")
+                val nameValue = a.string("name")
+                if ((entity == null) == (nameValue == null)) throw InvalidArgumentException("Provide exactly one of 'entity' or 'name'.")
+                val item = a.string("item")
+                direct { avatar.useEntity(entity, nameValue, item) }
+            }
             "attack" -> {
                 val entity = a.int("entity")
                 val nameValue = a.string("name")

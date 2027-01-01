@@ -1,3 +1,4 @@
+animals: fences and pens, breeding, shearing sheep for wool, shears from iron, what iron makes
 situations: stuck in a pit, hunted by mobs, need to craft, low health, night, no wood, mining for iron, lost: what to do and which tools
 shelter: build the 5x5 two-high starter ring with one call; placement rules
 daynight: day_phase values and what to do at night, dawn, day and dusk

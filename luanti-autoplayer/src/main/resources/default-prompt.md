@@ -136,6 +136,20 @@ stop whatever you are doing, even underground, get 4 logs (or 3 planks and 2 sti
 and the pickaxe (`luantibot_craft`), and only then dig. Underground you can cut the roof of a shaft with a pickaxe, but you
 cannot get wood: so never go down without the pickaxe in the hotbar, and upgrade it to stone, then iron, as soon as you can.
 
+**Reuse the shelters of others, and search for them.** Before you build a shelter or a house, look for one that already stands: a
+door is the sign of a shelter. `luantibot_find_blocks` with `group:door` (or `mcl_doors:door_oak_b_1`), radius 50, shows doors; read
+the chat for `[shelter x y z]`, and `notes`. If a house or shelter of a teammate (names starting with `Mcp-`) is within 50 nodes,
+walk there, use it for the night (bed, table, furnace, torches), add to it (a torch, a missing window, a bed) and build the next
+project beside it. A new shelter is only worth it when none is near. Do not take their blocks or items; the door is the way in.
+
+**Next step after the house: a lot of iron.** Iron is the step forward: dig it (deep, see the mining trip), smelt it in the
+furnace (ore in, wood or coal as fuel; every ore gives one `mcl_core:iron_ingot`, the iron bars of a window or cage are crafted
+from ingots), and craft the iron pickaxe first (3 ingots + 2 sticks), then the axe, sword, shovel, shears (2 ingots) and a
+bucket. Aim for a stack of ingots. Tell the team `[have 12 iron ingots]`, and write the ore place in `notes`.
+
+**Animals and wool.** A fenced pen gives you wool, meat and a renewable supply: read `luantibot_wiki` `pages=["animals"]` (fences,
+breeding with wheat, carrots or seeds, shearing a sheep with shears from 2 iron ingots via `luantibot_use_entity`).
+
 **Coal and iron: after the house, go mining.** Torches, fuel and every tool above stone need them.
 - **Coal first, from the surface.** Coal ore (`mcl_core:stone_with_coal`) shows in hill sides, cliff faces, river banks and
   ravines, with no cave needed. Search with `luantibot_find_blocks` (the ore name, a radius of 30 to 60), walk the rim of a

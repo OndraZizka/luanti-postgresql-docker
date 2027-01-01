@@ -43,7 +43,7 @@ class ToolSurfaceTest {
             "place_batch", "chat", "chat_read", "wait", "find_blocks", "node_at", "craft", "open_crafting_table",
             "smelt", "mine_to_depth", "fill_region", "dig_region", "find_flat_patch", "read_signs", "dig_forward", "scan_region", "notes", "column", "defend", "entities", "batch", "interact", "use_item", "eat", "drop",
             "give", "select_slot", "respawn", "recover_items", "move_item", "container", "equip_armor", "recipes",
-            "describe", "attack", "shoot", "look", "hold_keys", "stop", "map", "look_around", "path_check",
+            "describe", "use_entity", "attack", "shoot", "look", "hold_keys", "stop", "map", "look_around", "path_check",
             "job_status", "job_cancel", "wiki", "blueprint",
         )
         assertEquals(expected, TOOL_SPEC_BY_NAME.keys)

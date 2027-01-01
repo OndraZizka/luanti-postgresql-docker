@@ -74,6 +74,38 @@ class Combat(private val live: Live) {
         return Outcome.done(mapOf("hits" to landed, "target" to first.name, "target_gone" to (gone || !stillThere), "hp" to data.avatar.hp, "weapon" to live.inventory.wielded()?.name))
     }
 
+    /**
+     * Right-clicks an entity (an animal, a villager, a boat): shears a sheep, feeds or breeds an animal, milks a cow with the
+     * item wielded. Walks up to it first; never hits.
+     */
+    suspend fun useEntity(entityId: Int?, name: String?, item: String?): Outcome {
+        if (data.avatar.hp <= 0) return Outcome.fail(FailureReason.DEAD, "the avatar is dead")
+        val target = resolve(entityId, name) ?: return Outcome.fail(FailureReason.NO_SUCH_TARGET, "no matching entity in view (entities lists them)")
+        if (target.isPlayer) return Outcome.fail(FailureReason.NOT_ALLOWED, "use_entity is for animals and objects, not players")
+        if (item != null) live.inventory.wield(item) ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "no '$item' in the inventory")
+        val lease = live.body.acquire("use_entity") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (stop it first)")
+        val end = System.nanoTime() + 20_000_000_000L
+        try {
+            while (System.nanoTime() < end) {
+                val t = live.session.entities[target.id] ?: return Outcome.fail(FailureReason.NO_SUCH_TARGET, "the entity is gone")
+                val me = live.body.state.position
+                val d = live.dist(t.center, me.copy(y = me.y + 1.5))
+                live.movement.lookAt(null, target.id)
+                if (d <= 3.0) break
+                lease.input = InputState(moving = true)
+                delay(50)
+            }
+            lease.input = InputState()
+            delay(100)
+            val held = live.inventory.wielded()?.name
+            live.session.send(Interact(InteractAction.PLACE, data.avatar.selectedSlot, PointedThing.Entity(target.id), live.body.pose()))
+            delay(600)
+        } finally {
+            lease.release("use_entity ended")
+        }
+        return Outcome.done(mapOf("entity" to target.id, "name" to target.name, "held" to live.inventory.wielded()?.name, "note" to "check inventory and entities to see what changed (wool, milk, a heart or a baby)"))
+    }
+
     /** Best weapon score among carried items (1.0 is the bare hand). */
     fun bestWeaponScore(): Double =
         data.inventory["main"]?.slots.orEmpty().filterNotNull().mapNotNull { s -> live.itemDef(s.name)?.takeIf { it.tool != null }?.let { live.profile.weaponScore(it) } }.maxOrNull() ?: 1.0

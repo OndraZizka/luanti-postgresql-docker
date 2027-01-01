@@ -266,6 +266,11 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "item" to stringField("Item or node name."),
         "node" to stringField("Node name; use instead of item."),
     )),
+    spec("use_entity", "Right-click an animal or object with an item: shear a sheep (shears), feed an animal (wheat, carrot, seeds) to breed it, milk a cow (bucket). Walks up to it.", listOf(
+        "entity" to intField("Target entity id; use this or name."),
+        "name" to stringField("Target entity name; use this or entity."),
+        "item" to stringField("Optional item to hold, for example mcl_tools:shears or mcl_farming:wheat_item."),
+    )),
     spec("attack", "Attack a nearby entity.", listOf(
         "entity" to intField("Target entity id; use this or name."),
         "name" to stringField("Target entity name; use this or entity."),
