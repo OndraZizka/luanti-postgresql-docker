@@ -138,7 +138,7 @@ The "Deep State" plaza around (0, 0) is protected: digging and placing fail ther
 and `place` rejected). That is the server's rule: do not work around it or retry a failed cell. The signs say: "Hi! Spawn is protected.
 Please go 100 blocks away and feel free to experiment. Do not build columns, do not destroy villages." Protection reaches 15 to 20+
 nodes beyond the plaza walls ("the server did not remove ... (too fast, out of reach, or protected)"); builds at x=46 and x=62 worked.
-Walk about 100 nodes out to open natural ground, stay clear of villages, build no tall columns. Test with one `luantibot_dig` of a single
+The spawn wall has copper doors (`mcl_copper:door_*`): they cannot be opened by hand (iron-type, redstone only); do not stand at them toggling, leave by the open sides of the plaza. Walk about 100 nodes out to open natural ground, stay clear of villages, build no tall columns. Test with one `luantibot_dig` of a single
 dirt node before a large `luantibot_dig_region`; if refused, go farther. `luantibot_dig_region` stops after four refused removals with
 `protected_area_suspected`. SERVER_REJECTED on plainly free cells means protected: move 25+ nodes on, to open natural ground.
 
