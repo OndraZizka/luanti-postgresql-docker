@@ -7,7 +7,7 @@ Get logs: find the nearest trees, walk to the lowest log of a trunk and cut it (
 ## Arguments
 
 - `radius` (integer; default 40): Search radius in nodes, 4 to 64.
-- `timeout` (number; default 120.0): Action deadline in seconds.
+- `timeout` (number; default 10.0): Action deadline in seconds, 2 to 10; the call never takes longer than 10 seconds (walking, cutting and picking up the logs).
 - `wait` (number): Seconds this call may block; default is 60.
 - `async` (boolean; default false): Return a job id immediately instead of waiting.
 

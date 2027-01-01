@@ -150,7 +150,7 @@ internal class ToolHandlers(
             if (explicit < 0.0) throw InvalidArgumentException("Argument 'wait' must be zero or more seconds.")
             return explicit
         }
-        if (name == "chop_tree") return (reader.double("timeout", 120.0) ?: 120.0) + 5.0
+        if (name == "chop_tree") return 15.0
         if (!TOOL_SPEC_BY_NAME.getValue(name).compatibility) return DEFAULT_NEW_JOB_WAIT_SECONDS
         if (name == "craft") return DEFAULT_NEW_JOB_WAIT_SECONDS
         val timeoutDefault = when (name) {
@@ -458,7 +458,7 @@ internal class ToolHandlers(
             }
             "chop_tree" -> {
                 val radius = a.int("radius", 40)!!
-                val timeout = a.double("timeout", 120.0)!!
+                val timeout = a.double("timeout", 10.0)!!
                 withProgress { progress -> avatar.chopTree(radius, timeout, progress) }
             }
             "column_below" -> {
