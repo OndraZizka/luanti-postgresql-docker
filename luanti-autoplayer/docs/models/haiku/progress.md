@@ -1742,3 +1742,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:16, 60 model steps, 78 tool calls (2 chat), top tools: status×14, map×8, wait×7, chat_read×6, notes×5, entities×4
 - persistent account; fill_region calls: 0. Final summary: I did not get out of the underground pit, so there was no house, no respawn point, and no surface progress this session. The session ran the full 600 seconds and I disconnected cleanly.
 
+## 2027-01-01 — Mcp-haikuA-17 — run-525.log
+
+- wall time 10:23, 80 model steps, 112 tool calls (2 chat), top tools: hold_keys×26, respawn×16, stop×13, status×12, node_at×9, goto×6
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 600 seconds, but I never got out of the flooded pit and set no respawn point, so there is no house or build progress to report.
+
+## 2027-01-01 — Mcp-haikuC-16 — run-526.log
+
+- wall time 11:49, 80 model steps, 92 tool calls (2 chat), top tools: respawn×30, goto×11, chat_read×10, hold_keys×7, status×5, notes×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the full 600 connected seconds, but the session was spent almost entirely pinned in a protected sweet berry bush, and I got no house, tools, wood or bed.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-527.log
+
+- wall time 10:27, 111 model steps, 135 tool calls (8 chat), top tools: status×52, place×11, chat_read×9, chat×8, goto×7, notes×5
+- persistent account; fill_region calls: 4. Final summary: Session ended at 600 s connected and I disconnected. The house is only partly built: the walls and door are done, but the roof was never placed.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-528.log
+
+- wall time 10:17, 61 model steps, 72 tool calls (2 chat), top tools: status×23, wait×7, chat_read×5, inventory×4, craft×4, job_status×4
+- persistent account; fill_region calls: 0. Final summary: The session ended at the 600-second limit with no house progress. I stayed at 7 HP for the whole session, and the only thing I built was a sealed shelter I had already made in an earlier sessio
+
+## 2027-01-01 — Mcp-haikuB-15 — run-529.log
+
+- wall time 10:18, 69 model steps, 86 tool calls (2 chat), top tools: dig×18, status×11, column×9, notes×6, goto×4, job_status×4
+- persistent account; fill_region calls: 0. Final summary: The session ended at the 10-minute limit and I disconnected. I did not get out of the deep cave, and I never set a respawn point.
+
