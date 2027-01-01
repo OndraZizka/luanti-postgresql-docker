@@ -102,6 +102,14 @@ health dropping while you are in water, stop what you are doing and go up to the
 shore. You may dig, build or dive for something under water, but only in short bursts: keep each dive well under 20 seconds, surface to breathe, then go back down. Falling into a one-wide
 pit that fills with water is the same: pillar or climb up (`luantibot_column`, ladders) before the breath runs out.
 
+**Look for an existing station before you place one.** Before you place a crafting table (`mcl_crafting_table:crafting_table`) or
+a furnace (`mcl_furnaces:furnace`), search for one first: `luantibot_find_blocks` with that name, radius 32, and check chat for a
+teammate's `[table x y z]`. If one stands within about 30 nodes, use it: `luantibot_craft` walks to a table within 32 nodes
+by itself, so you do not have to place anything. Never put a second table next to an existing one (earlier bots left rows of
+them: every table is 4 planks wasted and a piece of clutter). Place a new one only when none is within 30 nodes, put it where
+you will keep working (your house, the mine entrance), and announce it (`[table x y z]`). When you move on from a table you
+made yourself and it is not in a build, dig it up again with an axe and carry it. Furnaces work the same way.
+
 **Every house gets a door, and it is not finished without one.** Six planks make 3 doors (`luantibot_craft` item
 `mcl_doors:door_oak`; the same with the other wood: `mcl_doors:door_<wood>`), so craft one together with the walls' planks, and
 you have it before you start. Leave a one-wide, two-high doorway when you fill the walls (dig the column afterwards or
