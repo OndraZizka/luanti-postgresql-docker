@@ -1777,3 +1777,13 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:18, 40 model steps, 57 tool calls (3 chat), top tools: status×9, craft×8, dig_batch×6, inventory×5, map×4, notes×3
 - persistent account; fill_region calls: 0. Final summary: The session ran its full 5 minutes and I disconnected. I could not set a respawn point, and I never got out of the cave.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-533.log
+
+- wall time 10:22, 67 model steps, 85 tool calls (5 chat), top tools: dig_batch×12, status×11, goto×10, map×6, inventory×5, notes×5
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 600 seconds and I disconnected, but I never reached the surface, set a respawn point, or started the house.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-534.log
+
+- wall time 10:28, 54 model steps, 75 tool calls (4 chat), top tools: status×13, chat_read×12, place×6, wait×6, notes×5, map×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the 10-minute session (601 s connected). The house is still not finished and I did not set a respawn point.
+
