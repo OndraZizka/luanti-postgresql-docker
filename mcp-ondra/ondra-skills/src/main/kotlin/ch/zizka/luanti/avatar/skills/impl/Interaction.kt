@@ -320,6 +320,28 @@ class Interaction(private val live: Live, private val movement: Movement, privat
 
     // ---- interact ---------------------------------------------------------------------------------------------
 
+    /** Walk to the nearest bed in the loaded map, right-click it and report the server's answer ("New respawn position set!"). */
+    suspend fun setRespawn(): Outcome {
+        dead()?.let { return it }
+        val ids = live.observation.idsFor("group:bed")
+        val me = live.feetCell()
+        val beds = if (ids.isEmpty()) emptyList() else live.session.map.find(ids, me, 96, 60).positions
+            .filter { nodeDef(it)?.name?.endsWith("_bottom") ?: true }
+            .sortedBy { (it.x - me.x) * (it.x - me.x) + (it.y - me.y) * (it.y - me.y) + (it.z - me.z) * (it.z - me.z) }
+        if (beds.isEmpty()) return Outcome.fail(FailureReason.NO_SUCH_TARGET, "no bed within 96 nodes in the loaded map; craft one (3 wool + 3 planks) or walk to the spawn beds near (0, 9, 0) and call again")
+        val seq = live.session.chat.since(0, 1_000_000).lastOrNull()?.seq ?: 0L
+        var last: Outcome? = null
+        for (bed in beds.take(3)) {
+            val r = interact(bed, false, null)
+            last = r
+            if (!r.ok) continue
+            delay(1500)
+            val said = live.session.chat.since(seq, 50).map { it.text }.filter { it.contains("respawn", ignoreCase = true) || it.contains("sleep", ignoreCase = true) || it.contains("bed", ignoreCase = true) }
+            if (said.any { it.contains("respawn", ignoreCase = true) }) return Outcome.done(mapOf("bed" to cell(bed), "server_said" to said, "respawn_set" to true))
+        }
+        return Outcome.fail(FailureReason.NO_EFFECT, "clicked ${beds.take(3).map { cell(it) }} but the server did not confirm a respawn point" + (last?.takeIf { !it.ok }?.let { " (last: ${it.detail})" } ?: "") + "; a bed in protected land or a monster nearby can block it. Try another bed")
+    }
+
     suspend fun interact(pos: NodePos, sneak: Boolean, item: String?): Outcome {
         dead()?.let { return it }
         val def = nodeDef(pos) ?: return Outcome.fail(FailureReason.NO_SUCH_TARGET, "${cell(pos)} is not loaded yet")

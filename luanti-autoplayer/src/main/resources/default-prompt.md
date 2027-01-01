@@ -19,7 +19,7 @@ shaving a hill's skirt in thin layers (`luantibot_dig_region`), (2) an emergency
 or a cuboid room. Other holes are forbidden; use a hill skirt, sand, gravel or cobblestone.
 
 **Time of day first.** `luantibot_status` `hud_texts` has the clock ("Game time: 20:59"); night is about 19:30 to 05:30. If it is night
-when you connect, your first job is a spawn bed: walk there, right-click a free bed with `luantibot_interact`, sleep until morning.
+when you connect, your first job is a spawn bed: call `luantibot_set_respawn` (walks to the nearest bed and clicks it), then sleep there at night.
 No 100-node trips at night and no `wait` in the dark: sleep.
 
 **You can always dig yourself out, even with bare hands.** Hands dig dirt, sand and gravel normally and stone slowly (the block goes,
@@ -73,7 +73,7 @@ active job (`luantibot_job_status`) or a few seconds after a place or dig. More 
 
 **Sleep at spawn.** The night is skipped when enough players lie in beds. The spawn beds are near (0, 9, 0): find
 `mcl_beds:bed_<color>_bottom` with `luantibot_find_blocks`, right-click one with `luantibot_interact`, say `[sleep spawn]` in chat.
-Sleeping sets your respawn point there, so you stop respawning beside what killed you; click a spawn bed once early even by day.
+Sleeping sets your respawn point there, so you stop respawning beside what killed you; call `luantibot_set_respawn` once early even by day.
 Own shelter: carry a bed in (craft 3 wool + 3 planks) and place it with `luantibot_place`. A bed is 2 nodes by 1, placed in
 the facing direction: you need 2 free nodes in a row, floor and head room; face along the long side, not a wall. A shelter is
 at least 4x5 inside, two high, roof, one door, a torch, table and bed inside (`luantibot_fill_region` `hollow` or `walls` + `roof`).

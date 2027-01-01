@@ -112,6 +112,7 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
     spec("area_heightmap", "The ground around you seen from above as a square of characters, one per x/z column: the height of the ground relative to where you stand. 0 = same level, A..Z = 1..26 higher, a..z = 1..26 lower, ? = unknown. Diameter up to 99. Spot hills, pits, cliffs and flat places at a glance.", listOf(
         "diameter" to intField("Square edge in nodes, odd, 1 to 99 (an even number is raised by one).", 25),
     ), emptyList()),
+    spec("set_respawn", "Set your respawn point: walks to the nearest bed, right-clicks it and reports the server's answer (\"New respawn position set!\"). Do this first, right after connecting, so that death does not put you back in a hole. Without a bed you respawn at a random place.", emptyList(), emptyList()),
     spec("cube_bitmap", "The solidity of the cube around you as a compact bitmap: seen from above, every x/z column is one base-62 number (0-9a-zA-Z) whose bits say, from the lowest node up, whether a node can be passed through (0) or not (1). Diameter up to 49. Decode it yourself to plan routes, holes and walls.", listOf(
         "diameter" to intField("Cube edge in nodes, odd, 1 to 49 (an even number is raised by one).", 15),
     ), emptyList()),

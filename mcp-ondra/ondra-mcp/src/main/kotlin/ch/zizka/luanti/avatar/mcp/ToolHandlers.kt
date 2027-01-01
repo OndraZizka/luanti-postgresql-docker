@@ -389,6 +389,7 @@ internal class ToolHandlers(
                 val diameter = a.int("diameter", 25)!!
                 direct { avatar.areaHeightmap(diameter) }
             }
+            "set_respawn" -> direct { avatar.setRespawn() }
             "cube_bitmap" -> {
                 val diameter = a.int("diameter", 15)!!
                 direct { avatar.cubeBitmap(diameter) }

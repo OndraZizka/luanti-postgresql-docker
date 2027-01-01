@@ -8,8 +8,8 @@
 
 ## Step 1: set your respawn point at a bed
 
-**Your FIRST action, before `notes tail`, `wiki` or anything else (only `status` may come before).** Walk to the spawn beds near
-(0, 9, 0) and right-click one with `luantibot_interact`; chat answers "New respawn position set!" (else try another bed). Without it
+**Your FIRST action, before `notes tail`, `wiki` or anything else (only `status` may come before).** Call `luantibot_set_respawn`: it walks to the nearest spawn bed
+(near (0, 9, 0)), clicks it and reports "New respawn position set!" (if it fails, call it again). Without it
 the server respawns you anywhere, often beside what killed you (bots died 10 to 15 times in a row in one pit). Works by day.
 `connect` lists `nearest_beds` (three nearest, position and distance); empty means the map is not loaded yet: use `luantibot_find_blocks`
 `group:bed` (radius 32) in a few seconds. Write "respawn set" with `notes`. After every death: `status`, and if far from a bed, walk to it first.

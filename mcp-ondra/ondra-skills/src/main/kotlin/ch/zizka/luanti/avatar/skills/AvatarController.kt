@@ -236,6 +236,7 @@ class AvatarController(
         live?.interaction?.place(pos, item, against, sneak, facingYaw) ?: off()
     override suspend fun placeBatch(positions: List<NodePos>, item: String?, progress: Progress) =
         live?.batches?.placeBatch(positions, item, progress) ?: off()
+    override suspend fun setRespawn() = live?.interaction?.setRespawn() ?: off()
     override suspend fun interact(pos: NodePos, sneak: Boolean, item: String?) = live?.interaction?.interact(pos, sneak, item) ?: off()
     override suspend fun mineToDepth(targetY: Int, timeoutSeconds: Double, progress: Progress) = live?.combat?.mineToDepth(targetY, timeoutSeconds, progress) ?: off()
     override suspend fun respawn(): Outcome {

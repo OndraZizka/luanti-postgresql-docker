@@ -162,6 +162,9 @@ interface AvatarApi {
     suspend fun placeBatch(positions: List<NodePos>, item: String? = null, progress: Progress = Progress.NONE): Outcome
 
     /** Right-clicks a node: doors, levers, buttons, chests, crafting tables. */
+    suspend fun setRespawn(): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "set_respawn is not implemented by this avatar")
+
     suspend fun interact(pos: NodePos, sneak: Boolean = false, item: String? = null): Outcome
 
     suspend fun mineToDepth(targetY: Int, timeoutSeconds: Double = 900.0, progress: Progress = Progress.NONE): Outcome
