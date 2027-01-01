@@ -23,3 +23,4 @@
 - Mcp-haikuD-6 run9: oaks near shelter protected. Logs at 31,8,-154 (open): 5 logs, planks, wood pickaxe+axe at table 49,9,-141. Coal 44,3-4,-141 in protected area.
 - D-6 run10: stone pickaxe at table 92,5,-108 (placed) deep at 91,5,-108. Coal digs here drop nothing (3 tried). Trees 75-79,12-14,-127 floating.
 - D-6 run10 late: coal from stone at 90,5,-109 and 91,4,-109 (dug stone, not coal-ore). Torch at 91,5,-109 wall. Table 92,5,-108. Stone pick+axe done.
+- D-7 (new account, empty): spawn trees protected. Fell in pit at -72,0,9 (stone walls); dug out by hand (stone by hand 7.5s, no drop). Mangrove -70,9,4 unreachable so far.

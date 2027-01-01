@@ -19,3 +19,6 @@
 - Run 12: wood trip west. Free oak trunk at -78,5,3 (cut bottom, fell: 5 logs). Mangrove at -69..-74,4..9,1..7 gave 4 logs. Goto to -120,10,10 got stuck at -45,5,12.
 - Run 13: wood pickaxe at -74,4,8 table. Stone only at y2 under grass around -80..-95,-2..-11 (garden near -80,5,1: do not dig). Dug 2 dirt by mistake, filled with planks.
 - Run 13: far west (-185,17,-20): netherrack, magma and LAVA at x-182..-176, z-22..-12. Avoid. Flat stone only at y2-3 under grass along x -80..-160.
+- Run 14: no cobble yet. Oak planks dropped at -63,4,5 for D-7 (pit at -72,0,9). Stone only 3-4 under grass at -19,4,-20 too.
+- Run 14: give tool did not transfer items (reported given, left on ground). Planks dropped at -62,4,2 for D-7. Mangrove logs still on E.
+- Run 14 end: still no cobble. Stone only 3-4 under grass (-19,4,-20; -72,1,8 pit). Planks dropped at -62,4,2 for D-7 (left). 4 mangrove logs still on me.

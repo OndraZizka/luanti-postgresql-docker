@@ -20,6 +20,7 @@ Newest at the bottom of each group. `fixed` means committed, not necessarily ver
 | NOT_CONNECTED errors after a resume or drop (14 in round 2/20) | round 2 of the 20 | fixed: the MCP connects by itself (LUANTI_* env) when a tool needs the game |
 | `goto` "kept getting stuck on the way to" (8 of 13 UNREACHABLE) | rounds 1-2 | open: look at where (protected area edges? fences? leaves) |
 | `column` refused under a leaf canopy (leaves counted as a ceiling) in 3 of 5 runs | round 3 of the 20 | fixed: leaves are ignored as a ceiling and dug away before each jump |
+| Death loop at dusk: 13 deaths in one run (spider, drowned) | round 4 of the 20 | situations page: sprint away, column or hole, sword first; open: keep count of deaths in status |
 | Ladders never crafted, coal/iron/smelting never reached | rounds 4-11 | faster start plan; more wood; see prompt timeline |
 
 ## Tool ideas (not built)

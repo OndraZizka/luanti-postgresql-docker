@@ -61,7 +61,10 @@ class Columns(private val live: Live) {
             } finally {
                 lease.release("jumped")
             }
-            if (!risen) return Outcome.fail(FailureReason.NO_EFFECT, "could not jump higher (a block overhead?) at level $level", resultOf(built, start, item))
+            if (!risen) {
+                val above = (1..3).joinToString(", ") { d -> live.nodeName(base.offset(0, d, 0)) ?: "unknown" }
+                return Outcome.fail(FailureReason.NO_EFFECT, "could not jump higher at level $level; the 3 cells above your feet are: $above (dig what is solid, or you are standing in something that holds you: water, a cobweb, a fence)", resultOf(built, start, item))
+            }
             var placed = live.interaction.place(base, item, null, false, null)
             if (!placed.ok && placed.detail?.contains("is occupied by") == true) {
                 // A flower or grass plant in the feet cell: clear it, then place again.
