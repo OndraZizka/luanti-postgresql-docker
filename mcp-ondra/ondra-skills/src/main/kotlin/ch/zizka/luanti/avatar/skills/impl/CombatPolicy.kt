@@ -239,8 +239,14 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
                         ax += dx / dd / dd
                         az += dz / dd / dd
                     }
-                    live.body.face(fleeHeading(ax, az), 0.0)
-                    val hop = now - lastHop > 700_000_000L
+                    var heading = fleeHeading(ax, az)
+                    // Against archers a straight line is the easiest target: weave from side to side.
+                    if (ts.any { ranged(it) }) heading += if ((now / 500_000_000L) % 2 == 0L) 35.0 else -35.0
+                    live.body.face(heading, 0.0)
+                    // Hopping slows the sprint; jump only when something solid stands in the way.
+                    val rad = Math.toRadians(heading)
+                    val ahead = NodePos(Math.round(me.x - Math.sin(rad)).toInt(), live.feetCell().y, Math.round(me.z + Math.cos(rad)).toInt())
+                    val hop = solid(ahead) && now - lastHop > 400_000_000L
                     if (hop) lastHop = now
                     lease.input = InputState(moving = true, aux1 = true, jump = hop)
                 } else {
@@ -265,7 +271,7 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
     }
 
     companion object {
-        const val DEFAULT_RETREAT_HP = 6
+        const val DEFAULT_RETREAT_HP = 8
         const val ARCHER_RANGE = 20.0
         const val ROUTE_CACHE_NANOS = 1_500_000_000L
         const val ROUTE_EXPANSIONS = 2500
