@@ -24,3 +24,13 @@
 - haikuH-4 17:05: respawn loop in pit 101,-16..-20,-241 (lake above). ~6 deaths, all drowning. Water-adjacent digs refused; jump rises only sometimes. Lesson: set a bed far from this lake first.
 - haikuH-4 19:50: escaped respawn pit by dig E (102,-21..-22,-241) and jump; now pocket 103,-26,-249 in water underground, night, no pickaxe. Surface is ~26 up. Need pickaxe or someone to dig a stair.
 - haikuH-4 22:10: alive in water-fed pocket 102,-26,-249 (feet in water, ceiling -23). Jump/column fail in water. No pickaxe, no bed known. Respawn pit 101,-16..-21,-241 is the trap.
+- haikuH-4 07:19 game: alive HP7 at 107,-44,-256 (sealed pocket). Lake column x107 z-256 from -41 up. Cobble seal at -41 refloods when dug. Reflex digs open water. Digging W at y-44.
+- haikuH-4 08:25 game: sealed at 107,-44,-256, HP stuck at 7 (no regen, no food). dig tools refuse at hp_low (<=8). Need food or pickaxe; ask team.
+- haikuH-4 end (600s): alive HP7 sealed at 107,-44,-256, no pickaxe, no food. Next: need pickaxe or food from team; don't dig x107 column.
+- haikuH-4 new session: at 107,-44,-256 sealed; hand-dug stone W 106,-44,-256 (7.5s each, no drop). Digging toward cave SW (z-261,y-46). Chat sent.
+- haikuH-4 (night 02:00): hand-dug tunnel 107,-44,-256..-259 (-43/-44) then down to 107,-46,-260 in a cave mouth; cobble seal at 107,-46,-261. Cave SW 103..106,-47..-49,-260 has hostiles 26+ away.
+- haikuH-4 map: water lake at y-35..-36 (x105-111,z-260); air chamber y-31..-34 above it; stone y-37..-42 between. Route up blocked by water. No pickaxe, HP 7 no regen, no food.
+- haikuH-4 end (602s, day 06:26): alive HP7 at 107,-46,-260, no pickaxe/food. Lesson: dig_batch/dig_region refuse at hp<=8, single dig works; goto needs 2-high headroom.
+- haikuH-4: shaft x102 z-260 flooded at y-33..-38 (lake edge). Dug pocket 101,-39,-260. Died 522s. No bed near; need pickaxe.
+- haikuH-4 end (~560s, night): respawned alive HP20 at 102,-40,-260 in shaft (sand pillar). Lake water at y-33..-38 above shaft; no pickaxe, no bed.
+- haikuH-4 lesson: digging up under a lake edge floods the shaft; cut the shaft away from water (check y-30..-36 maps), seal with sand before breaching.

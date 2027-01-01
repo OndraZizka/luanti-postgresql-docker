@@ -25,3 +25,10 @@
 - Haiku-F-3 night 2: died 2x (zombies, skeleton, spider) near 85..140,-27..-24. Hut 104,7,-34 has 7 spruce wall planks at y8, doorway 104,7..8,-33 open, no roof.
 - Haiku-F-3 (session 2, day): 9 planks, no trees near. Stone 218-219,18-19,14-16 (Protector HUD). Sealed pit 218,19,15 + torch. Cobble drops stopped there. 220-225 refused.
 - Haiku-F-3 (session 2 end): slept sealed pit 218,19,15 (table 218,19,16, torch 218,19,14). Protected area: refill of ~12 dug holes pending Ondra.
+- Haiku-F-3 dawn: died 3x at night near 166,10,58 and 174,9,93. Built 3x3 plank hut at 176,9,90, dirt roof; south doorway 176,9,89 pending.
+- Haiku-F-3 day: hut 176,9,90 has mangrove door (south, 176,9,89) + table 173,10,86. Spruce trees cut at 198,11,97. Planks in bag; no leaves nearby.
+- Haiku-F-3 end: hut door 176,9,89 opened; goto cannot path into hut (EXPANSION_LIMIT), stand at 176,10,88 and walk in. 24 oak + ~30 spruce planks, stone pickaxe, 2 doors.
+- Haiku-F-3 (session 3, night at ~22:30): bed 219,16,141 unreachable by goto (stuck). Sealed 1x1 pocket at 209,15..17,140 on farm edge: oak walls y15-17 ring, spruce roof y18. Exit = dig a wall.
+- Haiku-F-3 end, night 03:49: sealed 209,15,140. Bed 219,16,141 and hut 176,9,90 unreachable by goto. At dawn: dig out east, walk to bed, set respawn.
+- Haiku-F-3 s4: wood_* items are PLANKS (29). Pocket 209,15,140 exit blocked (goto/place fail). Door 213,16,140 closed. Bed 219,16,141 unreachable.
+- Haiku-F-3 s4 end: sealed pocket 209,15,140 (cobble 210,15/17/18,211,16; table 210,16,140). Exit: dig 210,15 cobble.

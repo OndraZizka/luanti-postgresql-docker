@@ -42,3 +42,10 @@
 - B-15: bed -3,9,1 is behind deepslate wall x=10. Copper door 10,9,-2 opens by interact from 11,9,-2 (b_1 to b_2), closes again. Goto can't path it.
 - B-15: via copper door 10,9,-2 (open, then walk W) into spawn build. Slept in bed -3,9,1 = Sweet Dreams, spawn set. Zero tools. Door trick works.
 - B-15 end: slept in bed -3,9,1 (spawn set). Copper door item picked up from 10,9,-2, given to Ondra. Still no tools, no wood.
+- B-15: died 4x at night to spiders (-3..-112, -52..-75). Mangrove (-3,12,-71) PROTECTED. Oak cut at (-107,8-12,-65). Wood pick, sword, axe made; table (-97,0,-22).
+- B-15 end: stuck in sealed pit at -65,-3,-33 (water above, planks at -65,-1,-33). Day now. Spare wood pick for Mcp-haikuD (~30 nodes away).
+- B-15 s(night): goto dig:true to -80,2,-37 tunneled to -48 depth and died 3x. Digging the pocket at -65,-3..-2,-33 let the lake (water -65,0..2,-33) flow in. Keep walls; seal with cobble.
+- B-15 night end: sealed water at -65,-6/-7,-33 and -67,-7,-33 with cobble. Digging beside lake water floods it: drowned 4x. Respawn lands in this pit.
+- B-15 end: lake water refills the pit at -66,-10..-7,-33; drowned 6x. Stone pickaxe crafted (table -67,-6,-33). Need a dry exit, not digging near water.
+- B-15: pit -66,-23..-15,-33 is a water shaft fed by the lake above. Respawn lands in it; dig refused beside water; drowned ~8x. Do not dig here.
+- B-15 end: still in flooded shaft -66,-25,-33 (respawn lands here). No dry exit found: dig refused beside water. Needs outside help.

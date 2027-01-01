@@ -34,3 +34,8 @@ Newest at the bottom of each group. `fixed` means committed, not necessarily ver
 - A `find_trees` tool that returns reachable trunks and marks floating ones, with the column height needed.
 - `shelters` tool: list doors and beds within 50 nodes with owners from chat, to reuse shelters.
 - An early refusal for digs inside protected areas (HUD text parse), to save turns.
+
+## Rounds 1-3 of the 8-bot series (runs 443-466)
+- Bots ignored "bed first" for four rounds; `set_respawn` (walks to the nearest bed and clicks it) is now called by 6 of 8, but every call failed: the bots stand at (0,0,0) or far out at ground level y=0..2 and the spawn beds are on the walled plaza at y=9..10. No route exists from there, and digging up is refused in the protected area. Ideas: bots need their own bed (3 wool + 3 planks, so sheep and shears), or the server needs a bed at ground level outside the plaza.
+- Drowning: B-15 died 14 times in one run in a pit that the lake kept refilling. Added a reflex: head under water and breath <= 6 holds jump for a second.
+- `area_heightmap` was called once in 24 runs, `cube_bitmap` in about half: the prompts should name them when planning a walk or a dig.

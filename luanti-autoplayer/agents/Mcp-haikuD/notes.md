@@ -41,3 +41,12 @@
 - Pit at (-50,-21,-40): no tools, water column x-50 z-40 y-18..-5 floods dug air. Bare-hand dig refused at hp<=8; stuck busy state clears with goto preempt to own pos.
 - Respawn in pit returns to (-50,-23,-40) rock: buried again. Shaft x-48 z-40 dug to y-20, no jump-up past -22. Need bed/spawn or stairs; digs sometimes miss coords, check node_at.
 - Jump only rises ~1 node: stand on solid floor (dug cells under you become air). Stair: dig step floor+headroom, then hop with hold_keys jump+forward. Shaft at x-47..-48 z-40 y-23..-21 made.
+- D-16: pit -46,-23,-40, no tools. Bare-hand stone/coal ~15 s/node. Dug coal -50,-21: water floods x-50 y-22..-20 (hp 12->4). Avoid x-50.
+- D-16: hp stays 4 (no food). dig_region stops hp_low; single dig works. Dug -43,-21/-22,-41 and -43,-21/-20,-42. Jump+forward did not climb onto stone -43,-22,-42.
+- D-16 map: iron ore at -43,-24,-43 and -44,-25,-45 (needs stone pick). Air shaft x-43 z-40 y-23..-18; steps at -43,-21..-20,-42 dug; -43,-22,-42 stone step (jump fails).
+- D-16 end: stuck at -43,-22,-41, hp 4 (no regen, no food). Next: centre z=-41.0 then forward+jump onto -43,-22,-42. haikuB has a wood pick spare.
+- Mcp-haikuD-15 run: pit -43,-22,-41, hp 4 no food. Hand stone dig = 7.5 s (expected_seconds). Stair needs 2 digs per level, ~28 levels to surface: too slow. Sent [TELEPORT] chat at night.
+- Stair tip (hand): dig_batch refuses at hp<=8 (hp_low), single dig works. goto never climbs 1 node; hold_keys jump 1s rises 1 into a dug cell; forward+jump needs a dug step.
+- D-15 end: hand stair east to x-38 at y-21 (dug x-42..-38, y-22..-20). Still sealed, ~25 levels to surface. [TELEPORT] asked; no reply by 380 s.
+- D-15 run5: hand stair up from -38,-21,-40 east: now at -31,-17,-40 (dug -34..-31 stair, 2-3 digs/level). goto dig fails; goto with tolerance 0 climbs 1 into dug cells. Need head cell dug before jump.
+- D-15 run5 end: hand stair at -28,-14,-40 (dug to y-13 at x-28..-29). Surface ~y+1 at x-32..-26 z-52..-44. ~14 more levels, 2-3 digs each. Continue east/up from here; no pickaxe.

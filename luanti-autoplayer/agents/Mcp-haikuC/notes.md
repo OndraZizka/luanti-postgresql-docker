@@ -48,3 +48,9 @@
 - C-16 s6: died ~8x to a zombie (id 7363) in cave -17,-8..-10,7. Respawn returns to the death spot underground, not the bed. goto dig:true went DOWN (to -22/-23). Bare-hand stone = 7.5 s per node.
 - C-16 s6: stuck in sealed cave -12,-14,13 (gravel column), no pickaxe, 0 blocks. Shaft dug x-12 z13 y-13..-10. Gravel -16..-17,-9..-8,13.
 - C-16 s6 end: bare-hand stair up x-12..-4 z13 y-14..-6 (diagonal steps, dig 3 per step). Top at -4,-6,13. Ondra ~22 nodes away. Stop at -3,-5.
+- Mcp-haikuC-16: spawn cave pit at (0,-3,4). Ladder col x0 z0: ladders at y2,4,5..8 (y3 gap, need ladder vs andesite (0,3,1)). Gravel floor placed (0,0,0). Bed (-3,9,1) NOT reached yet.
+- C-16 s7: spawn cave x0 z0 stuck: jump does not move, ladder (0,2,0) solid to planner, goto dig:true 0 dug. Bed -3,9,1 unreached. Need pickaxe/blocks.
+- C-16 s7 end: at (7,0,-6) HP 20, night 03:31, no respawn set, no pickaxe, 2 ladders. Zombies at 18+ nodes. Next: pickaxe or blocks, then bed.
+- C-16 s8: no bed found (set_respawn failed, none within 96). Dug dirt -3,4,-43 in Ondra's protected area by mistake (apologised). Cave exit: x7 z3..10 at y0 air, now at 7,0,3. No pickaxe, 2 ladders.
+- C-16 s8 end: at 7,0,-1 spawn-side cave. Shaft x7 z-1 y3..5 dug bare-handed (not protected). Needs blocks/ladders to climb. No pickaxe, no wood.
+- C-16 s8: bare-hand gravel OK at 0,-2,3 / -1,-3,2 / -2,-2,2 (spawn south side). Have 6 gravel + 2 ladders. Shaft x7 z-1 y3..5 still needs blocks.

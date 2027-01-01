@@ -56,3 +56,10 @@
 - S40 (A-17): stayed connected to 598s at 20,8,-3 (east of spawn build), HP 13 after a zombie hit. Still no respawn point, no coal, no cobble source. Beds walled off from the east side.
 - S41 (A-17 2027-01-01): spawn beds (-3..-7,9,1..2) walled in; copper doors at x10 z-2/-3 refuse hand opening. No respawn set. Dug 2 cobble at -21,3,-33/-34 inside Ondra Spawn_larger_deeper: restored.
 - S41 end (A-17): no logs, no shelter, no bed set. Night spent open at -40..-61,1,-21..-36 (unprotected). Tree at -74,9,-7 not reachable (stuck). Spawn enclosure doors refuse hand opening.
+- haikuA-17: night shelter at (-52,1,-21) on the sand beach, doors N/W/E (closed), dirt roof at y3. Bed (-16,10,5) unreachable by goto (water/hill).
+- haikuA-17 end: respawn bed still not set (beds at -16,10,5 / -7,9,1 unreachable from beach). Tree at -75,9,-7 stalled, no logs.
+- S42 (A-17 2027-01-01): no set_respawn tool here; bed -16,10,5 goto UNREACHABLE. Night, HP 1. Stuck in shallow water on gravel at -50,1,-24 (feet in water: column refuses). Planked -51,1,-24.
+- S42 end (A-17): HP 1 at -50,1,-22 on beach, feet in water (column refuses). No respawn set; bed -16,10,5 walled off. Night.
+- S43 (A-17): HP 1 all session, no regen. set_respawn OUT_OF_RANGE (bed -16,10,5 unreachable). dig_region stops hp_low; single dig works.
+- S43 end (A-17): HP 1 at -50,1,-21. Digging beach sand next to water floods cells; column refuses in water. Avoid digging here.
+- S43 end2 (A-17): in old beach shelter -52,1,-21; south sealed with dirt, roof place refused. HP 1 all session. Bed route blocked.

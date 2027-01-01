@@ -23,3 +23,11 @@
 - S13: at (-1,2,3) pit, 20:11 night. Dug (0,2,3),(0,3,3),(-2,3,3) ok; ceiling (-1,4,3),(-2,4,3) protected (refused). Column blocked by ceiling. Bed still unreached.
 - S13 end: still in pit -1,2,3 in Ondra's protected area at night. Sent [TELEPORT] and [help] chat, no reply. Stopped digging. Bed (-3,9,1) still unreached. Next: ask Ondra to open/teleport.
 - S13b: pit -1,2,3 protected above y=4 (x -5..-1). Tunnelled W at y=2-3 to x=-7 (open cave), spruce log at -7,2,6 cut. Cave W of spawn full of zombies at night. Bed (-3,9,1) still unreached.
+- S14: RESPAWN TRAP: after death you respawn at (-9,3,1), buried in protected granite; suffocation kills in ~10 s. Escape: stop, then hold_keys forward+jump 1.5s (moved to -9,2,2 / -9,2,4).
+- S14b: enclosed room near (-9,5-6,5-6) in Ondra's Spawn_larger_deeper area: digs refused, goto unreachable, bed (-7,9,1) unreachable. Sent [TELEPORT] once.
+- S14 end: alive at (0,0,1) on spawn stone, day. Bed (-3,9,1) unreachable (EXPANSION_LIMIT). Ladders (0,5,0),(0,9,7),(0,10,7) and (-18,7..8,6) are the only climbs found.
+- S15: set_respawn tool missing this session. At (0,0,0) in ladder shaft x0 z0 (ladders y2,4-8; (0,3,0) air). goto to ladder cells = EXPANSION_LIMIT; column refuses (ladder = ceiling). 22:10 night.
+- S15 end: back at (0,0,0) shaft, 20 HP, night 01:52. set_respawn tool absent; bed (-3,9,1) still EXPANSION_LIMIT via goto. defend walks you off (went to -7,0,-6 cave once).
+- S15 tip: shaft x0 z0 has an air gap at y3 between ladders y2 and y4. Try jumping from ladder (0,2,0) so the body overlaps (0,4,0); pathfinder does not route it.
+- S16 (Mcp-haikuG): bed trap again. Protected: y>=4 at x-5..-1 near (-1,4..5,0) and (-2,4,0) revert. Escape: dig (-1,3,0), column from (-1,0,0)/(-2,0,0), then tunnel W at y2 (-3..-6,2..3,0). Cave W.
+- S16 end: alive at -1,2,0 pit, night 20:30. Drop onto protected pit refused (SERVER_REJECTED). give walks you toward the player, unreachable. Team: C near 7,0,-1 needs blocks.

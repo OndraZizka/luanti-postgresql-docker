@@ -51,6 +51,7 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
                     }
                     deadSince = 0L
                     unbury()
+                    surface()
                     if (applyPolicy()) continue
                     if (data.avatar.hp <= fightMinHp) continue
                     val me = live.body.state.position
@@ -153,6 +154,20 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
         return solid(f.offset(0, 1, 0)) || solid(f)
     }
 
+    private var lastSurface = 0L
+
+    /** Head under water and the breath running out: swim up (hold jump) for a moment, so a flooded pit does not drown the avatar while the model thinks. */
+    private suspend fun surface() {
+        val a = live.data.avatar
+        if (a.breath > SURFACE_BREATH || System.nanoTime() - lastSurface < 1_200_000_000L) return
+        val head = live.feetCell().offset(0, 1, 0)
+        val water = live.session.map.node(head)?.let { live.data.nodes[it.content] }?.isLiquid == true
+        if (!water) return
+        lastSurface = System.nanoTime()
+        val r = live.movement.holdKeys(setOf("jump"), 1.0)
+        if (r.reason != ch.zizka.luanti.avatar.skills.FailureReason.BUSY) note("head under water with breath ${a.breath}: swam up for a second, now at ${live.feetCell().y}")
+    }
+
     private var lastUnbury = 0L
 
     /** Digs out the avatar's own head and feet nodes, so a buried avatar can breathe and the caller can then plan a way up. */
@@ -172,6 +187,7 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
 
     companion object {
         const val MAX_EVENTS = 20
+        const val SURFACE_BREATH = 6
         const val ENGAGE_DISTANCE = 4.5
         const val FIGHT_MIN_HP = 7
         const val HIT_AND_RUN_DISTANCE = 2.6

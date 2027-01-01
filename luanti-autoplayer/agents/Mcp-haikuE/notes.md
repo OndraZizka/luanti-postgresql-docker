@@ -40,3 +40,12 @@
 - E-14 end: shelter 3x3 cobble walls+roof at x77-79 y5-7 z-179..-177, door oak at 77,5,-178 (not yet closed). Cave to surface via column at x73 z-178.
 - E-14: hut 77-79,5-7,-179..-177 sealed except door 77,5,-178: interact toggles it, but goto cannot path into interior (78,5,-178). Fix: make a doorway with a walk-in cell or remove a wall.
 - E-14 end: 6 logs, 8 planks, table at 74,5,-177 (by cave pit 73,4,-178), wood sword made. Pick+sword in hand. Night shelter unfinished (door does not path).
+- Run E-15 (night, cave): cuboid in stone at 52-54,-14..-13,-137..-135 dug (pick must be in HOTBAR, not main slot, or dig is by hand). Table 55,-18,-134; furnace 53,-19,-132.
+- E-15: iron at 50,-10,-133 and 45,-23,-134 (dig_region refused 45-50,-22..-23,-134 as 'protected_area_suspected'; HUD Protector Area). Coal dug at 58,-19,-134 gave no drop. Planks 16 from logs.
+- E-15 end: HP 3 after a goto dig mangled y (goto to 46,-23,-133 ended 46,-13; goto 48,-11 hit mobs). Hiding 58,-17,-125 in cave, no seal. Heal before mining.
+- E-16 night: respawned in cave 54,-21,-135 (no bed within 32). Sealed 1x2 pocket at 52,-19..-18,-137: oak planks around and on top (cube_bitmap verified). Bed still unset.
+- Tip: place(against) walked me off the cell and missed; fill_region mode solid over a 3x3 box seals a pocket around you (cells you stand in are skipped). Verify with cube_bitmap diameter 5.
+- E-16 end: still sealed at 52,-19,-137, hp 20, game 03:53. Carry 2 pickaxes, 2 swords, ~20 planks, 5 torches, 6 logs, 3 saplings. Bed -3,9,1 not reached; no respawn set.
+- E-17: goto dig:true from pocket 52,-19,-137 reached 74,-16,-177 via cave; skeletons killed me there (respawn 74,-17,-177). Surface hut door 77,5,-178: goto cannot path through it (EXPANSION_LIMIT).
+- E-17 end: surface at 75,5,-178 in a 1-wide pocket (planks at 74/76,5,-178 and 75,5,-177/-179; head level open). HP 17. No respawn bed set. Stone pick must sit in hotbar (slot 2) to dig stone.
+- E-17 night end: chased a skeleton from the hut pocket to 86,2,-152 at hp 9 and died (respawned 77,4,-169, hp 20). Lesson: do not chase skeletons at night; stay inside a roofed pocket.
