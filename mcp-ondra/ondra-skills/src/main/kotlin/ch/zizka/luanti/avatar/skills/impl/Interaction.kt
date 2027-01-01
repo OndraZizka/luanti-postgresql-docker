@@ -55,13 +55,32 @@ class Interaction(private val live: Live, private val movement: Movement, privat
     private fun bestTool(groups: Map<String, Int>, forced: String?): Pair<Int?, ch.zizka.luanti.avatar.world.dig.DigParams> {
         val main = live.data.inventory["main"]?.slots.orEmpty()
         var best: Pair<Int?, ch.zizka.luanti.avatar.world.dig.DigParams> = null to DigCalc.best(groups, null, handCaps())
-        for (i in 0 until minOf(live.hotbarSize, main.size)) {
+        // The backpack counts too: a tool there is moved into the hotbar when it is chosen (see digOnce).
+        for (i in main.indices) {
             val stack = main[i] ?: continue
             if (forced != null && !inv.sameItem(stack.name, forced)) continue
             val p = DigCalc.best(groups, capsOf(live.itemDef(stack.name)), handCaps())
             if (forced != null || (p.diggable && (!best.second.diggable || p.seconds < best.second.seconds - 1e-6))) best = i to p
         }
         return best
+    }
+
+    /** The tool a node is dug with (`pickaxe`, `axe`, `shovel`), or null for nodes the hand digs as well or the tool classes do not cover. */
+    private fun toolClass(groups: Map<String, Int>): String? = when {
+        (groups["pickaxey"] ?: 0) > 0 -> "pickaxe"
+        (groups["axey"] ?: 0) > 0 -> "axe"
+        (groups["shovely"] ?: 0) > 0 -> "shovel"
+        else -> null
+    }
+
+    /** For [nodes]: tool class to number of nodes that a tool class digs but the best thing the avatar carries is the bare hand. */
+    fun handOnlyShortage(nodes: Collection<ch.zizka.luanti.avatar.protocol.defs.NodeDef>): Map<String, Int> {
+        val out = LinkedHashMap<String, Int>()
+        for (d in nodes) {
+            val cls = toolClass(d.groups) ?: continue
+            if (bestTool(d.groups, null).first == null) out.merge(cls, 1, Int::plus)
+        }
+        return out
     }
 
     /** Walks so that the eye is within [reach] of the node, without ending inside [keepClear]. */
@@ -106,15 +125,15 @@ class Interaction(private val live: Live, private val movement: Movement, privat
      * Digs one node. The server refuses a dig that completes sooner than it expects (network jitter included), so a first
      * refusal is retried once with a wait that is clearly longer than the tool's dig time.
      */
-    suspend fun dig(pos: NodePos, timeoutSeconds: Double, tool: String?, collect: Boolean): Outcome {
-        val first = digOnce(pos, timeoutSeconds, tool, collect, 0L)
+    suspend fun dig(pos: NodePos, timeoutSeconds: Double, tool: String?, collect: Boolean, requireTool: Boolean = false): Outcome {
+        val first = digOnce(pos, timeoutSeconds, tool, collect, 0L, requireTool)
         if (first.ok || first.reason != FailureReason.SERVER_REJECTED) return first
         delay(300)
-        val retry = digOnce(pos, timeoutSeconds, tool, collect, SLOW_RETRY_EXTRA_MILLIS)
+        val retry = digOnce(pos, timeoutSeconds, tool, collect, SLOW_RETRY_EXTRA_MILLIS, requireTool)
         return if (retry.ok) retry else first
     }
 
-    private suspend fun digOnce(pos: NodePos, timeoutSeconds: Double, tool: String?, collect: Boolean, extraMillis: Long): Outcome {
+    private suspend fun digOnce(pos: NodePos, timeoutSeconds: Double, tool: String?, collect: Boolean, extraMillis: Long, requireTool: Boolean = false): Outcome {
         dead()?.let { return it }
         val raw = map.node(pos) ?: return Outcome.fail(FailureReason.NO_SUCH_TARGET, "${cell(pos)} is not loaded yet; walk closer so the server sends it")
         val def = live.data.nodes[raw.content]
@@ -129,13 +148,21 @@ class Interaction(private val live: Live, private val movement: Movement, privat
                 mapOf("dug" to false, "was" to was),
             )
         }
+        if (requireTool && slot == null) toolClass(def.groups)?.let { cls ->
+            return Outcome.fail(
+                FailureReason.NOT_ALLOWED,
+                "$was is dug with a $cls, and you carry none that works: bulk digging is not done by hand. Craft a $cls (wiki crafting, skills/first-stone-pickaxe) or use a single `dig` for one node.",
+                mapOf("dug" to false, "was" to was, "needs_tool" to cls),
+            )
+        }
         val lease = body.acquire("dig") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it); call stop first")
         lease.release("walk first")
         approach(pos, reachOf() - 0.5)?.let { return it }
         val own = body.acquire("dig") ?: return Outcome.fail(FailureReason.BUSY, "the body is busy with an earlier action (a background job such as dig_region, fill_region or goto: poll luantibot_job_status, or call luantibot_stop to interrupt it); call stop first")
         try {
             // select the tool
-            if (slot != null && live.data.avatar.selectedSlot != slot) live.session.selectSlot(slot)
+            if (slot != null && slot >= live.hotbarSize) inv.stack("main", slot)?.let { inv.wield(it.name) }
+            else if (slot != null && live.data.avatar.selectedSlot != slot) live.session.selectSlot(slot)
             else if (slot == null && inv.wielded() != null) emptyHandSlot()?.let { live.session.selectSlot(it) }
             val before = live.data.inventory
             val eye = body.eye()

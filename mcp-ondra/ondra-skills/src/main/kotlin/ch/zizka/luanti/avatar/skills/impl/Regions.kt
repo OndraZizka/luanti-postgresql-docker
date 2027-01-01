@@ -151,6 +151,16 @@ class Regions(private val live: Live) {
         val deadline = System.nanoTime() + (timeoutSeconds * 1e9).toLong()
         val all = cells(box, mode)
         fun diggable(p: NodePos) = def(p).let { it != null && it.name != "air" && it.diggable && !it.isLiquid }
+        val todo0 = all.filter { diggable(it) }
+        val shortage = live.interaction.handOnlyShortage(todo0.mapNotNull { def(it) })
+        if (shortage.isNotEmpty()) {
+            val need = shortage.entries.joinToString(", ") { (cls, n) -> "a $cls for $n node${if (n == 1) "" else "s"}" }
+            return Outcome.fail(
+                FailureReason.NOT_ALLOWED,
+                "dig_region does not dig by hand: the region needs $need, and you carry none that works. Craft the tool (wiki crafting, skills/first-stone-pickaxe) or shrink the region to what your tools dig; a single `dig` still works by hand.",
+                mapOf("needs_tools" to shortage),
+            )
+        }
         var dug = 0
         val failures = ArrayList<String>()
         var stopped: String? = null
@@ -167,7 +177,7 @@ class Regions(private val live: Live) {
             val hazard = live.batches.hazardBeside(p)
             if (hazard != null) { failures += "${cell(p)}: beside hazard $hazard"; continue }
             if (i % 6 == 0) progress.report("digging ${i + 1} of ${todo.size}")
-            val r = live.interaction.dig(p, 30.0, null, collect = true)
+            val r = live.interaction.dig(p, 30.0, null, collect = true, requireTool = true)
             if (r.ok) {
                 dug++
                 (r.data["drops"] as? Map<*, *>)?.forEach { (k, v) -> collected.merge(k as String, (v as? Int) ?: 0, Int::plus) }

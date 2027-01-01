@@ -2,7 +2,7 @@
 
 Called as `luantibot_dig_forward`.
 
-Dig a straight mining tunnel, 2 nodes high and 1 wide, at the level of your feet, in a compass direction (N is +z, E is +x), walking into it as it goes. Stops by itself at a cavity, liquid, a drop below, a hazard, a hostile mob, low health or the timeout, and says why. Reports the ores seen in the walls and the nodes collected, and hangs a torch on the RIGHT wall (in the direction of digging) every torch_every nodes if you carry torches. Rejected unless something a pickaxe digs (stone, ore) lies within 3 nodes ahead: not air, water, lava, wood or dirt. Use this instead of digging holes by hand to explore underground.
+Dig a straight mining tunnel, 2 nodes high and 1 wide, at the level of your feet, in a compass direction (N is +z, E is +x), walking into it as it goes. Stops by itself at a cavity, liquid, a drop below, a hazard, a hostile mob, low health or the timeout, and says why. Reports the ores seen in the walls and the nodes collected, and hangs a torch on the RIGHT wall (in the direction of digging) every torch_every nodes if you carry torches. Rejected unless something a pickaxe digs (stone, ore) lies within 3 nodes ahead: not air, water, lava, wood or dirt. Use this instead of digging holes by hand to explore underground. It never digs by hand: the right tool for each node (pickaxe for stone and ore, shovel for dirt, sand and gravel, axe for wood) is taken from the hotbar or the backpack (moved into the hotbar), and a region that needs a tool you do not carry is refused as a whole (`needs_tools`), nothing dug. A single `dig` still works by hand.
 
 ## Arguments
 

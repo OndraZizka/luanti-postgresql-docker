@@ -55,6 +55,16 @@ class Tunnels(private val live: Live) {
             )
         }
 
+        val rock = (1..3).flatMap { k -> listOf(0, 1).map { y -> def(NodePos(start.x + dx * k, start.y + y, start.z + dz * k)) } }
+            .firstOrNull { d -> d != null && !d.isLiquid && d.diggable && d.group("pickaxey") > 0 }
+        if (rock != null && live.interaction.handOnlyShortage(listOf(rock)).isNotEmpty()) {
+            return Outcome.fail(
+                FailureReason.NOT_ALLOWED,
+                "dig_forward does not dig by hand: you carry no pickaxe that digs the stone ahead (${rock.name}). Craft one (wiki skills/first-stone-pickaxe; a wooden one digs stone and coal) or use a single `dig` for one node.",
+                mapOf("needs_tool" to "pickaxe"),
+            )
+        }
+
         fun scanOres(foot: NodePos) {
             for (y in 0..1) {
                 val c = foot.offset(0, y, 0)
@@ -84,7 +94,7 @@ class Tunnels(private val live: Live) {
                 val d = def(p) ?: continue
                 if (d.isAir) continue
                 if (isOre(d.name)) ores[p] = d.name
-                val r = live.interaction.dig(p, 30.0, null, collect = true)
+                val r = live.interaction.dig(p, 30.0, null, collect = true, requireTool = true)
                 if (!r.ok) { stopped = "dig failed at ${cell(p)}: ${r.detail}"; break@loop }
                 (r.data["drops"] as? Map<*, *>)?.forEach { (k, v) -> collected.merge(k as String, (v as? Int) ?: 0, Int::plus) }
             }
