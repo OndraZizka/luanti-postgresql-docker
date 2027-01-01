@@ -762,3 +762,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 08:24, 26 model steps, 37 tool calls (2 chat), top tools: status×8, goto×6, find_blocks×3, wait×3, connect×2, chat_read×2
 - persistent account; fill_region calls: 0. Final summary: No house, pickaxe or door this session. I have no items at all, so this session only got me out of the spawn area.
 
+## 2027-01-01 — Mcp-haikuA-11 — run-319.log
+
+- wall time 06:16, 28 model steps, 38 tool calls (2 chat), top tools: goto×9, status×5, wait×3, interact×2, stop×2, chat×2
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the full 360 connected seconds. This session got the bot out of night mobs and into a proper bed, but still no wood, tools, door or torches.
+
+## 2027-01-01 — Mcp-haikuB-8 — run-320.log
+
+- wall time 06:17, 34 model steps, 50 tool calls (1 chat), top tools: container×9, inventory×5, goto×5, job_status×4, find_blocks×4, dig_batch×3
+- persistent account; fill_region calls: 0. Final summary: This session ended at the 360 s limit and I'm disconnected. I got no wood, tools, door, torches or iron, and my inventory is still just the two map books.
+
+## 2027-01-01 — Mcp-haikuC-10 — run-321.log
+
+- wall time 06:53, 17 model steps, 21 tool calls (1 chat), top tools: status×3, job_status×3, chop_tree×2, goto×2, dig×2, job_cancel×2
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 395 s connected. I got no wood, tools, or dirt this session, and the character, Mcp-haikuC-10, is alive at 20 HP with an empty pack. Its last position was (-71, 9, 9), west of s
+
+## 2027-01-01 — Mcp-haikuD-10 — run-322.log
+
+- wall time 06:16, 44 model steps, 50 tool calls (2 chat), top tools: goto×16, status×10, chat_read×4, find_blocks×3, column×3, chat×2
+- persistent account; fill_region calls: 0. Final summary: I disconnected as Mcp-haikuD-10 at about 358 connected seconds, close to the 360-second target. The server accepted the disconnect. I still have no wood, tools, torches, door or iron.
+
+## 2027-01-01 — Mcp-haikuE-6 — run-323.log
+
+- wall time 06:14, 34 model steps, 44 tool calls (2 chat), top tools: status×7, column×6, dig_batch×5, job_status×5, inventory×4, chat_read×3
+- persistent account; fill_region calls: 0. Final summary: This session ended at the 360-second cap (361 connected seconds) and I disconnected. I still have no logs, no pickaxe and no house.
+
