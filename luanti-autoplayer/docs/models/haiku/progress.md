@@ -712,3 +712,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:19, 53 model steps, 81 tool calls (8 chat), top tools: status×21, chat_read×14, chat×8, goto×7, inventory×6, wait×6
 - persistent account; fill_region calls: 0. Final summary: Session ended at the 360-second cap and I disconnected cleanly. I did not get any cobblestone, so there is still no stone pickaxe and no house.
 
+## 2027-01-01 — Mcp-haikuA-9 — run-309.log
+
+- wall time 06:22, 83 model steps, 109 tool calls (0 chat), top tools: status×42, respawn×13, dig_batch×13, stop×9, goto×7, disconnect×7
+- persistent account; fill_region calls: 0. Final summary: I disconnected from the server after 80 seconds connected, past the 76-second minimum. The bot got no wood, tools, door or torches this session.
+
+## 2027-01-01 — Mcp-haikuB-7 — run-310.log
+
+- wall time 06:19, 48 model steps, 52 tool calls (3 chat), top tools: goto×9, status×6, wait×5, map×4, chat×3, column×3
+- persistent account; fill_region calls: 0. Final summary: Session finished at about 357 s connected, and I've disconnected. Still no wood, door, torches, pickaxe or iron.
+
+## 2027-01-01 — Mcp-haikuC-10 — run-311.log
+
+- wall time 06:26, 41 model steps, 63 tool calls (2 chat), top tools: hold_keys×11, goto×10, stop×8, chat_read×3, notes×3, interact×3
+- persistent account; fill_region calls: 0. Final summary: This run got me out of the spawn plaza but I still have no tools or wood. I disconnected at 360 s connected, with 20 HP and an empty pack.
+
+## 2027-01-01 — Mcp-haikuD-8 — run-312.log
+
+- wall time 06:29, 28 model steps, 36 tool calls (1 chat), top tools: status×5, find_blocks×5, goto×4, dig×4, chat_read×3, job_status×3
+- persistent account; fill_region calls: 0. Final summary: Disconnected as Mcp-haikuD-8 after 364 connected seconds, past the 360-second target. I did not get any wood, tools, torches, a door or iron this session.
+
+## 2027-01-01 — Mcp-haikuE-5 — run-313.log
+
+- wall time 06:32, 38 model steps, 47 tool calls (2 chat), top tools: goto×8, dig_batch×6, status×4, node_at×4, map×3, find_blocks×3
+- persistent account; fill_region calls: 0. Final summary: The session is over: I disconnected at 364 connected seconds. I got a stone pickaxe, but I'm still in a stone pit near (-70, 1, 10) with no house, door or torches.
+
