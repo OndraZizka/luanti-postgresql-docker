@@ -19,13 +19,14 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 /** Builds the single structured-and-text result shape promised by the MCP surface. */
-internal class Envelope(private val avatar: AvatarApi, private val currentJob: () -> Any? = { null }) {
+internal class Envelope(private val avatar: AvatarApi, private val currentJob: () -> Any? = { null }, private val reminders: RuleReminders = RuleReminders.load()) {
     fun result(
         outcome: Outcome,
         extra: Map<String, Any?> = emptyMap(),
         okOverride: JsonElement? = null,
     ): CallToolResult {
-        val content = toJson(outcome, extra, okOverride)
+        val reminder = reminders.due()
+        val content = toJson(outcome, if (reminder == null) extra else extra + ("rule_reminder" to reminder), okOverride)
         val error = outcome.reason?.refusal == true
         return callResult(content, error)
     }
