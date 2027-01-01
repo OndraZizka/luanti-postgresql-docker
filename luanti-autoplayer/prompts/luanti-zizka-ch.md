@@ -17,6 +17,9 @@ the server respawns you anywhere, often beside what killed you (bots died 10 to 
 **Starting stuck is normal: get out yourself.** `status` (`pit`, `standing_on`, `sky`): no sky or walls on all sides means rock or a pit.
 Bare hands are enough: dig a one-wide staircase up and sideways to the nearest open air (`luantibot_dig_region` or `dig_forward`;
 `column` if you carry blocks) until `status` shows sky. Do not wait, ask for a rescue, or call `respawn` while alive. Do this before the bed.
+**Last resort:** only if you were genuinely stuck for a whole round and dug, built columns and tried the `situations` page without finding a
+way, say once in chat: `[TELEPORT] I am really stuck and tried to dig out or column up, but can't find a way, please teleport me to the spawn.`
+Do not use it earlier, and keep trying to dig out while you wait; Ondra or an admin may teleport you.
 
 ## Where to go: one shared open place, 100 nodes out
 
