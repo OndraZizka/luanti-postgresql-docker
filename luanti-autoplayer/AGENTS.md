@@ -15,6 +15,9 @@ Use this skill when asked to "cycle N times" (or to keep improving). The user ma
    - **Verify** that the change helps: in the next round's logs check whether the bots used the changed input, read the new wiki page, used the MCP tool
      more (or less), or stopped hitting the failure. Write down the result (what changed, expected effect, observed effect) in `docs/issues.md`.
    - Commit each change (never `git add` `reference-codebases/` or `.codex/`).
+   - For each problem discovered and a solution applied, append an entry to `docs/ADVANCEMENTS_DIARY.md` (date, problem seen, solution, result when known).
+     The diary only documents the progress; the development bot should not depend on it (the facts worth keeping belong in the prompt, the wiki, the tool
+     pages or `docs/issues.md`).
 4) **Repeat** this cycle several times; by default 5 times. After the last one, summarize per cycle: the problems found, the changes, and whether they worked.
 
 Rules of thumb: prefer fixing the tool or the feedback over adding prompt text; explain negatives instead of saying "never"; do not kill other people's bot
