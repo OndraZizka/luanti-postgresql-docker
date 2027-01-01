@@ -1,0 +1,25 @@
+# Issues seen in bot runs, and what was done
+
+Newest at the bottom of each group. `fixed` means committed, not necessarily verified in a later run.
+
+## Open
+| Issue | Seen | Idea |
+|---|---|---|
+| Wood is scarce near the spawn: stands cut, trees protected, trunks float in canopies | rounds 5-8 | dirt `column` to a floating trunk, cut the lowest log (falling_trees); trees listed by Ondra at (-123,10), (-140,-94), (32,-150); plant saplings |
+| Stone near spawn drops nothing (protected areas) | rounds 4-7 | go 100+ nodes out; `dig_forward` into hill sides |
+| Bots wait too much | rounds 3-8 | second wait in a row is refused; wiki `situations` |
+| Bots start a session at night and idle | rounds 6-10 | sleep at the spawn beds; torches; situations page |
+| `column` fails under canopies ("could not jump higher") | rounds 7-8 | headroom check gives `max_height`; cut leaves above first |
+| Doors: `goto` could not route through them | round 9 | fixed: doors passable, toggled when stuck; not verified on a real door |
+| Bots seal shelters with blocks instead of a door | round 10 | fixed: wiki pages and prompts say place a door |
+| Boxed in the spawn plaza / wedged in a fence (BLOCKED_START) | round 11 | fixed: `goto` wiggles out in four directions; not verified |
+| Bot fell into a hole and did not dig out or column | round 12 (user) | fixed: `status.pit` with an escape hint; prompt order (dig stair, column, ladders); not verified |
+| Only 1 of 6 bots read the `situations` page | round 11 | first calls now: notes tail, wiki situations, status |
+| Resumed sessions (`--continue`) sometimes end after one step | round 4 | retry without `--continue` |
+| Ladders never crafted, coal/iron/smelting never reached | rounds 4-11 | faster start plan; more wood; see prompt timeline |
+
+## Tool ideas (not built)
+- A `climb_out` primitive that combines dig stair / column / ladders by itself when `status.pit` is set.
+- A `find_trees` tool that returns reachable trunks and marks floating ones, with the column height needed.
+- `shelters` tool: list doors and beds within 50 nodes with owners from chat, to reuse shelters.
+- An early refusal for digs inside protected areas (HUD text parse), to save turns.
