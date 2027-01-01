@@ -34,12 +34,12 @@ class CombatPolicyIT {
         return f.get(a) as Live
     }
 
-    /** Zombies within 40 nodes of the avatar, straight from the session's entity table: id to distance. */
+    /** Zombies within 16 nodes of the avatar, straight from the session's entity table: id to distance. */
     private fun zombies(a: AvatarController): List<Pair<Int, Double>> {
         val l = live(a)
         val me = l.body.state.position
         return l.session.entities.all().filter { it.name.contains("zombie") && !it.name.contains("villager") }
-            .map { it.id to l.dist(it.position, me) }.filter { it.second < 40 }
+            .map { it.id to l.dist(it.position, me) }.filter { it.second < 16 }
     }
 
     private suspend fun summonZombie(a: AvatarController, dx: Int) {

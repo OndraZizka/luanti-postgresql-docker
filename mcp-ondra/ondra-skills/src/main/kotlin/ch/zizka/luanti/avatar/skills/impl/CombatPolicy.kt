@@ -35,6 +35,7 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
     private val pathCache = HashMap<Int, Pair<Long, Boolean>>()
     private val lastDistance = HashMap<Int, Pair<Long, Double>>()
     private val engaged = HashSet<Int>()
+    private val ignored = HashMap<Int, Long>()
 
     fun set(kind: Kind, distance: Double?, retreatHp: Int?) {
         val d = distance ?: when (kind) {
@@ -86,7 +87,7 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
             val r = pathfinder.findPath(start, goal, live.world, strict = false, maxExpansions = ROUTE_EXPANSIONS, maxDrop = 4, unknownCost = 2.0)
             // Only a search that proved there is no way counts; running out of room, an unloaded frontier or a goal cell in mid-air (the avatar
             // is hopping) are uncertain, and then the mob counts as able to come.
-            r.complete || r.failureReason != ch.zizka.luanti.avatar.control.path.PathFailure.UNREACHABLE
+            r.complete || (r.failureReason != ch.zizka.luanti.avatar.control.path.PathFailure.UNREACHABLE && live.dist(e.position, me) <= UNCERTAIN_RANGE)
         }.getOrDefault(true)
         pathCache[e.id] = now to ok
         if (pathCache.size > 64) pathCache.entries.removeIf { now - it.value.first > 10_000_000_000L }
@@ -134,10 +135,48 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
                     (it.second < s.distance && approaching(it.first, it.second) || (it.first.id in engaged && it.second < s.distance + 4.0))
             }
         }
-        val out = picked.sortedBy { it.second }.map { it.first }
+        val now = System.nanoTime()
+        ignored.entries.removeIf { it.value < now }
+        val out = picked.filter { it.first.id !in ignored }.sortedBy { it.second }.map { it.first }
         engaged.clear()
         engaged += out.map { it.id }
         return out
+    }
+
+    /** Number of nodes one can run in direction (dx, dz) from the feet: free head room, ground at most one step up or two down. */
+    private fun openLength(dx: Double, dz: Double): Int {
+        val f = live.feetCell()
+        var y = f.y
+        var n = 0
+        for (i in 1..8) {
+            val x = Math.round(me.x + dx * i).toInt()
+            val z = Math.round(me.z + dz * i).toInt()
+            fun free(yy: Int) = !solid(NodePos(x, yy, z))
+            when {
+                free(y) && free(y + 1) && solid(NodePos(x, y - 1, z)) -> {}
+                free(y) && free(y + 1) && free(y - 1) && solid(NodePos(x, y - 2, z)) -> y -= 1
+                free(y) && free(y + 1) && free(y - 1) && free(y - 2) && solid(NodePos(x, y - 3, z)) -> y -= 2
+                free(y + 1) && free(y + 2) && solid(NodePos(x, y, z)) -> y += 1
+                else -> return n
+            }
+            n++
+        }
+        return n
+    }
+
+    /** Yaw (degrees) to run: away from the mobs (the vector ax, az points away), bent towards the direction with the most open ground. */
+    private fun fleeHeading(ax: Double, az: Double): Double {
+        val away = Math.atan2(-ax, az)
+        var best = away
+        var bestScore = -1e9
+        for (k in 0 until 16) {
+            val a = away + k * Math.PI / 8 * (if (k % 2 == 0) 1 else -1) * ((k + 1) / 2)
+            val dx = -Math.sin(a)
+            val dz = Math.cos(a)
+            val score = openLength(dx, dz) * 1.0 + Math.cos(a - away) * 4.0
+            if (score > bestScore) { bestScore = score; best = a }
+        }
+        return Math.toDegrees(best)
     }
 
     // ---- the engagement ---------------------------------------------------------------------------------------------------
@@ -156,6 +195,10 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
         var lastPunch = 0L
         var lastHop = 0L
         var wielded = false
+        var watched = -1
+        var bestD = 0.0
+        var lastProgress = System.nanoTime()
+        var punchesAtMark = 0
         try {
             while (coroutineContext.isActive && live.data.avatar.hp > 0) {
                 val s = setting
@@ -171,6 +214,15 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
                 lastSeen = now
                 val nearest = ts.first()
                 val d = live.dist(nearest.center, me.copy(y = me.y + 1.5))
+                if (nearest.id != watched) { watched = nearest.id; bestD = d; lastProgress = now }
+                else if (d < bestD - 1.0) { bestD = d; lastProgress = now }
+                if (fights > punchesAtMark) { punchesAtMark = fights; lastProgress = now }
+                if (s.kind != Kind.RUN_AWAY && now - lastProgress > STALL_NANOS) {
+                    ignored[nearest.id] = now + IGNORE_NANOS
+                    note("combat policy: cannot get at ${name(nearest)} (${d.toInt()} nodes, no progress for ${STALL_NANOS / 1_000_000_000L} s); ignoring it for ${IGNORE_NANOS / 1_000_000_000L} s")
+                    lastProgress = now
+                    continue
+                }
                 val lowHp = s.retreatHp > 0 && live.data.avatar.hp <= s.retreatHp
                 val flee = s.kind == Kind.RUN_AWAY || lowHp || (creeper(nearest) && s.kind != Kind.ATTACK_ON_SPOT) ||
                     (ts.count { live.profile.isHostile(it) } >= 4 && live.combat.bestWeaponScore() < Reflexes.ARMED_SCORE)
@@ -185,7 +237,7 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
                         ax += dx / dd / dd
                         az += dz / dd / dd
                     }
-                    live.body.face(Math.toDegrees(Math.atan2(-ax, az)), 0.0)
+                    live.body.face(fleeHeading(ax, az), 0.0)
                     val hop = now - lastHop > 700_000_000L
                     if (hop) lastHop = now
                     lease.input = InputState(moving = true, aux1 = true, jump = hop)
@@ -215,6 +267,9 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
         const val ARCHER_RANGE = 20.0
         const val ROUTE_CACHE_NANOS = 1_500_000_000L
         const val ROUTE_EXPANSIONS = 2500
+        const val UNCERTAIN_RANGE = 8.0
+        const val STALL_NANOS = 6_000_000_000L
+        const val IGNORE_NANOS = 30_000_000_000L
         const val GRACE_NANOS = 900_000_000L
         val RANGED = listOf("skeleton", "stray", "pillager", "witch", "bogged", "drowned_trident")
         val FLYING = listOf("phantom", "vex", "blaze", "ghast")
