@@ -199,8 +199,9 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "limit" to intField("How many patches to return.", 5),
         "max_cost" to intField("Drop patches that would need more changes than this."),
     ), emptyList()),
-    spec("defend", "Fight nearby hostile mobs.", listOf(
+    spec("defend", "Fight nearby hostile mobs: by punching/weapon, or by your strategies (same names as entities on_threat), repeated until the mobs are gone.", listOf(
         "radius" to numberField("Hostile search radius in nodes.", 8),
+        "strategies" to enumArrayField("Optional. Fight by these strategies, tried in order and repeated while a hostile mob is within radius (e.g. [\"hit_if_weapon_then_run\", \"build_wall\", \"run_away\"]); each round performs the first possible one and the result lists every action. Without it the avatar just attacks.", ThreatResponse.STRATEGIES),
         "timeout" to numberField("Action deadline in seconds.", 60),
     ), job = true),
     spec("entities", "List nearby entities.", listOf(

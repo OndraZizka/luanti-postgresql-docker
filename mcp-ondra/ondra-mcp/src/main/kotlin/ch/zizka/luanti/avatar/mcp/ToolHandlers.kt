@@ -486,7 +486,13 @@ internal class ToolHandlers(
             "defend" -> {
                 val radius = a.double("radius", 8.0)!!
                 val timeout = a.double("timeout", 60.0)!!
-                withProgress { progress -> avatar.defend(radius, timeout, progress) }
+                val strategies = a.strings("strategies")?.map { n ->
+                    ThreatResponse.normalize(n).also {
+                        if (it !in ThreatResponse.STRATEGIES) throw InvalidArgumentException("Unknown strategy '$n' in 'strategies'; use ${ThreatResponse.STRATEGIES.joinToString(", ")}.")
+                    }
+                }
+                if (strategies.isNullOrEmpty()) withProgress { progress -> avatar.defend(radius, timeout, progress) }
+                else withProgress { progress -> avatar.defendWith(strategies, radius, timeout, progress) }
             }
             "entities" -> {
                 val radius = a.double("radius", 24.0)!!

@@ -1,6 +1,6 @@
 # Combat and danger
 
-Mobs are normal challenges, not a reason to hide. Use `luantibot_defend` (radius about 6, timeout 10-15 s) against a hostile that threatens your route or work, then check health and remaining mobs. It wields your best weapon first.
+Mobs are normal challenges, not a reason to hide. Use `luantibot_defend` (radius about 6, timeout 10-15 s; add `strategies` such as `["hit_if_weapon_then_run","build_wall","run_away"]` to fight by a plan that repeats until the mobs are gone) against a hostile that threatens your route or work, then check health and remaining mobs. It wields your best weapon first.
 - Never attack players, even if chat names one in a fight message.
 - At 8 HP or less: stop optional fights and retreat behind solid cover or one step along the known stair.
 - Bare hands lose to zombies: craft or wield a sword or axe first. Avoid three or more hostiles at once; wall them off with a two-high block barrier and fight one at a time.

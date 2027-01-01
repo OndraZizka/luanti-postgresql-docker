@@ -172,6 +172,11 @@ class Combat(private val live: Live) {
         }
     }
 
+    private companion object {
+        const val QUIET_NANOS = 3_000_000_000L
+        const val MAX_ACTIONS = 40
+    }
+
     suspend fun defend(radius: Double, timeoutSeconds: Double, progress: Progress): Outcome {
         val end = System.nanoTime() + (timeoutSeconds * 1e9).toLong()
         var kills = 0
@@ -188,6 +193,41 @@ class Combat(private val live: Live) {
             if (!r.ok && r.data["aborted_low_hp"] == true) return r
         }
         return Outcome.done(mapOf("hits" to hits, "kills" to kills, "hp" to data.avatar.hp))
+    }
+
+    /**
+     * Fights by the caller's strategies (the `on_threat` ones) instead of plain punching: while a hostile mob is within [radius], the first possible
+     * strategy is performed again and again (hit and step back, wall, hide, run, call for help), until no hostile mob has been near for a few
+     * seconds, the avatar dies, nothing is possible any more, or [timeoutSeconds] pass. Reports every action taken.
+     */
+    suspend fun defendWith(strategies: List<String>, radius: Double, timeoutSeconds: Double, progress: Progress): Outcome {
+        val end = System.nanoTime() + (timeoutSeconds * 1e9).toLong()
+        val actions = ArrayList<Map<String, Any?>>()
+        var quietSince = 0L
+        var failedInARow = 0
+        while (System.nanoTime() < end) {
+            if (data.avatar.hp <= 0) return Outcome.fail(FailureReason.DEAD, "died while defending", mapOf("actions" to actions))
+            if (live.threatResponse.threats(radius).isEmpty()) {
+                if (quietSince == 0L) quietSince = System.nanoTime()
+                if (System.nanoTime() - quietSince > QUIET_NANOS) break
+                delay(250)
+                continue
+            }
+            quietSince = 0L
+            val r = live.threatResponse.react(strategies, radius)
+            if (r.ok) {
+                failedInARow = 0
+                actions += mapOf("strategy" to r.data["strategy"], "mobs" to r.data["mobs"], "result" to r.data["result"], "hp" to data.avatar.hp)
+                progress.report("${r.data["strategy"]} against ${r.data["mobs"]}")
+            } else {
+                failedInARow++
+                actions += mapOf("failed" to r.detail)
+                if (failedInARow >= 2) return Outcome.fail(FailureReason.NO_EFFECT, "no strategy works against the mobs near: ${r.detail}", mapOf("actions" to actions))
+                delay(500)
+            }
+            if (actions.size >= MAX_ACTIONS) break
+        }
+        return Outcome.done(mapOf("actions" to actions, "hostiles_left" to live.threatResponse.threats(radius).map { it.first.name }, "hp" to data.avatar.hp))
     }
 
     suspend fun mineToDepth(targetY: Int, timeoutSeconds: Double, progress: Progress): Outcome {

@@ -247,6 +247,10 @@ interface AvatarApi {
 
     suspend fun defend(radius: Double = 8.0, timeoutSeconds: Double = 60.0, progress: Progress = Progress.NONE): Outcome
 
+    /** Like [defend] but by the given threat strategies (see [reactToThreats]), repeated until the mobs are gone. */
+    suspend fun defendWith(strategies: List<String>, radius: Double = 8.0, timeoutSeconds: Double = 60.0, progress: Progress = Progress.NONE): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "defend with strategies is not implemented by this avatar")
+
     /**
      * If a hostile mob is within [triggerDistance], performs the first of [strategies] that is possible now
      * (hit_if_weapon_then_run, run_away, call_for_help, build_wall, dig_and_hide, build_column). With

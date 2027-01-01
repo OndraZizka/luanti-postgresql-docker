@@ -295,6 +295,7 @@ class AvatarController(
     override suspend fun useEntity(entityId: Int?, name: String?, item: String?) = live?.combat?.useEntity(entityId, name, item) ?: off()
     override suspend fun attack(entityId: Int?, name: String?, hits: Int, timeoutSeconds: Double, retreatHp: Int, progress: Progress) = live?.combat?.attack(entityId, name, hits, timeoutSeconds, retreatHp, progress) ?: off()
     override suspend fun shoot(entityId: Int?, target: NodePos?, weapon: String?, charge: Double) = live?.combat?.shoot(entityId, target, weapon, charge) ?: off()
+    override suspend fun defendWith(strategies: List<String>, radius: Double, timeoutSeconds: Double, progress: Progress) = live?.combat?.defendWith(strategies, radius, timeoutSeconds, progress) ?: off()
     override suspend fun defend(radius: Double, timeoutSeconds: Double, progress: Progress) = live?.combat?.defend(radius, timeoutSeconds, progress) ?: off()
 
     private companion object {
