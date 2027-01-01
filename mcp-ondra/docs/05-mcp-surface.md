@@ -317,9 +317,9 @@ the northernmost z and the first column the westernmost x. Air and anything whos
 directory of the MCP server; `notes action=tail count=15` returns the last notes (at most 200), oldest first. `<player>` is
 `LUANTI_USER` without its trailing account number (`Mcp-haiku-3` -> `Mcp-haiku`), so a replacement account keeps the notes.
 
-## column
+## column_below
 
-`column height=4 [item]` builds a one-wide column under the avatar: jump, place a block where the feet were, repeat `height` times
+`column_below height=4 [item]` builds a one-wide column under the avatar: jump, place a block where the feet were, repeat `height` times
 (1 to 32). Without `item` it takes the cheapest block it carries (cobblestone, dirt, deepslate, netherrack, ... never sand or gravel,
 which fall) and fails with `short_by` when there are fewer than `height`; the chosen stack is moved into the hotbar first. The
 result gives `base`, `top` and `column_cells` (a box for `dig_region`) so the column can be dug away from the top afterwards.
@@ -327,7 +327,7 @@ result gives `base`, `top` and `column_cells` (a box for `dig_region`) so the co
 
 A column combined with ladders placed up its side is a reusable way up (to a roof, ledge or lookout); it should be removed when no longer in use.
 
-`column` checks the room overhead: the lowest walkable node (solid, or a closed trapdoor) within `height + 3` above the feet is the ceiling,
+`column_below` checks the room overhead: the lowest walkable node (solid, or a closed trapdoor) within `height + 3` above the feet is the ceiling,
 and the top of the column must stay 2 below it (`max_height = ceiling_y - feet_y - 2`). If the height does not fit the call fails with
 `ceiling_y` and `max_height`; dig the blocks above away (or open the trapdoor) and build the next column.
 

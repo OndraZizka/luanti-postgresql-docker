@@ -460,10 +460,10 @@ internal class ToolHandlers(
                 val timeout = a.double("timeout", 120.0)!!
                 withProgress { progress -> avatar.chopTree(radius, timeout, progress) }
             }
-            "column" -> {
+            "column_below" -> {
                 val height = a.int("height", 4)!!
                 val item = a.string("item")
-                withProgress { progress -> avatar.column(height, item, progress) }
+                withProgress { progress -> avatar.columnBelow(height, item, progress) }
             }
             "build_bridge" -> {
                 val x = a.int("x") ?: throw InvalidArgumentException("x is required")

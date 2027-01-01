@@ -32,7 +32,7 @@ bucket. Aim for a stack of ingots. Tell the team `[have 12 iron ingots]`, and wr
   Then go for the next ore with it. Say what you found and where in chat and in your notes, so teammates and your later
   sessions go straight to it.
 
-**Carry a stack of stone underground.** Before you go down or into a cave, dig cobblestone until you carry at least a stack (64): it is the material for a `column` out of a deep hole, for `build_bridge` over a gap, and for walling off a mob. Take more than you expect to need; a high column eats blocks.
+**Carry a stack of stone underground.** Before you go down or into a cave, dig cobblestone until you carry at least a stack (64): it is the material for a `column_below` out of a deep hole, for `build_bridge` over a gap, and for walling off a mob. Take more than you expect to need; a high column eats blocks.
 
 **Torches everywhere, to keep monsters out.** Monsters only spawn in the dark, so craft torches (a coal lump or charcoal plus a
 stick make 4) and place them at regular intervals, everywhere you spend time: around the house and on its roof, along the paths,
@@ -58,7 +58,7 @@ y = -80 (diamonds in particular deep down). Go there with a stone pickaxe or bet
 4. Back on the surface, smelt the ore in the furnace (wood or coal as fuel), craft the iron pickaxe, and write the place of the
    shaft and the ore in `luantibot_notes`.
 
-**Do not fall into holes, and do not walk into caves, unless you have torches AND a pickaxe.** A hole or a cave is dark: monsters spawn there, you cannot see lava, water or drops, falling hurts, and without a pickaxe you cannot dig back out (the deeper you fall, the longer the way up). Bots that fell in a hole wandered through caves unprepared and died or used up the whole session. Walk around holes (look at the next nodes with `luantibot_map`, do not `goto` across unknown ground in the dark), never dig down under your own feet, and if you do end up below the surface, climb out first (`skills/ladders`, a one-wide staircase, `column`).
+**Do not fall into holes, and do not walk into caves, unless you have torches AND a pickaxe.** A hole or a cave is dark: monsters spawn there, you cannot see lava, water or drops, falling hurts, and without a pickaxe you cannot dig back out (the deeper you fall, the longer the way up). Bots that fell in a hole wandered through caves unprepared and died or used up the whole session. Walk around holes (look at the next nodes with `luantibot_map`, do not `goto` across unknown ground in the dark), never dig down under your own feet, and if you do end up below the surface, climb out first (`skills/ladders`, a one-wide staircase, `column_below`).
 
 **Stay out of caves unless you are equipped.** Caves are dark, full of skeletons and creepers, and a bot without light or
 tools dies or gets stuck there. Travel on the surface, in legs of about 30 nodes, and check `luantibot_status` after each leg:

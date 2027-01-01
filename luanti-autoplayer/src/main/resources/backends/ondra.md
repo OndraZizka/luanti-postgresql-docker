@@ -22,7 +22,7 @@ straighter walls, roofs, and excavations.
 | Read signs and labels around you (radius up to 10) | `luantibot_read_signs` |
 | Dump a structure as a blueprint (legend plus slices) to copy it | `luantibot_scan_region` |
 | Keep one-line notes between sessions (append, tail) | `luantibot_notes` |
-| Pillar up: jump and place blocks under you (pit escape, reach above) | `luantibot_column` |
+| Pillar up: jump and place blocks under you (pit escape, reach above) | `luantibot_column_below` |
 | Get logs from the nearest tree (walks, cuts, collects; floating trunks with a dirt column) | `luantibot_chop_tree` |
 | Standing combat orders that act without you (strategies in order, low-health strategies, retreat health) | `luantibot_combat_policy` |
 | Set the respawn point (walks to the nearest bed and clicks it) | `luantibot_set_respawn` |

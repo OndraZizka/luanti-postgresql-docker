@@ -29,7 +29,7 @@ class BridgeIT {
             assertTrue(a.connect().ok)
             delay(6000)
             a.chat("/give $user mcl_core:cobble 40"); delay(2000)
-            val up = a.column(4, null)
+            val up = a.columnBelow(4, null)
             System.err.println("BRIDGE column: ${up.ok} ${up.detail}")
             assumeTrue(up.ok, "the column did not work here")
             val p = a.state().position

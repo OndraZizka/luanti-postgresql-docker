@@ -111,7 +111,7 @@ class Observation(private val live: Live) {
         if (low < 2) return null
         return mapOf(
             "wall_heights_e_w_s_n" to walls,
-            "hint" to "you are in a pit: walls at least $low high on all four sides. Do not wait. Dig out with the lowest wall (dig_region a one-wide staircase up, bare hands work on dirt), build a column (column, with dirt or cobblestone) or place ladders up a wall, then dig the column away. See wiki situations.",
+            "hint" to "you are in a pit: walls at least $low high on all four sides. Do not wait. Dig the shaft above you in ONE dig_region call (from 2 above your feet up as far as you reach, about 4 nodes; shovel for dirt, pickaxe for stone), then column_below height=4 lifts you into it; repeat until sky. Never dig single nodes and jump one by one. Or stairs up the lowest wall, or ladders. See wiki situations.",
         )
     }
 

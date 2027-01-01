@@ -12,7 +12,7 @@ trap of digging: being stuck at the bottom of your own hole or shaft.
 - **Leave by ladder.** To get out, build the ladder up the straight wall from the floor to the surface and climb it: walk
   into the ladder and hold jump (`luantibot_hold_keys` with `jump` and `forward`, or `luantibot_goto` if it finds the route
   along the ladder). Ladders also climb a cliff or a wall of your house, and let you go back down.
-- **`luantibot_column` (Kotlin MCP)** builds a one-wide pillar under you: it jumps and places a block, `height` times (1 to 32),
+- **`luantibot_column_below` (Kotlin MCP)** builds a one-wide pillar under you: it jumps and places a block, `height` times (1 to 32),
   with the cheapest blocks you carry (cobblestone, dirt, ...). It checks you have enough and puts them in the hotbar, and
   fails with `short_by` if not, so dig a stack of cobblestone first (a stack of 20+ is a good thing to carry anyway). Use it to
   get out of a pit, to reach something above (a floating tree, a roof, a ledge), or to get out of reach of ground mobs. A
@@ -30,7 +30,7 @@ trap of digging: being stuck at the bottom of your own hole or shaft.
 - **`luantibot_status` shows a `pit` field when you stand in a pit** (walls 2 or more high on all four sides). Then getting out is
   your only job, in this order, and you do not stop until `pit` is gone: (1) dig the lowest wall into a one-wide staircase up
   with `luantibot_dig_region` (bare hands dig dirt and sand; a pickaxe digs stone), moving up one step at a time; (2) if you
-  carry blocks (dirt, cobblestone), `luantibot_column` up out of it; (3) ladders on the wall. Do not wait, do not ask for
+  carry blocks (dirt, cobblestone), `luantibot_column_below` up out of it; (3) ladders on the wall. Do not wait, do not ask for
   help first, do not disconnect: a pit is a few nodes of digging.
 - **Boxed in a pit or shaft? Never wait there.** Waiting leaves you stuck until the session ends (a bot did exactly that
   with 100 s left). With ladders: stand against a wall, place a ladder on it at head height (`luantibot_place`, against the wall

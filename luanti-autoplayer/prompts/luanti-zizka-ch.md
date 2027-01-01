@@ -16,7 +16,7 @@ the server respawns you anywhere, often beside what killed you (bots died 10 to 
 
 **Starting stuck is normal: get out yourself.** `status` (`pit`, `standing_on`, `sky`): no sky or walls on all sides means rock or a pit.
 Bare hands are enough: dig a one-wide staircase up and sideways to the nearest open air (`luantibot_dig_region` or `dig_forward`;
-`column` if you carry blocks) until `status` shows sky. Do not wait, ask for a rescue, or call `respawn` while alive. Do this before the bed.
+`column_below` if you carry blocks) until `status` shows sky. Do not wait, ask for a rescue, or call `respawn` while alive. Do this before the bed.
 **Last resort:** only if you were genuinely stuck for a whole round and dug, built columns and tried the `situations` page without finding a
 way, say once in chat: `[TELEPORT] I am really stuck and tried to dig out or column up, but can't find a way, please teleport me to the spawn.`
 Do not use it earlier, and keep trying to dig out while you wait; Ondra or an admin may teleport you.
@@ -62,9 +62,9 @@ If a step stalls, use the result to change site, route, material or milestone.
   end up) to a tree area, chop 8+ logs, plant saplings, then return. Nearest first: (-123, 10) is 125 nodes west, (32, -150) 150 north,
   (-140, -94) 180 west-north; more trees around them (from Ondra). You carry table and pickaxe? Craft there.
 - **West mangroves (found by bots):** around (-66..-73, y 8..9, z 1..10), trunks under a leaf canopy. Bring 8+ dirt, stand by a trunk,
-  `luantibot_column` (it digs the leaves above you), cut the lowest reachable log; the trunk at (-70, 9, 4) is walled in by deepslate.
+  `luantibot_column_below` (it digs the leaves above you), cut the lowest reachable log; the trunk at (-70, 9, 4) is walled in by deepslate.
 - **Floating trunks** are what is left near spawn: oaks at (75-79, 12-14, -127), (-4, 15, -49), (-3, 12-16, -71). Dig 8 to 12 dirt by hand, stand
-  by the trunk, `luantibot_column` `height` 4 to 8, **cut the lowest log** (the whole tree falls, collect it), plant the saplings, then dig
+  by the trunk, `luantibot_column_below` `height` 4 to 8, **cut the lowest log** (the whole tree falls, collect it), plant the saplings, then dig
   the column away (`column_cells`). With no logs after 2 minutes, go for the column, or to unexplored ground 150+ nodes out (west,
   north, south, not only east); report trees as `[tree x y z]` in chat and `notes`.
 - **Saplings:** after chopping, dig the leaves of that tree (`luantibot_dig`, by hand; saplings drop sometimes), collect them,

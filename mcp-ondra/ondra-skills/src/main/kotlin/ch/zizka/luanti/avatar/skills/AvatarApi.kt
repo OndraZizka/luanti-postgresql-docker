@@ -219,8 +219,8 @@ interface AvatarApi {
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "chop_tree is not implemented by this avatar")
 
     /** Jumps and places a block under the feet [height] times: a one-wide column to get out of a pit or reach something above. */
-    suspend fun column(height: Int, item: String?, progress: Progress = Progress.NONE): Outcome =
-        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "column is not implemented by this avatar")
+    suspend fun columnBelow(height: Int, item: String?, progress: Progress = Progress.NONE): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "column_below is not implemented by this avatar")
 
     /** Bridges a gap at the level of the feet to x,z (x first, then z): sneaks and places blocks ahead by coordinates, stepping onto each. */
     suspend fun buildBridge(x: Int, z: Int, item: String?, progress: Progress = Progress.NONE): Outcome =

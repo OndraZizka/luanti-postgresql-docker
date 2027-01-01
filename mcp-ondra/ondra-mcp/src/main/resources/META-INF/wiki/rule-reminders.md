@@ -6,6 +6,6 @@ Night: be in a shelter with a roof, door and torch, never under open sky. Wiki `
 Underground carry a stack of stone (columns, `build_bridge`) and a torch every 10 to 14 blocks on the right wall (torches on your left lead back out). Wiki `lighting`, `skills/mining`.
 Caves and holes need torches AND a pickaxe; never stand in sweet berry bushes or flooded pits. Wiki `skills/mining`, `skills/water`, `situations`.
 Tools first: wood, then a table and a wooden pickaxe, then stone tools and torches; do not wait. Wiki `skills/wood`, `skills/first-stone-pickaxe`, `skills/first-torch`.
-Underground dig cuboid rooms with `dig_region`, not single blocks; climb with ladders or `column`. Wiki `skills/mining`, `skills/ladders`.
+Underground dig cuboid rooms with `dig_region`, not single blocks; out of a pit dig the whole shaft above you with one `dig_region` (about 4 nodes), then `column_below`, and repeat (not node by node). Wiki `skills/mining`, `skills/ladders`.
 Quit only when justified (two checks with nothing left to do); dying is no reason to stop; `[TELEPORT]` only after a whole round of being really stuck. Wiki `session`, `situations`.
 Use the heightmap and cube tools (`area_heightmap`, `cube_bitmap`) before walking or digging into unknown terrain. Wiki `tools/area_heightmap`, `tools/cube_bitmap`.

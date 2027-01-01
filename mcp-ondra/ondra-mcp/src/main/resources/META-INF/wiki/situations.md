@@ -5,7 +5,8 @@ Find your situation, read the ways out in order, use the tools named. Read it wi
 ## Stuck in a pit, shaft or hole
 1. Read `status` (position, `standing_on`) and `map`: which wall is nearest and how high is the top?
 2. **Ladders:** stand against a wall, `place` a ladder on it at head height, climb it, place the next one above; repeat. Craft them early (7 sticks make 3).
-3. **Column:** `column height=N` with cobblestone or dirt (the tool checks the headroom; under a ceiling it gives `max_height`). Dig the column away afterwards (`column_cells`). If the top is too far from the surface to jump, `build_bridge x z` crosses the gap sneaking (blocks placed by coordinates).
+3. **Shaft, then column (fast, use this first):** do not dig up one node at a time and jump in between. Dig the whole one-wide shaft above your head in ONE call: `dig_region` from 2 above your feet up as far as you reach (standing at x,y,z: `x1=x y1=y+2 z1=z x2=x y2=y+5 z2=z`, about 4 nodes; shovel for dirt, pickaxe for stone; it refuses by hand), then `column_below height=4` lifts you into it. Repeat from the new position until `status` shows sky. Look first (`cube_bitmap` or `map`) for water, lava, gravel or sand in the cells above.
+3. **Column alone:** `column_below height=N` with cobblestone or dirt (the tool checks the headroom; under a ceiling it gives `max_height`). Dig the column away afterwards (`column_cells`). If the top is too far from the surface to jump, `build_bridge x z` crosses the gap sneaking (blocks placed by coordinates).
 4. **Stair or tunnel:** with a pickaxe, `dig_forward` into a hill side, or `dig_region` a one-wide staircase up.
 5. **Trapdoor lid:** a closed trapdoor overhead is a ceiling; open it with `interact` to climb out.
 6. If `goto` says BLOCKED_START or "walled in", dig the solid neighbour it names. Never `wait` in a pit: the wait tool refuses a second wait in a row.
@@ -13,7 +14,7 @@ Find your situation, read the ways out in order, use the tools named. Read it wi
 ## Hunted by mobs (zombies, skeletons, spiders, creepers)
 1. `entities` shows them; `status` shows health. A creeper: run away, do not melee.
 2. Armed and healthy (sword or axe, hp over 12): `defend`; fight with your back to a wall.
-3. Otherwise get out of reach: `column height=4` (cheap blocks), or dig into a hill side and close it with a door (never seal with blocks), or go into your house and close the door.
+3. Otherwise get out of reach: `column_below height=4` (cheap blocks), or dig into a hill side and close it with a door (never seal with blocks), or go into your house and close the door.
 4. Skeleton arrows: break line of sight behind a full block. Spiders climb: a roof of blocks stops them.
 5. **Genuinely stuck for a whole round** (nothing above worked): chat once `[TELEPORT] I am really stuck and tried to dig out or column up, but can't find a way, please teleport me to the spawn.` and keep digging while you wait.
 6. **Died twice within a minute (a death loop):** the respawn puts you back near the same mob. Do not fight unarmed and do not stay to look. Sprint away first (`hold_keys` `forward` and `sprint`, facing away from the mob, 3 s), then column up with dirt (8 dirt make a 6 high pillar) or dig a one-wide hole down 3 nodes and cover it, and stay out of reach until the morning (`status` `day_phase`). A wooden sword (2 planks + 1 stick) is the first thing to craft after the pickaxe.
@@ -46,7 +47,7 @@ Find your situation, read the ways out in order, use the tools named. Read it wi
 
 ## No wood / no trees
 0. `chop_tree` does the rest of this list for one tree: finds it, reaches it (dirt column for a floating trunk), cuts the lowest log, collects. Try it first; carry 8 dirt.
-1. Floating trunks in canopies: dig dirt, `column` next to the trunk, cut the LOWEST log (the whole tree falls with the falling_trees mod; crouch to cut log by log), collect what falls.
+1. Floating trunks in canopies: dig dirt, `column_below` next to the trunk, cut the LOWEST log (the whole tree falls with the falling_trees mod; crouch to cut log by log), collect what falls.
 2. Trees listed in the server notes; unexplored ground 150+ nodes from spawn; report `[tree x y z]`. Plant saplings (leaves drop them).
 
 ## No stone / cobblestone gives nothing
