@@ -83,6 +83,17 @@ internal class ToolHandlers(
         )
     }
 
+    /** A tool that needs the game while the avatar is not connected (a resumed session, a dropped link) connects with the LUANTI_* environment first. */
+    private suspend fun autoConnect() {
+        val status = avatar.status()
+        if (status.ok && status.data["connected"] == true) return
+        val host = System.getenv("LUANTI_HOST") ?: return
+        val port = System.getenv("LUANTI_PORT")?.toIntOrNull()
+        val outcome = avatar.connect(ConnectRequest(host, port, System.getenv("LUANTI_USER"), System.getenv("LUANTI_PASSWORD"), 15.0))
+        logger.info("Auto-connect before a tool call: {}", if (outcome.ok) "connected" else outcome.detail)
+        if (outcome.ok) connectStartedMillis.compareAndSet(0, System.currentTimeMillis())
+    }
+
     private suspend fun handleAction(
         name: String,
         args: JsonObject,
@@ -95,6 +106,7 @@ internal class ToolHandlers(
             jobs.cancelAll()
         }
         if (name == "stop") jobs.preemptMovement()
+        if (name !in NO_CONNECTION_NEEDED) autoConnect()
         val operation = prepare(name, args)
         if (!isJob(name, args)) {
             val outcome = operation(Progress.NONE)
@@ -758,6 +770,7 @@ internal class ToolHandlers(
             "status", "chat_read", "inventory", "look_around", "map", "entities", "node_at", "find_blocks", "describe", "recipes",
             "wiki", "blueprint", "notes", "read_signs", "job_status", "find_flat_patch", "scan_region", "reflex_log",
         )
+        val NO_CONNECTION_NEEDED = setOf("connect", "disconnect", "status", "stop", "job_status", "job_cancel", "wiki", "blueprint", "notes", "recipes", "describe")
         val BATCH_ALLOWED_TOOLS = setOf("dig", "place", "goto", "interact", "select_slot", "move_item", "craft", "wait")
     }
 }
