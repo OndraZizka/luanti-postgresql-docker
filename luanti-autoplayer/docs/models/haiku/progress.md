@@ -517,3 +517,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:23, 32 model steps, 48 tool calls (3 chat), top tools: goto×10, find_blocks×8, status×5, dig×5, craft×4, chat×3
 - persistent account; fill_region calls: 0. Final summary: I disconnected at the 300-second session limit (302 s connected as Mcp-haikuF-2). The house was not started: the run went to wood and a first pickaxe.
 
+## 2027-01-01 — Mcp-haikuA-6 — run-268.log
+
+- wall time 06:27, 30 model steps, 36 tool calls (0 chat), top tools: wait×13, look×10, notes×3, chat_read×3, status×2, entities×2
+- persistent account; fill_region calls: 0. Final summary: This session was mostly idle: it was night, so I didn't make progress on the house or the plank delivery.
+
+## 2027-01-01 — Mcp-haikuC-5 — run-269.log
+
+- wall time 06:18, 35 model steps, 54 tool calls (5 chat), top tools: status×13, chat_read×5, defend×5, chat×5, wait×5, notes×3
+- persistent account; fill_region calls: 0. Final summary: The session ran to the 360-second target and I disconnected cleanly. I did not build anything this time. The night was spent surviving, and I ended up sheltered in a teammate's house.
+
+## 2027-01-01 — Mcp-haikuD-5 — run-270.log
+
+- wall time 06:17, 53 model steps, 72 tool calls (4 chat), top tools: status×13, goto×10, disconnect×5, notes×4, chat×4, defend×4
+- persistent account; fill_region calls: 1. Final summary: I disconnected at the 360-second mark. The house is finished, but it was not safe overnight: I died twice and got into trouble with mobs around the door.
+
+## 2027-01-01 — Mcp-haikuE-4 — run-271.log
+
+- wall time 06:20, 47 model steps, 71 tool calls (6 chat), top tools: status×15, goto×8, chat_read×7, chat×6, craft×6, stop×5
+- persistent account; fill_region calls: 0. Final summary: The session ran just over 6 minutes and I disconnected cleanly. I didn't build anything; the night went mostly to survival.
+
+## 2027-01-01 — Mcp-haikuF-2 — run-272.log
+
+- wall time 06:33, 25 model steps, 35 tool calls (1 chat), top tools: status×8, dig_batch×7, inventory×2, goto×2, dig×2, craft×2
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 376 seconds connected, after the 360-second target. I did not build anything this session. The house is not started.
+
