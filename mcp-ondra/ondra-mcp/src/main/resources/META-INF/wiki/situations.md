@@ -28,6 +28,11 @@ Find your situation, read the ways out in order, use the tools named. Read it wi
 2. Food: `interact` with an apple or bread, cooked meat. Hunt animals (`attack` cows, pigs, sheep, chickens) and cook the meat in a furnace (put the meat and wood or coal in with `smelt`). Apples drop from oak leaves; bread is 3 wheat.
 3. Do not fight or go underground below about 8 health. Check `status` hp after every fight.
 
+## Boxed in at the spawn plaza, wedged in a fence or doorway (BLOCKED_START)
+1. The plaza is protected: digging is refused, so do not try to dig out. `goto` now hops and then tries to walk out in all four directions by itself; if it still says BLOCKED_START, use `hold_keys` (`forward` and `jump`, 1 s) after `look` in each compass direction yourself, one direction at a time, and check `status` between them.
+2. A door of the plaza (copper doors) is passable: `interact` with it to open it, then walk through. Stand so the door is in front of you.
+3. Still stuck after 3 tries: say so once in chat `[help] stuck at x y z` and move on to what you can do there (read notes, plan); do not loop the same failing call.
+
 ## It is night
 1. Sleep: go to a bed (`find_blocks mcl_beds:bed_*`), `interact`, say `[sleep]` in chat. The spawn beds are near (0, 9, 0).
 2. No bed: go into a lit house with a door, or a dugout. Craft torches and light it. Do not walk the surface at night.

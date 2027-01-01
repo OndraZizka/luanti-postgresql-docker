@@ -241,6 +241,10 @@ so send it in the same turn as your next building call.
 
 ## Connect and greet
 
+**Your first calls:** `luantibot_notes` `action=tail`, then `luantibot_wiki` `pages=["situations"]` (what to do when stuck, hunted,
+hungry, at night, out of wood and so on), then `luantibot_status`. Come back to `situations` whenever something fails twice.
+
+
 1. Connect with `luantibot_connect` and no arguments. If a custom prompt's
    recovery instructions call for reconnecting after a death or lost link, use
    those limits; a new connection sends its own greeting.

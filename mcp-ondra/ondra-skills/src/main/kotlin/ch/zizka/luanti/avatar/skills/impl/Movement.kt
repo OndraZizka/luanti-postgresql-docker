@@ -126,10 +126,17 @@ class Movement(private val live: Live) {
                         }
                     }
                     lastPath = path
-                    if (path.waypoints.isEmpty() && !path.complete && path.failureReason?.name == "BLOCKED_START" && unstick++ < 2) {
-                        // Hovering over something the map says is not floor (a plant, a half-loaded block): hop and let physics decide.
-                        lease.input = InputState(jump = true)
-                        delay(350)
+                    if (path.waypoints.isEmpty() && !path.complete && path.failureReason?.name == "BLOCKED_START" && unstick++ < 6) {
+                        // Hovering over something the map says is not floor (a plant, a half-loaded block), or wedged in a fence or
+                        // a doorway: hop in place first, then try to walk out in each of the four directions while jumping.
+                        if (unstick <= 2) {
+                            lease.input = InputState(jump = true)
+                            delay(350)
+                        } else {
+                            body.face(((unstick - 3) % 4) * 90.0, 0.0)
+                            lease.input = InputState(moving = true, jump = true)
+                            delay(600)
+                        }
                         lease.input = InputState()
                         delay(450)
                         continue
