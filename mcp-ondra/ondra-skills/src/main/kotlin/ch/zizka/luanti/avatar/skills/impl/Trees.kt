@@ -28,7 +28,11 @@ class Trees(private val live: Live) {
         val logs = live.session.map.find(ids, me, radius.coerceIn(4, 64), 400).positions
         if (logs.isEmpty()) return Outcome.fail(FailureReason.NO_SUCH_TARGET, "no tree within $radius nodes of $me (unknown_fraction of the map may be high: walk 30 nodes and call again, or go to the tree areas in your notes)")
         val trunks = logs.groupBy { it.x to it.z }.values.map { col -> col.minBy { it.y } }
-            .sortedBy { (it.x - me.x) * (it.x - me.x) + (it.z - me.z) * (it.z - me.z) + (it.y - me.y) * (it.y - me.y) }
+            .sortedBy { t ->
+                val d = (t.x - me.x) * (t.x - me.x) + (t.z - me.z) * (t.z - me.z) + (t.y - me.y) * (t.y - me.y)
+                // Trees near the world spawn (0, 0) mostly sit in protected areas: try the others first.
+                if (kotlin.math.hypot(t.x.toDouble(), t.z.toDouble()) < SPAWN_PROTECTED_RADIUS) d + 40_000 else d
+            }
         val before = logCount()
         val end = System.nanoTime() + (timeoutSeconds * 1e9).toLong()
         val tried = ArrayList<Map<String, Any?>>()
@@ -83,6 +87,7 @@ class Trees(private val live: Live) {
 
     companion object {
         const val MAX_TRUNKS = 5
+        const val SPAWN_PROTECTED_RADIUS = 70.0
         const val MAX_COLUMN = 8
     }
 }

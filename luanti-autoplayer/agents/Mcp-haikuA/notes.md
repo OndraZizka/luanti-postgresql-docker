@@ -33,3 +33,4 @@
 - S18 final: held at -66,4,7 until 362s connected, then disconnected. Still no axe/pickaxe, pack: 8 dirt, 2 sticks. Waiting on teammates for planks or stone tools.
 - S19 haikuA-9: dusk walk from -66,4,7 died 3x (spider, zombie, creeper) at night, bare hands. Stuck in open water -66,-5,86. Need sword, daylight trips.
 - S20 haikuA-9: respawned into lake pit -72,-19,76 (hp 12 after reflex dig). No tools, no wood. Session ended at 80s connected. Next: find a dry wall exit, re-set spawn bed.
+- S21 haikuA-10: spawned at night, baby zombie + skeletons at spawn; bare hands, killed ~6x while walking to bed -3,9,1. Bed unreachable under mob pressure; need sword/armor before night trips.

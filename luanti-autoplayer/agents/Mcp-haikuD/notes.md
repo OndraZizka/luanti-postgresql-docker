@@ -25,3 +25,4 @@
 - D-6 run10 late: coal from stone at 90,5,-109 and 91,4,-109 (dug stone, not coal-ore). Torch at 91,5,-109 wall. Table 92,5,-108. Stone pick+axe done.
 - D-7 (new account, empty): spawn trees protected. Fell in pit at -72,0,9 (stone walls); dug out by hand (stone by hand 7.5s, no drop). Mangrove -70,9,4 unreachable so far.
 - D-8: mangrove logs -74..-76,9-11,-5..-7 protected (refused). Dig jobs on tree at -76,11,-6 and -70,9,4 wander off, cancel them.
+- D-9: spawn beds at -3..-7,9,1-2 (sleep ok, Sweet Dreams). West walk reached -61,4,8. Tree -68,12,0 chop_tree got 0 logs in 100s. Link dropped once at -61,4,8.

@@ -253,12 +253,20 @@ class Movement(private val live: Live) {
 
     /** Strict route over known ground first; failing that, an optimistic one that may cross unexplored space. */
     private fun planTo(goal: NodePos, avoid: Collection<NodePos>): PathResult {
-        val strict = pathfinder.findPath(live.feetCell(), goal, live.world, strict = true, maxExpansions = 15_000, avoid = avoid, openable = IS_DOOR)
+        // Walks stay near the surface: a route may not dive more than MAX_DIVE below the lower of start and goal (no detours through caves).
+        val minY = minOf(live.feetCell().y, goal.y) - MAX_DIVE
+        val limited = planWith(goal, avoid, minY)
+        if (limited.complete || limited.waypoints.isNotEmpty()) return limited
+        return planWith(goal, avoid, null)
+    }
+
+    private fun planWith(goal: NodePos, avoid: Collection<NodePos>, minY: Int?): PathResult {
+        val strict = pathfinder.findPath(live.feetCell(), goal, live.world, strict = true, maxExpansions = 15_000, avoid = avoid, openable = IS_DOOR, minY = minY)
         if (strict.complete) return strict
-        val loose = pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 8_000, avoid = avoid, openable = IS_DOOR)
+        val loose = pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 8_000, avoid = avoid, openable = IS_DOOR, minY = minY)
         if (loose.complete || loose.failureReason?.name != "EXPANSION_LIMIT") return loose
         // A far goal: search again with a much larger budget before giving up.
-        return pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 60_000, avoid = avoid, openable = IS_DOOR)
+        return pathfinder.findPath(live.feetCell(), goal, live.world, strict = false, maxExpansions = 60_000, avoid = avoid, openable = IS_DOOR, minY = minY)
     }
 
     private fun distanceTo(goal: NodePos): Double {
@@ -408,6 +416,7 @@ class Movement(private val live: Live) {
     }
 
     companion object {
+        const val MAX_DIVE = 5
         /** Doors and fence gates are passable for the route planner; a closed one is opened by interacting with it. */
         val IS_DOOR: (ch.zizka.luanti.avatar.protocol.defs.NodeDef) -> Boolean = { it.group("door") > 0 || it.group("fence_gate") > 0 }
         private const val GOAL_SEARCH_RADIUS = 6

@@ -21,6 +21,8 @@ Newest at the bottom of each group. `fixed` means committed, not necessarily ver
 | `goto` "kept getting stuck on the way to" (8 of 13 UNREACHABLE) | rounds 1-2 | open: look at where (protected area edges? fences? leaves) |
 | `column` refused under a leaf canopy (leaves counted as a ceiling) in 3 of 5 runs | round 3 of the 20 | fixed: leaves are ignored as a ceiling and dug away before each jump |
 | Death loop at dusk: 13 deaths in one run (spider, drowned) | round 4 of the 20 | situations page: sprint away, column or hole, sword first; open: keep count of deaths in status |
+| `goto` routes through caves (a bot ended at y=-22 while walking on the surface) | round 6 of the 20 | fixed: planner limits routes to 5 below the lower of start and goal; falls back to unlimited only when no route exists |
+| `chop_tree` returned "still running" (60 s default wait) and tried protected spawn trees first | round 6 | fixed: waits timeout+5; trunks within 70 nodes of (0,0) sort last |
 | Ladders never crafted, coal/iron/smelting never reached | rounds 4-11 | faster start plan; more wood; see prompt timeline |
 
 ## Tool ideas (not built)

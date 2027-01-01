@@ -55,6 +55,7 @@ class Pathfinder {
         waterCost: Double = 3.0,
         unknownCost: Double = 5.0,
         openable: ((NodeDef) -> Boolean)? = null,
+        minY: Int? = null,
     ): PathResult {
         require(maxDrop >= 0) { "maxDrop must not be negative" }
         require(maxExpansions > 0) { "maxExpansions must be positive" }
@@ -100,6 +101,7 @@ class Pathfinder {
                     for (dy in -maxDrop..1) {
                         val next = current.pos.offset(dx, dy, dz)
                         if (next in avoided) continue
+                        if (minY != null && next.y < minY) continue
                         var nextInfo = cellInfo(next, world, strict, breakable, waterCost, unknownCost, openable)
                         if (!nextInfo.walkable) continue
                         if (dy < -1) {

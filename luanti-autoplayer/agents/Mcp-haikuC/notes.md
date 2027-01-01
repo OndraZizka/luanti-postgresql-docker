@@ -25,3 +25,4 @@
 - haikuC-9 run16: new account, empty pack. Slept in spawn bed -3,9,1 (night). Bare-hand digs of mangrove/oak trunks at -75,9,-7 and -79,7,-5 gave NO logs. Need an axe.
 - haikuC-10 run17: connected in plaza 0,9,-1, empty pack. East door 10,9,-2 opens via interact. goto to 11-13,9,-2 stops at 8,9,0; jump hops to y10 but keeps returning to 9,9,-1. Posted [help].
 - haikuC-10 run17 end: goto from plaza finally left west side at -27,8,9 (after stop+goto retry). 360 s connected, day, 20 HP, empty pack. Need axe/cobble from team.
+- haikuC-10 run18: night, unarmed, respawn point = death spot near -1,9,7 among zombies (death loop x4). Spawn bed -3,9,2 unreachable (plaza walls). Need sword before night.

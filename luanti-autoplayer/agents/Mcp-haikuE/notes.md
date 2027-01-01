@@ -23,3 +23,4 @@
 - Run 14: give tool did not transfer items (reported given, left on ground). Planks dropped at -62,4,2 for D-7. Mangrove logs still on E.
 - Run 14 end: still no cobble. Stone only 3-4 under grass (-19,4,-20; -72,1,8 pit). Planks dropped at -62,4,2 for D-7 (left). 4 mangrove logs still on me.
 - Run 15: stone pickaxe crafted. Stone at -70..-72,0..1,8..11 (pit near -70,1,10 under grass). Dig stone WITH pick (select slot 6 first). Pit lid is dirt at -70,3,10; exit via -69,1..3,10 air.
+- Run 16 (acct E-6, empty pack): spawn trees protected (dig refused at -9,9,8). chop_tree near spawn wandered. Need dirt/blocks for column. Walked spawn -> -39,7,-4.

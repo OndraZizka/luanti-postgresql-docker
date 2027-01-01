@@ -144,6 +144,7 @@ internal class ToolHandlers(
             if (explicit < 0.0) throw InvalidArgumentException("Argument 'wait' must be zero or more seconds.")
             return explicit
         }
+        if (name == "chop_tree") return (reader.double("timeout", 120.0) ?: 120.0) + 5.0
         if (!TOOL_SPEC_BY_NAME.getValue(name).compatibility) return DEFAULT_NEW_JOB_WAIT_SECONDS
         if (name == "craft") return DEFAULT_NEW_JOB_WAIT_SECONDS
         val timeoutDefault = when (name) {
