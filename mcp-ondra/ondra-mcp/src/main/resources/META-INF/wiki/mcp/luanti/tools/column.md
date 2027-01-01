@@ -1,0 +1,16 @@
+# column
+
+Called as `luantibot_column`.
+
+Build a one-wide column under yourself: jump and place a block where your feet were, `height` times. Uses cheap blocks (cobblestone, dirt, ...) and checks you carry enough, putting them in the hotbar. Refuses a height that would put your head into a ceiling: the top must stay 2 below the lowest solid node above (a closed trapdoor counts), and the error gives `max_height`. Use it to get out of a pit, to reach something above (a floating trunk, a ledge) or to get out of reach of mobs. The column stays: dig it away with `dig_region` on the `column_cells` of the result when you no longer need it. Combine it with ladders placed up its side for a reusable way up; dig away the blocks above and build the next column when a ceiling stops you.
+
+## Arguments
+
+- `height` (integer; default 4): How many blocks high, 1 to 32.
+- `item` (string): Optional block to use; default the cheapest you have (cobblestone, dirt, ...).
+- `wait` (number): Seconds this call may block; default is 60.
+- `async` (boolean; default false): Return a job id immediately instead of waiting.
+
+## Result
+
+Returns `{ ok, reason, detail, state }`. `ok=false` is normal game feedback: read `reason` and `detail`, adapt, and do not repeat the same call unchanged. `isError=true` means the call was refused (not connected, dead, bad arguments).
