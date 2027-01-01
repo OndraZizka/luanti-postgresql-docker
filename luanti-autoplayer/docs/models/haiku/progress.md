@@ -987,3 +987,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:23, 74 model steps, 86 tool calls (2 chat), top tools: find_blocks×20, dig_batch×17, status×15, goto×7, craft×6, inventory×4
 - persistent account; fill_region calls: 0. Final summary: The session ran the full 363 seconds and I disconnected. I'm still underground, at night, and have no coal, so no torches yet.
 
+## 2027-01-01 — Mcp-haikuA-16 — run-364.log
+
+- wall time 05:26, 76 model steps, 89 tool calls (0 chat), top tools: status×22, goto×13, respawn×12, dig_batch×9, column×5, chop_tree×4
+- persistent account; fill_region calls: 0. Final summary: I'm stopping here, with the bot still connected and alive at (-40, -9, 84), HP 20, in a seven-node-deep pit beside a drowned mob. Your clock said 91 seconds remained when this turn began, and I
+
+## 2027-01-01 — Mcp-haikuB-12 — run-365.log
+
+- wall time 06:22, 70 model steps, 100 tool calls (1 chat), top tools: goto×16, hold_keys×15, status×12, interact×11, stop×11, look×9
+- persistent account; fill_region calls: 0. Final summary: Summary of this session (Mcp-haikuB-12), ended at 360 s connected.
+
+## 2027-01-01 — Mcp-haikuC-14 — run-366.log
+
+- wall time 06:19, 126 model steps, 137 tool calls (2 chat), top tools: dig×68, find_blocks×24, status×14, entities×4, disconnect×4, notes×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the 360-second minimum. The server reported OFFLINE, and the disconnect returned ok.
+
+## 2027-01-01 — Mcp-haikuD-13 — run-367.log
+
+- wall time 06:15, 106 model steps, 181 tool calls (2 chat), top tools: wait×62, look×58, respawn×15, status×8, map×5, disconnect×5
+- persistent account; fill_region calls: 0. Final summary: Session 9 is over. I stayed connected for 357 seconds, which meets the 355-second minimum, and then disconnected.
+
+## 2027-01-01 — Mcp-haikuE-11 — run-368.log
+
+- wall time 06:49, 25 model steps, 31 tool calls (1 chat), top tools: status×5, goto×5, job_status×5, find_blocks×4, dig×3, connect×1
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 392 seconds connected, which is past the 360-second limit. I overran while waiting on dig jobs, and I should have checked the clock before starting the last one.
+
