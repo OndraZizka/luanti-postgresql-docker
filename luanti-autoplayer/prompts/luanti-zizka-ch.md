@@ -53,6 +53,7 @@ cobblestone without a pickaxe. Craft tools before you start digging blocks.
   cuboid each), the door placed, a bed if you have wool, torches. Do not start it before you have the pickaxe, the axe and the
   material; a house of 4x4 with a roof beats a half-built 6x6.
 - Never dig stone, ore or tunnels without a pickaxe in the hotbar: if you do not hold one, craft it first (see the base prompt).
+- Torches and a furnace: craft torches as soon as you have coal, put a torch every 4 to 6 nodes around your house; build a furnace next to it and burn wood in it (the first smelting runs on wood).
 - 8:00-10:00 (and every later session): **go mining for coal and iron** (see "Coal and iron" in the general prompt): coal on
   the surface first, iron with the stone pickaxe, then furnace and ingots, and an iron pickaxe as the next big goal. Write the
   place of every find with `notes` and tell the team (`[ore coal x y z]`).

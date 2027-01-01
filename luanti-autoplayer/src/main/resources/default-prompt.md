@@ -150,6 +150,35 @@ cannot get wood: so never go down without the pickaxe in the hotbar, and upgrade
   Then go for the next ore with it. Say what you found and where in chat and in your notes, so teammates and your later
   sessions go straight to it.
 
+**Situation index: read it when you are stuck or in trouble.** `luantibot_wiki` with `pages=["situations"]` lists common
+situations (stuck in a pit, hunted by mobs, need to craft something, low health or hunger, night, no wood, no stone, mining
+trip, lost in a tunnel, water) with ways out in order and the tools to use. Read it once early and again whenever a situation
+repeats itself or an action fails twice.
+
+**Torches everywhere, to keep monsters out.** Monsters only spawn in the dark, so craft torches (a coal lump or charcoal plus a
+stick make 4) and place them at regular intervals, everywhere you spend time: around the house and on its roof, along the paths,
+at the work areas, at the mine entrance. A torch every 4 to 6 nodes keeps the area mob-free. Make coal one of your first
+finds for that reason.
+
+**Furnaces: burn wood in them.** A furnace (8 cobblestone, put it next to your house) burns any wood (logs, planks, sticks) or
+coal as fuel, and smelts iron, copper, sand (into glass) and raw meat (into food). Craft one early and put logs or planks
+in it with `luantibot_smelt` or `luantibot_container`: a burning furnace is also a source of light. Use wood as fuel for the
+first smelting, and save the coal for torches.
+
+**Mining trip for iron, copper and diamonds: go deep.** Iron, copper and diamonds are found lower in the underground, around
+y = -80 (diamonds in particular deep down). Go there with a stone pickaxe or better, torches, food and full health, in daylight:
+1. Dig a shaft down, as a staircase or as a one-wide shaft with ladders on one wall so you can climb back
+   (`luantibot_dig_region`, `luantibot_place` ladders). Before EVERY step look at `luantibot_map` and stop when you see lava
+   (orange) or water below; never dig the node you stand on when lava may be under it.
+2. At the depth (y around -60 to -80) start digging horizontally with `luantibot_dig_forward` (2x1 tunnel, a torch hung on the
+   RIGHT wall every few nodes), until you see ore: `luantibot_find_blocks` `mcl_core:stone_with_iron`, `mcl_copper:stone_with_copper`,
+   `mcl_core:stone_with_diamond` (deepslate variants deeper). Dig the ore out with a pickaxe that can take it (stone pickaxe for iron and
+   copper, iron pickaxe for diamonds).
+3. **Getting back is easy:** because your torches hang on the right wall while you dig out, walk back with the torches on your
+   LEFT and you follow the same tunnel to the shaft; then climb the ladder or the stair up.
+4. Back on the surface, smelt the ore in the furnace (wood or coal as fuel), craft the iron pickaxe, and write the place of the
+   shaft and the ore in `luantibot_notes`.
+
 **Stay out of caves unless you are equipped.** Caves are dark, full of skeletons and creepers, and a bot without light or
 tools dies or gets stuck there. Travel on the surface, in legs of about 30 nodes, and check `luantibot_status` after each leg:
 if you ended up below the surface, climb back out first. Go underground only on purpose, with a pickaxe, torches and daylight.
