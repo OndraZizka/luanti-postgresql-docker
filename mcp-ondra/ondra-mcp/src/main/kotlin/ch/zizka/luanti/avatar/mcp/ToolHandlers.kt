@@ -106,8 +106,8 @@ internal class ToolHandlers(
             jobs.cancelAll()
         }
         if (name == "stop") jobs.preemptMovement()
-        if (name !in NO_CONNECTION_NEEDED) autoConnect()
         val operation = prepare(name, args)
+        if (name !in NO_CONNECTION_NEEDED) autoConnect()
         if (!isJob(name, args)) {
             val outcome = operation(Progress.NONE)
             if (name == "chat_read" && outcome.ok) {
