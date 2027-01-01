@@ -1702,3 +1702,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:24, 109 model steps, 132 tool calls (3 chat), top tools: hold_keys×23, status×18, stop×12, dig×10, chat_read×8, map×7
 - persistent account; fill_region calls: 0. Final summary: The session ran its full 10 minutes and I disconnected, but I built nothing. I spent it trapped in a flooded pit near (-56, -3, -32) and dying to drowning.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-517.log
+
+- wall time 10:18, 108 model steps, 134 tool calls (4 chat), top tools: hold_keys×49, respawn×16, status×10, chat_read×10, disconnect×7, stop×6
+- persistent account; fill_region calls: 0. Final summary: The session ran out of time and I've disconnected, but the bot never got out of the protected berry bush at (-4, 9, -88). No wood, pickaxe, door, torches or iron were gained.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-518.log
+
+- wall time 10:19, 60 model steps, 77 tool calls (1 chat), top tools: goto×12, node_at×10, status×8, wait×7, chat_read×6, set_respawn×6
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 603 seconds connected, so the session is complete, but it produced no building progress and I never set a respawn point.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-519.log
+
+- wall time 10:17, 78 model steps, 98 tool calls (2 chat), top tools: goto×17, wait×14, status×13, place×11, chat_read×5, notes×4
+- persistent account; fill_region calls: 1. Final summary: Disconnected at the 600-second mark. The session was spent stabilizing at 3 HP, not building.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-520.log
+
+- wall time 10:24, 63 model steps, 76 tool calls (2 chat), top tools: status×14, dig×10, goto×7, map×6, wait×6, notes×4
+- persistent account; fill_region calls: 0. Final summary: Session ended at 600 s and I disconnected. I did not build anything this session: I spent it stuck in a lake pit near (-57, -6, -32), and I drowned several times.
+
