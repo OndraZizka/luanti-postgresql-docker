@@ -887,3 +887,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:21, 38 model steps, 41 tool calls (2 chat), top tools: wait×8, look×7, status×6, goto×3, chat_read×3, inventory×2
 - persistent account; fill_region calls: 1. Final summary: Disconnected at 362 s connected (Mcp-haikuE-8). I have no cobblestone, coal, or stone tools yet.
 
+## 2027-01-01 — Mcp-haikuA-13 — run-344.log
+
+- wall time 06:21, 37 model steps, 47 tool calls (2 chat), top tools: status×7, place×5, find_blocks×5, goto×4, craft×3, entities×2
+- persistent account; fill_region calls: 0. Final summary: This session ended at 365 connected seconds. I got a stone sword, a furnace and a torch stack, but no wood, iron or door.
+
+## 2027-01-01 — Mcp-haikuB-11 — run-345.log
+
+- wall time 06:33, 35 model steps, 45 tool calls (0 chat), top tools: goto×8, dig_batch×7, find_blocks×6, status×4, craft×4, inventory×2
+- persistent account; fill_region calls: 0. Final summary: Session ended at 363 s connected, and the bot is disconnected.
+
+## 2027-01-01 — Mcp-haikuC-13 — run-346.log
+
+- wall time 06:25, 68 model steps, 91 tool calls (5 chat), top tools: status×21, hold_keys×10, entities×8, craft×8, place×7, chat_read×6
+- persistent account; fill_region calls: 0. Final summary: I disconnected as Mcp-haikuC-13 at 362 connected seconds. The server accepted it.
+
+## 2027-01-01 — Mcp-haikuD-11 — run-347.log
+
+- wall time 06:23, 31 model steps, 36 tool calls (3 chat), top tools: status×4, goto×4, chat×3, look×3, wait×3, inventory×2
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 367 connected seconds, as the new account Mcp-haikuD-11. I got no wood, stone or tools this run.
+
+## 2027-01-01 — Mcp-haikuE-8 — run-348.log
+
+- wall time 06:16, 41 model steps, 42 tool calls (2 chat), top tools: wait×8, goto×7, chat_read×6, look×6, status×5, dig_region×2
+- persistent account; fill_region calls: 0. Final summary: Disconnected at about 360 s connected (Mcp-haikuE-8).
+
