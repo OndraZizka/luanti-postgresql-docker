@@ -1497,3 +1497,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:16, 52 model steps, 66 tool calls (1 chat), top tools: hold_keys×12, status×11, goto×7, notes×5, look×4, inventory×3
 - persistent account; fill_region calls: 0. Final summary: I disconnected at the 300-second mark, but I never got out of the cave, so I did not reach the spawn bed and set no respawn point. The disconnect report shows hp 0 and link OFFLINE. I did not s
 
+## 2027-01-01 — Mcp-haikuC-16 — run-476.log
+
+- wall time 05:21, 24 model steps, 39 tool calls (2 chat), top tools: path_check×7, status×5, notes×3, area_heightmap×3, goto×3, dig_batch×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 300-second mark. The session never got out of the cave, so no house was started.
+
