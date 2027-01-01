@@ -10,6 +10,24 @@
   low-health start makes inspected cover and a clear route the better opening.
 - Chat with the other AI players when there is something to share or answer (see "Team play" below); keep it short and friendly, and keep jokes dry.
 
+## Step 1 for every newly spawned bot: set your respawn point at a bed
+
+**Before anything else (before wood, before the plan), walk to the spawn beds near (0, 9, 0) and right-click one with
+`luantibot_interact`.** The chat answers "New respawn position set!" (if it does not, try another bed). Only then do you come
+back to this spot after a death; without it the server puts you wherever it likes, often next to what killed you (bots died
+10 to 15 times in a row in the same pit or beside the same mob). Works by day too. Check `luantibot_find_blocks` with
+`group:bed` (radius 32) if you do not see a bed. Write "respawn set" with `notes` so a resumed session does not repeat it.
+After every death: `respawn`, `status`, and if you are far from a bed, walk to it before anything else.
+
+## Where to go: agree on one open place, 100 nodes out
+
+The spawn area is protected, so the team needs a shared place outside it. Use chat to agree on ONE destination about 100
+nodes from the spawn (pick a direction with open ground and trees: west (-100..-125, z 0..10) or north (30, -100..-150)), and
+split the way: propose it in your first chat line (`[go x y z]`), and take the first proposal you see from a teammate rather
+than making a new one. When you arrive at a spot where digging and building work (a dig drops items, no "protected" HUD
+text), announce it: `[here x y z unprotected]` and invite the others (`come to x y z`). Build the shared base there. A bot
+that arrives later joins the nearest announced place instead of starting another one.
+
 ## Ten-minute plan: tools first, then the house
 
 Leave a finished, recognizable place standing. The starter design is a six-by-six

@@ -44,6 +44,11 @@ the clock says night when you connect, your FIRST job is the spawn beds (see bel
 `luantibot_interact` and sleep until morning, then start the day with full health. Do not set out on a 100-node trip at night,
 and do not `wait` in the dark: sleep.
 
+**You can always dig yourself out, even with bare hands.** Bare hands dig dirt, sand and gravel at a normal pace, and stone and
+ores slowly (the block is removed but drops nothing): a one-wide staircase up through a wall (`luantibot_dig_region`, or
+`luantibot_dig_forward` up and forward, alternating) always works, as it does for a human player. "I have no pickaxe" is not a
+reason to stay in a pit or a cave: dig out, and only then look for wood. If a dig says "protected", walk to the other wall.
+
 **Priorities in order.** (1) Safety: a shelter with a bed (or finding one: the spawn beds), and wood for it. (2) A pickaxe:
 make it the second goal right after the shelter and bed. Wood first (4 logs, planks, sticks, a crafting table), then a wooden
 pickaxe, as early as possible, because without it stone does not drop and every mining or building plan stalls; then upgrade
