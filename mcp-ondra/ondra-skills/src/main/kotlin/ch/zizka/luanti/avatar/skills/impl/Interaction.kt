@@ -231,6 +231,17 @@ class Interaction(private val live: Live, private val movement: Movement, privat
 
     // ---- place --------------------------------------------------------------------------------------------
 
+    private fun sq(a: NodePos, b: NodePos) = ((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z)).toDouble()
+
+    /** A crafting table of the same kind within [TABLE_NEAR_DISTANCE] nodes (straight line) of where a new one would go, or null. */
+    private fun nearbyCraftingTable(pos: NodePos, name: String): NodePos? {
+        val ids = live.observation.idsFor(name)
+        if (ids.isEmpty()) return null
+        return map.find(ids, pos, TABLE_NEAR_DISTANCE.toInt() + 1, 20).positions
+            .filter { it != pos && sq(it, pos) <= TABLE_NEAR_DISTANCE * TABLE_NEAR_DISTANCE }
+            .minByOrNull { sq(it, pos) }
+    }
+
     suspend fun place(pos: NodePos, item: String?, against: NodePos?, sneak: Boolean, facingYaw: Double?): Outcome {
         dead()?.let { return it }
         val existing = nodeDef(pos)
@@ -242,6 +253,13 @@ class Interaction(private val live: Live, private val movement: Movement, privat
         if (item == null && inv.wielded() == null) return Outcome.fail(FailureReason.NO_SUCH_ITEM, "nothing selected in the hotbar; select a slot or pass item")
         if (item != null) inv.wield(item)
         val held = inv.wielded() ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "could not wield $item")
+        if (held.name.endsWith(":crafting_table")) nearbyCraftingTable(pos, held.name)?.let { t ->
+            return Outcome.fail(
+                FailureReason.NO_EFFECT,
+                "there is already a crafting table at ${cell(t)}, ${"%.1f".format(Math.sqrt(sq(pos, t)))} nodes from ${cell(pos)}: use it instead of placing another (luantibot_craft walks to it by itself, or luantibot_open_crafting_table at ${cell(t)}). A new table is only allowed more than $TABLE_NEAR_DISTANCE nodes from any other.",
+                mapOf("placed" to false, "existing_table" to cell(t)),
+            )
+        }
 
         // The cell and the cell above it must not hold the avatar when a solid node goes in.
         val me = live.feetCell()
@@ -341,6 +359,7 @@ class Interaction(private val live: Live, private val movement: Movement, privat
     }
 
     companion object {
+        const val TABLE_NEAR_DISTANCE = 5.0
         const val DEFAULT_REACH = 4.0
         const val SETTLE_MILLIS = 450L
         const val SLOW_RETRY_EXTRA_MILLIS = 700L
