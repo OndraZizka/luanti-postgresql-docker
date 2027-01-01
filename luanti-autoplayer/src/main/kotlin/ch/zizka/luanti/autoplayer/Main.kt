@@ -296,7 +296,7 @@ private fun runAutoplayer(options: Options) {
             "Do not give up: read luantibot_wiki pages=[\"situations\"] for your situation, check luantibot_status (a `pit` field means dig, " +
             "column or ladder out), then do the next useful thing: wood, a pickaxe, a door, torches, iron. If you are not connected, connect first. " +
             "When the time is up, disconnect and give a short summary."
-        runOnce(command.dropLast(1) + "--continue" + followUp, left)
+        runOnce(command.dropLast(1).filter { it != "--continue" } + "--continue" + followUp, left)
     }
 }
 
