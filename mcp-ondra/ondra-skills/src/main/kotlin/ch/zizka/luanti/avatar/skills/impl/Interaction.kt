@@ -323,6 +323,11 @@ class Interaction(private val live: Live, private val movement: Movement, privat
     suspend fun interact(pos: NodePos, sneak: Boolean, item: String?): Outcome {
         dead()?.let { return it }
         val def = nodeDef(pos) ?: return Outcome.fail(FailureReason.NO_SUCH_TARGET, "${cell(pos)} is not loaded yet")
+        if (def.group("door_iron") > 0) return Outcome.fail(
+            FailureReason.NO_EFFECT,
+            "${def.name} at ${cell(pos)} is an iron-type (iron or copper) door: it cannot be opened by hand, only with redstone power (button, lever, pressure plate). Treat it as a wall: go around, or dig through the wall beside it (dig_region), if the area is not protected.",
+            mapOf("node" to def.name, "openable_by_hand" to false),
+        )
         if (item != null) {
             inv.wield(item) ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "no '$item' in the inventory")
         }
@@ -349,6 +354,7 @@ class Interaction(private val live: Live, private val movement: Movement, privat
                     put("node_after", after)
                     put("changed", after != beforeName || afterRaw?.param2 != beforeParam2)
                     put("formspec", form)
+                    if (def.group("door") > 0) put("note", "a door toggles as a whole: interact ONCE per crossing (the top and the bottom half are the same door; a second call closes it again), then walk through with goto or hold_keys forward")
                     if (live.profile.isContainer(beforeName)) put("container", cell(pos))
                     put("position", cell(live.feetCell()))
                 },

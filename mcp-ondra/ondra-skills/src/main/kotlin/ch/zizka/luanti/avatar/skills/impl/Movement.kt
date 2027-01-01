@@ -418,7 +418,7 @@ class Movement(private val live: Live) {
     companion object {
         const val MAX_DIVE = 5
         /** Doors and fence gates are passable for the route planner; a closed one is opened by interacting with it. */
-        val IS_DOOR: (ch.zizka.luanti.avatar.protocol.defs.NodeDef) -> Boolean = { it.group("door") > 0 || it.group("fence_gate") > 0 }
+        val IS_DOOR: (ch.zizka.luanti.avatar.protocol.defs.NodeDef) -> Boolean = { (it.group("door") > 0 && it.group("door_iron") == 0) || it.group("fence_gate") > 0 }   // iron and copper doors only open with redstone: walls for a walker
         private const val GOAL_SEARCH_RADIUS = 6
         private const val EXPLORE_STEP = 18
         private const val MAX_STUCK = 4
