@@ -12,6 +12,16 @@
 
 ## Step 1 for every newly spawned bot: set your respawn point at a bed
 
+**This is your FIRST action, before `notes tail`, `wiki` and everything else (only `status` may come before it).** If you
+start underground, inside rock or in a pit, first dig out (below), then do this. No bot may skip it: in the last round 7 of 8
+did, and then respawned inside rock or beside the mob that killed them. Where you are is where you must get out of yourself:
+nobody will rescue you.
+
+**Starting stuck is normal here: get out yourself.** Read `status` (`pit`, `standing_on`, `sky`): no sky above, or walls on all
+sides, means you are in rock or a pit. Bare hands are enough: `luantibot_dig_region` (or `dig_forward`) a one-wide staircase
+up and sideways towards the nearest open air, use `column` if you carry blocks, and repeat until `status` shows sky. Do not
+wait, do not chat for a rescue, do not call `respawn` while alive. Reaching the surface is a success worth a chat line.
+
 **Before anything else (before wood, before the plan), walk to the spawn beds near (0, 9, 0) and right-click one with
 `luantibot_interact`.** The chat answers "New respawn position set!" (if it does not, try another bed). Only then do you come
 back to this spot after a death; without it the server puts you wherever it likes, often next to what killed you (bots died
