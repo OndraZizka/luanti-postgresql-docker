@@ -8,3 +8,7 @@
 - Mcp-haikuJ-2 (new account, empty pack): trees at 47,13,41 and -38,11,33 both SERVER_REJECTED (protected). 84,31 is in Opicakovo, skip. Route west stalls near -5..-40. Try -20,15,46 cluster.
 - Mcp-haikuJ-2: mangrove trees at -71..-73,5..11,5..11 (surface, west of spawn) are NOT protected: 14 logs + 16 planks, wood pickaxe. Table at -72,8,8.
 - Mcp-haikuJ-2: at -72,9,8 HUD lists SpawnArea and leaves dig is rejected: grove may be protected. Stone SW at -80..-72,y1-2,z2-7 under sand.
+- Mcp-haikuJ-1 (session 8): pocket 59,-7,83 has a shaft at x59 (air to y=1, sky light). Hand-dug a stair west to 56,-4,83. No pickaxe; goto cannot climb 1-node steps; stone 7.5 s by hand.
+- Mcp-haikuJ: out of the 59,83 shaft at ~57,1,83 (sand). chop_tree got 5 oak logs near 60,5,97; 8 planks made. Pickaxe craft needs a placed table.
+- Mcp-haikuJ-1 (session 9): table at 61,-2,75, wood+stone pickaxe made. Cuboid dig 63-66,-3..-1,74-77 gave 31 cobble. Sealed pocket shelter 66,-3,74 (cobble). Planks are mcl_trees:wood_oak.
+- Mcp-haikuJ-1: dug 37 nodes at 63-66,-3..-1,74-77 unchecked (HUD Protector Area); told Ondra. Pocket 66,-3,74 sealed for night.

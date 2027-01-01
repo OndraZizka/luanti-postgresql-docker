@@ -29,7 +29,7 @@ internal data class ToolSpec(
 }
 
 private val READ_ONLY_TOOLS = setOf(
-    "status", "inventory", "entities", "node_at", "find_blocks", "map", "look_around",
+    "status", "inventory", "entities", "node_at", "cube_bitmap", "find_blocks", "map", "look_around",
     "path_check", "recipes", "describe", "job_status", "wiki", "blueprint",
 )
 
@@ -109,6 +109,9 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "limit" to intField("Maximum number of matching positions.", 20),
         "nearest_first" to boolField("Sort matching positions nearest first.", true),
     ), listOf("name")),
+    spec("cube_bitmap", "The solidity of the cube around you as a compact bitmap: seen from above, every x/z column is one base-62 number (0-9a-zA-Z) whose bits say, from the lowest node up, whether a node can be passed through (0) or not (1). Diameter up to 49. Decode it yourself to plan routes, holes and walls.", listOf(
+        "diameter" to intField("Cube edge in nodes, odd, 1 to 49 (an even number is raised by one).", 15),
+    ), emptyList()),
     spec("node_at", "Inspect one node.", listOf(
         "x" to intField("Node coordinate, east-west."),
         "y" to intField("Node coordinate, vertical."),
@@ -148,7 +151,7 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
     spec("fill_region", "Fill a box with blocks (walls, roof, floor).", listOf(
         "x1" to intField("First corner, east-west."), "y1" to intField("First corner, vertical."), "z1" to intField("First corner, north-south."),
         "x2" to intField("Opposite corner, east-west."), "y2" to intField("Opposite corner, vertical."), "z2" to intField("Opposite corner, north-south."),
-        "mode" to stringField("solid, hollow, walls, floor or roof.", "walls"),
+        "mode" to stringField("solid, hollow, walls, floor or roof (existing solid nodes are kept and the rest is filled around them), or replace_type: the whole box, digging away solid nodes of other types first.", "walls"),
         "item" to stringField("Block item; default is the most plentiful carried block."),
         "timeout" to numberField("Action deadline in seconds.", 120),
     ), listOf("x1", "y1", "z1", "x2", "y2", "z2"), job = true),

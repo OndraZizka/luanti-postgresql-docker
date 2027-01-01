@@ -74,7 +74,10 @@ class Regions(private val live: Live) {
     }
 
     /** Places [item] on every non-solid node of the selected cells of the cuboid, bottom layer first. */
-    suspend fun fill(a: NodePos, b: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress): Outcome {
+    suspend fun fill(a: NodePos, b: NodePos, requestedMode: String, item: String?, timeoutSeconds: Double, progress: Progress): Outcome {
+        // `replace_type` fills the whole cuboid and also digs away solid nodes of any other type first; every other mode keeps them.
+        val replace = requestedMode.lowercase() == REPLACE_TYPE
+        val mode = if (replace) "solid" else requestedMode.lowercase()
         val box = Box(a, b)
         checkRegion(mode, FILL_MODES, box, 600)?.let { return it }
         val deadline = System.nanoTime() + (timeoutSeconds * 1e9).toLong()
@@ -84,9 +87,12 @@ class Regions(private val live: Live) {
         if (block == null) return Outcome.fail(FailureReason.NO_SUCH_ITEM, if (item != null) "no '$item' blocks in the inventory" else "no placeable blocks in the inventory; dig some first (dig_region, dig_batch)")
         val all = cells(box, mode)
         // Plants and other soft junk in the way are dug out first (placing over them is refused).
+        var replaced = 0
         for (p in all) {
             val d = def(p)
             if (d != null && d.name != "air" && !d.walkable && !d.isLiquid && d.diggable) live.interaction.dig(p, 5.0, null, false)
+            // replace_type: a solid node of another type than the block is dug away so the block can take its place.
+            else if (replace && d != null && solid(d) && d.name != block && d.diggable && live.interaction.dig(p, 15.0, null, true).ok) replaced++
         }
         fun edgeDistance(p: NodePos) = minOf(p.x - box.x0, box.x1 - p.x, p.z - box.z0, box.z1 - p.z)
         val me = live.feetCell()
@@ -126,6 +132,7 @@ class Regions(private val live: Live) {
                 put("item", block)
                 put("cells", all.size)
                 put("placed", placed)
+                if (replace) put("replaced_other_types", replaced)
                 put("remaining", remaining)
                 put("blocks_left", live.inventory.count(block))
                 if (remaining > 0 && stopped == "out_of_blocks") put("short_by", remaining)
@@ -286,6 +293,7 @@ class Regions(private val live: Live) {
     }
 
     companion object {
+        const val REPLACE_TYPE = "replace_type"
         val FILL_MODES = setOf("solid", "hollow", "walls", "floor", "roof")
         const val LEVEL_TOLERANCE = 2
         val DIG_MODES = setOf("solid", "hollow", "walls", "floor", "roof")

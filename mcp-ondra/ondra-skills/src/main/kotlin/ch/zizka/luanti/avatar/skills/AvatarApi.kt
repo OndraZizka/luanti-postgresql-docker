@@ -102,6 +102,9 @@ interface AvatarApi {
 
     fun entities(radius: Double = 24.0): Outcome
 
+    fun cubeBitmap(diameter: Int = 15): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "cube_bitmap is not implemented by this avatar")
+
     fun nodeAt(pos: NodePos): Outcome
 
     fun findBlocks(name: String, radius: Int = 32, limit: Int = 20): Outcome

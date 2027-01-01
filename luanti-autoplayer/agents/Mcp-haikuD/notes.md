@@ -26,3 +26,18 @@
 - D-7 (new account, empty): spawn trees protected. Fell in pit at -72,0,9 (stone walls); dug out by hand (stone by hand 7.5s, no drop). Mangrove -70,9,4 unreachable so far.
 - D-8: mangrove logs -74..-76,9-11,-5..-7 protected (refused). Dig jobs on tree at -76,11,-6 and -70,9,4 wander off, cancel them.
 - D-9: spawn beds at -3..-7,9,1-2 (sleep ok, Sweet Dreams). West walk reached -61,4,8. Tree -68,12,0 chop_tree got 0 logs in 100s. Link dropped once at -61,4,8.
+- D-10: sand pocket -71,1,11 escape: dig sand, dig dirt -71,3,11, column item=mcl_core:sand h2. Table -70,1,9, coal -69,1,9. Trees -72,10,13, -70,9,4 unreachable.
+- D-10: west trees: chop_tree at -102,7,7 gave 4 logs, -86,5,1 gave 2. Table placed -76,4,8. Wood pick + wood axe + 3 doors crafted. Stone digs drop nothing near -78,4,6.
+- D-10: stone and andesite dig (wood pick) drop nothing at -75..-98, y1-2; dirt and sand DO drop. Stone at -98,2,10 via shaft at -98,4,10.
+- D-10: coal ore (stone_with_coal) at -90,1,-2 also drops nothing with wood pickaxe. Only dirt, sand, wood drop in this area. Mining blocked.
+- D-10 died at -90,4,-2 after chop_tree (hp 3 then 0, cause unclear). Respawned there. Inv: 20 planks, 12 sticks, wood pick, axe, 3 doors.
+- D-10: killed twice by non-teammate player whse near -79..-99,5..9 (not a mob). Fled west to -112,7,12 at hp 20. Avoid whse. Inv: 20 oak planks, 13 sticks, wood pick, axe, 3 doors, 2 dirt.
+- D-10 run3: stone at -118,4,7 drops nothing again. Oaks cut at -128,16 and -117,9 (13 logs). Saplings at -120,9,7 / -121,9,9 / -124,9,10.
+- D-10 run3b: placed table at -118,9,2 and wood sword. Stone at -136,4,10 untested. Coal -119,4,2 out of reach. 17 logs, 1 more sapling at -124,9,4.
+- D-10 run4: shelter 5x5 oak hut x-112..-108 z0..4, roof y10, doors at -110,8,0 and -109,8,0 (closed). Inside -109,8,2.
+- D-11 new account: spawn trees give no logs (protected). Mangrove trunk -70,9,4 is under roots/vines (column blocked at -71,6,3). Carrying 8 dirt.
+- Session 9 (Mcp-haikuD-13): stuck in west-beach water/stone pocket near (-85,-3..-12,33). Respawns sank 1 block each death. No pickaxe, no diggable stone. Disconnected at 357 s. Avoid (-86,33) beach.
+- D-15 night 22h: zombies camp at -23,5,-22, respawn there loops. Trees maybe -107,8,-65. Coal -75,-6,-44. Copper -73,-1,-48. Water -72,1,-43.
+- Pit at (-50,-21,-40): no tools, water column x-50 z-40 y-18..-5 floods dug air. Bare-hand dig refused at hp<=8; stuck busy state clears with goto preempt to own pos.
+- Respawn in pit returns to (-50,-23,-40) rock: buried again. Shaft x-48 z-40 dug to y-20, no jump-up past -22. Need bed/spawn or stairs; digs sometimes miss coords, check node_at.
+- Jump only rises ~1 node: stand on solid floor (dug cells under you become air). Stair: dig step floor+headroom, then hop with hold_keys jump+forward. Shaft at x-47..-48 z-40 y-23..-21 made.

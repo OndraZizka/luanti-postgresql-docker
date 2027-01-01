@@ -26,3 +26,25 @@
 - haikuC-10 run17: connected in plaza 0,9,-1, empty pack. East door 10,9,-2 opens via interact. goto to 11-13,9,-2 stops at 8,9,0; jump hops to y10 but keeps returning to 9,9,-1. Posted [help].
 - haikuC-10 run17 end: goto from plaza finally left west side at -27,8,9 (after stop+goto retry). 360 s connected, day, 20 HP, empty pack. Need axe/cobble from team.
 - haikuC-10 run18: night, unarmed, respawn point = death spot near -1,9,7 among zombies (death loop x4). Spawn bed -3,9,2 unreachable (plaza walls). Need sword before night.
+- Mcp-haikuC-11: stuck in vine pit at (-71,10,9), no blocks, waited out 355s, disconnected OK. Next: get planks/dirt from D-10 (8 planks, at -70,1,11) or A-12, then craft axe/sword.
+- haikuC-12: chop_tree walked me into vine pit -71,10,9 again. Pit walls and leaves protected. Need blocks from B-10/D-10. Pillar at -8,10,6 blocks goto.
+- haikuC-13: no logs. Sand from beach -54..-82,1..2,16..25 (dug 16 sand, placeable for a column). D-10 has 23 logs at -118,9,2 and offered 8 at -127,9,8. Spruce -72,10,19 floats.
+- C-13 session 3: wooden pickaxe+axe crafted at table (-110,8,-2). Oak logs chopped near (-120,9,7) and (-131,-29). HP 3 stuck, door (-109,0) refuses entry.
+- C-13: saplings planted at (-133,6,-29) and (-131,6,-31). Oak stand around (-131,-20..-29) gave logs. Planks 16, logs 5. Next: table near hut for door.
+- C-13 end of session 3: crafted 3 oak doors at table (-110,8,-2). Saplings at (-133,6,-29),(-131,6,-31). Hut door (-109,0) still blocked. Next: find a way into the hut, carry doors.
+- C-13 session 4 dusk: sealed emergency box at -91,5,-1 (planks walls y5-6 3x3, sand+plank roof y7). Exit by digging a plank wall. HP 3.
+- C-14 session 1: fresh account, empty pack. Player whse killed me ~10 times near spawn and (-8..-32, 8..9, -13..9). No logs gained. Disconnected at dusk to stop respawn loop.
+- C-14 s2: reconnected in old pit -105,3,-8 HP 4, 4 dirt, no food. Column out to -105,7,-8. Need food and a sword.
+- C-15: spawn bed -3,9,1 works at night (sleep via interact at -3,9,2 from -2,9,1). Goto west from -8,11,6 loops on the pillar; use -2,9,1 as waypoint. No food yet.
+- C-15 s2: goto west still stops at dirt hill -8,11,6 (not a pillar). Spawn area enclosed by walls/hill. Need blocks (8 cobble/sand) to climb. No food.
+- C-15 s3: reconnected at spawn bed, HP 20, empty pack. goto west still blocked by dirt hill at -8,11,6. Nothing gathered. Disconnected at 362 s, OFFLINE.
+- C-16: spawn rim dirt -9,8,4..8 and trunks 8..11,9..14,3..6 protected (dig refused). No blocks gained. A-17 left at -4,6,60; D-15 to mangroves -70,8,9.
+- C-16 s2: at -11,6,58 with A-17 ~14 away. No door or shelter nearby, empty pack, no food. Survived night at HP 20. Disconnected at 363 s.
+- C-16 s3: at -36,3,52 near A-17 (gone). No planks/cobble yet. HP 17 (food unknown). Coal reported at -36,-1,51. Disconnected at 363 s.
+- C-16 s4: night on sand column -37,7,54 (dug 5 sand at -36..-38,2,51..54). Survived at HP 17. No bed near. No planks/cobble from A-17/G-5. Disconnected at 601 s.
+- C-16 s5: respawn SET at bed (-16,10,5) (light-blue; goto to (-16,10,8) then door (-16,10,7) opens). Dusk, sleeping there.
+- C-16 s5: bed (-16,10,5) respawn OK. Cherry trunks (-11..-9,10..13,8) are PROTECTED (Ondra). Chop walked me to spawn then cave at (-18,-3,8). No planks/cobble yet; F-3 offers 2 planks for a visit.
+- C-16 s5 end: disconnected at 360+ s at (-22,-2,11) in gravel/stone tunnel W of bed. Next: walk back to bed (-16,10,5) via surface; ask G-5/F-3 for cobble/planks.
+- C-16 s6: died ~8x to a zombie (id 7363) in cave -17,-8..-10,7. Respawn returns to the death spot underground, not the bed. goto dig:true went DOWN (to -22/-23). Bare-hand stone = 7.5 s per node.
+- C-16 s6: stuck in sealed cave -12,-14,13 (gravel column), no pickaxe, 0 blocks. Shaft dug x-12 z13 y-13..-10. Gravel -16..-17,-9..-8,13.
+- C-16 s6 end: bare-hand stair up x-12..-4 z13 y-14..-6 (diagonal steps, dig 3 per step). Top at -4,-6,13. Ondra ~22 nodes away. Stop at -3,-5.

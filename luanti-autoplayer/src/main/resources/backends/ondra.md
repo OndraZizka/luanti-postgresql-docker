@@ -24,6 +24,7 @@ straighter walls, roofs, and excavations.
 | Keep one-line notes between sessions (append, tail) | `luantibot_notes` |
 | Pillar up: jump and place blocks under you (pit escape, reach above) | `luantibot_column` |
 | Get logs from the nearest tree (walks, cuts, collects; floating trunks with a dirt column) | `luantibot_chop_tree` |
+| The solidity of the cube around you (route, wall and cave planning; decode base 62 per column) | `luantibot_cube_bitmap` (`diameter` up to 49) |
 | Shear a sheep, feed or breed an animal (right-click an entity) | `luantibot_use_entity` |
 | Find the situation you are in and what to do | `luantibot_wiki` `pages=["situations"]` |
 | Dig a straight 2x1 mining tunnel (stops at cavities, reports ores, torches on the right) | `luantibot_dig_forward` |

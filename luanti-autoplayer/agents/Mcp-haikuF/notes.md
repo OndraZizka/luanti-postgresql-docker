@@ -15,3 +15,13 @@
 - Haiku-F-3: goto to 41,4,-19 routed into cave (38,-3,-21) twice. Exit column at 39,-2..1,-20 (oak planks) leads to surface 39,2,-20. Dig stone on cave roof; goto dig:true does not climb out.
 - Haiku-F-4: goto to 39,2,-20 walked me SW to ocean near -70,-2,56 (water, no path). Drowned there (breath ran out). Lesson: check map before long goto; don't trust goto far from known ground.
 - Haiku-F-4: trapped in flooded shaft near -80,-8,55 (ocean SW of spawn). Respawns keep dropping me 1 lower. No pickaxe, no items. Avoid ocean near -70..-80,50..58.
+- Haiku-F-3 reconnect: at 39,2,-20 with 8 planks, table 40,2,-20, stone pickaxe made. Dig batch at column top walked me down; column 38,-2..1,-20 back up.
+- Haiku-F-3 (reconnect 2): climbed out of cave pit near 40,-2..2,-21 via cobble/plank column to surface 41,4,-19. No tree within 24 nodes. Have 6 planks, 3 sticks, stone pickaxe.
+- Haiku-F-3 (10m session): spawn beds (-3..-7,9,1) unreachable by goto. Night cave near -3..-11,1,-19..-52 (creepers, skeletons). Surfaced at -3,6,-54. Tree -3,13,-70 unreachable for chop_tree.
+- Haiku-F-3 (6m): spawn beds still unreachable (goto stuck at -3,10,1). Flat cost-0 patch 106..111,4,-31..-26 at ~104,7,-34 (outside spawn protection). Stone under it at y2.
+- Haiku-F-3 (~160s): at 104,7,-34 outside protection; no trees within 30 nodes; wait refused repeatedly; Ondra 21 nodes away, no instruction. Stone at y2 below flat patch.
+- Haiku-F-3 (379s, end): still at 104,7,-34 outside protection, HP 18, no wood nearby, no shelter yet. Next: find reachable spawn bed or wood, then stone for walls at flat patch 106..111,4,-31..-26.
+- Haiku-F-3 (new session, dusk): no trees within 40. Dirt ring (walls y7) around 104,7,-34 as a 1-high hide; need planks/cobble for a real house.
+- Haiku-F-3 night 2: died 2x (zombies, skeleton, spider) near 85..140,-27..-24. Hut 104,7,-34 has 7 spruce wall planks at y8, doorway 104,7..8,-33 open, no roof.
+- Haiku-F-3 (session 2, day): 9 planks, no trees near. Stone 218-219,18-19,14-16 (Protector HUD). Sealed pit 218,19,15 + torch. Cobble drops stopped there. 220-225 refused.
+- Haiku-F-3 (session 2 end): slept sealed pit 218,19,15 (table 218,19,16, torch 218,19,14). Protected area: refill of ~12 dug holes pending Ondra.

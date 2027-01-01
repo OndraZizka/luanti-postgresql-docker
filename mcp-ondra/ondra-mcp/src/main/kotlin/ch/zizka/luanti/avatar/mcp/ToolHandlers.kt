@@ -385,6 +385,10 @@ internal class ToolHandlers(
                 a.bool("nearest_first", true)
                 direct { avatar.findBlocks(nodeName, radius, limit) }
             }
+            "cube_bitmap" -> {
+                val diameter = a.int("diameter", 15)!!
+                direct { avatar.cubeBitmap(diameter) }
+            }
             "node_at" -> {
                 val position = a.position()
                 direct { avatar.nodeAt(position) }
@@ -773,7 +777,7 @@ internal class ToolHandlers(
         const val COMPATIBILITY_WAIT_GRACE_SECONDS = 5.0
         /** Calls that only look: they do not count as doing something between two waits. */
         val OBSERVATION_TOOLS = setOf(
-            "status", "chat_read", "inventory", "look_around", "map", "entities", "node_at", "find_blocks", "describe", "recipes",
+            "status", "chat_read", "inventory", "look_around", "map", "entities", "node_at", "cube_bitmap", "find_blocks", "describe", "recipes",
             "wiki", "blueprint", "notes", "read_signs", "job_status", "find_flat_patch", "scan_region", "reflex_log",
         )
         val NO_CONNECTION_NEEDED = setOf("connect", "disconnect", "status", "stop", "job_status", "job_cancel", "wiki", "blueprint", "notes", "recipes", "describe")

@@ -10,3 +10,17 @@
 - haikuH-5: respawn point is the flooded pit at 102,-3..-7,-242 under a lake (y 0 = shore sand ~x104). Each respawn drowns; swim with jump+right. Do not go near 102,-242.
 - haikuH-6: respawn lands buried in stone at 103,-8,-242 under water. No pickaxe; granite by hand is slow and water blocks digs and columns. Needs a pickaxe or a dry side.
 - haikuH-6 07:05: still buried at 103,-9,-242. Dug 103,-11 down (deeper is worse). Blocker: water above, no pickaxe. Need pickaxe or a dry side.
+- haikuH-6 19:01: pit at 103,-11..-12,-242 under lake. Respawn drops back in. Tunnel to sand at 98,-4 killed me (drowning). Need pickaxe or dry side; ask team.
+- haikuH-7: died drowning in pit 102,-16,-243 (water above). Respawn at -17 alive. Try sand into water above head first.
+- haikuH-7 00:48: drowned again in shaft 102,-17,-243 (water above, Protector Area refuses digs and sand place). Ondra nearby, chat help sent.
+- haikuH-7 01:01: alive HP19 breath10 in pit ~102,-18,-243. Sand place refused (protected). Jump-up moved me to -14 once, status then -18. Need Ondra/pickaxe.
+- haikuH-7 02:33: out of shaft to 102,-18,-246 (stone, no water). Got 5 cobble via reflex. Cobble can displace water into solid. Need pickaxe for stone.
+- haikuH-7 end: stuck in stone pocket 102,-18,-246, no pickaxe, 5 cobble, 15 sand. Session held ~460s. Need pickaxe or dig from above.
+- haikuH-4 21:40: dug shaft x101 z-241 up to -6; water flows in at 101,-8 (above my head at -9); hp 12 to 3, buried. Cobble place refused (UNREACHABLE). Sent TELEPORT line.
+- haikuH-4 22:35: respawn lands in flooded pit 101,-10,-241 again. Shaft x99 unreachable. Need pickaxe or dry side.
+- haikuH-4 23:33: still in pit 101,-11,-241 (water feeds above). West cell 100,-11 dug but move blocked. No pickaxe. Need dry side or pickaxe.
+- haikuH-4 03:10: respawn loops in pit 101,-12..-14,-241. Air pocket 98-100,-14,-243 NW. Goto dig drowns. Need dry side or pickaxe.
+- haikuH-4 15:19 game: respawn at 101,-17..-19,-241 in flooded pit again; dug W 99,-16,-241 opens water; HP 20->0 repeatedly; sent TELEPORT + help.
+- haikuH-4 17:05: respawn loop in pit 101,-16..-20,-241 (lake above). ~6 deaths, all drowning. Water-adjacent digs refused; jump rises only sometimes. Lesson: set a bed far from this lake first.
+- haikuH-4 19:50: escaped respawn pit by dig E (102,-21..-22,-241) and jump; now pocket 103,-26,-249 in water underground, night, no pickaxe. Surface is ~26 up. Need pickaxe or someone to dig a stair.
+- haikuH-4 22:10: alive in water-fed pocket 102,-26,-249 (feet in water, ceiling -23). Jump/column fail in water. No pickaxe, no bed known. Respawn pit 101,-16..-21,-241 is the trap.

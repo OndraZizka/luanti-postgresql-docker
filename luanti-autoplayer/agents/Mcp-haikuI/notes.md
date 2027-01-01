@@ -5,3 +5,10 @@
 - Mcp-haikuI-4 s5 day: wood pickaxe at table 78,7,-122 (teammate D). Stone edge 71-72,3-5,-123..-125 gave no cobble drops so far. Column 66,6..16,-33 dug away.
 - Mcp-haikuI-4 s5 end (603s): night on dirt column 72,8..10,-123. Have wood pickaxe, 21 dirt, 1 mangrove log. Cobble still 0. Next: stone at 70-72,2-3,-122..-125.
 - Mcp-haikuI-4 s6: 44,9,-114 oak tree and 47,10,-114 cobble are in a Protector Area (digs rejected). Stone near 48,4-5,-114 is also probably protected. Goto stalls at 48,9,-114.
+- Mcp-haikuI: crafting table at (81,4,-116) near stone; stone pickaxe made. Dig pits here, used column to escape. Stone north at z -118..-122.
+- Mcp-haikuI: got stone axe, stone sword, furnace (kept). Table at 81,4,-116. Holding 2 oak logs for teammates. Night 2 of the run: stay on surface.
+- Mcp-haikuI run end: table 81,4,-116; stone axe, stone sword, furnace, 8 planks, ~10 cobble, 24 dirt. Stone near 82,4,-116 gives few drops; pits dug straight down need column to climb.
+- Mcp-haikuI: iron ore (stone_with_iron) at 80,1,-112 and 81,1,-111, close to the table at 81,4,-116. Stone pickaxe can mine it; furnace is in inventory.
+- Mcp-haikuI-1 s7: shelter 85-86,2-3,-121 (stone cavity, dirt roof y4), oak door 84,2,-121 closed. Iron ore 80-81,0-1,-111..-112 gives NO drop (protected?). 3 doors crafted, 1 placed.
+- Mcp-haikuI-1 s7 end: Protector Area around 80-88,-113..-121 (HUD). Dug iron and stone there: no drops. Coal at 78,-1,-119. Need unprotected ground for iron and coal.
+- Mcp-haikuI-1 night 22:00: sealed in shelter 85,2,-121 (door 84,2,-121 closed), HP 20. Iron, coal and stone in Protector Area give no drops.

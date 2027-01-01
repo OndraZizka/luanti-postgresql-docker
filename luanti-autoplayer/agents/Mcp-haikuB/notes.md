@@ -26,3 +26,19 @@
 - s11 end: still at column top 40,5,-22 (day). No door, no wood. Offered 3 planks to E. Plan next: wood outside protected zone (not 16,8..12,-30).
 - s11 wrap-up: 360s session complete, disconnected from column top (40,5,-22). Still no door/wood; next session: go 100+ nodes out for trees and cobble.
 - s12: night reconnect. goto to 32,5,-150 and -120,10,10 UNREACHABLE from cave. Stone 44,1,-22 no drop (protected). Logs 39,-2..1,-20 protected.
+- B-11: mangrove trunks (-70,9,4),(-71,14,7) unreachable again. D-10 got oaks at -117,9 and -128,16 (chat). Try there, bring dirt.
+- B-11 session 14: placed table at (-129,5,-33), crafted stone pickaxe, got 1 coal at (-131,2,-30) -> 4 torches. Coal at (-130/-131/-133,2,-28/-30) gave no drops (Protector Area HUD here).
+- B-11 s14 later: stone at (-116,0,-26),(-123,0..1,-27) drops cobble (outside Protector). Furnace crafted at table (-129,5,-33). Need iron/coal ore.
+- B-11 s15: iron at (-121,-1,-40),(-120,-1/-2,-39/-40) via shaft x-121 z-38 from surface. Furnace at (-120,-1,-39) in stone pocket. 3 iron ingots made. Night zombie hit me to 9hp.
+- B-11 s16: iron pickaxe crafted (pick_iron) at table (-127,-1,-33). Sword needs 2 ingots (have 1). Dusk, hp 9. Furnace (-120,-1,-39).
+- B-12 s1 (new acct, empty inv): spawn trees are cherry and protected. goto west from (-8,11,6) stuck ("kept getting stuck"), tunnel timed out. Needs a path out of spawn area.
+- B-12: player whse repeatedly killed C-14 and A-16 near spawn/west road at dusk (~-32,8,-11). Avoid the west road at dusk. Stayed on platform -8,11,6.
+- Mcp-haikuB-12: trapped in deepslate spawn build around (9,9,-2); copper doors at x=10 open with interact. Walking east blocked; reflex dig busy. Need a route out outside protector area.
+- Account -14 session end: exited spawn build via wall top north edge (0,10,5) to open ground around (0,4,84). No wood, tools or shelter gained. Creeper seen at ~17 nodes, no weapon, kept away.
+- Session: 5 logs (-9,5,103), table 17,6,104, wood+stone pick, 3 doors. Shaft 17,2-5,104. Coal at 13,2,103 not reached.
+- Coal: 15,-2,103 area (stone_with_coal cluster 14-15,-3..-2,102-103), reached by tunnel from 15,1,104. Torch at 13,1,104.
+- Session (-15): respawn bed clicked at -3,9,2 (red bed, spawn). Plan mangroves -66,9,5 then coal tunnel 14,1,104.
+- B-15 night: W shore -82..-87,1,-37 has zombie/drowned; died ~7x. Respawn lands in stone pit -87,-3,-25 with mobs. No pickaxe, empty pack.
+- B-15: bed -3,9,1 is behind deepslate wall x=10. Copper door 10,9,-2 opens by interact from 11,9,-2 (b_1 to b_2), closes again. Goto can't path it.
+- B-15: via copper door 10,9,-2 (open, then walk W) into spawn build. Slept in bed -3,9,1 = Sweet Dreams, spawn set. Zero tools. Door trick works.
+- B-15 end: slept in bed -3,9,1 (spawn set). Copper door item picked up from 10,9,-2, given to Ondra. Still no tools, no wood.

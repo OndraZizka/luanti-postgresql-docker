@@ -24,3 +24,19 @@
 - Run 14 end: still no cobble. Stone only 3-4 under grass (-19,4,-20; -72,1,8 pit). Planks dropped at -62,4,2 for D-7 (left). 4 mangrove logs still on me.
 - Run 15: stone pickaxe crafted. Stone at -70..-72,0..1,8..11 (pit near -70,1,10 under grass). Dig stone WITH pick (select slot 6 first). Pit lid is dirt at -70,3,10; exit via -69,1..3,10 air.
 - Run 16 (acct E-6, empty pack): spawn trees protected (dig refused at -9,9,8). chop_tree near spawn wandered. Need dirt/blocks for column. Walked spawn -> -39,7,-4.
+- Run 17 (E-6): no blocks at start. Sand from beach at -62,3,2 region is diggable (drops sand). Column of sand at -68,4..6,0 failed: could not jump (jump refused at -68,6,-1). Trunk -68,12,0 floating.
+- Run 18 (E-7, empty pack): spawn -> west goto stuck near -8,11,6 on stone pillar (andesite/deepslate shaft, torch). goto fails (UNREACHABLE/TIMEOUT). No tools. Creepers 26 away at -8,10,6.
+- Run 19 (E-8): chop_tree trunks (-7,13,8),(9,12,3) unreachable, no blocks for column. Dug 5 sand at beach (35,1,9-11). Sandstone dug by mistake, no drop.
+- Run 20 (E-8): spruce logs via chop_tree at (75,6,55) (12 logs). Planks use mcl_trees:wood_spruce. Pickaxe wood made. Stone under dirt at y2; shaft dug to (74..75,4..5) but cannot step down.
+- Run 21 (E-8): night shelter at 74-76,6-7,54-56 was inside Ondra/opicak protected area; ~10 spruce planks placed before refusal. Do not build there. Sand column at 54,10-13,34.
+- Run 22 (E-9): spawn bed at -3,9,1 worked (slept through night, Sweet Dreams). Trees near 17,10,28 are spawn-protected; column needs blocks. Stonecutter/sign boxed me at -3,9,5 (jump out).
+- Run E-10: fell into cave near 10,-7,27 at night, no pickaxe. Dug gravel/sand for a column (up to y -2), got 1 oak wood block at 12,-9,28. No surface route; need pickaxe/wood.
+- Run E-12: Protector zone x -60..-105, z -20..0: sand/stone digs drop nothing. Oak chop at -115,5,-22 gave 5 logs. Table+wood pickaxe at -89,4,-14.
+- E-12 (resumed): night at Protector area near (38,-2,-87). No new wood/stone/iron found outside protection; goto attempts to far spots got stuck or timed out. Waited out session safely, no digs.
+- E-12 s2: x20-60,z-80..-120 Protector Area. goto legs north/east drop into caves y-11..-16 (zombies). No wood/stone/iron dug.
+- Run E-13 (night): underground cave ~ x42-65, y-17..-24, z-152..-161 (no surface route found). Iron at 44,-12,-154 and 52,-11,-152. Water at 69,-31,-162.
+- E-13 end: goto tunnels wander and mangle y (target y printed wrong); use dig_forward/dig_region instead. Torch placed in cave ~66,-20,-175. Coal mined at 65,-21,-160 and 64,-24,-161.
+- E-14: cave at 63,-21,-178 has no stair. Jump only fails in 1-wide shaft at x63; open cave ok. Column climb up x73 z-178 from y-16 to surface y4 worked (dig 3 cells, column 3).
+- E-14 end: shelter 3x3 cobble walls+roof at x77-79 y5-7 z-179..-177, door oak at 77,5,-178 (not yet closed). Cave to surface via column at x73 z-178.
+- E-14: hut 77-79,5-7,-179..-177 sealed except door 77,5,-178: interact toggles it, but goto cannot path into interior (78,5,-178). Fix: make a doorway with a walk-in cell or remove a wall.
+- E-14 end: 6 logs, 8 planks, table at 74,5,-177 (by cave pit 73,4,-178), wood sword made. Pick+sword in hand. Night shelter unfinished (door does not path).

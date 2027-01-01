@@ -34,3 +34,25 @@
 - S19 haikuA-9: dusk walk from -66,4,7 died 3x (spider, zombie, creeper) at night, bare hands. Stuck in open water -66,-5,86. Need sword, daylight trips.
 - S20 haikuA-9: respawned into lake pit -72,-19,76 (hp 12 after reflex dig). No tools, no wood. Session ended at 80s connected. Next: find a dry wall exit, re-set spawn bed.
 - S21 haikuA-10: spawned at night, baby zombie + skeletons at spawn; bare hands, killed ~6x while walking to bed -3,9,1. Bed unreachable under mob pressure; need sword/armor before night trips.
+- S22 haikuA-11: spawn bed -3,9,1 slept, respawn set. Trunks -81,4-8,9 behind roots; floating -71,14,8. No blocks/tools.
+- S23 haikuA-12: oak trunks -81,4-8,9 and -86,5-6,1 cut by hand (bottom first). Table -80,4,9. Pickaxe + 3 doors. Stone dug gave no cobble: check.
+- S24 haikuA-13: fresh acct. Oak trunk -88,5-8,-4 cut (bottom first). Stone at -79,1,10 unreachable from ground; sand at -79,2,10.
+- S24: stone at -79..-80,1,9..11 drops cobble w/ wood pick (dig from hole -79,3..2,10). Stone pickaxe crafted. Table -79,4,9.
+- S25 haikuA-13: died at night near -22,9,4 (skeleton). Respawned, inventory kept. goto bed stuck; now near -11,9,10 at HP 17.
+- S25 haikuA-13: walled deepslate area east of spawn; goto snaps back to 11,9,-3. Planks not given (C-13 at -117,9 far). 9 planks, 7 cobble kept.
+- S26 haikuA-13: spawn-side area protected (table place refused at 11,9,-4 and 25,7,-4). Got bone, arrow. No logs. Night at 22:00. 9 planks, 7 cobble.
+- S27 haikuA-13: spawn area refused table place; zombie killed me at 16,9,4 (respawned). Made stone sword at table 43,-1,3 (unprotected cave pocket, stone+cobble).
+- S28 haikuA-14: new acct, empty kit. Night in cave near 42,-2,2: skeletons+creeper killed me at 20:30 (no weapon). Respawned at same cave. Lesson: keep weapon/torch.
+- S29 (Mcp-haikuA-14): suffocated in stone pit 38,-4,1 waiting; respawned 38,-5,1, bare-hand killed skeleton. No tools/blocks. Disconnected at 366s.
+- S30 (Mcp-haikuA-15): 4+5 oak logs at 37,7,61 and 32,3,74; table at 33,3,74 (placed); wood pickaxe. Goto west blocked at -3,9,0. Dusk/night drift underground near 25,-16,71 and 2,-8,84.
+- S31 (Mcp-haikuA-16): spawn->14,10,39 walk; trees at -5,7,78 (1 log), 8,14,6 stuck. Dusk at -4,1,84 on stone. Trees near 0..10,5..8,101 unreachable. Need table+door.
+- S32 (A-16): drowned/baby_drowned death loop at -40,-6..-9,84 (sand/water pit, walls 4-7 high). Avoid water; no tree reached.
+- S33 (A-17): empty kit. Trees near spawn (8..13,9..15,3..6 cherry) and oak column 17,10..18,28 are inside Protector Area per server HUD; no logs taken (no grief). Need unprotected trees 40+ away.
+- S34 (A-17): zombie/drowned area near 8,4,84 killed me once (respawn 8,3,84). Cut 3 oak logs at 2,8,76 and 10,8,102 (outside spawn), crafted 4 planks + sticks. Stopped at 364s, HP 20.
+- S35 (A-17 reconnect): birch logs->planks, table at 9,3,82, wood pickaxe + stone pickaxe made. Cobble at 8,1,82/8,1,83. Coal 2..3,0..1,88 is under sand; needs a sand-safe stair. Dusk at 14,-6,79 area.
+- S36 (A-17): reached 363s, HP 20. Have wood+stone pickaxe, 4 sticks, 1 plank, 2 leather. No coal/door yet. Next: coal at 2..3,0..1,88 via sand-safe stair.
+- S37 (A-17): oak logs 4 at 21,6,104 (chop). Table placed at -4,6,60 (ground -3,6,60). Wood sword + 3 oak doors crafted there. Died once near 11,0,75 (zombie), respawn auto. Need coal for torches.
+- S39 (A-17): night at spawn. goto to beds (-16,10,5) and (-7,9,1) failed (stuck/blocked); ended inside deepslate wall gap at 11,9,-5 (spawn build). Respawn still unset. No coal/cobble yet.
+- S40 (A-17): stayed connected to 598s at 20,8,-3 (east of spawn build), HP 13 after a zombie hit. Still no respawn point, no coal, no cobble source. Beds walled off from the east side.
+- S41 (A-17 2027-01-01): spawn beds (-3..-7,9,1..2) walled in; copper doors at x10 z-2/-3 refuse hand opening. No respawn set. Dug 2 cobble at -21,3,-33/-34 inside Ondra Spawn_larger_deeper: restored.
+- S41 end (A-17): no logs, no shelter, no bed set. Night spent open at -40..-61,1,-21..-36 (unprotected). Tree at -74,9,-7 not reachable (stuck). Spawn enclosure doors refuse hand opening.

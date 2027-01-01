@@ -223,6 +223,43 @@ class Observation(private val live: Live) {
         )
     }
 
+    /**
+     * The nodes around the avatar as a bitmap: a cube of [diameter] (odd, at most 49) nodes centred on the feet cell, seen from above.
+     * Each x/z column is one number (bit 0 = lowest node) in base 62; a 1 bit is a node that cannot be passed through.
+     */
+    fun cubeBitmap(diameter: Int): Outcome {
+        val n = (if (diameter % 2 == 0) diameter + 1 else diameter).coerceIn(1, CubeBitmap.MAX_DIAMETER)
+        val r = n / 2
+        val me = live.feetCell()
+        val width = CubeBitmap.cellWidth(n)
+        var unknown = 0
+        val rows = ArrayList<String>()
+        for (dz in -r..r) {
+            val row = StringBuilder()
+            for (dx in -r..r) {
+                val bits = BooleanArray(n) { i ->
+                    val node = live.session.map.node(NodePos(me.x + dx, me.y - r + i, me.z + dz))
+                    if (node == null) { unknown++; true } else data.nodes[node.content].let { it != null && it.walkable && !it.isLiquid }
+                }
+                row.append(CubeBitmap.encodeColumn(bits, width))
+            }
+            rows += row.toString()
+        }
+        return Outcome.done(
+            mapOf(
+                "diameter" to n,
+                "cell_width" to width,
+                "x_min" to me.x - r,
+                "z_min" to me.z - r,
+                "y_min" to me.y - r,
+                "centre" to cell(me),
+                "rows" to rows,
+                "unknown_fraction" to round2(unknown.toDouble() / (n.toDouble() * n * n)),
+                "legend" to "rows[i] is z = z_min + i; in it, cell j (cell_width characters of 0-9a-zA-Z, base 62) is x = x_min + j. The number of a cell has bit k = 1 when the node at y = y_min + k cannot be passed through (solid, a closed door, a fence); 0 for air, water, plants and the like. Bit 0 is the lowest node. Unloaded nodes count as 1 (see unknown_fraction). Your feet are at the centre, y_min + (diameter - 1) / 2.",
+            ),
+        )
+    }
+
     fun nodeAt(pos: NodePos): Outcome {
         val raw = live.session.map.node(pos)
             ?: return Outcome.done(mapOf("loaded" to false, "name" to null, "detail" to "that position is in a block the server has not sent yet; it is unknown, not air"))

@@ -186,6 +186,7 @@ class AvatarController(
         return result.copy(data = result.data + ("watching" to watching))
     }
 
+    override fun cubeBitmap(diameter: Int) = withLive({ it.observation.cubeBitmap(diameter) }, { off() })
     override fun nodeAt(pos: NodePos) = withLive({ it.observation.nodeAt(pos) }, { off() })
 
     override fun findBlocks(name: String, radius: Int, limit: Int) = withLive({ it.observation.findBlocks(name, radius, limit) }, { off() })

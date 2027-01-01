@@ -14,3 +14,12 @@
 - S9: trees 44,9,-114 and 39,9,-131 SpawnArea-protected (refused). Trunk 39,16,-81 dug, no drops (likely built, not natural). Village with cobble walls at 40-60,-72..-60: do not touch. Still no wood.
 - S9 end: spruce 14,9-10,-91 and oak 39,16-17,-81 dug by hand with empty drops (no wood gained). 33,12,-85 protected. Next: find trees with real drops, or ask a teammate for logs/planks.
 - S9 check: dig results said dug:true for 39,16,-81 and 14,9,-91 but node_at still shows the trunk (protected area, silent). Trust node_at after a dig.
+- S10: chop_tree gave 4 logs at 21,-107. craft pick_wood walked me far underground (0,-8,-121) at dusk. Place table yourself first.
+- S10 end: 4 logs, pick_wood made. Stuck in cave ~5,-9,-118 at night (zombies, skeletons). Next: dig up to surface first.
+- S11: night deaths x4 near spawn (14,8,-117; 36,13,-85; 42,2,-23). Spawn-area 39,2,-20 protected (column refused). Kept: 7 dirt, 6 cobble, 9 planks, table, torch.
+- S11b: stone pickaxe at table 27,-3,-18 (placed). Coal 28,-6,-11 gave 1 lump. Iron 33,-13,-17 & 21,-5,-11 unreached (goto wanders). Diorite drops nothing.
+- S12: died tunnelling toward bed (-3,9,1) from cave (-1,-8,20) at dusk; goto keeps snapping back. Column from (0,-8,5) worked to y=-2. Spawn stone at (-1,4,3) protected. Bed still unreached.
+- S12 end: 364 s connected, alive at (-1,2,3) in protected pit. Bed (-3,9,1) still unreached; no house, no door. Next: column up to surface, then bed.
+- S13: at (-1,2,3) pit, 20:11 night. Dug (0,2,3),(0,3,3),(-2,3,3) ok; ceiling (-1,4,3),(-2,4,3) protected (refused). Column blocked by ceiling. Bed still unreached.
+- S13 end: still in pit -1,2,3 in Ondra's protected area at night. Sent [TELEPORT] and [help] chat, no reply. Stopped digging. Bed (-3,9,1) still unreached. Next: ask Ondra to open/teleport.
+- S13b: pit -1,2,3 protected above y=4 (x -5..-1). Tunnelled W at y=2-3 to x=-7 (open cave), spruce log at -7,2,6 cut. Cave W of spawn full of zombies at night. Bed (-3,9,1) still unreached.
