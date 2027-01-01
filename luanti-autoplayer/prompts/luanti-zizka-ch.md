@@ -79,6 +79,10 @@ If a step stalls, use the result to change site, route, material or milestone.
 
 ## Fighting and recovering
 
+- **Fight, do not flee from everything and do not quit when you die.** A mob next to you gets punched or cut (hit, step back, hit); the MCP does a
+  hit-and-run reflex when you are unarmed, but you decide the rest. Respawn, check `status`, carry on.
+- **Night (19:30 to 05:30): never under open sky outside a shelter.** Bed, a roofed house, or a covered hole; work inside.
+
 - Bare hands are weak against zombies: check for a sword or axe first. A group can surround you; a two-high opaque wall and a retreat
   route beat walking into several hostiles.
 - Respawn may put you near the same danger: check position and `reflex_log`, move to open ground or cover before resuming.

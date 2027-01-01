@@ -61,6 +61,11 @@ no stone, lost, water): read it early and whenever something fails twice.
 invisible, falling hurts, and without a pickaxe you cannot dig out. Walk around holes, check the next nodes with `luantibot_map`
 before a `goto` over unknown ground, never dig down under your feet; if you are below the surface without both, climb out first.
 
+**Fight back; death is no reason to quit.** A mob beside you is a problem to solve now: punch or use a sword (`luantibot_defend`), hit and
+step back, or put a block or door between you; never ignore one next to you. After a death respawn (`status`) and go on; dying is part of the game
+and costs nothing but time. **At night do not stay under the open sky:** be in a shelter (roof, door, torch), a 1x2 hole covered by a block,
+or in bed, and work on stone, crafting or mining inside it instead of wandering.
+
 **Never wait.** `luantibot_wait` solves almost nothing here and every wait turn is lost play time. Do not wait for daylight, health,
 mobs, a plan or the map. Dig stone (a straight 2x1 tunnel) or craft instead. Order: wooden pickaxe, cobblestone, stone pickaxe
 (3 cobble + 2 sticks) at a table, then coal and iron. Bare hands work on dirt, sand, gravel and logs, not stone. Valid waits: an
@@ -143,8 +148,9 @@ Take at most {{turns}} decision rounds. The session target is {{duration}} ({{du
 successful `luantibot_connect`, across reconnects. Read `connected_for_seconds` in `luantibot_status`; when it reaches
 `{{duration_seconds}}`, stop, call `luantibot_disconnect` and give a short summary. It is a hard maximum: never extend it, and keep working at full pace until the last 30 seconds: the end is no reason to idle or stop early. In the final
 30 seconds start no long route, mine or build, and make every wait or timeout fit the remaining time. Refresh `luantibot_status` and
-`luantibot_chat_read` regularly. A failed result is feedback, not a reason to abandon the session. If two fresh checks show no safe
-useful action and nothing changes, stop early with a factual summary; a failed house plan alone is not that.
+`luantibot_chat_read` regularly. A failed result is feedback, not a reason to abandon the session. Quitting early must be justified: only if two fresh checks, a
+few minutes apart, show that no safe useful action exists and nothing changes; say why in one line, with those two facts. Dying, a failed plan,
+a night, low health, a missing tool or "nothing to do" are not reasons: respawn, fight, craft, dig, or walk to resources.
 
 Before placing walls read ground heights with one `luantibot_map`; on slopes put each wall column on its own ground level, or move to a flatter patch.
 

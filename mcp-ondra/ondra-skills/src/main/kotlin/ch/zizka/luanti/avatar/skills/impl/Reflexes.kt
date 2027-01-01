@@ -57,6 +57,11 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
                         .minByOrNull { live.dist(it.position, me) } ?: continue
                     val nearby = live.session.entities.all().count { !it.isPlayer && !it.isItem && live.profile.isHostile(it) && live.dist(it.position, me) <= 9.0 }
                     if (live.combat.bestWeaponScore() < ARMED_SCORE || nearby >= 3) {
+                        // Hit and run: a lone melee mob right beside an unarmed avatar gets a few punches first, then the avatar backs off.
+                        if (nearby < 3 && live.data.avatar.hp > FIGHT_MIN_HP + 3 && live.dist(threat.position, me) <= HIT_AND_RUN_DISTANCE) {
+                            val h = live.combat.attack(threat.id, null, 3, 4.0, FIGHT_MIN_HP + 3, Progress.NONE)
+                            if (h.reason != ch.zizka.luanti.avatar.skills.FailureReason.BUSY) note("hit and run: punched ${threat.name} ${h.data["hits"]} times, hp ${live.data.avatar.hp}")
+                        }
                         val f = live.combat.flee(threat, 5.0)
                         if (f.ok) note("fled from ${threat.name} (${nearby} hostile nearby, weapon score ${live.combat.bestWeaponScore()}); now ${f.data["distance"]} nodes away")
                         continue
@@ -137,6 +142,7 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
         const val MAX_EVENTS = 20
         const val ENGAGE_DISTANCE = 4.5
         const val FIGHT_MIN_HP = 7
+        const val HIT_AND_RUN_DISTANCE = 2.6
         const val ARMED_SCORE = 4.0
         const val RESPAWN_AFTER_NANOS = 2_000_000_000L
         const val POLICY_PAUSE_NANOS = 4_000_000_000L
