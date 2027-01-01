@@ -186,11 +186,15 @@ class AvatarController(
         return result.copy(data = result.data + ("watching" to watching))
     }
 
-    override fun combatPolicy(strategies: List<String>?, triggerDistance: Double, lowHpBelow: Int, lowHpStrategies: List<String>, minHp: Int?, engageDistance: Double?, clear: Boolean): Outcome {
+    override fun combatPolicy(policy: String?, distance: Double?, retreatHp: Int?): Outcome {
         val l = live ?: return off()
         if (!defaults.reflexes) return Outcome.fail(FailureReason.NOT_IMPLEMENTED, "reflexes are disabled in this session")
-        if (clear) l.reflexes.clearStanding() else l.reflexes.standing(strategies, triggerDistance, lowHpBelow, lowHpStrategies, minHp, engageDistance)
-        return Outcome.done(l.reflexes.describe())
+        if (policy != null) {
+            val kind = runCatching { ch.zizka.luanti.avatar.skills.impl.CombatPolicy.Kind.valueOf(policy.trim().uppercase().replace('-', '_').replace(' ', '_')) }.getOrNull()
+                ?: return Outcome.fail(FailureReason.INVALID_ARGUMENT, "unknown policy '$policy'; use ${ch.zizka.luanti.avatar.skills.impl.CombatPolicy.Kind.values().joinToString()}")
+            l.reflexes.policy.set(kind, distance, retreatHp)
+        }
+        return Outcome.done(l.reflexes.policy.describe() + mapOf("reflex_log" to l.reflexes.recent().takeLast(6)))
     }
 
     override fun areaHeightmap(diameter: Int) = withLive({ it.observation.areaHeightmap(diameter) }, { off() })

@@ -390,17 +390,12 @@ internal class ToolHandlers(
                 direct { avatar.areaHeightmap(diameter) }
             }
             "combat_policy" -> {
-                fun strategies(name: String) = a.strings(name)?.map { n ->
-                    ThreatResponse.normalize(n).also {
-                        if (it !in ThreatResponse.STRATEGIES) throw InvalidArgumentException("Unknown strategy '$n' in '$name'; use ${ThreatResponse.STRATEGIES.joinToString(", ")}.")
-                    }
-                }
-                val trigger = a.double("trigger_distance", 6.0)!!
-                if (trigger <= 0.0 || trigger > 32.0) throw InvalidArgumentException("Argument 'trigger_distance' must be between 0 and 32 nodes.")
-                val main = strategies("strategies")
-                val low = strategies("low_hp_strategies").orEmpty()
-                val lowBelow = a.int("low_hp_below", if (low.isEmpty()) 0 else 8)!!
-                direct { avatar.combatPolicy(main, trigger, lowBelow, low, a.int("min_hp"), a.double("engage_distance"), a.bool("clear", false)) }
+                val policy = a.enum("policy", setOf("attack_on_spot", "attack_enemies", "attack_approaching", "run_away", "default"))
+                val distance = a.double("distance")
+                if (distance != null && (distance < 1.0 || distance > 40.0)) throw InvalidArgumentException("Argument 'distance' must be between 1 and 40 nodes.")
+                val retreat = a.int("retreat_hp")
+                if (retreat != null && (retreat < 0 || retreat > 20)) throw InvalidArgumentException("Argument 'retreat_hp' must be between 0 and 20.")
+                direct { avatar.combatPolicy(policy, distance, retreat) }
             }
             "set_respawn" -> direct { avatar.setRespawn() }
             "cube_bitmap" -> {

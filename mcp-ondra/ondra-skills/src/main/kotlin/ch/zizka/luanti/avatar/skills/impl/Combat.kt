@@ -26,6 +26,8 @@ class Combat(private val live: Live) {
     }
 
     /** Wields the carried item with the highest sum of damage groups per punch interval. */
+    suspend fun wieldBest() = wieldWeapon()
+
     private suspend fun wieldWeapon() {
         val main = data.inventory["main"]?.slots.orEmpty().filterNotNull()
         val best = main.mapNotNull { s -> live.itemDef(s.name)?.let { d -> s.name to live.profile.weaponScore(d) } }

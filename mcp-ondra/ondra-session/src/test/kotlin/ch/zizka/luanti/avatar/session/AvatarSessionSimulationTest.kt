@@ -81,6 +81,7 @@ class AvatarSessionSimulationTest {
         assertEquals("mobs_mc:zombie", session.entities[8]!!.name)
         fake.server(ToClient.ACTIVE_OBJECT_MESSAGES, objectMessagesBody())
         withTimeout(1000) { while (session.entities[8]?.position?.x != 4.0) kotlinx.coroutines.yield() }
+        withTimeout(1000) { while (session.data.value.avatar.hp != 14) kotlinx.coroutines.yield() }
         assertEquals(14, session.data.value.avatar.hp) // the self object's PUNCHED message updates player HP
         assertEquals(0.5f, session.data.value.physics!!.gravity)
 

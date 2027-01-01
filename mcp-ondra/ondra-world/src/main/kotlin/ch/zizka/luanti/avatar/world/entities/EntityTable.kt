@@ -90,7 +90,7 @@ class EntityTable {
             updatedAtMillis = now,
         )
         is ObjectMessage.Punched -> e.copy(hp = m.resultHp, updatedAtMillis = now)
-        is ObjectMessage.AttachTo -> e.copy(attachedTo = m.parent.takeIf { it >= 0 })
+        is ObjectMessage.AttachTo -> e.copy(attachedTo = m.parent.takeIf { it > 0 })
         else -> e
     }
 }

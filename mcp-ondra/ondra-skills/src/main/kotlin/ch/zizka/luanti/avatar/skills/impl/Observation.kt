@@ -144,6 +144,7 @@ class Observation(private val live: Live) {
                 "hostiles_nearby" to hostile,
                 "hud_texts" to live.hudTexts(),
                 "reflex_log" to live.reflexes.recent(),
+                "combat_policy" to live.reflexes.policy.describe(),
                 "buried" to live.reflexes.buried(),
                 "traffic" to (live.session.traffic.summary() + ("send_interval_seconds" to data.sendInterval)),
                 "players_nearby" to players,

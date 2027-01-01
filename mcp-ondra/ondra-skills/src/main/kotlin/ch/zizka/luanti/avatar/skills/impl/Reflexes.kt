@@ -20,6 +20,7 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
     private val log = LoggerFactory.getLogger(Reflexes::class.java)
     private val events = ConcurrentLinkedDeque<String>()
     private var job: Job? = null
+    val policy: CombatPolicy = CombatPolicy(live, ::note)
     @Volatile var fightMinHp = FIGHT_MIN_HP
     @Volatile var engageDistance = ENGAGE_DISTANCE
 
@@ -52,7 +53,9 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
                     deadSince = 0L
                     unbury()
                     surface()
+                    if (policy.tick()) continue
                     if (applyPolicy()) continue
+                    if (policy.setting.kind != CombatPolicy.Kind.DEFAULT) continue
                     if (data.avatar.hp <= fightMinHp) continue
                     val me = live.body.state.position
                     val threat = live.session.entities.all()
@@ -91,50 +94,21 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
     class Policy(val strategies: List<String>, val triggerDistance: Double, val untilNanos: Long, val lowHpBelow: Int = 0, val lowHpStrategies: List<String> = emptyList())
 
     @Volatile
-    private var policy: Policy? = null
+    private var watchOrder: Policy? = null
     private var lastPolicyRun = 0L
 
     /** Arms the standing order for [seconds]; it replaces the default melee reflex while it lasts. */
     fun watch(strategies: List<String>, triggerDistance: Double, seconds: Double) {
-        policy = Policy(strategies, triggerDistance, System.nanoTime() + (seconds * 1e9).toLong())
+        watchOrder = Policy(strategies, triggerDistance, System.nanoTime() + (seconds * 1e9).toLong())
         note("watching for hostile mobs within $triggerDistance nodes for ${seconds.toInt()} s, strategies ${strategies.joinToString()}")
     }
 
-    /**
-     * A standing order for the whole session (until cleared): [strategies] against hostile mobs within [trigger], and [lowHpStrategies] instead once
-     * the health is at or below [lowHpBelow]. [minHp] and [engage] tune the default melee reflex that runs when no order applies.
-     */
-    fun standing(strategies: List<String>?, trigger: Double, lowHpBelow: Int, lowHpStrategies: List<String>, minHp: Int?, engage: Double?) {
-        minHp?.let { fightMinHp = it }
-        engage?.let { engageDistance = it }
-        if (strategies != null) {
-            policy = Policy(strategies, trigger, Long.MAX_VALUE, lowHpBelow, lowHpStrategies)
-            note("standing order: ${strategies.joinToString()} within $trigger nodes; at hp <= $lowHpBelow: ${lowHpStrategies.joinToString().ifEmpty { "same" }}")
-        }
-    }
-
-    fun clearStanding() {
-        policy = null
-        fightMinHp = FIGHT_MIN_HP
-        engageDistance = ENGAGE_DISTANCE
-        note("standing order cleared; defaults restored")
-    }
-
-    fun describe(): Map<String, Any?> = mapOf(
-        "strategies" to policy?.strategies,
-        "trigger_distance" to policy?.triggerDistance,
-        "low_hp_below" to policy?.lowHpBelow,
-        "low_hp_strategies" to policy?.lowHpStrategies,
-        "min_hp" to fightMinHp,
-        "engage_distance" to engageDistance,
-    )
-
     /** Runs the standing order if it is armed and a mob is close; true when it acted, so the default reflex is skipped this round. */
     private suspend fun applyPolicy(): Boolean {
-        val p = policy ?: return false
+        val p = watchOrder ?: return false
         val now = System.nanoTime()
         if (now > p.untilNanos) {
-            policy = null
+            watchOrder = null
             note("watch ended")
             return false
         }

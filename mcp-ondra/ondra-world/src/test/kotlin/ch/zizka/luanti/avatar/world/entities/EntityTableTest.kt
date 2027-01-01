@@ -44,6 +44,8 @@ class EntityTableTest {
         assertEquals(1, moved.updatedAtMillis)
         assertEquals(4, table.message(3, ObjectMessage.Punched(4), 2)!!.hp)
         assertEquals(22, table.message(3, ObjectMessage.AttachTo(22), 3)!!.attachedTo)
+        // parent id 0 is how the server says "not attached": such an entity must still be listed by everything that skips riders
+        assertNull(table.message(3, ObjectMessage.AttachTo(0), 3)!!.attachedTo)
         assertNull(table.message(999, ObjectMessage.Punched(1), 4))
     }
 }

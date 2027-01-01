@@ -113,14 +113,10 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "diameter" to intField("Square edge in nodes, odd, 1 to 99 (an even number is raised by one).", 25),
     ), emptyList()),
     spec("set_respawn", "Set your respawn point: walks to the nearest bed, right-clicks it and reports the server's answer (\"New respawn position set!\"). Do this first, right after connecting, so that death does not put you back in a hole. Without a bed you respawn at a random place.", emptyList(), emptyList()),
-    spec("combat_policy", "Standing combat orders that run by themselves, without waiting for your next turn, for the whole session: which strategies to try, in order, when a hostile mob comes near, a different list when your health is low, and how the default melee reflex behaves. No arguments: show the current orders. Set it once after connecting.", listOf(
-        "strategies" to enumArrayField("Strategies tried in order when a hostile mob is within trigger_distance (the first possible one is performed).", ThreatResponse.STRATEGIES),
-        "trigger_distance" to numberField("Distance in nodes that triggers the strategies (1 to 32).", 6),
-        "low_hp_below" to intField("Health (half hearts, 20 = full) at or below which low_hp_strategies replace strategies.", 8),
-        "low_hp_strategies" to enumArrayField("Strategies used at low health, e.g. run_away, dig_and_hide, build_wall.", ThreatResponse.STRATEGIES),
-        "min_hp" to intField("The default reflex stops fighting at this health or lower (default 7).", 7),
-        "engage_distance" to numberField("How near a melee mob must be for the default reflex to react (default 4.5).", 4.5),
-        "clear" to boolField("Remove the standing orders and restore the defaults."),
+    spec("combat_policy", "Set the standing combat policy: the avatar then fights or flees by itself, at once, taking over from whatever it is doing, until the mobs are dead or gone. You can change it at any time (for example when chat asks for help). Only mobs that can really reach you count: a mob behind a wall is no threat, a creeper needs a route and a line of sight, a skeleton needs a line of sight within bow range. No arguments: show the current policy.", listOf(
+        "policy" to enumField("ATTACK_ON_SPOT: attack any mob within distance (default 4), even animals, never players. ATTACK_ENEMIES: attack any hostile mob that is a threat within distance (default 16), chasing it. ATTACK_APPROACHING: fight back only against a hostile threat that comes closer and is within distance (default 5). RUN_AWAY: never fight; run from hostile threats that approach within distance (default 8). DEFAULT: the built-in reflexes.", listOf("ATTACK_ON_SPOT", "ATTACK_ENEMIES", "ATTACK_APPROACHING", "RUN_AWAY", "DEFAULT")),
+        "distance" to numberField("N: the distance in nodes, see policy (1 to 40).", 5),
+        "retreat_hp" to intField("Fighting policies switch to running at this health or lower (default 6; 0 = never retreat).", 6),
     ), emptyList()),
     spec("cube_bitmap", "The solidity of the cube around you as a compact bitmap: seen from above, every x/z column is one base-62 number (0-9a-zA-Z) whose bits say, from the lowest node up, whether a node can be passed through (0) or not (1). Diameter up to 49. Decode it yourself to plan routes, holes and walls.", listOf(
         "diameter" to intField("Cube edge in nodes, odd, 1 to 49 (an even number is raised by one).", 15),

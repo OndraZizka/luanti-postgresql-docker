@@ -16,7 +16,7 @@ case "$cmd" in
       docker run -d --name "$name-tmp" "$image" >/dev/null; sleep 5
       docker cp "$name-tmp:/config/.minetest/main-config/minetest.conf" "$here/knowledge/.it-minetest.conf"; docker rm -f "$name-tmp" >/dev/null; }
     sed -i 's/^server_announce = true/server_announce = false/' "$here/knowledge/.it-minetest.conf"
-    printf 'mcl_keepInventory = false\ndefault_privs = interact, shout, give\n' >> "$here/knowledge/.it-minetest.conf"
+    printf 'mcl_keepInventory = false\ndefault_privs = interact, shout, give, settime, teleport\n' >> "$here/knowledge/.it-minetest.conf"
     docker run -d --name "$name" -p 30001:30000/udp \
       -v "$here/knowledge/.it-minetest.conf:/config/.minetest/main-config/minetest.conf:ro" "$image" >/dev/null
     for _ in $(seq 1 60); do
