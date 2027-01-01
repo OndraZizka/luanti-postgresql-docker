@@ -37,6 +37,8 @@ internal class ToolHandlers(
 ) {
     private val logger = LoggerFactory.getLogger(ToolHandlers::class.java)
     private val waits = java.util.concurrent.atomic.AtomicInteger()
+    /** Waits since the last tool call that did something (observation calls do not reset it). */
+    private val waitsInARow = java.util.concurrent.atomic.AtomicInteger()
     private val lastChat = AtomicReference<JsonElement>(buildJsonObject { put("messages", JsonArray(emptyList())) })
 
     suspend fun handle(
@@ -291,6 +293,7 @@ internal class ToolHandlers(
      */
     private fun prepare(name: String, args: JsonObject): suspend (Progress) -> Outcome {
         val a = Arguments(args)
+        if (name != "wait" && name !in OBSERVATION_TOOLS) waitsInARow.set(0)
         return when (name) {
             "connect" -> {
                 val host = a.string("host") ?: System.getenv("LUANTI_HOST")
@@ -352,7 +355,10 @@ internal class ToolHandlers(
                 val seconds = a.double("seconds", 10.0)!!
                 if (seconds !in 1.0..30.0) throw InvalidArgumentException("Argument 'seconds' must be from 1 to 30 seconds.")
                 val count = waits.incrementAndGet()
-                direct {
+                val refused = waitsInARow.incrementAndGet() >= 2
+                if (refused) direct {
+                    Outcome.fail(FailureReason.INVALID_ARGUMENT, "wait refused: this is your second wait in a row (wait call #$count this session), and waiting does nothing for you. Do something else now: dig (dig_region, dig_forward), craft the next tool (craft), chop a tree or build a column to reach one (column), walk somewhere new (goto), place or fill something, or read chat and plan. Any action other than wait lets you wait again later.")
+                } else direct {
                     val r = avatar.wait(seconds)
                     if (!r.ok) r else Outcome.done(
                         r.data + ("hint" to "wait call #$count this session. Waiting almost never helps here: dig stone or ore (luantibot_dig_forward, dig_region), craft the next tool, gather wood, or walk to the spawn beds and sleep if it is night."),
@@ -740,6 +746,11 @@ internal class ToolHandlers(
         const val DEFAULT_NEW_JOB_WAIT_SECONDS = 60.0
         const val MAX_WIKI_PAGES = 12
         const val COMPATIBILITY_WAIT_GRACE_SECONDS = 5.0
+        /** Calls that only look: they do not count as doing something between two waits. */
+        val OBSERVATION_TOOLS = setOf(
+            "status", "chat_read", "inventory", "look_around", "map", "entities", "node_at", "find_blocks", "describe", "recipes",
+            "wiki", "blueprint", "notes", "read_signs", "job_status", "find_flat_patch", "scan_region", "reflex_log",
+        )
         val BATCH_ALLOWED_TOOLS = setOf("dig", "place", "goto", "interact", "select_slot", "move_item", "craft", "wait")
     }
 }

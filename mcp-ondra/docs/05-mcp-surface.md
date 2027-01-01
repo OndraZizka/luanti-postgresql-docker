@@ -330,3 +330,7 @@ A column combined with ladders placed up its side is a reusable way up (to a roo
 `column` checks the room overhead: the lowest walkable node (solid, or a closed trapdoor) within `height + 3` above the feet is the ceiling,
 and the top of the column must stay 2 below it (`max_height = ceiling_y - feet_y - 2`). If the height does not fit the call fails with
 `ceiling_y` and `max_height`; dig the blocks above away (or open the trapdoor) and build the next column.
+
+## wait
+
+A second `wait` in a row fails with `INVALID_ARGUMENT` ("wait refused ...") and a list of things to do instead. Observation calls (`status`, `chat_read`, `inventory`, `map`, `notes`, ...) do not reset the streak; any other tool call does.
