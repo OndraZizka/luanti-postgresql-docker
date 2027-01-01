@@ -39,3 +39,8 @@ Newest at the bottom of each group. `fixed` means committed, not necessarily ver
 - Bots ignored "bed first" for four rounds; `set_respawn` (walks to the nearest bed and clicks it) is now called by 6 of 8, but every call failed: the bots stand at (0,0,0) or far out at ground level y=0..2 and the spawn beds are on the walled plaza at y=9..10. No route exists from there, and digging up is refused in the protected area. Ideas: bots need their own bed (3 wool + 3 planks, so sheep and shears), or the server needs a bed at ground level outside the plaza.
 - Drowning: B-15 died 14 times in one run in a pit that the lake kept refilling. Added a reflex: head under water and breath <= 6 holds jump for a second.
 - `area_heightmap` was called once in 24 runs, `cube_bitmap` in about half: the prompts should name them when planning a walk or a dig.
+
+## Round 4 and the combat policy (runs 467-474 and later)
+- Bug found while testing combat locally: the entity table stored "attached to object 0" (0 = not attached in Luanti) as attached, so the `entities` tool, `defend`/`on_threat` threat search and the reflex mob list skipped nearly every mob with an AttachTo message. Fixed (`parent > 0`); earlier rounds' reports of "no mobs seen" may have been this.
+- New `combat_policy` (ATTACK_ON_SPOT, ATTACK_ENEMIES, ATTACK_APPROACHING N, RUN_AWAY N) is run by the MCP itself, preempts the running action, and judges threats by route and line of sight. Local IT tests pass (zombie killed, a walk preempted, runner stays unhurt).
+- `status.help_requests` lists teammates' calls for help with coordinates and distance.
