@@ -32,3 +32,4 @@
 - S18 end: west mangrove trunks unreachable from ground (deepslate walls, canopy). Teammates also have no axe or spare logs. Need stone pickaxe/axe first.
 - S18 final: held at -66,4,7 until 362s connected, then disconnected. Still no axe/pickaxe, pack: 8 dirt, 2 sticks. Waiting on teammates for planks or stone tools.
 - S19 haikuA-9: dusk walk from -66,4,7 died 3x (spider, zombie, creeper) at night, bare hands. Stuck in open water -66,-5,86. Need sword, daylight trips.
+- S20 haikuA-9: respawned into lake pit -72,-19,76 (hp 12 after reflex dig). No tools, no wood. Session ended at 80s connected. Next: find a dry wall exit, re-set spawn bed.

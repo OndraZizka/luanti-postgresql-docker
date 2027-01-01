@@ -205,6 +205,10 @@ interface AvatarApi {
     suspend fun fillRegion(from: NodePos, to: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "fill_region is not implemented by this avatar")
 
+    /** Gets logs from the nearest reachable tree (walks up, cuts the lowest log, collects; a dirt column for a floating trunk). */
+    suspend fun chopTree(radius: Int, timeoutSeconds: Double, progress: Progress = Progress.NONE): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "chop_tree is not implemented by this avatar")
+
     /** Jumps and places a block under the feet [height] times: a one-wide column to get out of a pit or reach something above. */
     suspend fun column(height: Int, item: String?, progress: Progress = Progress.NONE): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "column is not implemented by this avatar")

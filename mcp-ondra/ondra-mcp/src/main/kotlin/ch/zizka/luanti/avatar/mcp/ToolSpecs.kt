@@ -152,6 +152,10 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
         "item" to stringField("Block item; default is the most plentiful carried block."),
         "timeout" to numberField("Action deadline in seconds.", 120),
     ), listOf("x1", "y1", "z1", "x2", "y2", "z2"), job = true),
+    spec("chop_tree", "Get logs: find the nearest trees, walk to the lowest log of a trunk and cut it (the whole tree falls on a server with the falling_trees mod), collect the drops. A trunk that floats above the ground is reached with a column of the cheapest blocks you carry (dirt is enough: dig some first). Tries up to 5 trunks until logs arrive. Leaves are not harvested: dig leaves for saplings and plant them.", listOf(
+        "radius" to intField("Search radius in nodes, 4 to 64.", 40),
+        "timeout" to numberField("Action deadline in seconds.", 120),
+    ), emptyList(), job = true),
     spec("column", "Build a one-wide column under yourself: jump and place a block where your feet were, height times. Uses cheap blocks (cobblestone, dirt, ...) and checks you carry enough, putting them in the hotbar. To get out of a pit, reach something above, or get out of reach of mobs. The column stays: dig it away with dig_region (its cells are in the result) when you no longer need it. Leaves overhead are dug away by the tool itself. Add ladders up its side and it becomes a reusable way up. It refuses a height that would put your head into a ceiling (the top must stay 2 below the lowest solid node above, a closed trapdoor counts; the error gives max_height): build a column, dig away the blocks above, then build the next one.", listOf(
         "height" to intField("How many blocks high, 1 to 32.", 4),
         "item" to stringField("Optional block to use; default the cheapest you have (cobblestone, dirt, ...)."),

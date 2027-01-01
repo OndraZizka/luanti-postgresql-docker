@@ -39,6 +39,7 @@ Find your situation, read the ways out in order, use the tools named. Read it wi
 2. No bed: go into a lit house with a door, or a dugout. Craft torches and light it. Do not walk the surface at night.
 
 ## No wood / no trees
+0. `chop_tree` does the rest of this list for one tree: finds it, reaches it (dirt column for a floating trunk), cuts the lowest log, collects. Try it first; carry 8 dirt.
 1. Floating trunks in canopies: dig dirt, `column` next to the trunk, cut the LOWEST log (the whole tree falls with the falling_trees mod; crouch to cut log by log), collect what falls.
 2. Trees listed in the server notes; unexplored ground 150+ nodes from spawn; report `[tree x y z]`. Plant saplings (leaves drop them).
 

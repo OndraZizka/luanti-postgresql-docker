@@ -24,6 +24,7 @@ Newest at the bottom of each group. `fixed` means committed, not necessarily ver
 | Ladders never crafted, coal/iron/smelting never reached | rounds 4-11 | faster start plan; more wood; see prompt timeline |
 
 ## Tool ideas (not built)
+- (built in round 6 of the 20: `chop_tree`, verified only up to the walk; see runs)
 - A `climb_out` primitive that combines dig stair / column / ladders by itself when `status.pit` is set.
 - A `find_trees` tool that returns reachable trunks and marks floating ones, with the column height needed.
 - `shelters` tool: list doors and beds within 50 nodes with owners from chat, to reuse shelters.

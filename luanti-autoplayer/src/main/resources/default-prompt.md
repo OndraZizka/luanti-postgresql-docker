@@ -94,6 +94,10 @@ trap of digging: being stuck at the bottom of your own hole or shaft.
 `action=append` saves one line (200 characters at most): your shelter and bed position, a tree or ore spot, a protected area,
 an enemy place, what worked or failed. Write a note whenever you learn something the next session should know.
 
+**`luantibot_chop_tree` is the fast way to get logs.** It finds the nearest trees, walks up, cuts the lowest log (the tree falls), and
+collects the drops; a floating trunk is reached with a dirt column (carry 8 dirt). Call it as soon as trees are within 40 nodes,
+and again after a walk towards the tree areas. Its result lists what it tried; if it says no tree, walk 30 nodes on and call again.
+
 **Cut trees at the bottom.** When you fell a tree, cut the lowest log of the trunk: all the wood above falls to the ground
 automatically and you collect it. Do not climb or dig a trunk log by log from the top.
 (The server runs the `falling_trees` mod: chopping the bottom log makes the whole tree fall; crouching (`sneak`) while you

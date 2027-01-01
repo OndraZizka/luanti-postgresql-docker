@@ -427,6 +427,11 @@ internal class ToolHandlers(
                 val timeout = a.double("timeout", 120.0)!!
                 withProgress { progress -> avatar.fillRegion(from, to, mode, item, timeout, progress) }
             }
+            "chop_tree" -> {
+                val radius = a.int("radius", 40)!!
+                val timeout = a.double("timeout", 120.0)!!
+                withProgress { progress -> avatar.chopTree(radius, timeout, progress) }
+            }
             "column" -> {
                 val height = a.int("height", 4)!!
                 val item = a.string("item")

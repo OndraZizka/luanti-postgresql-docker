@@ -246,6 +246,8 @@ class AvatarController(
     override fun readSigns(radius: Int) = live?.observation?.readSigns(radius) ?: off()
     override suspend fun fillRegion(from: NodePos, to: NodePos, mode: String, item: String?, timeoutSeconds: Double, progress: Progress) =
         live?.regions?.fill(from, to, mode, item, timeoutSeconds, progress) ?: off()
+    override suspend fun chopTree(radius: Int, timeoutSeconds: Double, progress: Progress) =
+        live?.trees?.chop(radius, timeoutSeconds, progress) ?: off()
     override suspend fun column(height: Int, item: String?, progress: Progress) =
         live?.columns?.build(height, item, progress) ?: off()
     override suspend fun digForward(direction: String, length: Int, torchEvery: Int, timeoutSeconds: Double, progress: Progress) =

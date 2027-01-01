@@ -23,3 +23,5 @@
 - haikuC run14: exited plaza west side via goto to -53,5,12 (ended -27,8,9). Got 3 mangrove logs at -72,7,8; table, wood pickaxe, wood sword at -72,7,8. Trees -70,9,4 and -68,12,0 protected.
 - haikuC run15: 5 mangrove logs from canopy at -76,7,-7 (dig leaves above -76,4,-7). Doors x3 crafted at table -72,7,8. Stone shelf at -72,0..1,9 is andesite only. Gave 4 planks to A-9.
 - haikuC-9 run16: new account, empty pack. Slept in spawn bed -3,9,1 (night). Bare-hand digs of mangrove/oak trunks at -75,9,-7 and -79,7,-5 gave NO logs. Need an axe.
+- haikuC-10 run17: connected in plaza 0,9,-1, empty pack. East door 10,9,-2 opens via interact. goto to 11-13,9,-2 stops at 8,9,0; jump hops to y10 but keeps returning to 9,9,-1. Posted [help].
+- haikuC-10 run17 end: goto from plaza finally left west side at -27,8,9 (after stop+goto retry). 360 s connected, day, 20 HP, empty pack. Need axe/cobble from team.
