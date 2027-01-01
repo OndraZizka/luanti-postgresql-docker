@@ -380,3 +380,13 @@ run-419,Mcp-haikuG-5,claude-agent/haiku,"8m,",503,68,138,10696,14589,5578473,152
 run-420,Mcp-haikuH-4,claude-agent/haiku,"8m,",503,78,158,13853,13779,6333329,127191,6488310,450,5.8,104,39,1,1,17,5,0,0,0,7,0,0,0,0,6,4,0,4,4,4,16,0,0,NO_EFFECT:13;UNREACHABLE:11;DEAD:6,"{""status"":17,""goto"":16,""map"":9,""disconnect"":8,""respawn"":7,""hold_keys"":7,""notes"":6,""dig_batch"":4,""column"":4,""dig"":4,""place"":4,""wait"":4,""stop"":3,""connect"":2,""inventory"":2,""wiki"":2,""look_around"":1,""entities"":1,""chat_read"":1,""chat"":1,""job_status"":1}","I disconnected after the 240-second minimum. I did not build anything this session, and the bot is still stuck in a flooded pit."
 run-421,Mcp-haikuI-1,claude-agent/haiku,"8m,",533,129,260,20286,11046,14289212,172592,14493396,432,3.3,155,19,5,11,52,6,0,0,0,0,0,2,0,0,4,2,14,1,0,13,8,0,0,NO_EFFECT:9;NO_SUCH_ITEM:3;UNREACHABLE:2,"{""status"":49,""craft"":14,""dig_batch"":13,""column"":13,""chat_read"":11,""goto"":8,""find_blocks"":7,""map"":7,""look_around"":6,""inventory"":5,""chat"":5,""notes"":4,""dig_region"":2,""wait"":2,""wiki"":1,""connect"":1,""place"":1,""hold_keys"":1,""job_status"":1,""recipes"":1,""move_item"":1,""defend"":1,""disconnect"":1}","Disconnected at the 480-second mark (connected as Mcp-haikuI-1). Full HP throughout, no deaths."
 run-422,Mcp-haikuJ-1,claude-agent/haiku,"8m,",512,68,136,11038,19794,5836852,102518,5970338,456,6.7,89,26,3,1,26,6,0,0,0,0,0,3,0,0,4,2,7,1,3,0,12,0,0,NO_EFFECT:12;UNREACHABLE:10;INVALID_ARGUMENT:2,"{""goto"":12,""status"":10,""disconnect"":7,""craft"":7,""inventory"":5,""map"":5,""batch"":5,""notes"":4,""node_at"":4,""column"":4,""find_blocks"":3,""dig_region"":3,""job_status"":3,""chat"":3,""dig"":3,""hold_keys"":2,""wait"":2,""connect"":1,""look_around"":1,""wiki"":1,""entities"":1,""chat_read"":1,""chop_tree"":1,""place"":1}",I disconnected after the full 480-second session. No house was built and no pickaxe was made.
+run-423,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,{},
+run-424,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,{},
+run-425,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,{},
+run-426,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,{},
+run-427,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,{},
+run-428,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,{},
+run-429,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,{},
+run-430,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,{},
+run-431,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,{},
+run-432,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,{},
