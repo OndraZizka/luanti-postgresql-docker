@@ -2,6 +2,8 @@
 
 Read this page (`luantibot_wiki` with `pages=["skills/mining"]`) before you act in this direction.
 
+**Dig cuboids, never single blocks.** Pick the box (width, length, height), then one `luantibot_dig_region` (two opposite corners; top layer first) digs it: a work room 4x6x3, a 1-wide 2-high corridor, a stair. Make floor, walls and ceiling flat with `luantibot_fill_region` (`floor`, `walls`, `roof`): it fills the gaps with cobblestone you just dug. One `dig_region` plus one `fill_region` replaces dozens of single digs, each of which costs a model turn. Use `luantibot_dig` only for one node (a log, one ore vein node).
+
 Where things are, mostly (exceptions exist): above ground are wood, saplings, sand, gravel, dirt, water and the animals (wool, meat, leather). Underground in stone are coal, iron, copper, redstone, gold, lapis and diamonds, richer the deeper you go (y about -80). Coal and some copper also show on hill sides and cliffs.
 
 **No pickaxe, no stone: craft it first, and use it for ALL stone digging.** Stone, cobblestone, ore and anything underground

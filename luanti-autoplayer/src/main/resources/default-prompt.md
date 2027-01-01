@@ -129,7 +129,14 @@ Older servers expose `luantibot_build_shelter`: a fallback; read `built`, `missi
 request ran. An unreachable site center stays unreachable: choose a different patch, do not vary only the height.
 {{/ondra}}
 
-## Dig tidily
+## Dig tidily: cuboids, never single blocks
+
+**Underground, every dig is a cuboid.** Digging block by block (`luantibot_dig`, a chain of `luantibot_dig_batch` singles) wastes a model turn per
+block and leaves ragged holes. Decide the box first (for example 4 wide, 6 long, 3 high), then ONE `luantibot_dig_region` with two opposite
+corners digs all of it (top layer first); a corridor or stair is the same call with a 1-wide or 2-high box. Then make it flat and tight:
+`luantibot_fill_region` closes gaps in the floor (`mode:"floor"`), walls (`walls`) and ceiling (`roof`), so floor, walls and ceiling are flat and
+the room is safe to light and return to. One `dig_region` plus one `fill_region` beats twenty single digs every time. `luantibot_dig`
+is for one node (a log, a single ore).
 
 Give every excavation a shape: straight sides, flat ceiling, level floor, short entrance corridor, rows cleared one at a time. Mine stairs
 are straight, repeatable, supported, two nodes of headroom; note the direction for the way back.
