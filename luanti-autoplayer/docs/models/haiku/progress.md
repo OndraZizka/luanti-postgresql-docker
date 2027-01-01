@@ -1502,3 +1502,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:21, 24 model steps, 39 tool calls (2 chat), top tools: path_check×7, status×5, notes×3, area_heightmap×3, goto×3, dig_batch×3
 - persistent account; fill_region calls: 0. Final summary: I disconnected at the 300-second mark. The session never got out of the cave, so no house was started.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-477.log
+
+- wall time 10:22, 54 model steps, 87 tool calls (4 chat), top tools: chat_read×21, wait×14, status×10, select_slot×8, notes×5, entities×5
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 600 seconds, but I never got out of the pocket. I'm still at (7, 0, 4) under Ondra's protected slab.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-478.log
+
+- wall time 10:18, 70 model steps, 87 tool calls (3 chat), top tools: goto×9, wait×9, status×7, chat_read×6, cube_bitmap×6, craft×6
+- persistent account; fill_region calls: 0. Final summary: Session ended at 603 s connected. I disconnected, and the disconnect reply showed `hp: 0` at position 0,0,0 with link OFFLINE. My last in-game check, about 30 s earlier, showed 20 HP and I was 
+
+## 2027-01-01 — Mcp-haikuF-3 — run-479.log
+
+- wall time 10:22, 175 model steps, 212 tool calls (3 chat), top tools: entities×47, status×33, hold_keys×23, craft×18, dig×11, chat_read×8
+- persistent account; fill_region calls: 0. Final summary: Session ended at 605 s connected, and I disconnected. No house was built. The session was mostly spent recovering from a flooding problem that I caused.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-480.log
+
+- wall time 10:19, 71 model steps, 93 tool calls (3 chat), top tools: batch×13, status×12, wait×11, node_at×8, map×6, stop×6
+- persistent account; fill_region calls: 0. Final summary: Session ended at 602 s connected and I disconnected. No house was built this session.
+
