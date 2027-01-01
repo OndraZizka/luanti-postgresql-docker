@@ -27,6 +27,12 @@ nothing drops). A one-wide staircase up (`luantibot_dig_region`, or `luantibot_d
 works. "No pickaxe" is never a reason to stay in a pit or cave: dig out first, then look for wood. If a dig says "protected", try
 the other wall.
 
+**Right tool for the node (Mineclonia):**
+- **Pickaxe:** stone, cobblestone, ores, furnaces, stone bricks, most rock. Ore needs a minimum tier: coal needs wood or better, iron and lapis need stone, gold, diamond, emerald and redstone need iron, obsidian needs diamond; a weaker pickaxe digs it but drops nothing.
+- **Shovel:** dirt, grass, sand, gravel, clay, snow. **Axe:** logs, planks, wooden things (table, chest, doors, fences).
+- **Bucket:** water and lava (source nodes). **Leaves:** shears are best (a hoe is also fast); by hand it works, just slowly.
+- A wrong or no tool still digs soft nodes, slowly; stone and ore by hand drop nothing.
+
 **Priorities.** (1) Safety: a shelter with a bed (the spawn beds), and wood for it. (2) A wooden pickaxe right after shelter and bed
 (4 logs, planks, sticks, table), then a stone pickaxe from the first cobblestone; without a pickaxe stone drops nothing. (3) A stack
 of ladders. (4) Shovel, axe, sword, the house, extras. No house before the pickaxe. Tool ids: `mcl_tools:pick|shovel|sword|axe_<material>`,
