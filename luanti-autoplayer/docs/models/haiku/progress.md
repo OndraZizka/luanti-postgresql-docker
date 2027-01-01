@@ -1522,3 +1522,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:19, 71 model steps, 93 tool calls (3 chat), top tools: batch×13, status×12, wait×11, node_at×8, map×6, stop×6
 - persistent account; fill_region calls: 0. Final summary: Session ended at 602 s connected and I disconnected. No house was built this session.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-481.log
+
+- wall time 10:22, 34 model steps, 50 tool calls (2 chat), top tools: job_status×9, status×8, map×4, notes×3, chat_read×3, goto×3
+- persistent account; fill_region calls: 0. Final summary: I didn't get out of the cave, so there is no house, bed respawn point, or tools. The session ran its full 600 seconds and I disconnected at 607 on the server's counter.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-482.log
+
+- wall time 10:14, 102 model steps, 113 tool calls (2 chat), top tools: chat_read×29, status×21, goto×20, set_respawn×4, interact×4, wait×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 600-second limit. The main goal failed: I did not set a respawn point.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-483.log
+
+- wall time 10:16, 44 model steps, 68 tool calls (5 chat), top tools: status×18, goto×9, dig_region×8, notes×5, chat×5, inventory×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the full 10-minute session. The respawn point is still not set, and there is no house yet.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-484.log
+
+- wall time 10:17, 108 model steps, 132 tool calls (1 chat), top tools: status×19, goto×18, dig×13, wait×11, node_at×10, respawn×10
+- persistent account; fill_region calls: 0. Final summary: The session reached its 10-minute limit and I disconnected. No house, tools, or food were gained. The avatar spent almost the whole session in one flooded pit near (-57, -5, -33).
+
