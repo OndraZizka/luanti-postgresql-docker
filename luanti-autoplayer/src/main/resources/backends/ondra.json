@@ -10,7 +10,8 @@
           "LUANTI_PORT": "{env:LUANTI_PORT}",
           "LUANTI_USER": "{env:LUANTI_USER}",
           "LUANTI_PASSWORD": "{env:LUANTI_PASSWORD}",
-          "ONDRA_MIN_SESSION_SECONDS": "{env:ONDRA_MIN_SESSION_SECONDS}"
+          "ONDRA_MIN_SESSION_SECONDS": "{env:ONDRA_MIN_SESSION_SECONDS}",
+          "ONDRA_PROMPT_FILE": "{env:ONDRA_PROMPT_FILE}"
         },
         "protocol": "legacy",
         "codemode": false,

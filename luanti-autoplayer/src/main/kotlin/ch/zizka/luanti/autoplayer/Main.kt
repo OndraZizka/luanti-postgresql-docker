@@ -225,7 +225,17 @@ private fun runAutoplayer(options: Options) {
         projectDir,
         options.mcp,
     )
-    command += prompt
+    // The Kotlin MCP backend gets the long prompt as part of the agent's system prompt (OpenCode keeps that verbatim through compaction; the first
+    // user message would be summarized away) and repeats it in the `connect` result (ONDRA_PROMPT_FILE); the user message only starts the run.
+    val promptInSystem = options.mcp == McpBackend.ONDRA && System.getenv("AUTOPLAYER_PROMPT_IN_SYSTEM") != "0"
+    val systemExtra = if (promptInSystem) prompt else null
+    val promptFile = if (options.mcp == McpBackend.ONDRA && System.getenv("AUTOPLAYER_PROMPT_ON_CONNECT") != "0") {
+        Files.createTempFile("autoplayer-prompt-", ".md").also { Files.writeString(it, redact(prompt, options.password)) }
+    } else null
+    command += if (promptInSystem) {
+        "Your rules, the server notes and your plan are in your system instructions (read them first). The session lasts ${options.durationLabel}. " +
+            "Begin now: connect, then follow the first steps of the plan."
+    } else prompt
 
     log(
         "Run plan: player=${options.username}, server=${options.host}:${options.port}, " +
@@ -318,7 +328,8 @@ private fun startOpenCodeProcess(
             environment()["LUANTI_USER"] = options.username
             environment()["LUANTI_PASSWORD"] = options.password
             environment()["ONDRA_MIN_SESSION_SECONDS"] = minSessionSeconds.toString()
-            options.mcp.configOverlay(projectDir)?.let { environment()["OPENCODE_CONFIG_CONTENT"] = it }
+            promptFile?.let { environment()["ONDRA_PROMPT_FILE"] = it.toString() }
+            options.mcp.configOverlay(projectDir, systemExtra)?.let { environment()["OPENCODE_CONFIG_CONTENT"] = it }
         }
         .start()
 

@@ -32,19 +32,33 @@ enum class McpBackend(val id: String, val toolPrefix: String) {
     private fun launcher(projectDir: Path): Path = projectDir.resolve("../mcp-ondra/bin/ondra-mcp").normalize()
 
     /** JSON that replaces the `luantibot` server entry of `opencode.json`, or null to keep the file as it is. */
-    fun configOverlay(projectDir: Path): String? = when (this) {
+    fun configOverlay(projectDir: Path, extraSystem: String? = null): String? = when (this) {
         PYTHON -> null
         ONDRA -> resource("/backends/ondra.json")
             .replace("@ONDRA_MCP@", launcher(projectDir).toString())
-            .replace("@SYSTEM@", systemPromptLiteral(projectDir))
+            .replace("@SYSTEM@", systemPromptLiteral(projectDir, extraSystem))
     }
 
     /** The agent's system prompt from `opencode.json` (already a JSON string literal), renamed to this backend's tools. */
-    private fun systemPromptLiteral(projectDir: Path): String {
+    private fun systemPromptLiteral(projectDir: Path, extraSystem: String?): String {
         val text = Files.readString(projectDir.resolve("opencode.json"))
         val literal = Regex("\"system\"\\s*:\\s*(\"(?:[^\"\\\\]++|\\\\.)*+\")").find(text)?.groupValues?.get(1)
             ?: error("opencode.json has no agents.autoplayer.system string")
-        return literal.replace("luantibot", "luantimcp")
+        val base = literal.replace("luantibot", "luantimcp")
+        // The system prompt survives compaction verbatim (OpenCode summarizes only the conversation), so the long prompt goes after it.
+        return if (extraSystem == null) base else base.dropLast(1) + jsonEscape("\n\n---\n\n" + extraSystem) + "\""
+    }
+
+    private fun jsonEscape(text: String): String = buildString {
+        for (c in text) when {
+            c == '"' -> append("\\\"")
+            c == '\\' -> append("\\\\")
+            c == '\n' -> append("\\n")
+            c == '\r' -> append("\\r")
+            c == '\t' -> append("\\t")
+            c < ' ' -> append("\\u%04x".format(c.code))
+            else -> append(c)
+        }
     }
 
     fun guide(): String = resource("/backends/$id.md").trim()
