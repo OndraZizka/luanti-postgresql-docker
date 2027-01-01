@@ -542,3 +542,33 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:33, 25 model steps, 35 tool calls (1 chat), top tools: status×8, dig_batch×7, inventory×2, goto×2, dig×2, craft×2
 - persistent account; fill_region calls: 0. Final summary: I disconnected at 376 seconds connected, after the 360-second target. I did not build anything this session. The house is not started.
 
+## 2027-01-01 — Mcp-haikuA-6 — run-273.log
+
+- wall time 03:55, 35 model steps, 58 tool calls (4 chat), top tools: goto×11, hold_keys×8, status×5, notes×4, chat_read×4, chat×4
+- persistent account; fill_region calls: 0. Final summary: I'm stopping here. The session is not finished: about 240 of the required 480 connected seconds have elapsed, and the server refused disconnect until then. I'm still connected, stuck inside the
+
+## 2027-01-01 — Mcp-haikuB-5 — run-274.log
+
+- wall time 08:38, 54 model steps, 73 tool calls (3 chat), top tools: goto×10, find_blocks×8, status×7, column×6, map×5, dig×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the session minimum, but the session did not go well.
+
+## 2027-01-01 — Mcp-haikuC-6 — run-275.log
+
+- wall time 08:16, 47 model steps, 67 tool calls (5 chat), top tools: goto×19, status×9, chat_read×9, wait×7, chat×5, map×3
+- persistent account; fill_region calls: 0. Final summary: The 480-second session ran to its target and I disconnected. I got no wood, built nothing, and spent the whole session boxed in the spawn plaza at (9, 9, -1).
+
+## 2027-01-01 — Mcp-haikuD-5 — run-276.log
+
+- wall time 08:24, 74 model steps, 92 tool calls (3 chat), top tools: wait×12, status×11, goto×8, craft×8, chat_read×6, dig_batch×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected at about 482 seconds, past the 480-second target. I didn't get a torch or any more coal this session, so the shelter's interior is still unlit.
+
+## 2027-01-01 — Mcp-haikuE-4 — run-277.log
+
+- wall time 08:44, 57 model steps, 75 tool calls (4 chat), top tools: goto×17, status×11, wait×10, chat_read×8, dig×7, find_blocks×6
+- persistent account; fill_region calls: 0. Final summary: The session ended at 503 seconds connected, and I disconnected cleanly. I did not build anything: the only free wood I could reach was 4 logs, and no stone was reachable.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-278.log
+
+- wall time 08:19, 97 model steps, 167 tool calls (7 chat), top tools: status×60, chat_read×60, goto×10, chat×7, inventory×5, find_blocks×4
+- persistent account; fill_region calls: 0. Final summary: This run finished at the 480-second limit, but no house was built. I reached a table and a wooden pickaxe, plus a stone pickaxe from an earlier run, and ended on a column out of a cave.
+
