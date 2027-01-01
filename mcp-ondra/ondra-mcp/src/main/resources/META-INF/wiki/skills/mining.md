@@ -2,6 +2,8 @@
 
 Read this page (`luantibot_wiki` with `pages=["skills/mining"]`) before you act in this direction.
 
+Where things are, mostly (exceptions exist): above ground are wood, saplings, sand, gravel, dirt, water and the animals (wool, meat, leather). Underground in stone are coal, iron, copper, redstone, gold, lapis and diamonds, richer the deeper you go (y about -80). Coal and some copper also show on hill sides and cliffs.
+
 **No pickaxe, no stone: craft it first, and use it for ALL stone digging.** Stone, cobblestone, ore and anything underground
 is dug with a pickaxe, always: without one the node drops nothing and takes ages, and you come back empty. So before the
 first stone, ore or tunnel check `luantibot_inventory` for a pickaxe (`mcl_tools:pick_wood` at least). If you have none,

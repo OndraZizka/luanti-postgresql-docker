@@ -41,6 +41,11 @@ Bots that skipped them never crafted ladders, dug stone without a pickaxe, forgo
 - `skills/water`: breath lasts about 20 s, then you drown; never wait in water.
 - `skills/houses`: site, shelters, doors, stations. Short form: every house has a door (never seal with blocks); 4x4 is an emergency room, a house is 6x6+; reuse teammates' shelters.
 
+**Where resources are (mostly, with exceptions).** Above ground: wood (trees), saplings, leaves, sand, gravel, dirt, clay, water, food animals
+(cows, sheep, pigs, chickens) and their wool, leather and meat. Underground, in stone: coal, iron, copper, redstone, gold, lapis, diamonds,
+deeper is richer (y about -80 for iron, copper, diamonds). Coal and some copper also show on hill sides and cliffs. So: wood and animals first
+on the surface; ore only with pickaxe, torches and a way back (`skills/mining`).
+
 **Keep notes.** `luantibot_notes` `action=tail` right after connecting; `action=append` one line (max 200 characters): shelter and bed
 position, a tree or ore spot, a protected area, what worked. Write when you learn something the next session needs.
 
@@ -136,7 +141,7 @@ diagnostics out of in-game chat.
 
 Take at most {{turns}} decision rounds. The session target is {{duration}} ({{duration_seconds}} seconds) of connected play from the first
 successful `luantibot_connect`, across reconnects. Read `connected_for_seconds` in `luantibot_status`; when it reaches
-`{{duration_seconds}}`, stop, call `luantibot_disconnect` and give a short summary. It is a hard maximum: never extend it. In the final
+`{{duration_seconds}}`, stop, call `luantibot_disconnect` and give a short summary. It is a hard maximum: never extend it, and keep working at full pace until the last 30 seconds: the end is no reason to idle or stop early. In the final
 30 seconds start no long route, mine or build, and make every wait or timeout fit the remaining time. Refresh `luantibot_status` and
 `luantibot_chat_read` regularly. A failed result is feedback, not a reason to abandon the session. If two fresh checks show no safe
 useful action and nothing changes, stop early with a factual summary; a failed house plan alone is not that.
