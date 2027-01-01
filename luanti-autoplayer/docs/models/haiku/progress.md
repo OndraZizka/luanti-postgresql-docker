@@ -1332,3 +1332,43 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 15:44, 50 model steps, 61 tool calls (5 chat), top tools: status×7, job_status×6, chat_read×5, chat×5, batch×5, wait×5
 - persistent account; fill_region calls: 2. Final summary: Session finished at 904 seconds connected, and I disconnected. The house was not started.
 
+## 2027-01-01 — Mcp-haikuA-17 — run-443.log
+
+- wall time 11:05, 38 model steps, 53 tool calls (4 chat), top tools: node_at×10, status×6, map×6, goto×5, chat×4, batch×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected, but I went past the session limit and did not set a respawn point. The session ran 643 seconds against a 600-second cap: the stalled chop job ran for about three minutes and I d
+
+## 2027-01-01 — Mcp-haikuB-15 — run-444.log
+
+- wall time 10:22, 85 model steps, 111 tool calls (5 chat), top tools: status×15, entities×9, goto×9, wait×9, inventory×6, map×6
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 10-minute mark (604 s). No house was built, and the session ended badly: I died about eight times, mostly to spiders and drowning.
+
+## 2027-01-01 — Mcp-haikuC-16 — run-445.log
+
+- wall time 10:27, 72 model steps, 80 tool calls (2 chat), top tools: goto×17, status×14, wait×7, hold_keys×6, column×6, map×5
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 600 s limit without reaching the spawn bed or building anything. The disconnect response reported HP 0 at (0, 0, 0), so I may have died in the last seconds. The last statu
+
+## 2027-01-01 — Mcp-haikuD-15 — run-446.log
+
+- wall time 10:31, 65 model steps, 91 tool calls (5 chat), top tools: status×13, chat_read×9, hold_keys×9, wait×9, dig×9, notes×6
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 10 minutes (connected_for_seconds 610), but I never got out of the pit, so there is no house, no wood and no tools.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-447.log
+
+- wall time 10:30, 102 model steps, 137 tool calls (5 chat), top tools: status×32, entities×25, chat_read×21, inventory×6, craft×6, chat×5
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 600 seconds, but I didn't build anything. The bot spent it underground at night and never reached the house or the spawn bed.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-448.log
+
+- wall time 10:22, 86 model steps, 113 tool calls (7 chat), top tools: status×17, chat×7, craft×7, entities×6, map×6, goto×6
+- persistent account; fill_region calls: 3. Final summary: Session ended after about 603 seconds. I disconnected from `luanti.zizka.ch`, and the hut is standing.
+
+## 2027-01-01 — Mcp-haikuG-5 — run-449.log
+
+- wall time 10:26, 91 model steps, 107 tool calls (4 chat), top tools: goto×18, status×16, map×10, wait×9, chat_read×7, column×6
+- persistent account; fill_region calls: 0. Final summary: Session ended at 604 s connected. I disconnected, but I did not reach the bed or build anything.
+
+## 2027-01-01 — Mcp-haikuH-4 — run-450.log
+
+- wall time 10:31, 55 model steps, 70 tool calls (2 chat), top tools: wait×16, status×11, select_slot×8, map×6, notes×5, chat_read×5
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 600 seconds and I disconnected at 607. I did not build anything. The avatar spent the whole session stuck underground, so there is no house, bed, pickaxe, or food.
+
