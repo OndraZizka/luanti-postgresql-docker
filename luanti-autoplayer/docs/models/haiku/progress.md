@@ -492,3 +492,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 05:56, 26 model steps, 40 tool calls (4 chat), top tools: status×7, goto×7, chat_read×4, chat×4, find_blocks×4, dig×3
 - persistent account; fill_region calls: 0. Final summary: I disconnected after about 330 seconds connected, which is past the 300-second cap in the operational prompt. The bot still has no wood, no tools, and no house. This was a new account, Mcp-haik
 
+## 2027-01-01 — Mcp-haikuA-5 — run-263.log
+
+- wall time 05:34, 20 model steps, 37 tool calls (2 chat), top tools: wait×18, status×3, chat_read×2, connect×2, goto×2, chat×2
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 300 seconds and I'm disconnected. The door still doesn't route, so the house is usable only through a gap I opened and resealed.
+
+## 2027-01-01 — Mcp-haikuC-5 — run-264.log
+
+- wall time 05:21, 45 model steps, 66 tool calls (4 chat), top tools: craft×10, status×9, place×9, inventory×5, wait×5, chat×4
+- persistent account; fill_region calls: 0. Final summary: I ran a new 300-second session as Mcp-haikuC and disconnected cleanly. No house was built; the session went to survival and a small tool setup.
+
+## 2027-01-01 — Mcp-haikuD-5 — run-265.log
+
+- wall time 05:33, 46 model steps, 67 tool calls (3 chat), top tools: craft×10, status×7, goto×6, inventory×5, find_blocks×5, fill_region×5
+- persistent account; fill_region calls: 5. Final summary: I disconnected after about 309 seconds of connected play, as the session target required. The shelter is not finished.
+
+## 2027-01-01 — Mcp-haikuE-4 — run-266.log
+
+- wall time 05:27, 59 model steps, 76 tool calls (3 chat), top tools: goto×16, interact×10, status×7, stop×5, hold_keys×5, notes×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected after 304 s connected, with one oak log and no house or tools.
+
+## 2027-01-01 — Mcp-haikuF-2 — run-267.log
+
+- wall time 05:23, 32 model steps, 48 tool calls (3 chat), top tools: goto×10, find_blocks×8, status×5, dig×5, craft×4, chat×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 300-second session limit (302 s connected as Mcp-haikuF-2). The house was not started: the run went to wood and a first pickaxe.
+
