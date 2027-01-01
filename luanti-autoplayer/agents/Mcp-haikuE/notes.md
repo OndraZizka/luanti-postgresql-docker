@@ -1,0 +1,17 @@
+- Spawn-area trees refused (protected: oak 17,11,28; cherry 13,9-11,6 Ondra; spruce 16,8-15,-30 Ondra). Oak/spruce free? hill trunks 66,15-20,-33 out of reach.
+- Session 1: no wood yet. Route east stuck at 69,11,-50; hp fell to 9 near 86,12,-79 (no hostile seen). Teammate oaks at 90,11,-106 (D) and 129-133,-104..-118 (A). Dusk at 19:00.
+- Next session: go to oak stand x54-60 z-36..-40 (found by Mcp-haikuF, ~22 trunks, free); take 20+ logs; then cobble for a pickaxe. Spawn area trees are protected.
+- Run 2 dawn: table 79,7,-124; sapling 79,7,-125; wood tools made. Cut: oak 85,-110; birch 76,-126. Free trees 88/91,-132; 96,-131; 107,-129. Stone only at y2 under dirt.
+- Shelter: 4x4 oak/birch plank hut 77-80,8-10,-122..-119, door 78,8,-119. No bed/torch yet. Next: stone (y2 under 79,-126) and coal, bed.
+- Hut door 78,8,-119 unreachable by goto from outside (EXPANSION_LIMIT). Walk in via dig or ignore. Have 19 oak planks, 9 sticks, wood tools.
+- Run 3: hut 77-80,8-11,-119..-116 cobble walls, oak roof, door 78,8-9,-119 sealed with cobble. stone_with_coal gave NO coal here; torch/bed still missing.
+- Run 4: oak stand 54-60,-40 gone. Trees 67-68,18,-33 and 75-79,12-14,-127 float high (need a column). Got 1 log at 76,11,-127 (more above: out of reach).
+- Run 5: wood pickaxe at D's table 110,5,-142. Stone pocket 112-113,0-1,-141 (dug shaft 108,3-4,-141). Have 3 cobble, 1 plank, 4 sticks, 5 oak logs. Night: cave spiders.
+- Run 6 (5 min): fresh acct Mcp-haikuE-3, empty. Reached column 76,7,-125 (goto via 30,-9 and 52,-30). Trunks 75-79,12-14,-127 still out of reach.
+- Run 7: slept in spawn bed -3,9,1 (respawn set). Then stuck: bed form open, every action BUSY, stop does not clear. Do not re-click the bed.
+- Run 7: bed stuck fixed by hold_keys (forward+jump). Walked to oak at 38,8,-110 (cut, 1 log). Trunk 38,9-12,-110 above. Stand 37,8,-111.
+- Run 8 (6 min): 5 logs -> 20 planks, table, wood pickaxe, 3 oak doors. Stone at 64,4,-120 is 5 under dirt (not dug). Near D's shelter 51,9,-137.
+- Run 8: died at 47,-156 (spider+zombie, night). Respawned 20hp. Wood sword crafted. D shelter door 51,9,-139 shut; inside unreachable goto (EXPANSION_LIMIT).
+- Run 9 (8m): oak at 27,8,-142 free (4 logs). 28/35/39/46 trees -131..-152 PROTECTED. Dropped 19 planks at 21,7,-18 for stuck C/A at spawn plaza.
+- Run 10 night: died twice: 22,-75 (zombies+spider) and -2,-45 (creeper+spiders). Trees 16,8..15,-30 protected (Ondra spawn area). Kept inventory.
+- Run 10 (day 2): went back to B's cave area 41,0,-22 at full HP. Dropped 2 doors there (B could not reach column top at 41,5,-23). Kept 1 door + table. Ondra left at ~356s.

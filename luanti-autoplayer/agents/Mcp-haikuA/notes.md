@@ -9,3 +9,19 @@
 - S3: only unprotected trees found near x66 z-33, but trunk starts y15 (no jump tool to climb). Wood still missing; next try a different far area (east past x90) with a bed/house plan.
 - S3: oak tree unprotected at (128, 9, -52) (trunk, 4 logs dug). Found via east legs x92->x118 along z-30.
 - S3 end: oak grove unprotected at x138-142 z-77..-92 (y17-20), ~4 logs each. Carry ~40 planks + table. Camp: table in pack, sapling at 127,9,-53. Next: house site near x130 z-60 (no spawn zone).
+- S4 haikuA-2: died at 142,17,-92 (3HP, night, zombies 16 away). Built sealed 5x5 oak hut walls x136-140 z-90..-86 y17-18 roof y19, shelter ~138,17,-88.
+- S5 haikuA: oak trunks x129-133 z-104..-118 = 1 log each. Hut walls x136-140 z-86..-90 are planks. Table 137,16,-82. Stone x144 y12 z-80..-84: no cobble drop yet.
+- S5 end: died twice in water pit at 144,6,-85 (stone edge x144 z-85). Pack ok: 17 logs, 7 sticks, wood pickaxe. Avoid water pits; dig stone from dry ground.
+- S6 haikuA: slept in spawn bed (-5,9,1) at dusk. Oak logs x113-117 z-138..-141 (~11). Table 120,6,-140, wood pickaxe made. Craft grid leftovers block axe/sword.
+- S6 end: wood pickaxe, 16 planks, 6 logs. Stone at y2 below 119,5,-139 (need column to climb). Craft grid jammed after pick craft; reopen table.
+- S7 haikuA: 5x5 oak house walls x105-109 z-150..-146 y4-5, roof y6, door gap 109,4,-148. Table inside 108,4,-147. Logs at x115 z-141. Need coal for torch.
+- S7 end: house done (roof, door 109,4,-148). Stone y1 x113-117 z-151..-148, coal 108,-1,-148. Wood pick worn. Sapling 111,5,-143.
+- S8 haikuA: stone pick+axe made. Coal/cobble at 117-124 y-2 z-154 (stair dug 117,5 -> 124,-2). Torch lit at 108,4,-148 inside house. Table 118,-2,-153.
+- S9 haikuA-5: door oak fitted at 109,4,-148 (bottom) / 109,5 top, opens/closes via interact. Table outside 111,4,-148. Oak logs x76-84 z-166..-169.
+- S10 haikuA-5 night 22:46: goto cannot path through door 109,4,-148 (planner wants y7). Interior 108,4,-148 air. Stayed outside at 110,4,-148. Fix by day: dig_forward or check door.
+- S11 haikuA-5 day: door path still fails. Dug 109,4-5,-147 wall, walked in, resealed with oak planks. Door 109,4,-148 still fitted. Pack 24 planks.
+- S12 haikuA-6: connected at spawn 1,9,1 (not at house) at night 20:48. No night travel per rule; no chat from Ondra. Waiting for daylight before delivering planks.
+- S12 haikuA-6 end: idled 6 min at spawn 1,9,1 during night (20:48-21:00). House, door and 24 planks untouched; planks still owed to Mcp-haikuE at 81,8,-119 for daylight.
+- S13 haikuA-6: connected 1,9,1 at night 00:01 with EMPTY pack (only map books). Slept in red bed (-3,9,1) -> respawn set, woke at 06:13 day.
+- S13 end: pack empty. Plaza east door 10,9,-2 opens, goto cannot route out; stuck 9,9,-1. Plaza protected, no digging. Ask Ondra for exit.
+- S14 haikuA-7: reconnected at spawn night 22:43, bed -3,9,1 respawn set 23:24. Pack still empty. Plaza exit was blocked last session; ask Ondra.

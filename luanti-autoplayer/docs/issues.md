@@ -16,6 +16,7 @@ Newest at the bottom of each group. `fixed` means committed, not necessarily ver
 | Bot fell into a hole and did not dig out or column | round 12 (user) | fixed: `status.pit` with an escape hint; prompt order (dig stair, column, ladders); not verified |
 | Only 1 of 6 bots read the `situations` page | round 11 | first calls now: notes tail, wiki situations, status |
 | Resumed sessions (`--continue`) sometimes end after one step | round 4 | retry without `--continue` |
+| Bots end their turn early ("I cannot disconnect yet", trapped, "stopped acting") | round 12: 5 of 10 runs | fixed: the autoplayer resumes the model with `--continue` and a follow-up prompt when it ends with 45+ s left (up to 4 times) |
 | Ladders never crafted, coal/iron/smelting never reached | rounds 4-11 | faster start plan; more wood; see prompt timeline |
 
 ## Tool ideas (not built)

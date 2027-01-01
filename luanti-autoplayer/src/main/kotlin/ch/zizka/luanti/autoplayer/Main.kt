@@ -239,52 +239,75 @@ private fun runAutoplayer(options: Options) {
     )
     logAiInput(prompt, options.password)
 
-    val processStartedAt = System.nanoTime()
-    val process = startOpenCodeProcess(options, projectDir, command)
-    log("OpenCode process started (pid=${process.pid()}); waiting for model and tool startup.")
+    val sessionStartedAt = System.nanoTime()
 
-    val lastOutputAt = AtomicLong(processStartedAt)
-    val outputReader = streamOutput(process, "opencode", processStartedAt, options.password, lastOutputAt)
-    var finished = false
-    while (!finished) {
-        val elapsedNanos = System.nanoTime() - processStartedAt
-        val remainingMillis =
-            options.timeoutMinutes.toLong() * 60_000 - TimeUnit.NANOSECONDS.toMillis(elapsedNanos)
-        if (remainingMillis <= 0) {
-            break
+    fun runOnce(cmd: List<String>, minSessionSeconds: Long) {
+        val processStartedAt = System.nanoTime()
+        val process = startOpenCodeProcess(options, projectDir, cmd, minSessionSeconds)
+        log("OpenCode process started (pid=${process.pid()}); waiting for model and tool startup.")
+
+        val lastOutputAt = AtomicLong(processStartedAt)
+        val outputReader = streamOutput(process, "opencode", processStartedAt, options.password, lastOutputAt)
+        var finished = false
+        while (!finished) {
+            val elapsedNanos = System.nanoTime() - processStartedAt
+            val remainingMillis =
+                options.timeoutMinutes.toLong() * 60_000 - TimeUnit.NANOSECONDS.toMillis(elapsedNanos)
+            if (remainingMillis <= 0) {
+                break
+            }
+
+            finished = process.waitFor(
+                minOf(remainingMillis, HEARTBEAT_SECONDS * 1_000),
+                TimeUnit.MILLISECONDS,
+            )
+            if (!finished) {
+                val now = System.nanoTime()
+                val elapsedSeconds = TimeUnit.NANOSECONDS.toSeconds(now - processStartedAt)
+                val quietSeconds = TimeUnit.NANOSECONDS.toSeconds(now - lastOutputAt.get())
+                log("Still waiting (${elapsedSeconds}s elapsed; no OpenCode output for ${quietSeconds}s).")
+            }
         }
 
-        finished = process.waitFor(
-            minOf(remainingMillis, HEARTBEAT_SECONDS * 1_000),
-            TimeUnit.MILLISECONDS,
-        )
         if (!finished) {
-            val now = System.nanoTime()
-            val elapsedSeconds = TimeUnit.NANOSECONDS.toSeconds(now - processStartedAt)
-            val quietSeconds = TimeUnit.NANOSECONDS.toSeconds(now - lastOutputAt.get())
-            log("Still waiting (${elapsedSeconds}s elapsed; no OpenCode output for ${quietSeconds}s).")
+            log("OpenCode exceeded the ${options.timeoutMinutes}-minute timeout; stopping it.")
+            stopProcess(process)
+            outputReader.join(2_000)
+            throw IllegalStateException("OpenCode exceeded the ${options.timeoutMinutes}-minute timeout")
         }
-    }
 
-    if (!finished) {
-        log("OpenCode exceeded the ${options.timeoutMinutes}-minute timeout; stopping it.")
-        stopProcess(process)
         outputReader.join(2_000)
-        throw IllegalStateException("OpenCode exceeded the ${options.timeoutMinutes}-minute timeout")
+        if (process.exitValue() != 0) {
+            log("OpenCode exited with code ${process.exitValue()}.")
+            throw IllegalStateException("OpenCode exited with code ${process.exitValue()}")
+        }
+        log("OpenCode run finished successfully.")
     }
 
-    outputReader.join(2_000)
-    if (process.exitValue() != 0) {
-        log("OpenCode exited with code ${process.exitValue()}.")
-        throw IllegalStateException("OpenCode exited with code ${process.exitValue()}")
+    runOnce(command, options.durationSeconds)
+    // A model that ends its turn early (gave up, trapped, "cannot disconnect yet") is resumed: the session is still on.
+    var resumes = 0
+    while (true) {
+        val left = options.durationSeconds - TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - sessionStartedAt)
+        if (left < RESUME_MIN_LEFT_SECONDS || resumes >= MAX_RESUMES) break
+        resumes++
+        log("The model ended its turn with ${left}s of the session left; resuming it (resume $resumes of $MAX_RESUMES).")
+        val followUp = "Your session is not over: about $left seconds remain on the clock, and you may not stop before then. " +
+            "Do not give up: read luantibot_wiki pages=[\"situations\"] for your situation, check luantibot_status (a `pit` field means dig, " +
+            "column or ladder out), then do the next useful thing: wood, a pickaxe, a door, torches, iron. If you are not connected, connect first. " +
+            "When the time is up, disconnect and give a short summary."
+        runOnce(command.dropLast(1) + "--continue" + followUp, left)
     }
-    log("OpenCode run finished successfully.")
 }
+
+private const val RESUME_MIN_LEFT_SECONDS = 45L
+private const val MAX_RESUMES = 4
 
 private fun startOpenCodeProcess(
     options: Options,
     projectDir: Path,
     command: List<String>,
+    minSessionSeconds: Long = options.durationSeconds,
 ): Process {
     val process = ProcessBuilder(command)
         .directory(projectDir.toFile())
@@ -294,7 +317,7 @@ private fun startOpenCodeProcess(
             environment()["LUANTI_PORT"] = options.port.toString()
             environment()["LUANTI_USER"] = options.username
             environment()["LUANTI_PASSWORD"] = options.password
-            environment()["ONDRA_MIN_SESSION_SECONDS"] = options.durationSeconds.toString()
+            environment()["ONDRA_MIN_SESSION_SECONDS"] = minSessionSeconds.toString()
             options.mcp.configOverlay(projectDir)?.let { environment()["OPENCODE_CONFIG_CONTENT"] = it }
         }
         .start()

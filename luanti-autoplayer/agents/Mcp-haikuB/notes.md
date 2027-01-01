@@ -6,3 +6,19 @@
 - Craft grid quirk: table craft leaves items in craft grid; close by move_item craft[1] to main, then craft pick_wood works. Stone at y8-9 under dirt near 104,-101 (dig rules: no pits).
 - haikuB s2: spawn spruce x16 z-30 and x1/x10 refused (SpawnArea). Oak singles: 96,11,-69; 101,12,-92; 103,13-,-100 (5 logs). Table 104,13,-102. Gave haikuA 20 planks.
 - haikuB s2 end: oak at x129-133 z-110..-118 (single trunks, 5+4 logs). Have ~20 planks, pickaxe, table at 104,13,-102.
+- haikuB s3: sealed underground near (38,-13,-15) after a dig; hand-dig stone drops nothing (7.5s each). Tunnel goto went down to (43,-16,-15). Need pickaxe/blocks or a surface exit. Avoid this cave.
+- haikuB s3 end: gravel digs fast by hand (0.9s, drops gravel; some flint) at (48..49,-18..-20,-16..-19). Have 6 gravel. Still underground, no pickaxe; no way up found. Surface exit unknown.
+- s4: cherry trees at (11,9..12,3) are protected (spawn area). Digs refused. Do not try; use oaks far east.
+- s4: birch trees at (109,5..8,-140) gave logs. Got wooden pickaxe at (113,6,-139); table at (114,6,-139). Spawn-east oaks at (96,-69) and (130,-112) are gone.
+- s5: link dropped; reconnected as Mcp-haikuB-5 at spawn (0,9,1) with only map books. Wooden pickaxe and table from s4 not carried. Creepers nearby at spawn.
+- s5b: got 3 oak logs at (115,10,-140),(117,5,-156). Wooden pickaxe again; table at (116,5,-155). Birch/oak trunks (115,11..12,-143) above reach.
+- s6: map row offset error: dug 4 grass at y4 z-18 x36-39 (not stone), then re-placed dirt. Read map legend carefully; test one dig first.
+- s6: goto dropped me into a cave at (41,1,-21). Dug stone/sand at (42-44,1-3,-21) for cobble, pillared out via column (42,3..4,-21). Holes remain at y1-3 near x42-44 z-21/-22; fill with cobble later.
+- s7: reconnect at (42,5,-21). Dug column cell (42,3,-21), no cobble drop seen. Still no cobble or table; cave holes at y1-2 x42 z-21 still open. Haikua A has cobble.
+- s8: reconnect at (42,5,-21) at night 23:50. No cobble, no table, 3 oak logs, pickaxe. Zombie 29 nodes away. Next: shelter, then cobble from Haika or the cave holes.
+- s9: dug cobble at (36,5,-26) from y6 -> fell into cave; goto dig=true drifts DOWN in caves. Stuck ~(36,-2,-25). Lesson: never dig y5 cobble near cave edge.
+- s9 end: still in cave ~(35,-2,-25), no cobble in pack (stone dug at 40,-2,-27 gave no drop). Need pickaxe-stone or a helper to lift me out.
+- s10 (haikuB-5): night cave at (39..40,-3..3,-23..-26), goto drifts in cave, beds unreachable. Column dirt/sandstone out to (40,3,-23). Stone dug at x42-46 z-25 (wood pick ok).
+- s10 end: out at (40,5,-23) on surface, dawn. Spawn beds (-3,9,1) still UNREACHABLE by goto from cave side (unloaded map). Next: walk surface by hand-checked legs, find a tree for a door.
+- s10: stone dug at (37..39,4..5,-21..-20) gave NO drops: Protector Area HUD near spawn (~45 from 0,0). Don't dig here; go 100+ nodes out for cobble.
+- s10 end: haikuE dropped 2 oak doors at 41,0,-22 (cave floor below my column). Haiku D shelter doors 51/52,9,-139 (not mine). Need wood for a door + cobble out of protected spawn area.

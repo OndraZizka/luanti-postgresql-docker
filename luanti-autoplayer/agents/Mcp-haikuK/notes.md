@@ -1,0 +1,2 @@
+- Spawn beds at (-3,9,1),(-5,9,1),(-7,9,1) (red). Slept at (-3,9,1) at night 20:30 -> morning 06:00, respawn set. Spawn plaza protected: no digs. No tools yet; need wood (cherry trees ~(-7,13,8)).
+- Run: spawn cherry tree (-9,9,8) dig refused = protected. Walked to (16,8,1); goto to oak stand (30,7,-13) got stuck. Trees near (11-13, 9-13, 3-6) unprotected? untested. Ondra near (~23 E).

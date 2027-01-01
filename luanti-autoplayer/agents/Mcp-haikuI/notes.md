@@ -1,0 +1,7 @@
+- Mcp-haikuI: spawn trees protected (16,-30 Ondra area). Wood OK at 101,4-8,-148 and 94,4-7,-147 (cut by others). Table 97,4,-147; wood pickaxe + table at 75,7,-124. Stone under 76,3,-122.
+- Mcp-haikuI s2: stone pickaxe at table 75,7,-124. Logs 77,7-11,-127. Cobble pocket 80-82,1-2,-127. Spawn plaza: hop out west of -3,9,5.
+- Mcp-haikuI s3: stand trunks at 75-79,12-14,-127 are in canopy, not reachable by ground. Team is out of wood at night. Old pocket 80,1-4,-125 is a dead end.
+- Mcp-haikuI-4 dawn 480s: dirt column 66,6..16,-33 to mangrove trunk 67,18,-33 gave 1 log only. Protected zone near -7,-45 and 21,-29.
+- Mcp-haikuI-4 s5 day: wood pickaxe at table 78,7,-122 (teammate D). Stone edge 71-72,3-5,-123..-125 gave no cobble drops so far. Column 66,6..16,-33 dug away.
+- Mcp-haikuI-4 s5 end (603s): night on dirt column 72,8..10,-123. Have wood pickaxe, 21 dirt, 1 mangrove log. Cobble still 0. Next: stone at 70-72,2-3,-122..-125.
+- Mcp-haikuI-4 s6: 44,9,-114 oak tree and 47,10,-114 cobble are in a Protector Area (digs rejected). Stone near 48,4-5,-114 is also probably protected. Goto stalls at 48,9,-114.

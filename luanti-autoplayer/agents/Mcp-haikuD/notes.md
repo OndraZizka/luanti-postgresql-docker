@@ -1,1 +1,20 @@
 - Oak cut at 119,12,-86 and 123,12,-83. Table at 124,12,-80. Diorite under 106-109,7-8,-99. mine_to_depth stair from 104,13 trapped me; use a real stair.
+- Mcp-haikuD-3 run: spawn trees at (13,9..12,6) are Ondra's protected cherry area; walk east via (38,6,-9),(61,8,-35),(108,10,-68) to (115,11,-79) (no trees there).
+- Mcp-haikuD-3: oak stand (90..92,11..14,-106..-108) gave 9 logs. Table (89,11,-107). Stone only under dirt at (89,6,-108). Next: planks house near (89,9,-112).
+- Haiku-D: planks shelter 4x4 ring x83-86 z-117..-114 (y9-10), roof 3x3 y11 x83-85 z-117..-115. Need 7 planks for rest of roof + door gap. Trees: (72,8-11,-122).
+- [shelter 77-80 y11-13 z-122..-119] Mcp-haikuD planks hut 4x4, roof y13 done, door cut north at (78,11-12,-119). Oak column at x76 z-126 cut for logs.
+- Haiku-D: hut 77-80 z-122..-119 roof y13, torch 77,11,-118 by north door (78,11-12,-119). Coal at 85,3,-118 (shaft, reached via 84,3-8,-118 dirt). Column 84,4-7,-118 left in place.
+- Haiku-D session 2: shaft 84-85,y2-8,z-118 trapped me at 85,3 (jump won't rise, column refused, goto says arrived). Dig a stair sideways next time; keep ladders.
+- Mcp-haikuD-4: stone pickaxe crafted at table 110,5,-142. Old shaft 113-115,y0-4,z-142 is open; exit by dig up at 115,3-4,-142. Wood pickaxe worn.
+- Mcp-haikuD-4: planted oak saplings at 106,5,-142 and 106,5,-140 near table 110,5,-142 (flat patch). Pit 113-115,y0-4,z-142 still open.
+- Mcp-haikuD-4: sealed pit tops with cobble at 113,4,-142 and 115,4,-142. Pit below still open at y0-3 (113-115,z-142). Saplings at 106,5,-142/-140.
+- Mcp-haikuD-5: respawned at spawn, old hut 77-80 z-122..-119 is gone. Table 78,7,-122. Trunks at 44,9,-114 and 38,9,-110 are protected (refused). Stone 73,6,-100.
+- Mcp-haikuD-5: wooden pickaxe at table 78,7,-122. Gave 6 planks to I-4 at 66,17,-33; 4 sticks dropped near 65,6,-33. Stone at 73,6,-100 is buried under 3 dirt; no exposed stone found within 32.
+- Mcp-haikuD-5 run3: table 75,8,-120 (placed). Tree trunk 70,4-8,-139 cut at bottom, 5 logs gained. Planks ring y9 x49-53 z-139..-135 (15/16, torch at 52,9,-135 is not mine). Need 2nd layer and roof.
+- Mcp-haikuD-5 run3 end: wood sword made, 3 planks + 2 logs-worth of leftovers. Floating oak 75,12,-127 needs 4 planks for column (short 1). Shelter ring 49-53 y9 z-139..-135 still open.
+- Mcp-haikuD-5 run3: shelter ring 49-53 z-139..-135 now complete y9-10 (torch 52,9,-135 not mine). Roof y11 still open (25 planks). Trunks cut: 60,7,-136; 52,9,-133; 49,9,-141 (5 logs).
+- [shelter 49-53 z-139..-135] Mcp-haikuD: roof y11 closed (25), oak door at 51,9-10,-139 (north). 5x5 planks house, 3x3 inside. Ring walls via 2 layers at y9-10.
+- Mcp-haikuD run4: shelter 49-53 z-139..-135 roofed y11, door 51,9,-139. Mobs got in at night. Tree 46,9,-135 protected. Trees at 75,12,-127 need ceiling dug.
+- Mcp-haikuD run5: coal ore at 53,3,-158 mined (pit/column 53,5-8 left), 58,2,-152 and 49,-1,-150 deep. goto dig can't reach deep coal; dig reach 4 nodes. Need ladder/stair.
+- Mcp-haikuD run6: shelter now has 2nd door at 52,9,-139 (wall dug, re-placed). goto into shelter via door fails: go by dig/hold_keys. Door 51,9,-139 path quirk.
+- Mcp-haikuD run7 dawn: inside 50,9,-138; 2nd door 52,9,-139 works. B-5 stuck near 40,-3,-23, too far. Plank recipe names failed (planks_oak, mcl_trees:planks_oak).

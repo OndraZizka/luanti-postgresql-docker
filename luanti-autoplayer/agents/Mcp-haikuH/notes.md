@@ -1,0 +1,12 @@
+- haikuH: no wood. Trees (10,9-16,-7..-16),(9-12,9-14,3),(16,8-16,-30) in Ondra's protected area. Lake trap (-26,1,-41): no blocks, dig refused by water.
+- haikuH: no wood. Spawn trees protected. Flooded pocket (-25,-3,-40) under lake: drowning loop. Use free oak x54-60 z-36..-40 or F's drop at 59,9,-39.
+- haikuH: wood protected at 39,16-17,-81 and 33,12-15,-85 (Ondra/KILLER areas). Mangrove 67,18,-33 unreachable. Team logs near 108,4,-146.
+- haikuH: oak line x100 z-160..-166 y4 was free wood. Table 99,4,-164. Wood pickaxe made. Near 96,4,-148.
+- haikuH run2: stone at 116,1,-145..-147 is sandstone/andesite; cobble scarce (1). Cave spiders from 85,2,-160 west. Wall box at 105-107,4,-149..-147 has protected cell 107,4,-149.
+- haikuH-3 (fresh acct): spawn beds at -3,9,1 / -5,9,1 / -7,9,1. Spawn trees 10,-12..-16 and 16,-30 Ondra-protected. Only 67,18,-33 floating (unreachable).
+- haikuH-3 night 22:12: reflex fled zombies to 21,2,73 (sand, near creeper and skeletons). No weapon or blocks; need wood first.
+- haikuH-4 night 21:42: floating oaks 75-79,12-14,-127 reachable (goto ok). Died to zombies near 65,5,-139 at ~200s; respawn, hp 10, no items.
+- haikuH-4: no wood gotten. Floating oaks 75-79,12-14,-127 reached but no dirt to column. Night deaths to zombies/spiders; drowned in pool near 102,-3,-242. Avoid night in the east.
+- haikuH-5: respawn point is the flooded pit at 102,-3..-7,-242 under a lake (y 0 = shore sand ~x104). Each respawn drowns; swim with jump+right. Do not go near 102,-242.
+- haikuH-6: respawn lands buried in stone at 103,-8,-242 under water. No pickaxe; granite by hand is slow and water blocks digs and columns. Needs a pickaxe or a dry side.
+- haikuH-6 07:05: still buried at 103,-9,-242. Dug 103,-11 down (deeper is worse). Blocker: water above, no pickaxe. Need pickaxe or a dry side.

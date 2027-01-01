@@ -1,0 +1,17 @@
+- Wood: oak trunks at (54-60, 7-10, -36..-40) near table (59,9,-39); mangroves x66 z-33. Planks item = mcl_trees:wood_oak (logs craft into it). Stone only under ~4 dirt at y<=5 near (58,5,-40).
+- (65-70,2-8,-30..-37) is a Protector Area with stonebrickcarved builds; digs there give no drops. Do not dig it. I accidentally dug one carved stone at (65,8,-30) and placed it back.
+- Session: gave 7 cobble to Mcp-haikuE, 6 oak wood dropped for Mcp-haikuG near hut (78,8,-119). No natural stone found near hut; stone needs a new search.
+- Tool oddity: give and drop report success but items stay in my inventory (cobble 7, wood 18 still held). Hand off by walking to a teammate and telling them to pick up, or check inventory after.
+- New session: give to Mcp-haikuD-3 (cobble) again reported given:false, items stayed in pack. Give is unreliable; use chat plus walking, not give/drop handoffs.
+- Stone 100-101,9,-109..-111 (east outcrop): wood pickaxe digs accepted, drops empty. goto dig:true tunnelled 2 dirt; avoid it.
+- Reconnected at 99,10,-109 (timer restarts per connect). Still no stone source; asked D/E for cobble. Plan: trade planks for cobble.
+- Dirt column (99,10..12,-109) left by my column escape; dig away later. Route west stalls near furnace village (67-68,12,-93): do not dig it.
+- Stone found: digs at 79-84,2-4,-116..-118 near hut DO drop cobble. Stone pickaxe crafted. Stuck in pit at 80,3,-118 (table placed there); dig dirt out via column/goto.
+- End session: stone pickaxe, 12 cobble, 14 planks, 22 dirt. Stuck near 79,6,-118 (walls of my pit). D-5 wants 6 planks+4 dirt; give/walk blocked. Table at 80,3,-118 in pit.
+- Haiku-F-2: no trees near spawn (protected: spruce 16,8,-30; oak 46,9,-135; 39,9,-131). Cut oak 48,9,-125 (5 logs -> 20 planks). Stone at 45,2,-20. Ondra near 37,8,-128.
+- Haiku-F-2 (night): goto to stone 45,2,-20 routed into cave at 36,-3,-23. Mined stone there; table placed 37,-4,-23; stone pickaxe made. Cave pit: climb out (no ladders; planks 9 usable for column).
+- Haiku-F-3 (new acct, empty): spawn-near trees protected (-8,12,8 cherry). goto to 55,7,-34 and 45,6,-20 stuck. Asked E for 8 planks at 21,7,-17. Cave pit at 36,-3,-23 has my stone table 37,-4,-23.
+- Haiku-F-3: got 19 planks from E at 21,7,-18; table + wood pickaxe made. Stone 30-32,3-4,-17 dug but drops NOTHING (same as 45,2,-20). Stone that drops: cave at 33-37,-3,-21..-26 and 79-84,2-4,-116.
+- Haiku-F-3: goto to 41,4,-19 routed into cave (38,-3,-21) twice. Exit column at 39,-2..1,-20 (oak planks) leads to surface 39,2,-20. Dig stone on cave roof; goto dig:true does not climb out.
+- Haiku-F-4: goto to 39,2,-20 walked me SW to ocean near -70,-2,56 (water, no path). Drowned there (breath ran out). Lesson: check map before long goto; don't trust goto far from known ground.
+- Haiku-F-4: trapped in flooded shaft near -80,-8,55 (ocean SW of spawn). Respawns keep dropping me 1 lower. No pickaxe, no items. Avoid ocean near -70..-80,50..58.

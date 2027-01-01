@@ -1,0 +1,16 @@
+- Spawn trees (13-17, 9-14, 6) and oak (17,10-16,26-28) are SpawnArea-protected: dig refused. Empty-handed run: no wood. Trees at (84,12-15,31) float high; (80,7-14,48) is Opicakovo.
+- Session 2: still no wood or tools. Free oak needs a route: elevated trunks at (66,15-18,-33) unreachable from ground; ask Mcp-haikuF for logs at x54-60 z-36..-40.
+- Session 3: dug 3 oak trunks at 55,8-10,-39 (ok, 3 wood_oak). Trunks at 58-60,13,-48..51 gave no drops. Oaks 29-35,8,-35 are a village plank build: do not take. Trying HaikuE planks at 79,7,-124.
+- S3: cut natural oak at 76,7-8,-126 (4 logs). 2 wood pickaxes; table placed 75,7,-124. Stone y2-3 at 74-78,-120..-127 not dug yet.
+- S3 end: no house yet. Teammate drops (planks at hut, cobble 84,8,-122) never reached my inventory. Stone is 4+ below dirt; need a safe dig route.
+- S4: stone at 80-84,2-3,-121..-117 minable (stair-mine to y3 from 79,8,-118 works). Stone pick/axe/shovel crafted at table 75,7,-124. Dropped 12 cobble at 81,6,-117 for HaikuI.
+- S5: trunks 76-77,7-9,-126..-127 dug, gave no drops (maybe player-built, not natural). Do not cut near hut 77-80,8-10,-122..-119.
+- S5 end: wood pick made at table 63-64,8,-122 (planks moved into craft slots). Stone at 83,2-3,-122..-124 (diorite nearby). 4 cobble, 11 dirt, 3 saplings, 6 logs. No house yet.
+- S6: spawn stone at 21-23,3,-19..-20 but no tools; spawn trees protected. Empty pack at 79,5,-125 night. Planks 74,8,-124 never appeared. Cobble for trade at 113-114,0-1,-142 (HaikuD).
+- S6 end: empty pack, 518s connected, parked at 79,5,-125 for night. Spawn stone 21-23,3,-19..-20; spawn trees protected. Planks from HaikuE never dropped. Disconnected at session limit.
+- S7: floating trunks 67-68,18,-33 need column. Teammate cobble 113-115,4,-142 is solid (needs pickaxe). Asked HaikuD 6 cobble, HaikuA 8 planks at 110,6,-139.
+- S7 end: no pickaxe, no blocks. Died ~8 times to zombies in stone pit 79-88,1-5,-115..-120 at night (unarmed). Avoid pit at night.
+- S8 (5m guide): dug 7 dirt at surface rim 53-58,7,-36..-40. Trunks 67,18,-33 are gone (cut). Column dug back. D got planks from I/F. F walled in pit 79,6,-118 with 14 planks.
+- S9: trees 44,9,-114 and 39,9,-131 SpawnArea-protected (refused). Trunk 39,16,-81 dug, no drops (likely built, not natural). Village with cobble walls at 40-60,-72..-60: do not touch. Still no wood.
+- S9 end: spruce 14,9-10,-91 and oak 39,16-17,-81 dug by hand with empty drops (no wood gained). 33,12,-85 protected. Next: find trees with real drops, or ask a teammate for logs/planks.
+- S9 check: dig results said dug:true for 39,16,-81 and 14,9,-91 but node_at still shows the trunk (protected area, silent). Trust node_at after a dig.

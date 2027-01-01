@@ -1,0 +1,10 @@
+- Mcp-haikuJ: slept red bed (-3,9,2) at night, respawn set. Spawn cherry/oak near (13..17,9..14,6..28) protected. Tree trunks (66,15..20,-33) above someone's stonebrick build.
+- Mcp-haikuJ: no wood after 400s. F's oak stand (54-60,-36..-40) already chopped; F's drop at 59,9,-39 gone. Only trunks left at 66,15..20,-33 near a stonebrick build. Bed (-3,9,2) is my respawn.
+- Mcp-haikuJ: spawn trees 16,-30 / 33,-85 / 39,-81 protected. Floating trunks 67,18,-33 unreachable. Bed -3,9,1 unreachable from 8,10,-30. Untested: 84,31.
+- Mcp-haikuJ: cut 1 oak at 72,7,49 by mistake (Opicakovo, not yet shown on HUD). Do not cut trees near 70-88,5-50. No wood gained.
+- Mcp-haikuJ: respawn point is underground at 59,-6,83 (sealed pocket, open shaft to sky at x59 z83). Needs dirt/cobble to pillar out. Skeletons there. Still no wood.
+- Mcp-haikuJ: pocket 59,-7,83. Table placed at 58,-6,83. Have 2 planks+4 sticks: short 1 plank for wood pickaxe. Team out of wood too. Need planks/cobble dropped at 59,3,83.
+- Session 7: in pocket 60,-6,82. 2 planks, 4 sticks, no pickaxe. Hand-dug dirt gave no drops. goto y=-6 gets rewritten to -1 (unreachable); use hold_keys. Plan: stair up shaft 59,83.
+- Mcp-haikuJ-2 (new account, empty pack): trees at 47,13,41 and -38,11,33 both SERVER_REJECTED (protected). 84,31 is in Opicakovo, skip. Route west stalls near -5..-40. Try -20,15,46 cluster.
+- Mcp-haikuJ-2: mangrove trees at -71..-73,5..11,5..11 (surface, west of spawn) are NOT protected: 14 logs + 16 planks, wood pickaxe. Table at -72,8,8.
+- Mcp-haikuJ-2: at -72,9,8 HUD lists SpawnArea and leaves dig is rejected: grove may be protected. Stone SW at -80..-72,y1-2,z2-7 under sand.

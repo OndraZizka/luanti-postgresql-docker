@@ -1,3 +1,20 @@
 - Wood near spawn is protected (trees x8-17 z-16..6). Free single oaks at x2 z-47, x-9 z-23; spruce x1 z-28 is claimed (don't chop).
 - Made table at 29 6 -17, wood pickaxe + wood sword. Died once to a zombie while fleeing + crafting: fight with sword instead. Don't leave a craft mid-flee.
 - haikuC: 4x3 plank hut x55-58 y8-10 z-39..-37, door S at x56 z-37. Mangrove trunk x66 z-33 floats. Don't dig dirt holes (refilled x58 z-43).
+- haikuC run2: oak stand 163-166 z-13 (3 logs, 14 planks made). Stone layer y4 at x167-173 z-15..-9 via stair from 167,9,-12. Spawn protector area covers x7 z-47; trees there off limits.
+- haikuC run2 end: 14 planks, 8 cobble, 8 torches in pack. Next: find more logs (mangrove x66 y15-20 z-33 floats), craft stone pickaxe at a table, start 6x6 hut east near x165-175.
+- haikuC run3: spawn oaks (17,10-16,28) protected. Trunks (67-68,18,-33) float, need a column. No trees at 131,15,-101 or 91,10,-57 or 126,6,-33. Wood is nearly gone east; try a new area.
+- haikuC run3: oaks 123,6-9,-145 and 115,5,-141 gave 6 logs. Table 116,6,-139, wood pickaxe made, sapling at 115,5,-141. Stone 117,1,-158 (cobble drop unseen).
+- haikuC run4: pillar at 116,5-7,-144 reaches oak 115,11,-143 (leaves). Got dirt from haikuA. Accidental dirt dug in old shaft 117,3,-157; avoid.
+- haikuC run4 end: stone at 117,2,-141 is out of dig reach from surface (y5-6). Need a step down or a column to reach. Have wood pickaxe, 3 logs, 5 dirt.
+- haikuC run4: mined stone at 122,0,-140 (mine_to_depth from 118,6,-140) gave andesite, not cobble. Cobble still unseen.
+- haikuC run5: spawn trees protected (cherry -9,10,8; spruce 16,9,-30; oak 11,9,-77 refused). 0 logs. Floating oaks -4,15,-49 and -3,12-16,-71 need column.
+- haikuC run6: got 1 oak log at 111,5,-143 (last trunk). 4 planks. Need 1 more log for wood pickaxe, cobble at 117,0-3,-154 and 114,1,-142.
+- haikuC run7: spawn bed (-3,9,1) slept -> night skipped, respawn set. Got 5 oak logs at 106,5,-142 (lowest trunk cut, 106,5-9,-142). Route: via 12,9,-20 -> 44,8,-54 -> 81,11,-95 -> 102,10,-125.
+- haikuC run7 end: 20 oak planks + 1 sapling planted at 106,5,-142 (stump). 2nd sapling in pack. Skeletons ~28 nodes away near 106,-142. Spawn-area trees 16,8,-30 and -9,9,8 protected.
+- haikuC run8: died at dusk near 62,5,-142 to a villager zombie + skeleton (no weapon). Made table 63,5,-142, wood sword + wood pickaxe. Night trip from stump is risky: carry a sword first.
+- haikuC run8 end: sapling planted at 60,7,-136 (near teammates D/Ondra). Killed 1 zombie with wood sword. 9 planks, 1 stick, poppy in pack. Next: sleep spot, stone with pickaxe.
+- haikuC run9: died twice to spiders near 58,6,-160 at night. Sheltered in D's house 49-53,9,-139..-135 (door S 51,-139; N gap sealed 52,9,-135).
+- haikuC run10: boxed in spawn plaza at 9,9,-1 (fence cell, soul lantern above). Copper door 10,9,-2 opens. Goto routes stall inside plaza. Asked Ondra for help; E has planks for me.
+- haikuC run11: night spider deaths x6 near plaza -8..9,9,-10..5. Ended in dirt pocket -4,7,-7 (Ondra's protected area), day, 20 HP, no tools.
+- haikuC run11 end: killed repeatedly by Ondra at -4,7,-7 (sealed pocket, Ondra's area). Did not retaliate. Asked Ondra in chat.
