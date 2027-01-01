@@ -101,6 +101,20 @@ class Observation(private val live: Live) {
 
     private val data get() = live.data
 
+    private fun solidAt(p: NodePos): Boolean =
+        live.session.map.node(p)?.let { live.data.nodes[it.content] }?.let { it.walkable && !it.isLiquid } ?: false
+
+    /** Non-null when solid walls at least 2 high stand on all four sides of the feet: a jump cannot clear them. */
+    private fun pitDiagnosis(pos: NodePos): Map<String, Any?>? {
+        val walls = listOf(1 to 0, -1 to 0, 0 to 1, 0 to -1).map { (dx, dz) -> (0..7).takeWhile { solidAt(pos.offset(dx, it, dz)) }.size }
+        val low = walls.min()
+        if (low < 2) return null
+        return mapOf(
+            "wall_heights_e_w_s_n" to walls,
+            "hint" to "you are in a pit: walls at least $low high on all four sides. Do not wait. Dig out with the lowest wall (dig_region a one-wide staircase up, bare hands work on dirt), build a column (column, with dirt or cobblestone) or place ladders up a wall, then dig the column away. See wiki situations.",
+        )
+    }
+
     fun status(): Outcome {
         val a = data.avatar
         val s = live.body.state
@@ -114,8 +128,9 @@ class Observation(private val live: Live) {
         val players = near.filter { it.first.isPlayer }.sortedBy { it.second }
             .map { mapOf("name" to it.first.name, "distance" to round1(it.second)) }
         val t = a.timeOfDay
+        val pit = pitDiagnosis(pos)
         return Outcome.done(
-            mapOf(
+            (if (pit == null) emptyMap() else mapOf("pit" to pit)) + mapOf(
                 "link" to a.link.name,
                 "connected" to (a.link == LinkState.IN_GAME || a.link == LinkState.DEAD),
                 "position" to cell(pos),

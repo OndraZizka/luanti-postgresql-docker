@@ -77,6 +77,11 @@ trap of digging: being stuck at the bottom of your own hole or shaft.
 - **A pit can have a lid.** You may cover the opening of a pit shelter with trapdoors (`mcl_doors:trapdoor_<wood>`, 6 planks
   make 2), and they must be **closed** to be a ceiling that mobs cannot drop through. Open one (`luantibot_interact`) to climb
   out with a ladder or column, and close it behind you.
+- **`luantibot_status` shows a `pit` field when you stand in a pit** (walls 2 or more high on all four sides). Then getting out is
+  your only job, in this order, and you do not stop until `pit` is gone: (1) dig the lowest wall into a one-wide staircase up
+  with `luantibot_dig_region` (bare hands dig dirt and sand; a pickaxe digs stone), moving up one step at a time; (2) if you
+  carry blocks (dirt, cobblestone), `luantibot_column` up out of it; (3) ladders on the wall. Do not wait, do not ask for
+  help first, do not disconnect: a pit is a few nodes of digging.
 - **Boxed in a pit or shaft? Never wait there.** Waiting leaves you stuck until the session ends (a bot did exactly that
   with 100 s left). With ladders: stand against a wall, place a ladder on it at head height (`luantibot_place`, against the wall
   node), climb it, place the next one above, and repeat until you are out. With a pickaxe: dig a straight 2x1 tunnel up a hill
