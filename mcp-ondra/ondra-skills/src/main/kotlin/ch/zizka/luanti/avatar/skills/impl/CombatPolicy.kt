@@ -179,6 +179,8 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
         return Math.toDegrees(best)
     }
 
+    private fun punchInterval() = (live.inventory.wielded()?.let { live.itemDef(it.name)?.tool?.fullPunchInterval } ?: 1.0f).toDouble() + 0.05
+
     // ---- the engagement ---------------------------------------------------------------------------------------------------
 
     /** Called by the reflex loop: if the policy has targets, take the body and deal with them until none are left. True when it acted. */
@@ -225,7 +227,7 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
                 }
                 val lowHp = s.retreatHp > 0 && live.data.avatar.hp <= s.retreatHp
                 val unarmedWeak = s.kind != Kind.ATTACK_ON_SPOT && live.combat.bestWeaponScore() < Reflexes.ARMED_SCORE &&
-                    (live.data.avatar.hp <= UNARMED_SAFE_HP || ts.size >= 2 || WEAK.none { name(nearest).contains(it) })
+                    (ts.size >= 3 || WEAK.none { name(nearest).contains(it) })
                 val flee = s.kind == Kind.RUN_AWAY || lowHp || unarmedWeak || (creeper(nearest) && s.kind != Kind.ATTACK_ON_SPOT) ||
                     (ts.count { live.profile.isHostile(it) } >= 4 && live.combat.bestWeaponScore() < Reflexes.ARMED_SCORE)
                 if (flee) {
@@ -249,11 +251,20 @@ class CombatPolicy(private val live: Live, private val note: (String) -> Unit) {
                     val hop = solid(ahead) && now - lastHop > 400_000_000L
                     if (hop) lastHop = now
                     lease.input = InputState(moving = true, aux1 = true, jump = hop)
+                    // A melee mob that keeps up (zombies do) bites while we run: hit back whenever one is within reach, then run on.
+                    val biter = ts.firstOrNull { !ranged(it) && !creeper(it) && live.dist(it.center, me.copy(y = me.y + 1.5)) <= 2.8 }
+                    if (biter != null && (now - lastPunch) / 1e9 >= punchInterval()) {
+                        lastPunch = now
+                        live.combat.wieldBest()
+                        live.movement.lookAt(null, biter.id)
+                        live.session.send(Interact(InteractAction.START_DIGGING, live.data.avatar.selectedSlot, PointedThing.Entity(biter.id), live.body.pose().let { it.copy(keys = it.keys or KeyBits.DIG) }))
+                        fights++
+                    }
                 } else {
                     if (!wielded) { live.combat.wieldBest(); wielded = true }
                     live.movement.lookAt(null, nearest.id)
                     lease.input = if (d > 2.8) InputState(moving = true, aux1 = d > 6) else InputState()
-                    val interval = (live.inventory.wielded()?.let { live.itemDef(it.name)?.tool?.fullPunchInterval } ?: 1.0f).toDouble() + 0.05
+                    val interval = punchInterval()
                     if (d <= 3.6 && (now - lastPunch) / 1e9 >= interval) {
                         lastPunch = now
                         live.session.send(Interact(InteractAction.START_DIGGING, live.data.avatar.selectedSlot, PointedThing.Entity(nearest.id), live.body.pose().let { it.copy(keys = it.keys or KeyBits.DIG) }))
