@@ -2,24 +2,33 @@
 
 Called as `luantibot_combat_policy`.
 
-Standing combat orders that run by themselves, without waiting for your next turn: a model call takes seconds, a zombie needs one. Set them once after connecting and they stay for the whole session (unlike `entities on_threat`, which lasts at most 600 s and needs a new call to re-arm). No arguments: shows the current orders.
+Sets the standing combat policy. The avatar then carries it out by itself, within a fraction of a second and without a model turn: when a mob qualifies, it takes the body away from whatever it is doing (a `goto`, a dig job... ends as cancelled), fights or runs until the mobs are dead or gone, and lets go. You can change the policy at any time; the running fight or flight changes at once. No arguments: shows the current policy.
+
+## Policies
+
+- `ATTACK_ON_SPOT` (`distance` N, default 4): attack any mob within N nodes, even animals and villagers, never players. Use it to hunt, or when everything around you is meant to die.
+- `ATTACK_ENEMIES` (N, default 16): attack every hostile mob that can hurt you within N nodes, chasing it.
+- `ATTACK_APPROACHING` (N, default 5): fight back only against a hostile mob that comes closer and is within N nodes. Good while working: it does not chase.
+- `RUN_AWAY` (N, default 8): never fight; run from hostile mobs that approach within N nodes until they are out of range.
+- `DEFAULT`: the built-in reflexes (punch a weak lone mob next to you, otherwise run).
+
+## What counts as a threat
+
+A mob behind a wall is no threat. A melee mob (zombie, spider) needs a walkable route to you. A creeper needs a route and a line of sight, and is never fought by the fighting policies (except ATTACK_ON_SPOT): you run from it. A skeleton, stray or witch needs a line of sight within bow range (20 nodes); against it a fighting policy runs to melee range. Four or more hostiles at once with no weapon: you run.
 
 ## Arguments
 
-- `strategies` (array): tried in order when a hostile mob is within `trigger_distance`; the first one possible right now (weapon, blocks, soil, space) is performed. Names: `hit_if_weapon_then_run`, `run_away`, `call_for_help`, `build_wall`, `dig_and_hide`, `build_column`.
-- `trigger_distance` (number; default 6): 1 to 32 nodes.
-- `low_hp_below` (integer; default 8 when `low_hp_strategies` is given): at this health (half hearts) or less, `low_hp_strategies` are used instead of `strategies`.
-- `low_hp_strategies` (array): for example `["run_away", "dig_and_hide", "build_wall"]`.
-- `min_hp` (integer; default 7): the default melee reflex stops fighting at this health or lower.
-- `engage_distance` (number; default 4.5): how near a melee mob must be for the default reflex.
-- `clear` (boolean): remove the orders and restore the defaults.
-
-## Examples
-
-- Fighter with a sword: `{"strategies":["hit_if_weapon_then_run"],"low_hp_strategies":["run_away","dig_and_hide"],"low_hp_below":8}`.
-- Coward while unarmed, mining: `{"strategies":["build_wall","dig_and_hide","run_away"],"trigger_distance":8}`.
-- Sniper-proof: skeletons and creepers are not fought by the reflex (they are ranged or explode): use `build_wall` or `run_away` first.
+- `policy`: one of the above (upper or lower case).
+- `distance` (number, 1 to 40): N, see above.
+- `retreat_hp` (integer, default 6, 0 = never): the fighting policies switch to running at this health or lower.
 
 ## Result
 
-The current orders: `strategies`, `trigger_distance`, `low_hp_below`, `low_hp_strategies`, `min_hp`, `engage_distance`. What the reflexes did appears in `status` under `reflex_log` (for example "watch: build_wall against [zombie]"). One order acts at most every 4 seconds.
+The current `policy`, `distance`, `retreat_hp` and the last reflex log lines (what the avatar did by itself: "engaged", "finished: 5 punches, hp 20 -> 17"). `status` also shows `combat_policy` and `reflex_log`.
+
+## When to change it
+
+- Working underground or building: `ATTACK_APPROACHING` with 5 to 6.
+- Teammate asks for help, or is being attacked nearby: `ATTACK_ENEMIES` and go to them; back to `ATTACK_APPROACHING` afterwards.
+- No weapon, low health, night in the open: `RUN_AWAY` with 10, then build shelter.
+- Meat or wool needed: `ATTACK_ON_SPOT`, but set it back, it also hits the friendly animals you keep.

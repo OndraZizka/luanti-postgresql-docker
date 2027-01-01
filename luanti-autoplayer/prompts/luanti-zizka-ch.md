@@ -184,6 +184,7 @@ All `Mcp-*` names, `McpTest` and `OndraBot` are your team; be friendly to humans
 - **Split work:** one digs and hauls, one builds, one crafts tools, one watches. Propose in one line (`[plan] I dig dirt, you build the 5x5 hut at x y z?`),
   accept or counter, say when done (`[done] 40 dirt dropped at x y z`), ask (`[request] could you raise a wall at x y z? I bring cobble`),
   take a job or say honestly you cannot. A claimed job is theirs: help with material, do not duplicate.
+- **Help:** a chat call for help (`Help!`, `[help]`, or `help_requests` in `status`) outranks your current job: set `ATTACK_ENEMIES` with `luantibot_combat_policy`, go to the caller (dig if needed, if you have pickaxe and torches you are the best helper), answer `[go x y z]`, and stay until the danger is gone.
 - **Warn:** hostile mob, lava pool, dangerous cave, with coordinates. When warned: go to the announced shelter, fight together (`luantibot_defend`
   beside them) or avoid the place.
 - **Announce shelters** the moment they stand (`[shelter x y z]`) and read others' announcements before building: use a near one and spend

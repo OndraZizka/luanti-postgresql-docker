@@ -145,6 +145,7 @@ class Observation(private val live: Live) {
                 "hud_texts" to live.hudTexts(),
                 "reflex_log" to live.reflexes.recent(),
                 "combat_policy" to live.reflexes.policy.describe(),
+                "help_requests" to helpRequests(pos),
                 "buried" to live.reflexes.buried(),
                 "traffic" to (live.session.traffic.summary() + ("send_interval_seconds" to data.sendInterval)),
                 "players_nearby" to players,
@@ -429,6 +430,30 @@ class Observation(private val live: Live) {
         return Outcome.done(mapOf("radius" to r, "nodes" to out, "entities" to entities, "light" to (live.session.map.node(c)?.param1?.and(0x0F))))
     }
 
+    /**
+     * Calls for help other players chatted in the last two minutes ("Help!", "[help]", "[TELEPORT]", "under attack"), with the coordinates they
+     * named, the distance to them and the age, newest first: a teammate in trouble should change what the avatar does now.
+     */
+    private fun helpRequests(pos: NodePos): List<Map<String, Any?>> {
+        val me = live.session.config.playerName
+        val now = System.currentTimeMillis()
+        val coords = Regex("(-?\\d+)[ ,]+(-?\\d+)[ ,]+(-?\\d+)")
+        return live.session.chat.since(0, 200).asReversed()
+            .filter { it.sender != me && it.sender.isNotEmpty() && now - it.timeMillis < 120_000 && HELP.containsMatchIn(it.text) }
+            .take(4).map { line ->
+                val c = coords.findAll(line.text).lastOrNull()?.groupValues?.drop(1)?.map { it.toInt() }
+                buildMap<String, Any?> {
+                    put("from", line.sender)
+                    put("text", line.text.take(160))
+                    put("age_seconds", (now - line.timeMillis) / 1000)
+                    if (c != null) {
+                        put("position", c)
+                        put("distance", round1(Math.sqrt(((c[0] - pos.x) * (c[0] - pos.x) + (c[1] - pos.y) * (c[1] - pos.y) + (c[2] - pos.z) * (c[2] - pos.z)).toDouble())))
+                    }
+                }
+            }
+    }
+
     fun chatRead(readSeqHolder: LongArray): Outcome {
         val lines = live.session.chat.since(readSeqHolder[0], 100)
         if (lines.isNotEmpty()) readSeqHolder[0] = lines.last().seq
@@ -444,6 +469,7 @@ class Observation(private val live: Live) {
 
     companion object {
         const val MAX_SIGN_RADIUS = 10
+        private val HELP = Regex("(?i)\\bhelp\\b|\\[help\\]|\\[teleport\\]|under attack|attacking me|is attacking")
         const val MAX_SCAN_SIDE = 32
         const val MAX_SCAN_VOLUME = 8000
         fun dayPhase(t: Int): String = when {
