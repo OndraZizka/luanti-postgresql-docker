@@ -1662,3 +1662,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:21, 79 model steps, 113 tool calls (4 chat), top tools: status×19, wait×11, node_at×10, look×7, stop×6, chat_read×5
 - persistent account; fill_region calls: 0. Final summary: Session over: I disconnected at 606 s of the 600 s minimum. I did not build anything, gained no logs, and never got out of the lake.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-509.log
+
+- wall time 10:16, 137 model steps, 179 tool calls (3 chat), top tools: hold_keys×56, respawn×21, status×20, goto×18, stop×16, combat_policy×7
+- persistent account; fill_region calls: 0. Final summary: The session was not productive: I never got a tool, a wall, or a house. I spent the whole ten minutes trapped at my respawn point, at (-4, 9, -88), inside a protected sweet berry bush.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-510.log
+
+- wall time 10:18, 69 model steps, 88 tool calls (5 chat), top tools: status×21, wait×7, chat_read×6, batch×6, goto×6, chat×5
+- persistent account; fill_region calls: 0. Final summary: The session ran its full 600 seconds and I disconnected. The last status before disconnect showed HP 19, but the disconnect result reported HP 0 and state OFFLINE, so I can't tell whether that 
+
+## 2027-01-01 — Mcp-haikuF-3 — run-511.log
+
+- wall time 10:20, 116 model steps, 197 tool calls (2 chat), top tools: node_at×40, chat_read×35, entities×35, status×25, goto×9, wait×5
+- persistent account; fill_region calls: 4. Final summary: Session over: I disconnected at 600 s as Mcp-haikuF-3. The session produced a small shelter and a stone sword and axe, but no bed, no house, and no wood.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-512.log
+
+- wall time 10:17, 78 model steps, 101 tool calls (3 chat), top tools: hold_keys×20, status×19, stop×8, chat_read×7, batch×6, notes×5
+- persistent account; fill_region calls: 0. Final summary: Session over: I disconnected at about 602 seconds, and I never got out of the lake pit. I did not reach a bed, so my respawn point is still not set.
+
