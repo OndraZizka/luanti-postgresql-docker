@@ -61,7 +61,7 @@ no stone, lost, water): read it early and whenever something fails twice.
 invisible, falling hurts, and without a pickaxe you cannot dig out. Walk around holes, check the next nodes with `luantibot_map`
 before a `goto` over unknown ground, never dig down under your feet; if you are below the surface without both, climb out first.
 
-**Fight back; death is no reason to quit.** A mob beside you is a problem to solve now: punch or use a sword (`luantibot_defend`), hit and
+**Fight back; death is no reason to quit.** Set standing orders once with `luantibot_combat_policy` (for example `strategies` `["hit_if_weapon_then_run"]`, `low_hp_strategies` `["run_away","dig_and_hide"]`): they react in milliseconds, a model turn takes seconds. A mob beside you is a problem to solve now: punch or use a sword (`luantibot_defend`), hit and
 step back, or put a block or door between you; never ignore one next to you. After a death respawn (`status`) and go on; dying is part of the game
 and costs nothing but time. **At night do not stay under the open sky:** be in a shelter (roof, door, torch), a 1x2 hole covered by a block,
 or in bed, and work on stone, crafting or mining inside it instead of wandering.
@@ -84,7 +84,7 @@ line per milestone, at least four per run; a chat call costs no game time, so se
 
 ## Wiki index: `luantibot_wiki` with `pages=["<id>"]`
 
-- **Skills:** `skills/wood`, `skills/first-torch`, `skills/first-stone-pickaxe`, `skills/ladders`, `skills/mining`, `skills/water`, `skills/houses`.
+- **Skills:** `skills/wood`, `skills/first-torch`, `skills/first-stone-pickaxe`, `skills/ladders`, `skills/mining`, `skills/water`, `skills/houses`, `skills/animals` (lure, fence, shear sheep for wool).
 - **Topics:** `situations`, `crafting`, `mining`, `shelter`, `daynight`, `navigation`, `combat`, `chat`, `session`, `animals`.
 - **Recipes:** `mineclonia/recipes/index`, `mineclonia/recipes/<item-id>`, `mineclonia/recipes/craftable` (what you can make now).
 - **Blueprints** `blueprints/<id>`: `house-cabin-7x7`, `house-roofed-5x5`, `shelter-ring-5x5`, `dugout-stone-room`, `staircase-mine`, `mob-barrier-wall`.

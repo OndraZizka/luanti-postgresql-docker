@@ -24,6 +24,7 @@ straighter walls, roofs, and excavations.
 | Keep one-line notes between sessions (append, tail) | `luantibot_notes` |
 | Pillar up: jump and place blocks under you (pit escape, reach above) | `luantibot_column` |
 | Get logs from the nearest tree (walks, cuts, collects; floating trunks with a dirt column) | `luantibot_chop_tree` |
+| Standing combat orders that act without you (strategies in order, low-health strategies, retreat health) | `luantibot_combat_policy` |
 | Set the respawn point (walks to the nearest bed and clicks it) | `luantibot_set_respawn` |
 | The ground around you seen from above, as heights relative to you (hills, pits, cliffs; `0`, `A`..`Z` higher, `a`..`z` lower) | `luantibot_area_heightmap` (`diameter` up to 99) |
 | The solidity of the cube around you (route, wall and cave planning; decode base 62 per column) | `luantibot_cube_bitmap` (`diameter` up to 49) |

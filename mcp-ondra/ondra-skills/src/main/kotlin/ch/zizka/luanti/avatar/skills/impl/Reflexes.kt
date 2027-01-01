@@ -20,6 +20,8 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
     private val log = LoggerFactory.getLogger(Reflexes::class.java)
     private val events = ConcurrentLinkedDeque<String>()
     private var job: Job? = null
+    @Volatile var fightMinHp = FIGHT_MIN_HP
+    @Volatile var engageDistance = ENGAGE_DISTANCE
 
     fun recent(): List<String> = events.toList()
 
@@ -50,23 +52,23 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
                     deadSince = 0L
                     unbury()
                     if (applyPolicy()) continue
-                    if (data.avatar.hp <= FIGHT_MIN_HP) continue
+                    if (data.avatar.hp <= fightMinHp) continue
                     val me = live.body.state.position
                     val threat = live.session.entities.all()
-                        .filter { !it.isPlayer && !it.isItem && live.profile.isHostile(it) && !ranged(it.name) && live.dist(it.position, me) <= ENGAGE_DISTANCE }
+                        .filter { !it.isPlayer && !it.isItem && live.profile.isHostile(it) && !ranged(it.name) && live.dist(it.position, me) <= engageDistance }
                         .minByOrNull { live.dist(it.position, me) } ?: continue
                     val nearby = live.session.entities.all().count { !it.isPlayer && !it.isItem && live.profile.isHostile(it) && live.dist(it.position, me) <= 9.0 }
                     if (live.combat.bestWeaponScore() < ARMED_SCORE || nearby >= 3) {
                         // Hit and run: a lone melee mob right beside an unarmed avatar gets a few punches first, then the avatar backs off.
-                        if (nearby < 3 && live.data.avatar.hp > FIGHT_MIN_HP + 3 && live.dist(threat.position, me) <= HIT_AND_RUN_DISTANCE) {
-                            val h = live.combat.attack(threat.id, null, 3, 4.0, FIGHT_MIN_HP + 3, Progress.NONE)
+                        if (nearby < 3 && live.data.avatar.hp > fightMinHp + 3 && live.dist(threat.position, me) <= HIT_AND_RUN_DISTANCE) {
+                            val h = live.combat.attack(threat.id, null, 3, 4.0, fightMinHp + 3, Progress.NONE)
                             if (h.reason != ch.zizka.luanti.avatar.skills.FailureReason.BUSY) note("hit and run: punched ${threat.name} ${h.data["hits"]} times, hp ${live.data.avatar.hp}")
                         }
                         val f = live.combat.flee(threat, 5.0)
                         if (f.ok) note("fled from ${threat.name} (${nearby} hostile nearby, weapon score ${live.combat.bestWeaponScore()}); now ${f.data["distance"]} nodes away")
                         continue
                     }
-                    val r = live.combat.attack(threat.id, null, 12, 8.0, FIGHT_MIN_HP, Progress.NONE)
+                    val r = live.combat.attack(threat.id, null, 12, 8.0, fightMinHp, Progress.NONE)
                     if (r.reason != ch.zizka.luanti.avatar.skills.FailureReason.BUSY) {
                         note("fought ${threat.name}: ${r.data["hits"]} punches, hp ${live.data.avatar.hp}, gone=${r.data["target_gone"]}")
                     }
@@ -85,7 +87,7 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
     }
 
     /** A standing order from the `entities` tool: for a while, answer close hostile mobs with these strategies instead of the default reflex. */
-    class Policy(val strategies: List<String>, val triggerDistance: Double, val untilNanos: Long)
+    class Policy(val strategies: List<String>, val triggerDistance: Double, val untilNanos: Long, val lowHpBelow: Int = 0, val lowHpStrategies: List<String> = emptyList())
 
     @Volatile
     private var policy: Policy? = null
@@ -96,6 +98,35 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
         policy = Policy(strategies, triggerDistance, System.nanoTime() + (seconds * 1e9).toLong())
         note("watching for hostile mobs within $triggerDistance nodes for ${seconds.toInt()} s, strategies ${strategies.joinToString()}")
     }
+
+    /**
+     * A standing order for the whole session (until cleared): [strategies] against hostile mobs within [trigger], and [lowHpStrategies] instead once
+     * the health is at or below [lowHpBelow]. [minHp] and [engage] tune the default melee reflex that runs when no order applies.
+     */
+    fun standing(strategies: List<String>?, trigger: Double, lowHpBelow: Int, lowHpStrategies: List<String>, minHp: Int?, engage: Double?) {
+        minHp?.let { fightMinHp = it }
+        engage?.let { engageDistance = it }
+        if (strategies != null) {
+            policy = Policy(strategies, trigger, Long.MAX_VALUE, lowHpBelow, lowHpStrategies)
+            note("standing order: ${strategies.joinToString()} within $trigger nodes; at hp <= $lowHpBelow: ${lowHpStrategies.joinToString().ifEmpty { "same" }}")
+        }
+    }
+
+    fun clearStanding() {
+        policy = null
+        fightMinHp = FIGHT_MIN_HP
+        engageDistance = ENGAGE_DISTANCE
+        note("standing order cleared; defaults restored")
+    }
+
+    fun describe(): Map<String, Any?> = mapOf(
+        "strategies" to policy?.strategies,
+        "trigger_distance" to policy?.triggerDistance,
+        "low_hp_below" to policy?.lowHpBelow,
+        "low_hp_strategies" to policy?.lowHpStrategies,
+        "min_hp" to fightMinHp,
+        "engage_distance" to engageDistance,
+    )
 
     /** Runs the standing order if it is armed and a mob is close; true when it acted, so the default reflex is skipped this round. */
     private suspend fun applyPolicy(): Boolean {
@@ -108,7 +139,8 @@ class Reflexes(private val live: Live, private val scope: CoroutineScope) {
         }
         if (now - lastPolicyRun < POLICY_PAUSE_NANOS || live.threatResponse.threats(p.triggerDistance).isEmpty()) return false
         lastPolicyRun = now
-        val r = live.threatResponse.react(p.strategies, p.triggerDistance)
+        val low = p.lowHpStrategies.isNotEmpty() && live.data.avatar.hp <= p.lowHpBelow
+        val r = live.threatResponse.react(if (low) p.lowHpStrategies else p.strategies, p.triggerDistance)
         note(if (r.ok) "watch: ${r.data["strategy"]} against ${r.data["mobs"]}: ${r.data["result"]}" else "watch: nothing worked: ${r.detail}")
         return true
     }

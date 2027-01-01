@@ -252,6 +252,14 @@ interface AvatarApi {
      * (hit_if_weapon_then_run, run_away, call_for_help, build_wall, dig_and_hide, build_column). With
      * [watchSeconds] > 0 the same order also stays armed as a reflex for that long.
      */
+    /**
+     * Standing combat orders that act without the model: [strategies] against hostile mobs within [triggerDistance] for the whole session, [lowHpStrategies]
+     * instead at [lowHpBelow] health or less, [minHp] the health below which the default reflex stops fighting, [engageDistance] how near a melee mob
+     * must be for that reflex. [clear] removes everything; with no argument it only reports the current orders.
+     */
+    fun combatPolicy(strategies: List<String>?, triggerDistance: Double, lowHpBelow: Int, lowHpStrategies: List<String>, minHp: Int?, engageDistance: Double?, clear: Boolean): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "combat_policy is not implemented by this avatar")
+
     suspend fun reactToThreats(strategies: List<String>, triggerDistance: Double = 6.0, watchSeconds: Double = 0.0): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "threat strategies are not implemented by this avatar")
 }

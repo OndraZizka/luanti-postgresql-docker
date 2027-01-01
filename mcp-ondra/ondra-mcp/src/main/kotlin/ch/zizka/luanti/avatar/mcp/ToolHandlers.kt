@@ -389,6 +389,19 @@ internal class ToolHandlers(
                 val diameter = a.int("diameter", 25)!!
                 direct { avatar.areaHeightmap(diameter) }
             }
+            "combat_policy" -> {
+                fun strategies(name: String) = a.strings(name)?.map { n ->
+                    ThreatResponse.normalize(n).also {
+                        if (it !in ThreatResponse.STRATEGIES) throw InvalidArgumentException("Unknown strategy '$n' in '$name'; use ${ThreatResponse.STRATEGIES.joinToString(", ")}.")
+                    }
+                }
+                val trigger = a.double("trigger_distance", 6.0)!!
+                if (trigger <= 0.0 || trigger > 32.0) throw InvalidArgumentException("Argument 'trigger_distance' must be between 0 and 32 nodes.")
+                val main = strategies("strategies")
+                val low = strategies("low_hp_strategies").orEmpty()
+                val lowBelow = a.int("low_hp_below", if (low.isEmpty()) 0 else 8)!!
+                direct { avatar.combatPolicy(main, trigger, lowBelow, low, a.int("min_hp"), a.double("engage_distance"), a.bool("clear", false)) }
+            }
             "set_respawn" -> direct { avatar.setRespawn() }
             "cube_bitmap" -> {
                 val diameter = a.int("diameter", 15)!!
