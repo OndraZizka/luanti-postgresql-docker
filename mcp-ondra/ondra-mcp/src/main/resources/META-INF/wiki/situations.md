@@ -74,3 +74,6 @@ Find your situation, read the ways out in order, use the tools named. Read it wi
 ## Build something
 1. `blueprint` lists plans (`house-cabin-7x7` is a proper house; the 5x5 is an emergency shelter). `fill_region` a whole wall set, roof or floor in one call; count the material first.
 2. Door: craft `mcl_doors:door_oak`, `place` it; never seal a doorway with blocks.
+
+## Protected area (digging, placing or chopping refused near the spawn)
+The spawn area is protected far beyond the plaza (trees and stone near (0, 0) mostly). When a dig, place or `chop_tree` is refused, or the HUD names a SpawnArea, do not retry: walk 70+ nodes from (0, 0) in any direction and work there. There are enough trees and stone outside.

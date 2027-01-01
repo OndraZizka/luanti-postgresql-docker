@@ -45,7 +45,7 @@ class Trees(private val live: Live) {
         }
         val gained = logCount() - before
         val data = mapOf("logs_gained" to gained, "logs_now" to logCount(), "tried" to tried)
-        if (gained <= 0) return Outcome.fail(FailureReason.NO_EFFECT, "no log gained from ${tried.size} trunks: ${tried.joinToString("; ") { "${it["at"]}: ${it["result"]}" }}", data)
+        if (gained <= 0) return Outcome.fail(FailureReason.NO_EFFECT, "no log gained from ${tried.size} trunks: ${tried.joinToString("; ") { "${it["at"]}: ${it["result"]}" }} + ". Do not call chop_tree again from here: walk 30+ nodes to another grove (on flat ground, away from the spawn area and from cliffs) and call it there; or dig_region the trunk's lowest logs from the side.", data)
         return Outcome.done(data + ("note" to "plant the saplings the leaves drop (place a sapling on dirt or grass); dig a column you built away when done"))
     }
 

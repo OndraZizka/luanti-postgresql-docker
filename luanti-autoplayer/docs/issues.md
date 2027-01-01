@@ -57,3 +57,13 @@ Newest at the bottom of each group. `fixed` means committed, not necessarily ver
 | `status` carried the long `light.hint` in 58 of 63 calls | the hint text is sent at most every 2 minutes, otherwise only `dark` and `torch_light` | fewer repeated hint texts |
 | Wiki read 0-1 times per bot in 10 min although the index is in the system prompt | (observed only) | see later cycles |
 | 540 sealed itself in a closed cobble box (walls + roof) and lost about 3 minutes getting out | (observed only) | |
+
+### Cycle 2 (runs 542-544)
+| Problem seen | Change | Expected effect / what to check next cycle |
+|---|---|---|
+| Verified from cycle 1: no "mid-turn"/"improvement cycle" answers in 542-544 (but the developer sent no message during the round, so only weakly verified) | | |
+| Pit digging: B-15 was not buried this time (no test of the concrete hints); `hint_shaft`/pattern hints unseen | | check when a bot is in a pit |
+| B-15 lost ~6 of 10 min in `chop_tree` (5 trunks, each "cannot walk to the ground below it", jobs of 100+ s cancelled three times) | failure text now says: do not call chop_tree again from here, go 30+ nodes to another grove | fewer repeated chop_tree calls in a row |
+| Protected-area refusals (chop_tree on spawn trees: HUD "SpawnArea") | any result whose detail names the areas mod / protected area gets `protected_hint`: go 70+ nodes from (0, 0); situations page section | bots walk away instead of retrying |
+| 542/543: many `goto` UNREACHABLE around own shelters (sealed in with walls+roof; "could not tunnel") | DoorIT run: passes; jumps do not slow searches much (PathPerfTest) | none found |
+| `dig_region` refused without a shovel/pickaxe (by design), seen in 542 | | check the bot then crafts the tool |

@@ -26,7 +26,9 @@ internal class Envelope(private val avatar: AvatarApi, private val currentJob: (
         okOverride: JsonElement? = null,
     ): CallToolResult {
         val reminder = reminders.due()
-        val content = toJson(outcome, if (reminder == null) extra else extra + ("rule_reminder" to reminder), okOverride)
+        var more = if (reminder == null) extra else extra + ("rule_reminder" to reminder)
+        if (looksProtected(outcome)) more = more + ("protected_hint" to PROTECTED_HINT)
+        val content = toJson(outcome, more, okOverride)
         val error = outcome.reason?.refusal == true
         return callResult(content, error)
     }
@@ -116,3 +118,12 @@ internal fun Any?.toJsonElement(): JsonElement = when (this) {
 
 private val PRETTY_JSON = Json { prettyPrint = true }
 private val ENVELOPE_KEYS = setOf("ok", "reason", "detail", "state")
+
+private val PROTECTED_PATTERN = Regex("Areas:|SpawnArea|protected_area|is protected|protected by|protected area|protected land", RegexOption.IGNORE_CASE)
+
+/** The server's areas mod names a protected area in the HUD text, or the refusal text itself says so; the generic "(too fast, out of reach, or protected)" does not count. */
+internal fun looksProtected(outcome: Outcome): Boolean =
+    PROTECTED_PATTERN.containsMatchIn(outcome.detail.orEmpty()) || PROTECTED_PATTERN.containsMatchIn(outcome.data.values.joinToString(" ") { it.toString() })
+
+internal const val PROTECTED_HINT = "blocked by a protected area: the spawn area reaches far beyond the plaza (trees and stone near (0, 0) are mostly protected). " +
+    "Walk further away from the spawn (70+ nodes from (0, 0), any direction) and work there: there are enough trees and stone outside. Do not retry here."
