@@ -83,8 +83,16 @@ class PathFollower(
         val dx = target.x - bodyState.position.x
         val dz = target.z - bodyState.position.z
         val yaw = Math.toDegrees(atan2(-dx, dz))
-        val higher = target.y - 0.5 > bodyState.position.y + 0.25
-        val input = InputState(moving = true, jump = higher && bodyState.onGround)
+        val plan = path.jumps[target]
+        val jump = if (plan != null) {
+            // A jump over a gap: keep walking towards the landing and leave the ground at the edge of the takeoff cell.
+            val along = (bodyState.position.x - plan.takeoff.x) * plan.dirX + (bodyState.position.z - plan.takeoff.z) * plan.dirZ
+            along >= JUMP_EDGE && along < JUMP_EDGE + 0.4 && bodyState.onGround
+        } else {
+            val higher = target.y - 0.5 > bodyState.position.y + 0.25
+            higher && bodyState.onGround
+        }
+        val input = InputState(moving = true, jump = jump)
         return FollowOutput(input, yaw, false, false, false, path.reachedFrontier)
     }
 
@@ -105,4 +113,9 @@ class PathFollower(
     }
 
     private fun abs(value: Double) = kotlin.math.abs(value)
+
+    private companion object {
+        /** Distance past the takeoff cell centre at which a gap jump starts (the cell edge is at 0.5). */
+        const val JUMP_EDGE = 0.55
+    }
 }

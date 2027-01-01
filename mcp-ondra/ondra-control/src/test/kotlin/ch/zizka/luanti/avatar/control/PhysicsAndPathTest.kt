@@ -224,6 +224,7 @@ class PhysicsAndPathTest {
             world,
             diagonal = false,
             maxDrop = 0,
+            allowJumps = false,
         )
         assertFalse(result.complete)
         assertEquals(PathFailure.UNREACHABLE, result.failureReason)

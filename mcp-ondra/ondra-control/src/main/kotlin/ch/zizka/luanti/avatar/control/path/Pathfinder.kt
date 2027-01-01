@@ -19,6 +19,8 @@ data class PathResult(
     val digFlags: List<Boolean> = List(waypoints.size) { false },
     /** Door-like nodes the route passes through (from the `openable` predicate): closed ones must be interacted with before walking through. */
     val doors: List<NodePos> = emptyList(),
+    /** Waypoints that are the landing of a jump over a gap, keyed by the waypoint; the waypoint before it (or the start) is the takeoff. */
+    val jumps: Map<NodePos, JumpPlan> = emptyMap(),
 )
 
 /** Why a requested route could not be completed. */
@@ -56,6 +58,11 @@ class Pathfinder {
         unknownCost: Double = 5.0,
         openable: ((NodeDef) -> Boolean)? = null,
         minY: Int? = null,
+        allowJumps: Boolean = true,
+        /** Jumps over a hazard (lava, water, a deep fall) are planned only from this expected success (0 to 100). */
+        hazardMinSuccess: Int = 75,
+        /** Jumps over plain ground are planned from this expected success. */
+        jumpMinSuccess: Int = 50,
     ): PathResult {
         require(maxDrop >= 0) { "maxDrop must not be negative" }
         require(maxExpansions > 0) { "maxExpansions must be positive" }
@@ -77,6 +84,7 @@ class Pathfinder {
         val edgeUnknown = HashMap<NodePos, Boolean>()
         val edgeCosts = HashMap<NodePos, Double>()
         val edgeDoors = HashMap<NodePos, List<NodePos>>()
+        val edgeJumps = HashMap<NodePos, JumpPlan>()
         var insertionOrder = 0L
         costs[start] = 0.0
         queue += OpenNode(start, 0.0, heuristic(start, goal, diagonal), insertionOrder++)
@@ -88,7 +96,7 @@ class Pathfinder {
             if (current.g > bestKnown + 1e-9) continue
             if (current.pos == goal) {
                 return resultFor(
-                    start, goal, parents, edgeDig, edgeUnknown, edgeCosts, edgeDoors, world, strict, current.g, expansions,
+                    start, goal, parents, edgeDig, edgeUnknown, edgeCosts, edgeDoors, world, strict, current.g, expansions, edgeJumps,
                 )
             }
             expansions++
@@ -147,7 +155,41 @@ class Pathfinder {
                         if (nextInfo.doors.isNotEmpty()) edgeDoors[next] = nextInfo.doors else edgeDoors.remove(next)
                         edgeUnknown[next] = nextInfo.unknown
                         edgeCosts[next] = stepCost
+                        edgeJumps.remove(next)
                         queue += OpenNode(next, tentative, tentative + heuristic(next, goal, diagonal), insertionOrder++)
+                    }
+                }
+            }
+
+            if (allowJumps) {
+                for ((jx, jz) in CARDINALS) {
+                    val plain = (-1..1).any { dy -> cellInfo(current.pos.offset(jx, dy, jz), world, strict, breakable, waterCost, unknownCost, openable).walkable }
+                    if (plain) continue
+                    val runway = runwayBehind(current.pos, jx, jz, world, strict, breakable, waterCost, unknownCost, openable)
+                    for (gap in 1..JumpModel.MAX_GAP) {
+                        for (dy in JumpModel.MAX_UP downTo -JumpModel.MAX_DOWN) {
+                            val next = current.pos.offset(jx * (gap + 1), dy, jz * (gap + 1))
+                            if (next in avoided) continue
+                            if (minY != null && next.y < minY) continue
+                            val success = JumpModel.successPercent(gap, dy, runway)
+                            if (success < jumpMinSuccess) continue
+                            val landing = cellInfo(next, world, strict, breakable, waterCost, unknownCost, openable)
+                            if (!landing.walkable || landing.dig || landing.unknown) continue
+                            val hazard = jumpHazard(current.pos, jx, jz, gap, maxDrop, world) ?: continue
+                            if (hazard && success < hazardMinSuccess) continue
+                            val stepCost = (gap + 1) + (if (dy > 0) 1.15 else if (dy < 0) 1.0 + (-dy * 0.35) else 0.0) +
+                                JUMP_COST + (100 - success) * 0.04 + landing.extraCost
+                            val tentative = current.g + stepCost
+                            if (tentative + 1e-9 >= (costs[next] ?: Double.POSITIVE_INFINITY)) continue
+                            costs[next] = tentative
+                            parents[next] = current.pos
+                            edgeDig[next] = false
+                            edgeDoors.remove(next)
+                            edgeUnknown[next] = false
+                            edgeCosts[next] = stepCost
+                            edgeJumps[next] = JumpPlan(current.pos, jx, jz, gap, success, hazard)
+                            queue += OpenNode(next, tentative, tentative + heuristic(next, goal, diagonal), insertionOrder++)
+                        }
                     }
                 }
             }
@@ -226,6 +268,47 @@ class Pathfinder {
         if (unknown) extraCost += unknownCost
         if (water) extraCost += waterCost
         return CellInfo(true, unknown, dig, hasLadder, extraCost, doors)
+    }
+
+    /** Straight walkable cells (up to 3) behind [pos], opposite to the jump direction: the run-up that gives the jump its speed. */
+    private fun runwayBehind(
+        pos: NodePos, jx: Int, jz: Int, world: WorldView, strict: Boolean, breakable: ((NodePos, NodeDef) -> Double?)?,
+        waterCost: Double, unknownCost: Double, openable: ((NodeDef) -> Boolean)?,
+    ): Int {
+        var n = 0
+        while (n < 3) {
+            val back = pos.offset(-jx * (n + 1), 0, -jz * (n + 1))
+            val info = cellInfo(back, world, strict, breakable, waterCost, unknownCost, openable)
+            if (!info.walkable || info.dig) break
+            n++
+        }
+        return n
+    }
+
+    /**
+     * Checks the air the jump flies through (3 nodes of height over each of the [gap] missing cells, and the takeoff headroom) and looks at what lies
+     * under the gap. Null when the flight is blocked or unknown; otherwise true when there is a hazard under it: a liquid, a node that damages, no floor
+     * within the drop limit.
+     */
+    private fun jumpHazard(from: NodePos, jx: Int, jz: Int, gap: Int, maxDrop: Int, world: WorldView): Boolean? {
+        fun open(p: NodePos): Boolean? {
+            val node = world.node(p) ?: return null
+            return node.collisionBoxes.isEmpty() && node.damagePerSecond <= 0 && !isLava(node) && !isHarmful(node)
+        }
+        if (open(from.offset(0, 2, 0)) != true) return null
+        var hazard = false
+        for (k in 1..gap) {
+            val column = from.offset(jx * k, 0, jz * k)
+            for (up in 0..2) if (open(column.offset(0, up, 0)) != true) return null
+            var floor = false
+            for (d in 1..maxDrop + 1) {
+                val node = world.node(column.offset(0, -d, 0)) ?: return null
+                if (node.isLiquid || node.damagePerSecond > 0) { hazard = true; floor = true; break }
+                if (node.collisionBoxes.isNotEmpty()) { floor = true; break }
+            }
+            if (!floor) hazard = true
+        }
+        return hazard
     }
 
     private fun clearanceInfo(
@@ -314,6 +397,7 @@ class Pathfinder {
         strict: Boolean,
         totalCost: Double,
         expansions: Int,
+        edgeJumps: Map<NodePos, JumpPlan>,
     ): PathResult {
         val reversed = ArrayList<NodePos>()
         var cursor = goal
@@ -328,6 +412,7 @@ class Pathfinder {
         val waypoints = ArrayList<NodePos>(reversed.size)
         val digFlags = ArrayList<Boolean>(reversed.size)
         val doorList = LinkedHashSet<NodePos>()
+        val jumpMap = LinkedHashMap<NodePos, JumpPlan>()
         for (pos in reversed) {
             val unknown = world.node(pos) == null || world.node(pos.offset(0, 1, 0)) == null ||
                 world.node(pos.offset(0, -1, 0)) == null
@@ -339,6 +424,7 @@ class Pathfinder {
             digFlags += edgeDig[pos] ?: false
             cost += edgeCosts[pos] ?: 0.0
             edgeDoors[pos]?.let { doorList += it }
+            edgeJumps[pos]?.takeIf { parents[pos] == it.takeoff }?.let { jumpMap[pos] = it }
         }
         val complete = !reachedFrontier && waypoints.lastOrNull() == goal
         return PathResult(
@@ -350,6 +436,7 @@ class Pathfinder {
             failureReason = null,
             digFlags = digFlags,
             doors = doorList.toList(),
+            jumps = jumpMap,
         )
     }
 
@@ -376,7 +463,11 @@ class Pathfinder {
         val doors: List<NodePos> = emptyList(),
     )
 
-    private companion object { const val DOOR_COST = 2.0 }
+    private companion object {
+        const val DOOR_COST = 2.0
+        const val JUMP_COST = 1.5
+        val CARDINALS = listOf(1 to 0, -1 to 0, 0 to 1, 0 to -1)
+    }
 
     private data class OpenNode(val pos: NodePos, val g: Double, val f: Double, val order: Long)
 }

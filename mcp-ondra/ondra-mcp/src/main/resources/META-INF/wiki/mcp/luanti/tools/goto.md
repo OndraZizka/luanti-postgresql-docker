@@ -2,7 +2,7 @@
 
 Called as `luantibot_goto`.
 
-Walk to the integer node coordinates and report arrival and remaining distance.
+Walk to the integer node coordinates and report arrival and remaining distance. The route may jump over gaps of up to 4 nodes when the margin is good enough (over lava, water or a deep fall only at 75% expected success or more); wiki `navigation`.
 
 ## Arguments
 
