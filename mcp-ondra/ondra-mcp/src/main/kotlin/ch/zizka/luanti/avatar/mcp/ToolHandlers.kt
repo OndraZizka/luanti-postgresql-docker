@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicReference
 /** Single digs leave ragged holes: every dig result reminds to plan the space and use `dig_region` for it. */
 private const val DIG_REGION_HINT = "digging node by node? Consider dig_region for the whole space: give the two corners of a cuboid (a tidy room, a 2x1 corridor, a staircase step by step) and it digs it cleanly, with no ragged holes and no single calls. Wiki tools/dig_region."
 
-private fun Outcome.withDigHint(): Outcome = copy(data = data + ("hint_dig_region" to DIG_REGION_HINT))
+private fun Outcome.withDigHint(specific: String? = null): Outcome = copy(data = data + ("hint_dig_region" to (specific ?: DIG_REGION_HINT)))
 
 private fun direct(block: suspend () -> Outcome): suspend (Progress) -> Outcome = { block() }
 
@@ -42,6 +42,7 @@ internal class ToolHandlers(
 ) {
     private val logger = LoggerFactory.getLogger(ToolHandlers::class.java)
     private val waits = java.util.concurrent.atomic.AtomicInteger()
+    private val patterns = DigPatterns()
     /** Waits since the last tool call that did something (observation calls do not reset it). */
     private val waitsInARow = java.util.concurrent.atomic.AtomicInteger()
     private val lastChat = AtomicReference<JsonElement>(buildJsonObject { put("messages", JsonArray(emptyList())) })
@@ -348,7 +349,7 @@ internal class ToolHandlers(
                 val timeout = a.double("timeout", 30.0)!!
                 val tool = a.string("tool")
                 val collect = a.bool("collect", true)
-                withProgress { progress -> avatar.dig(position, timeout, tool, collect, progress).withDigHint() }
+                withProgress { progress -> avatar.dig(position, timeout, tool, collect, progress).withDigHint(patterns.dug(position)) }
             }
             "place" -> {
                 val position = a.position()
@@ -362,7 +363,7 @@ internal class ToolHandlers(
                 val positions = a.positions("positions", 2, 4)
                 val timeout = a.double("timeout", 30.0)!!
                 if (timeout !in 1.0..60.0) throw InvalidArgumentException("Argument 'timeout' must be from 1 to 60 seconds per target.")
-                withProgress { progress -> avatar.digBatch(positions, timeout, progress).withDigHint() }
+                withProgress { progress -> avatar.digBatch(positions, timeout, progress).withDigHint(positions.lastOrNull()?.let { patterns.dug(it) }) }
             }
             "place_batch" -> {
                 val positions = a.positions("positions", 2, 48)
@@ -463,7 +464,12 @@ internal class ToolHandlers(
             "column_below" -> {
                 val height = a.int("height", 4)!!
                 val item = a.string("item")
-                withProgress { progress -> avatar.columnBelow(height, item, progress) }
+                withProgress { progress ->
+                    val r = avatar.columnBelow(height, item, progress)
+                    val s = avatar.state().position
+                    val hint = patterns.column(height, NodePos(Math.floor(s.x + 0.5).toInt(), Math.floor(s.y + 0.5).toInt(), Math.floor(s.z + 0.5).toInt()))
+                    if (hint == null) r else r.copy(data = r.data + ("hint_shaft" to hint))
+                }
             }
             "build_bridge" -> {
                 val x = a.int("x") ?: throw InvalidArgumentException("x is required")

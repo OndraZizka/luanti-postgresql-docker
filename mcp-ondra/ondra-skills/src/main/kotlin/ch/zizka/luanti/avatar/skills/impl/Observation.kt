@@ -119,12 +119,19 @@ class Observation(private val live: Live) {
      * Non-null in a dark spot away from the sun: the light at the feet (the node's day bank is the sun, the night bank holds torches too), with the
      * reminder to torch it and to carry stone. Monsters spawn at light 7 and below.
      */
+    @Volatile private var lastDarkHint = 0L
+    private val DARK_HINT_INTERVAL_MILLIS = 120_000L
+
     private fun darkness(pos: NodePos): Map<String, Any?>? {
         val raw = live.session.map.node(pos) ?: return null
         val sun = raw.param1 and 0x0F
         val artificial = (raw.param1 ushr 4) and 0x0F
         if (sun > 3 || artificial > 7) return null
         val stone = live.regions.blockCount().filterKeys { it.endsWith(":cobble") || it.endsWith(":stone") || it.endsWith("cobbled_deepslate") }.values.sum()
+        val now = System.currentTimeMillis()
+        val explain = now - lastDarkHint > DARK_HINT_INTERVAL_MILLIS
+        if (explain) lastDarkHint = now
+        if (!explain) return mapOf("dark" to true, "torch_light" to artificial)
         return buildMap {
             put("dark", true)
             put("torch_light", artificial)
