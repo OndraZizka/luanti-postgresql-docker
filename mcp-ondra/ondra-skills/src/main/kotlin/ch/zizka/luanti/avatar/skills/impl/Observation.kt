@@ -260,6 +260,46 @@ class Observation(private val live: Live) {
         )
     }
 
+    /**
+     * The ground around the avatar seen from above: a square of [diameter] (odd, at most 99) columns centred on the feet, one character per column
+     * (see [HeightMap]) for the height of the topmost solid node relative to the node the avatar stands in.
+     */
+    fun areaHeightmap(diameter: Int): Outcome {
+        val n = (if (diameter % 2 == 0) diameter + 1 else diameter).coerceIn(1, HeightMap.MAX_DIAMETER)
+        val r = n / 2
+        val me = live.feetCell()
+        var unknown = 0
+        val rows = ArrayList<String>()
+        for (dz in -r..r) {
+            val row = StringBuilder()
+            for (dx in -r..r) {
+                var ch = HeightMap.UNKNOWN
+                var y = me.y + HeightMap.MAX_DELTA
+                while (y >= me.y - HeightMap.MAX_DELTA - 1) {
+                    val node = live.session.map.node(NodePos(me.x + dx, y, me.z + dz))
+                    if (node == null) break
+                    if (data.nodes[node.content].let { it != null && it.walkable && !it.isLiquid }) { ch = HeightMap.char(y + 1 - me.y); break }
+                    y--
+                }
+                if (ch == HeightMap.UNKNOWN) unknown++
+                row.append(ch)
+            }
+            rows += row.toString()
+        }
+        return Outcome.done(
+            mapOf(
+                "diameter" to n,
+                "x_min" to me.x - r,
+                "z_min" to me.z - r,
+                "centre" to cell(me),
+                "standing_y" to me.y,
+                "rows" to rows,
+                "unknown_fraction" to round2(unknown.toDouble() / (n.toDouble() * n)),
+                "legend" to "rows[i] is z = z_min + i; character j of it is x = x_min + j. Each character is the height of the topmost solid node of that column, as the level you would stand on, relative to your own level (standing_y): 0 = same, A..Z = 1..26 higher, a..z = 1..26 lower (clamped), ? = not loaded or no ground within 26 nodes. Trees and roofs count as ground, water does not (its floor is shown). The centre character is 0 when you stand on the ground.",
+            ),
+        )
+    }
+
     fun nodeAt(pos: NodePos): Outcome {
         val raw = live.session.map.node(pos)
             ?: return Outcome.done(mapOf("loaded" to false, "name" to null, "detail" to "that position is in a block the server has not sent yet; it is unknown, not air"))

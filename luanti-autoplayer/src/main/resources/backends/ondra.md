@@ -24,6 +24,7 @@ straighter walls, roofs, and excavations.
 | Keep one-line notes between sessions (append, tail) | `luantibot_notes` |
 | Pillar up: jump and place blocks under you (pit escape, reach above) | `luantibot_column` |
 | Get logs from the nearest tree (walks, cuts, collects; floating trunks with a dirt column) | `luantibot_chop_tree` |
+| The ground around you seen from above, as heights relative to you (hills, pits, cliffs; `0`, `A`..`Z` higher, `a`..`z` lower) | `luantibot_area_heightmap` (`diameter` up to 99) |
 | The solidity of the cube around you (route, wall and cave planning; decode base 62 per column) | `luantibot_cube_bitmap` (`diameter` up to 49) |
 | Shear a sheep, feed or breed an animal (right-click an entity) | `luantibot_use_entity` |
 | Find the situation you are in and what to do | `luantibot_wiki` `pages=["situations"]` |

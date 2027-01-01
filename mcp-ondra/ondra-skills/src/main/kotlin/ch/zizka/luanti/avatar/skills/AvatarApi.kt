@@ -102,6 +102,9 @@ interface AvatarApi {
 
     fun entities(radius: Double = 24.0): Outcome
 
+    fun areaHeightmap(diameter: Int = 25): Outcome =
+        Outcome.fail(FailureReason.NOT_IMPLEMENTED, "area_heightmap is not implemented by this avatar")
+
     fun cubeBitmap(diameter: Int = 15): Outcome =
         Outcome.fail(FailureReason.NOT_IMPLEMENTED, "cube_bitmap is not implemented by this avatar")
 
