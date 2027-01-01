@@ -1012,3 +1012,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:49, 25 model steps, 31 tool calls (1 chat), top tools: status×5, goto×5, job_status×5, find_blocks×4, dig×3, connect×1
 - persistent account; fill_region calls: 0. Final summary: I disconnected at 392 seconds connected, which is past the 360-second limit. I overran while waiting on dig jobs, and I should have checked the clock before starting the last one.
 
+## 2027-01-01 — Mcp-haikuA-17 — run-369.log
+
+- wall time 06:19, 24 model steps, 30 tool calls (0 chat), top tools: status×4, chop_tree×4, notes×3, find_blocks×3, wait×3, inventory×2
+- persistent account; fill_region calls: 0. Final summary: Account `Mcp-haikuA-17` disconnected after 364 connected seconds, which clears the 360-second minimum. It did not reach the wood, pickaxe, or door goals.
+
+## 2027-01-01 — Mcp-haikuB-13 — run-370.log
+
+- wall time 06:20, 87 model steps, 102 tool calls (1 chat), top tools: status×40, goto×13, hold_keys×10, look×7, map×5, chat_read×4
+- persistent account; fill_region calls: 0. Final summary: Summary for this session (Mcp-haikuB-13, connected 360 s, now disconnected):
+
+## 2027-01-01 — Mcp-haikuC-15 — run-371.log
+
+- wall time 06:16, 53 model steps, 58 tool calls (2 chat), top tools: goto×10, hold_keys×10, status×7, interact×5, disconnect×5, chat_read×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the 360-second minimum. The disconnect returned ok, and the link shows OFFLINE.
+
+## 2027-01-01 — Mcp-haikuD-13 — run-372.log
+
+- wall time 06:16, 51 model steps, 67 tool calls (1 chat), top tools: status×16, dig×15, respawn×5, dig_forward×5, map×4, stop×4
+- persistent account; fill_region calls: 0. Final summary: This session ended at 357 connected seconds, and I disconnected. I got no wood, pickaxe, door, torches or iron.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-373.log
+
+- wall time 06:13, 63 model steps, 78 tool calls (4 chat), top tools: status×20, goto×10, find_blocks×9, dig_batch×6, chat_read×6, wait×5
+- persistent account; fill_region calls: 0. Final summary: The session reached the 355-second minimum and I disconnected. I did not get any wood, a pickaxe, a door, torches, or iron this session.
+
