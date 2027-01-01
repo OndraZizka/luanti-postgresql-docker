@@ -52,6 +52,8 @@ y = -80 (diamonds in particular deep down). Go there with a stone pickaxe or bet
 4. Back on the surface, smelt the ore in the furnace (wood or coal as fuel), craft the iron pickaxe, and write the place of the
    shaft and the ore in `luantibot_notes`.
 
+**Do not fall into holes, and do not walk into caves, unless you have torches AND a pickaxe.** A hole or a cave is dark: monsters spawn there, you cannot see lava, water or drops, falling hurts, and without a pickaxe you cannot dig back out (the deeper you fall, the longer the way up). Bots that fell in a hole wandered through caves unprepared and died or used up the whole session. Walk around holes (look at the next nodes with `luantibot_map`, do not `goto` across unknown ground in the dark), never dig down under your own feet, and if you do end up below the surface, climb out first (`skills/ladders`, a one-wide staircase, `column`).
+
 **Stay out of caves unless you are equipped.** Caves are dark, full of skeletons and creepers, and a bot without light or
 tools dies or gets stuck there. Travel on the surface, in legs of about 30 nodes, and check `luantibot_status` after each leg:
 if you ended up below the surface, climb back out first. Go underground only on purpose, with a pickaxe, torches and daylight.
