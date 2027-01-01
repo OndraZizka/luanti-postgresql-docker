@@ -787,3 +787,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:14, 34 model steps, 44 tool calls (2 chat), top tools: status×7, column×6, dig_batch×5, job_status×5, inventory×4, chat_read×3
 - persistent account; fill_region calls: 0. Final summary: This session ended at the 360-second cap (361 connected seconds) and I disconnected. I still have no logs, no pickaxe and no house.
 
+## 2027-01-01 — Mcp-haikuA-12 — run-324.log
+
+- wall time 06:21, 50 model steps, 63 tool calls (3 chat), top tools: status×9, goto×8, craft×7, inventory×6, wait×3, find_blocks×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected after the full 360 connected seconds. The bot now has a wooden pickaxe, a crafting table and 3 oak doors, which is the first real progress since the last few sessions.
+
+## 2027-01-01 — Mcp-haikuB-9 — run-325.log
+
+- wall time 06:14, 25 model steps, 32 tool calls (0 chat), top tools: dig_batch×5, find_blocks×4, job_status×4, goto×3, disconnect×3, stop×2
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 354 s minimum, but I still have no wood, tools, door, torches or iron. My inventory is 7 dirt and the two map books.
+
+## 2027-01-01 — Mcp-haikuC-11 — run-326.log
+
+- wall time 06:15, 127 model steps, 139 tool calls (5 chat), top tools: chat_read×39, status×32, inventory×28, disconnect×14, chat×5, goto×5
+- persistent account; fill_region calls: 0. Final summary: Session Mcp-haikuC-11 is over. I disconnected at 355 seconds, which the server accepted.
+
+## 2027-01-01 — Mcp-haikuD-10 — run-327.log
+
+- wall time 06:13, 51 model steps, 65 tool calls (3 chat), top tools: craft×11, status×8, goto×8, dig×5, inventory×4, find_blocks×4
+- persistent account; fill_region calls: 0. Final summary: I disconnected as Mcp-haikuD-10 at about 358 connected seconds on this run, and the server accepted it. I got a wooden pickaxe, an axe and three doors, but no torches, iron, or stone or coal, s
+
+## 2027-01-01 — Mcp-haikuE-7 — run-328.log
+
+- wall time 06:17, 45 model steps, 61 tool calls (2 chat), top tools: status×14, goto×13, hold_keys×8, chat_read×5, map×4, look×4
+- persistent account; fill_region calls: 0. Final summary: This session hit the 360-second cap (363 connected seconds) and I disconnected. Nothing was built and I still have no tools or blocks.
+
