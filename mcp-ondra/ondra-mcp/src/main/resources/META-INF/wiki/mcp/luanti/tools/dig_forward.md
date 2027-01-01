@@ -8,7 +8,7 @@ Dig a straight mining tunnel, 2 nodes high and 1 wide, at the level of your feet
 
 - `direction` (string (N, S, E, W); required, default "N"): Compass direction: N (+z), S (-z), E (+x), W (-x).
 - `length` (integer; default 16): How many nodes to dig, 1 to 200.
-- `torch_every` (integer; default 16): Hang a torch every this many nodes (0 = none).
+- `torch_every` (integer; default 12): Hang a torch every this many nodes (0 = none); 10 to 14 is right for tunnels.
 - `timeout` (number; default 300.0): Action deadline in seconds.
 - `wait` (number): Seconds this call may block; default is timeout + 5 for compatibility tools, otherwise 60.
 - `async` (boolean; default false): Return a job id immediately instead of waiting.

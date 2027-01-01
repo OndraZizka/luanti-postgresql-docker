@@ -469,7 +469,7 @@ internal class ToolHandlers(
             "dig_forward" -> {
                 val direction = a.string("direction") ?: "N"
                 val length = a.int("length", 16)!!
-                val torchEvery = a.int("torch_every", 16)!!
+                val torchEvery = a.int("torch_every", 12)!!
                 val timeout = a.double("timeout", 300.0)!!
                 withProgress { progress -> avatar.digForward(direction, length, torchEvery, timeout, progress) }
             }

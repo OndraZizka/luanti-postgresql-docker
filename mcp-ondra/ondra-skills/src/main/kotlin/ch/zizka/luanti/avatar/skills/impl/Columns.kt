@@ -26,7 +26,7 @@ class Columns(private val live: Live) {
         val item = chooseItem(requested) ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "no placeable blocks in the inventory; dig some cobblestone or dirt first")
         val have = live.inventory.count(item)
         if (have < height) {
-            return Outcome.fail(FailureReason.NO_SUCH_ITEM, "a column of $height needs $height $item and you carry $have; short_by ${height - have}: dig more (dig_region) or ask for a smaller height", mapOf("item" to item, "have" to have, "short_by" to height - have))
+            return Outcome.fail(FailureReason.NO_SUCH_ITEM, "a column of $height needs $height $item and you carry $have; short_by ${height - have}: dig more (dig_region); underground carry a stack of stone (64) for columns and bridges, or ask for a smaller height", mapOf("item" to item, "have" to have, "short_by" to height - have))
         }
         // Prepare the hotbar: wield moves the stack into a hotbar slot if it is not in one.
         live.inventory.wield(item) ?: return Outcome.fail(FailureReason.NO_SUCH_ITEM, "could not put $item into the hotbar")
@@ -113,6 +113,7 @@ class Columns(private val live: Live) {
         put("top", cell(live.feetCell()))
         if (built > 0) {
             put("column_cells", mapOf("from" to cell(start), "to" to listOf(start.x, start.y + built - 1, start.z)))
+            put("see_also", "still too far from the surface to jump? build_bridge crosses a gap (sneaking, blocks placed by coordinates); area_heightmap shows the terrain and gaps around you; carry a stack of stone when you go underground")
             put("note", "the column stays: when you no longer need it, stand beside it and dig it away from the top with dig_region on column_cells (a tidy world is a welcome one)")
         }
     }

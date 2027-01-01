@@ -3,6 +3,7 @@ Respawn point: without a bed you respawn beside where you died, often in the sam
 Fight by policy, not by hand: `luantibot_combat_policy` (ATTACK_APPROACHING 5 while working, RUN_AWAY 10 when unarmed or weak). Wiki `tools/combat_policy`, `combat`.
 A teammate's call for help outranks your job: read `help_requests` in `status`, set ATTACK_ENEMIES and go (`goto`, `dig` true when needed). Wiki `chat`.
 Night: be in a shelter with a roof, door and torch, never under open sky. Wiki `daynight`, `skills/houses`.
+Underground carry a stack of stone (columns, `build_bridge`) and a torch every 10 to 14 blocks on the right wall (torches on your left lead back out). Wiki `lighting`, `skills/mining`.
 Caves and holes need torches AND a pickaxe; never stand in sweet berry bushes or flooded pits. Wiki `skills/mining`, `skills/water`, `situations`.
 Tools first: wood, then a table and a wooden pickaxe, then stone tools and torches; do not wait. Wiki `skills/wood`, `skills/first-stone-pickaxe`, `skills/first-torch`.
 Underground dig cuboid rooms with `dig_region`, not single blocks; climb with ladders or `column`. Wiki `skills/mining`, `skills/ladders`.

@@ -180,7 +180,7 @@ internal val TOOL_SPECS: List<ToolSpec> = listOf(
     spec("dig_forward", "Dig a straight 2-high tunnel.", listOf(
         "direction" to enumField("Compass direction: N (+z), S (-z), E (+x), W (-x).", listOf("N", "S", "E", "W"), "N"),
         "length" to intField("How many nodes to dig, 1 to 200.", 16),
-        "torch_every" to intField("Hang a torch every this many nodes (0 = none).", 16),
+        "torch_every" to intField("Hang a torch every this many nodes (0 = none); 10 to 14 is right for tunnels.", 12),
         "timeout" to numberField("Action deadline in seconds.", 300),
     ), listOf("direction"), job = true),
     spec("dig_region", "Dig out a box (room, pit, corridor).", listOf(

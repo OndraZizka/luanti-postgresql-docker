@@ -2,7 +2,8 @@ skills/wood: getting wood: chop_tree, the wood trip, first tools (read first)
 skills/first-torch: the first torch: coal from a shallow tunnel under the dirt, or charcoal
 skills/first-stone-pickaxe: cobblestone from unprotected stone, the recipe, what to craft next
 skills/ladders: craft, place and use ladders; shafts, climbing out, stairs (read before digging up or down)
-skills/mining: pickaxe rule, coal, iron, torches, furnaces, the deep trip, caves (read before digging stone or going underground)
+skills/lighting: torches every 10-14 blocks, on the right wall, mobs spawn in the dark, following torches out of a cave
+mining: pickaxe rule, coal, iron, torches, furnaces, the deep trip, caves (read before digging stone or going underground)
 skills/water: breath, swimming, getting out of water (read before entering water)
 skills/houses: site, shelter rules, door, sizes, stations, reusing shelters (read before building)
 skills/animals: catch (lure) animals, build the fenced pen, shear sheep for wool, wool to a bed (read before going after animals)

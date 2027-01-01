@@ -115,6 +115,25 @@ class Observation(private val live: Live) {
         )
     }
 
+    /**
+     * Non-null in a dark spot away from the sun: the light at the feet (the node's day bank is the sun, the night bank holds torches too), with the
+     * reminder to torch it and to carry stone. Monsters spawn at light 7 and below.
+     */
+    private fun darkness(pos: NodePos): Map<String, Any?>? {
+        val raw = live.session.map.node(pos) ?: return null
+        val sun = raw.param1 and 0x0F
+        val artificial = (raw.param1 ushr 4) and 0x0F
+        if (sun > 3 || artificial > 7) return null
+        val stone = live.regions.blockCount().filterKeys { it.endsWith(":cobble") || it.endsWith(":stone") || it.endsWith("cobbled_deepslate") }.values.sum()
+        return buildMap {
+            put("dark", true)
+            put("torch_light", artificial)
+            put("hint", "dark spot (monsters spawn here): place a torch now and then one every 10 to 14 blocks, on the right wall when looking away from the entrance; " +
+                "the torches on your left lead back out. Wiki lighting.")
+            if (stone < 64) put("stone_hint", "you carry $stone stone; underground carry a stack (64) for columns and build_bridge")
+        }
+    }
+
     fun status(): Outcome {
         val a = data.avatar
         val s = live.body.state
@@ -130,7 +149,7 @@ class Observation(private val live: Live) {
         val t = a.timeOfDay
         val pit = pitDiagnosis(pos)
         return Outcome.done(
-            (if (pit == null) emptyMap() else mapOf("pit" to pit)) + mapOf(
+            (if (pit == null) emptyMap() else mapOf("pit" to pit)) + (darkness(pos)?.let { mapOf("light" to it) } ?: emptyMap()) + mapOf(
                 "link" to a.link.name,
                 "connected" to (a.link == LinkState.IN_GAME || a.link == LinkState.DEAD),
                 "position" to cell(pos),

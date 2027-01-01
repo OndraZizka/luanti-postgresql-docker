@@ -32,9 +32,11 @@ bucket. Aim for a stack of ingots. Tell the team `[have 12 iron ingots]`, and wr
   Then go for the next ore with it. Say what you found and where in chat and in your notes, so teammates and your later
   sessions go straight to it.
 
+**Carry a stack of stone underground.** Before you go down or into a cave, dig cobblestone until you carry at least a stack (64): it is the material for a `column` out of a deep hole, for `build_bridge` over a gap, and for walling off a mob. Take more than you expect to need; a high column eats blocks.
+
 **Torches everywhere, to keep monsters out.** Monsters only spawn in the dark, so craft torches (a coal lump or charcoal plus a
 stick make 4) and place them at regular intervals, everywhere you spend time: around the house and on its roof, along the paths,
-at the work areas, at the mine entrance. A torch every 4 to 6 nodes keeps the area mob-free. Make coal one of your first
+at the work areas, at the mine entrance. A torch every 4 to 6 nodes keeps the area mob-free; in tunnels and caves every 10 to 14 blocks, on the right wall when looking away from the entrance (the way back is then the torches on your left). Wiki `lighting`. Make coal one of your first
 finds for that reason.
 
 **Furnaces: burn wood in them.** A furnace (8 cobblestone, put it next to your house) burns any wood (logs, planks, sticks) or

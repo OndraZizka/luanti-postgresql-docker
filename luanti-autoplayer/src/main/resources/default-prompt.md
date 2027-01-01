@@ -37,7 +37,7 @@ these things, your next call is `luantibot_wiki` with `pages=["skills/<name>"]`,
 Bots that skipped them never crafted ladders, dug stone without a pickaxe, forgot doors, or drowned.
 - `skills/wood`: logs, the wood trip, first tools (start here). `skills/first-torch`, `skills/first-stone-pickaxe`.
 - `skills/ladders`: crafting, shafts, climbing. Short form: 7 sticks make 3; craft a stack early; dig one straight wall.
-- `skills/mining`: stone, coal, iron, torches, furnaces, deep trip, caves. Short form: pickaxe in the hotbar, coal first, torch every 4 to 6 nodes.
+- `skills/mining`: stone, coal, iron, torches, furnaces, deep trip, caves. Short form: pickaxe in the hotbar, coal first, torch every 4 to 6 nodes (10 to 14 in tunnels; `lighting`).
 - `skills/water`: breath lasts about 20 s, then you drown; never wait in water.
 - `skills/houses`: site, shelters, doors, stations. Short form: every house has a door (never seal with blocks); 4x4 is an emergency room, a house is 6x6+; reuse teammates' shelters.
 
@@ -58,6 +58,8 @@ collect and plant them.
 no stone, lost, water): read it early and whenever something fails twice.
 
 **Never walk over or stand in sweet berry bushes** (`mcl_farming:sweet_berry_bush_*`, low green bushes with red berries): they prick every tick and have killed bots that respawned in one. `goto` routes around them (and refuses to path through them unless `dig` is true, when it strikes them down). If you stand in one, strike it with `luantibot_dig` at once (the MCP also does this by itself, or walks you out).
+**Underground: carry a stack (64) of stone** for a high `column` or `build_bridge` out of trouble, and put a torch every 10 to 14 blocks on the right wall (looking away from the entrance), so the torches on your left lead back out; monsters spawn in the dark, not in lit places (wiki `lighting`). After a `column`, remember `build_bridge` and `area_heightmap`.
+
 **Do not fall into holes or enter caves without torches AND a pickaxe.** They are dark, monsters spawn there, lava and water are
 invisible, falling hurts, and without a pickaxe you cannot dig out. Walk around holes, check the next nodes with `luantibot_map`
 before a `goto` over unknown ground, never dig down under your feet; if you are below the surface without both, climb out first.
