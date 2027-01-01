@@ -1492,3 +1492,8 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:23, 106 model steps, 127 tool calls (3 chat), top tools: status×22, hold_keys×16, goto×12, stop×9, dig×9, map×7
 - persistent account; fill_region calls: 0. Final summary: The session ended at the 600-second limit with no house built. The bot spent almost all of it trapped in flooded caves, and it never got to the surface.
 
+## 2027-01-01 — Mcp-haikuC-16 — run-475.log
+
+- wall time 05:16, 52 model steps, 66 tool calls (1 chat), top tools: hold_keys×12, status×11, goto×7, notes×5, look×4, inventory×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 300-second mark, but I never got out of the cave, so I did not reach the spawn bed and set no respawn point. The disconnect report shows hp 0 and link OFFLINE. I did not s
+
