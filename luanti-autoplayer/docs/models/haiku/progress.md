@@ -687,3 +687,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:19, 46 model steps, 62 tool calls (4 chat), top tools: status×17, goto×12, find_blocks×7, chat_read×4, chat×4, inventory×3
 - persistent account; fill_region calls: 1. Final summary: This session ran to the full 360 seconds and I disconnected cleanly. There is still no house, no cobblestone and no stone pickaxe.
 
+## 2027-01-01 — Mcp-haikuA-9 — run-304.log
+
+- wall time 06:22, 88 model steps, 117 tool calls (1 chat), top tools: status×22, hold_keys×18, respawn×13, disconnect×9, dig_batch×9, goto×6
+- persistent account; fill_region calls: 0. Final summary: I disconnected Mcp-haikuA-9 at 140 seconds of connected time, the required minimum for this session. The bot made no progress on wood, tools, a door, torches or iron.
+
+## 2027-01-01 — Mcp-haikuB-6 — run-305.log
+
+- wall time 06:29, 34 model steps, 44 tool calls (2 chat), top tools: status×8, goto×5, wait×5, chat_read×3, entities×3, find_blocks×3
+- persistent account; fill_region calls: 0. Final summary: Summary of this session (Mcp-haikuB-6):
+
+## 2027-01-01 — Mcp-haikuC-9 — run-306.log
+
+- wall time 06:22, 38 model steps, 52 tool calls (2 chat), top tools: goto×6, status×5, inventory×5, dig×4, chat_read×3, interact×3
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the 350 s minimum session time (the server accepted it at roughly 350 s connected).
+
+## 2027-01-01 — Mcp-haikuD-7 — run-307.log
+
+- wall time 06:20, 34 model steps, 44 tool calls (2 chat), top tools: status×8, goto×8, find_blocks×5, dig×5, job_status×4, notes×2
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 355 connected seconds (the session target is 352). This run came up empty: no wood, no tools, no blocks, no house progress.
+
+## 2027-01-01 — Mcp-haikuE-5 — run-308.log
+
+- wall time 06:19, 53 model steps, 81 tool calls (8 chat), top tools: status×21, chat_read×14, chat×8, goto×7, inventory×6, wait×6
+- persistent account; fill_region calls: 0. Final summary: Session ended at the 360-second cap and I disconnected cleanly. I did not get any cobblestone, so there is still no stone pickaxe and no house.
+
