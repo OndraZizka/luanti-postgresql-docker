@@ -1112,3 +1112,43 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:17, 34 model steps, 55 tool calls (2 chat), top tools: status×14, wait×8, goto×6, entities×4, stop×3, chat_read×3
 - persistent account; fill_region calls: 0. Final summary: Summary of this session (Mcp-haikuE-12), disconnected at 358 s connected.
 
+## 2027-01-01 — Mcp-haikuA-17 — run-389.log
+
+- wall time 06:33, 32 model steps, 33 tool calls (1 chat), top tools: wait×8, select_slot×7, status×6, find_blocks×3, goto×2, wiki×1
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 362 connected seconds, HP 18. No coal, cobblestone, or shelter this session.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-390.log
+
+- wall time 06:39, 35 model steps, 41 tool calls (2 chat), top tools: status×8, chat_read×5, goto×4, job_status×4, find_blocks×2, interact×2
+- persistent account; fill_region calls: 0. Final summary: This session ran 362 s connected and I've disconnected. I got no wood, no tools and no shelter.
+
+## 2027-01-01 — Mcp-haikuC-16 — run-391.log
+
+- wall time 06:36, 24 model steps, 37 tool calls (2 chat), top tools: wait×8, stop×7, chat_read×5, entities×5, notes×2, status×2
+- persistent account; fill_region calls: 0. Final summary: Session done: Mcp-haikuC-16 was connected for 363 s and is now disconnected. I still have no wood, blocks, tools or food, and the pack is empty.
+
+## 2027-01-01 — Mcp-haikuD-15 — run-392.log
+
+- wall time 04:58, 68 model steps, 79 tool calls (0 chat), top tools: status×23, hold_keys×9, respawn×8, goto×6, map×5, dig×5
+- persistent account; fill_region calls: 0. Final summary: I'm at 2 hp and still underwater, with no way out that I can reach in the time left. I'm not starting another dig, since each one has gone wrong.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-393.log
+
+- wall time 06:26, 24 model steps, 31 tool calls (0 chat), top tools: status×6, goto×6, notes×3, map×2, find_blocks×2, entities×2
+- persistent account; fill_region calls: 0. Final summary: The session ran to 356 s connected and I've disconnected. I got no wood, stone, iron, or door work done in it.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-394.log
+
+- wall time 06:40, 92 model steps, 98 tool calls (3 chat), top tools: status×21, dig×17, find_blocks×11, column×7, goto×6, disconnect×6
+- persistent account; fill_region calls: 0. Final summary: I disconnected at the session minimum (about 346 seconds on this connection). The house is not started: I have no cobblestone or wood for one yet.
+
+## 2027-01-01 — Mcp-haikuG-5 — run-395.log
+
+- wall time 06:24, 22 model steps, 34 tool calls (0 chat), top tools: status×8, craft×5, notes×4, goto×4, disconnect×4, wait×2
+- persistent account; fill_region calls: 0. Final summary: The 6-minute session is complete and I'm disconnected. I did not build a house, and I ended up underground at night.
+
+## 2027-01-01 — Mcp-haikuH-4 — run-396.log
+
+- wall time 06:27, 73 model steps, 106 tool calls (1 chat), top tools: status×20, wait×18, respawn×17, dig_batch×15, disconnect×9, goto×7
+- persistent account; fill_region calls: 0. Final summary: I disconnected at 313 s connected, past the 308 s minimum. The session ended without wood, a pickaxe, a door, torches or iron: the bot never got out of the flooded pit under the lake.
+
