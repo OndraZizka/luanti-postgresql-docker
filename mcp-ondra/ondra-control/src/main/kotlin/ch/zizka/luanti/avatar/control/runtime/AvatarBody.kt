@@ -147,7 +147,7 @@ class AvatarBody(
 
     fun pose(): PlayerPose {
         val s = state
-        val input = holder?.input ?: InputState()
+        val input = (holder?.input ?: InputState()).sprintingWhenMoving()
         return PlayerPose(
             s.position.x, s.position.y, s.position.z, s.velocity.x, s.velocity.y, s.velocity.z,
             pitchDegrees = pitchDegrees, yawDegrees = yawDegrees, keys = input.keyBits(),
@@ -183,7 +183,7 @@ class AvatarBody(
                 is Drive.Finish -> release(lease, d.note.ifEmpty { "finished" })
             }
         }
-        val input = if (link == LinkState.DEAD) InputState() else holder?.input ?: InputState()
+        val input = if (link == LinkState.DEAD) InputState() else (holder?.input ?: InputState()).sprintingWhenMoving()
         val params = data.movement
         if (params != null && link != LinkState.DEAD) {
             val o = data.physics

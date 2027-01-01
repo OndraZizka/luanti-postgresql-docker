@@ -47,3 +47,9 @@ Each entry: the problem that was discovered, the solution applied, and what was 
 ### No reachable bed
 - **Problem:** `set_respawn` failed for all bots in every round (no bed within 96 nodes, or beds on the walled plaza).
 - **Solution:** not solved; ticket `docs/tickets/mcp-feature-reachable-bed.md`.
+
+### Bots walked instead of sprinting
+- **Problem:** `goto` and `hold_keys` moved at the walking speed (4 nodes/s); only the combat flee pressed the sprint key.
+- **Solution:** the body always holds aux1 while moving and not sneaking (Mineclonia sprints on aux1 with a server-side speed override; `ONDRA_NO_SPRINT=1` turns it off). The jump model was measured at walking speed and stays conservative.
+- **Result:** on the local server 5.5 nodes/s in open ground (`SprintIT`).
+
