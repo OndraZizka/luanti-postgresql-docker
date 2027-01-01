@@ -130,8 +130,22 @@ class AvatarController(
             "link" to l.data.avatar.link.name,
             "server" to "${l.session.config.host}:${l.session.config.port}",
             "game" to l.profile.id,
+            "nearest_beds" to nearestBeds(l),
+            "bed_hint" to "right-click a bed with interact to set your respawn point; without one the server respawns you at random",
         ),
     )
+
+    /** The three nearest beds in the loaded map (the bottom half of each), nearest first, so a new avatar can set its respawn point at once. */
+    private fun nearestBeds(l: Live): List<Map<String, Any?>> {
+        val ids = l.observation.idsFor("group:bed")
+        if (ids.isEmpty()) return emptyList()
+        val me = l.feetCell()
+        return l.session.map.find(ids, me, 96, 60).positions
+            .filter { l.nodeName(it)?.endsWith("_bottom") ?: true }
+            .map { it to Math.sqrt(((it.x - me.x) * (it.x - me.x) + (it.y - me.y) * (it.y - me.y) + (it.z - me.z) * (it.z - me.z)).toDouble()) }
+            .sortedBy { it.second }.take(3)
+            .map { (p, d) -> mapOf("at" to cell(p), "distance" to Math.round(d), "node" to l.nodeName(p)) }
+    }
 
     override suspend fun disconnect(): Outcome = connectLock.withLock {
         disconnectLocked()

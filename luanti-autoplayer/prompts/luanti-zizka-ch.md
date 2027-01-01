@@ -15,8 +15,8 @@
 **Before anything else (before wood, before the plan), walk to the spawn beds near (0, 9, 0) and right-click one with
 `luantibot_interact`.** The chat answers "New respawn position set!" (if it does not, try another bed). Only then do you come
 back to this spot after a death; without it the server puts you wherever it likes, often next to what killed you (bots died
-10 to 15 times in a row in the same pit or beside the same mob). Works by day too. Check `luantibot_find_blocks` with
-`group:bed` (radius 32) if you do not see a bed. Write "respawn set" with `notes` so a resumed session does not repeat it.
+10 to 15 times in a row in the same pit or beside the same mob). Works by day too. The answer of `connect` lists `nearest_beds` (position and distance of the three nearest); if it is empty the map was
+not loaded yet: check `luantibot_find_blocks` with `group:bed` (radius 32) after a few seconds. Write "respawn set" with `notes` so a resumed session does not repeat it.
 After every death: `respawn`, `status`, and if you are far from a bed, walk to it before anything else.
 
 ## Where to go: agree on one open place, 100 nodes out
