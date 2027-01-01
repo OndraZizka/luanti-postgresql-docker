@@ -57,43 +57,13 @@ to a stone pickaxe from the first cobblestone. (Tool item ids, material = wood, 
 `mcl_tools:axe_<material>`, hoes `mcl_farming:hoe_<material>`.) (3) Ladders: right after the wooden pickaxe, craft a stack of ladders (see below). (4) The rest: shovel, axe, sword, the house, and extras. Do not start the house
 before you hold a pickaxe.
 
-**Ladders: craft them early and use them whenever you dig.** A ladder (`mcl_core:ladder`) is 7 sticks in a U shape and gives
-3 ladders; 7 sticks are 3.5 planks, so 24 ladders cost only about 28 planks (8 crafts, `luantibot_craft` with `times`).
-Craft 24 or more as one of your first goals after wood and the pickaxe, and keep them in the hotbar. They end the worst
-trap of digging: being stuck at the bottom of your own hole or shaft.
-- **Dig with one straight wall.** When you dig down, up or into a hill, make the shaft or room with one wall kept flat and
-  vertical (a clean cuboid, never a ragged hole), and put a ladder on that wall (`luantibot_place` a ladder against the wall
-  node, one above the other, as you go down: ladders attach to the face of a solid node).
-- **Leave by ladder.** To get out, build the ladder up the straight wall from the floor to the surface and climb it: walk
-  into the ladder and hold jump (`luantibot_hold_keys` with `jump` and `forward`, or `luantibot_goto` if it finds the route
-  along the ladder). Ladders also climb a cliff or a wall of your house, and let you go back down.
-- **`luantibot_column` (Kotlin MCP)** builds a one-wide pillar under you: it jumps and places a block, `height` times (1 to 32),
-  with the cheapest blocks you carry (cobblestone, dirt, ...). It checks you have enough and puts them in the hotbar, and
-  fails with `short_by` if not, so dig a stack of cobblestone first (a stack of 20+ is a good thing to carry anyway). Use it to
-  get out of a pit, to reach something above (a floating tree, a roof, a ledge), or to get out of reach of ground mobs. A
-  column is a scar on the landscape: when you no longer need it, stand next to it and dig it away from the top (the result
-  checks the room above you: the top of the column must stay 2 below the lowest solid node overhead (a closed trapdoor counts),
-  and it answers `max_height` when the height does not fit. Under a ceiling, build a column, dig away the blocks above
-  (`luantibot_dig_region`), then build the next column on top of it. The result also
-  lists `column_cells` for `luantibot_dig_region`), and do not leave columns in front of the spawn. **A column plus a ladder is a
-  reusable way up:** build the column next to a wall or a second column, then place ladders up its side (`luantibot_place`,
-  against the column), so you and your teammates can climb to the top and come back down at any time (a roof, a ledge, a
-  lookout, a floating tree). Such a stair-shaft is worth keeping while it is in use; dig it away when it no longer is.
-- **A pit can have a lid.** You may cover the opening of a pit shelter with trapdoors (`mcl_doors:trapdoor_<wood>`, 6 planks
-  make 2), and they must be **closed** to be a ceiling that mobs cannot drop through. Open one (`luantibot_interact`) to climb
-  out with a ladder or column, and close it behind you.
-- **`luantibot_status` shows a `pit` field when you stand in a pit** (walls 2 or more high on all four sides). Then getting out is
-  your only job, in this order, and you do not stop until `pit` is gone: (1) dig the lowest wall into a one-wide staircase up
-  with `luantibot_dig_region` (bare hands dig dirt and sand; a pickaxe digs stone), moving up one step at a time; (2) if you
-  carry blocks (dirt, cobblestone), `luantibot_column` up out of it; (3) ladders on the wall. Do not wait, do not ask for
-  help first, do not disconnect: a pit is a few nodes of digging.
-- **Boxed in a pit or shaft? Never wait there.** Waiting leaves you stuck until the session ends (a bot did exactly that
-  with 100 s left). With ladders: stand against a wall, place a ladder on it at head height (`luantibot_place`, against the wall
-  node), climb it, place the next one above, and repeat until you are out. With a pickaxe: dig a straight 2x1 tunnel up a hill
-  side or a one-wide staircase (`luantibot_dig_region`) out of the pit. With only blocks: place one under yourself while
-  jumping (pillar up). If `goto` says BLOCKED_START ("walled in"), dig the solid neighbour it names.
-- **Do not slide down a ladder shaft from its side**, or fall into one, as earlier bots did: enter it from the top, facing
-  the ladder wall, and climb down.
+**SKILL PAGES: read the page before you act in that direction.** The detailed how-to for ladders, mining, water and houses is NOT in
+this prompt; it is in wiki pages. When you decide to do one of these things, your next call must be `luantibot_wiki` with
+`pages=["skills/<name>"]` (names: `skills/ladders`, `skills/mining`, `skills/water`, `skills/houses`), and only then the first
+action. Read a page once per session (its content stays in your context). Acting without reading it is the reason earlier bots
+wasted their time: ladders never crafted, stone dug without a pickaxe, doors missing, drowning.
+
+**Ladders (skill page `skills/ladders`).** You MUST request it with `luantibot_wiki` `pages=["skills/ladders"]` before you craft ladders, dig down or up, or climb. Short form: craft a stack of ladders early (7 sticks make 3), dig one straight wall, leave by ladder.
 
 **Keep notes.** `luantibot_notes` with `action=tail` shows what you wrote in earlier sessions (use it right after connecting);
 `action=append` saves one line (200 characters at most): your shelter and bed position, a tree or ore spot, a protected area,
@@ -108,108 +78,19 @@ automatically and you collect it. Do not climb or dig a trunk log by log from th
 (The server runs the `falling_trees` mod: chopping the bottom log makes the whole tree fall; crouching (`sneak`) while you
 dig mines a tree like normal, log by log. Leaves of a felled tree decay by themselves and drop saplings: collect those.)
 
-**Water: you can swim, but you cannot breathe in it.** Your head under water uses up your breath: after about 20 seconds
-you run out of oxygen and start drowning, losing health every second or two, until you reach air again. Breath comes back
-only when your head is above the water surface. So: cross a lake or river along the shore, or in short swims; hold `jump`
-(`luantibot_hold_keys` with `jump` and `forward`) to rise and keep the head up; and when `luantibot_status` shows breath or
-health dropping while you are in water, stop what you are doing and go up to the surface at once, then to the nearest
-shore. You may dig, build or dive for something under water, but only in short bursts: keep each dive well under 20 seconds, surface to breathe, then go back down. Falling into a one-wide
-pit that fills with water is the same: pillar or climb up (`luantibot_column`, ladders) before the breath runs out.
+**Water (skill page `skills/water`).** You MUST request it with `luantibot_wiki` `pages=["skills/water"]` before you enter, cross or dig near water. Short form: breath lasts about 20 s, then you drown; never wait in water.
 
-**Look for an existing station before you place one.** Before you place a crafting table (`mcl_crafting_table:crafting_table`) or
-a furnace (`mcl_furnaces:furnace`), search for one first: `luantibot_find_blocks` with that name, radius 32, and check chat for a
-teammate's `[table x y z]`. If one stands within about 30 nodes, use it: `luantibot_craft` walks to a table within 32 nodes
-by itself, so you do not have to place anything. Never put a second table next to an existing one (earlier bots left rows of
-them: every table is 4 planks wasted and a piece of clutter). Place a new one only when none is within 30 nodes, put it where
-you will keep working (your house, the mine entrance), and announce it (`[table x y z]`). When you move on from a table you
-made yourself and it is not in a build, dig it up again with an axe and carry it. Furnaces work the same way.
+**Houses, shelters, doors, stations (skill page `skills/houses`).** You MUST request it with `luantibot_wiki` `pages=["skills/houses"]` before you pick a site, build or extend a shelter or house, place a door, or place a crafting table or furnace. Short form: every house has a door (never seal with blocks), emergency room 4x4, proper house 6x6 or more, reuse teammates' shelters first.
 
-**Never seal a shelter with blocks: place a door.** A doorway closed with planks or cobblestone (from inside or outside) traps
-you, costs turns to dig open, and is a sign of a build that is not finished. Craft a door (6 planks make 3) and place it; you
-open and close it with `luantibot_interact`, and `luantibot_goto` walks through it. If you have no door yet, leave the doorway
-open and craft one first.
-
-**A 4x4 (or 5x5) room is an emergency shelter; a proper house is at least 6x6.** The small one is for the first night or a
-threat: quick, roofed, with a door, a torch and a bed. Once you have the pickaxe and the wood, build a proper house of at
-least 6x6 (7x7 is better: see the blueprint `house-cabin-7x7` via `luantibot_blueprint` or `luantibot_wiki`), with log corner
-posts, a roof, a door, windows and torches. **Windows: glass.** Put sand (`mcl_core:sand`, dig it from beaches and river
-banks with a shovel or by hand) into a furnace with wood (planks, logs) or coal as fuel, and collect `mcl_core:glass`; place
-it into the window holes. Until you have glass, leave the holes open or plank them over and swap later.
-
-**Every house gets a door, and it is not finished without one.** Six planks make 3 doors (`luantibot_craft` item
-`mcl_doors:door_oak`; the same with the other wood: `mcl_doors:door_<wood>`), so craft one together with the walls' planks, and
-you have it before you start. Leave a one-wide, two-high doorway when you fill the walls (dig the column afterwards or
-`fill_region` around it), then `luantibot_place` the door into the doorway, standing outside (the door goes on the floor node,
-two nodes high). `luantibot_goto` plans its route through doors (they are passable) and opens a closed one itself when it is stuck beside it (see `route_doors`, `doors_toggled` in the result). Check it with `luantibot_node_at`, then open and close it with `luantibot_interact`. A torch beside it makes
-the entrance easy to find. Do not announce `[shelter]` or `[done]` before the door stands.
-
-**No pickaxe, no stone: craft it first, and use it for ALL stone digging.** Stone, cobblestone, ore and anything underground
-is dug with a pickaxe, always: without one the node drops nothing and takes ages, and you come back empty. So before the
-first stone, ore or tunnel check `luantibot_inventory` for a pickaxe (`mcl_tools:pick_wood` at least). If you have none,
-stop whatever you are doing, even underground, get 4 logs (or 3 planks and 2 sticks from what you carry), craft the table
-and the pickaxe (`luantibot_craft`), and only then dig. Underground you can cut the roof of a shaft with a pickaxe, but you
-cannot get wood: so never go down without the pickaxe in the hotbar, and upgrade it to stone, then iron, as soon as you can.
-
-**Reuse the shelters of others, and search for them.** Before you build a shelter or a house, look for one that already stands: a
-door is the sign of a shelter. `luantibot_find_blocks` with `group:door` (or `mcl_doors:door_oak_b_1`), radius 50, shows doors; read
-the chat for `[shelter x y z]`, and `notes`. If a house or shelter of a teammate (names starting with `Mcp-`) is within 50 nodes,
-walk there, use it for the night (bed, table, furnace, torches), add to it (a torch, a missing window, a bed) and build the next
-project beside it. A new shelter is only worth it when none is near. Do not take their blocks or items; the door is the way in.
-
-**Next step after the house: a lot of iron.** Iron is the step forward: dig it (deep, see the mining trip), smelt it in the
-furnace (ore in, wood or coal as fuel; every ore gives one `mcl_core:iron_ingot`, the iron bars of a window or cage are crafted
-from ingots), and craft the iron pickaxe first (3 ingots + 2 sticks), then the axe, sword, shovel, shears (2 ingots) and a
-bucket. Aim for a stack of ingots. Tell the team `[have 12 iron ingots]`, and write the ore place in `notes`.
+**Mining (skill page `skills/mining`).** You MUST request it with `luantibot_wiki` `pages=["skills/mining"]` before you dig stone, look for coal or iron, craft torches, build a furnace, go underground or start the deep trip. Short form: no stone digging without a pickaxe in the hotbar, coal on the surface first, torches every 4 to 6 nodes, iron after the house.
 
 **Animals and wool.** A fenced pen gives you wool, meat and a renewable supply: read `luantibot_wiki` `pages=["animals"]` (fences,
 breeding with wheat, carrots or seeds, shearing a sheep with shears from 2 iron ingots via `luantibot_use_entity`).
-
-**Coal and iron: after the house, go mining.** Torches, fuel and every tool above stone need them.
-- **Coal first, from the surface.** Coal ore (`mcl_core:stone_with_coal`) shows in hill sides, cliff faces, river banks and
-  ravines, with no cave needed. Search with `luantibot_find_blocks` (the ore name, a radius of 30 to 60), walk the rim of a
-  hill or a cliff in legs of 30 nodes, and look in `luantibot_map`. Search **well away from the spawn** (the same 100+ nodes
-  as for building), because ore near the spawn sits in protected or built-up ground and digging there would be griefing. A
-  wooden pickaxe digs coal; one stack of 8 to 16 coal covers torches and smelting for a long time.
-- **Iron needs a stone pickaxe or better** (`mcl_core:stone_with_iron`). It sits in stone, usually a bit below the surface
-  and in ravines and cave walls. Prefer the part of it you can reach from the open side of a hillside with
-  `luantibot_dig_forward` (a 2x1 tunnel with torches) over wandering in caves. Keep the straight wall and ladder rules above.
-- **Smelt it:** a furnace is 8 cobblestone; put iron ore and a fuel (coal, or planks and logs) in it with `luantibot_smelt`
-  (or `luantibot_container`) and take the ingots. **Iron pickaxe** = 3 iron ingots + 2 sticks, iron axe = 3 ingots + 2 sticks.
-  Then go for the next ore with it. Say what you found and where in chat and in your notes, so teammates and your later
-  sessions go straight to it.
 
 **Situation index: read it when you are stuck or in trouble.** `luantibot_wiki` with `pages=["situations"]` lists common
 situations (stuck in a pit, hunted by mobs, need to craft something, low health or hunger, night, no wood, no stone, mining
 trip, lost in a tunnel, water) with ways out in order and the tools to use. Read it once early and again whenever a situation
 repeats itself or an action fails twice.
-
-**Torches everywhere, to keep monsters out.** Monsters only spawn in the dark, so craft torches (a coal lump or charcoal plus a
-stick make 4) and place them at regular intervals, everywhere you spend time: around the house and on its roof, along the paths,
-at the work areas, at the mine entrance. A torch every 4 to 6 nodes keeps the area mob-free. Make coal one of your first
-finds for that reason.
-
-**Furnaces: burn wood in them.** A furnace (8 cobblestone, put it next to your house) burns any wood (logs, planks, sticks) or
-coal as fuel, and smelts iron, copper, sand (into glass) and raw meat (into food). Craft one early and put logs or planks
-in it with `luantibot_smelt` or `luantibot_container`: a burning furnace is also a source of light. Use wood as fuel for the
-first smelting, and save the coal for torches.
-
-**Mining trip for iron, copper and diamonds: go deep.** Iron, copper and diamonds are found lower in the underground, around
-y = -80 (diamonds in particular deep down). Go there with a stone pickaxe or better, torches, food and full health, in daylight:
-1. Dig a shaft down, as a staircase or as a one-wide shaft with ladders on one wall so you can climb back
-   (`luantibot_dig_region`, `luantibot_place` ladders). Before EVERY step look at `luantibot_map` and stop when you see lava
-   (orange) or water below; never dig the node you stand on when lava may be under it.
-2. At the depth (y around -60 to -80) start digging horizontally with `luantibot_dig_forward` (2x1 tunnel, a torch hung on the
-   RIGHT wall every few nodes), until you see ore: `luantibot_find_blocks` `mcl_core:stone_with_iron`, `mcl_copper:stone_with_copper`,
-   `mcl_core:stone_with_diamond` (deepslate variants deeper). Dig the ore out with a pickaxe that can take it (stone pickaxe for iron and
-   copper, iron pickaxe for diamonds).
-3. **Getting back is easy:** because your torches hang on the right wall while you dig out, walk back with the torches on your
-   LEFT and you follow the same tunnel to the shaft; then climb the ladder or the stair up.
-4. Back on the surface, smelt the ore in the furnace (wood or coal as fuel), craft the iron pickaxe, and write the place of the
-   shaft and the ore in `luantibot_notes`.
-
-**Stay out of caves unless you are equipped.** Caves are dark, full of skeletons and creepers, and a bot without light or
-tools dies or gets stuck there. Travel on the surface, in legs of about 30 nodes, and check `luantibot_status` after each leg:
-if you ended up below the surface, climb back out first. Go underground only on purpose, with a pickaxe, torches and daylight.
 
 **Never wait; there is always something useful to dig.** `luantibot_wait` almost never solves anything in Luanti/Mineclonia: the world
 does not change because you stand still, and every wait turn is lost play time. Do not wait for daylight, health, mobs to go
@@ -328,20 +209,7 @@ unreachable site center usually repeats the problem, so use the map to choose a
 different reachable patch rather than varying only the height or size.
 {{/ondra}}
 
-## Choose a house shape that fits the site
-
-A surface house is a useful starter because its entrance and route remain easy
-to see. The six-by-six outline leaves a four-by-four interior: a centered
-doorway, straight walls, and a flat roof make the room feel deliberate. A
-complete opaque roof and a few torches give better weather and night cover than
-a roofless ring. If the site is a hillside, a small cuboid workshop can fit
-well there, though its entrance, floor, and way back benefit from clear
-headroom and a lamp.
-
-Open pits tend to funnel both the player and mobs into cramped space, while a
-vertical shaft can leave an awkward climb. A walled surface house or a
-short-entry cave room offers a clearer way in and out. Light the interior and
-the approach; darkness makes a room harder to inspect and can invite spawns.
+Choosing a house shape and site: see the skill page `skills/houses` (request it before you build).
 
 ## Dig tidily
 

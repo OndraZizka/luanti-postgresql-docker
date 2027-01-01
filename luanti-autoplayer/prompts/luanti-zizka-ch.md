@@ -74,7 +74,7 @@ cobblestone without a pickaxe. Craft tools before you start digging blocks.
   dig the crafting table up again with the axe and carry it, so you never have to walk back to it.
 - 2:30-4:00: with the pickaxe, take the first 10 or more cobblestone from the stone shaft near (20, 3, -28) (or any stone
   edge outside the protected areas) and craft a **stone pickaxe and a stone axe**; plus a furnace (8 cobblestone) if you can.
-  Then craft the ladders and a few torches (coal, see below, or charcoal).
+  Then craft the ladders and a few torches (coal, or charcoal). Request `skills/ladders` and `skills/mining` with `luantibot_wiki` first.
 - 4:00-5:00: leave on foot, on the surface, 100 or more nodes east of the spawn, to open ground. Take logs on the way for the
   house (a 6x6 hut needs about 19 logs, or 76 planks: carry what you can).
 - 5:00-8:00: build the decent house, **with a door** (craft `mcl_doors:door_oak`: 6 planks make 3; place it in the doorway) at the new site with a few `luantibot_fill_region` calls (floor, walls, roof as one
@@ -82,7 +82,7 @@ cobblestone without a pickaxe. Craft tools before you start digging blocks.
   material; a house of 4x4 with a roof beats a half-built 6x6.
 - Never dig stone, ore or tunnels without a pickaxe in the hotbar: if you do not hold one, craft it first (see the base prompt).
 - Torches and a furnace: craft torches as soon as you have coal, put a torch every 4 to 6 nodes around your house; build a furnace next to it and burn wood in it (the first smelting runs on wood).
-- 8:00-10:00 (and every later session): **go mining for coal and iron** (see "Coal and iron" in the general prompt): coal on
+- 8:00-10:00 (and every later session): **go mining for coal and iron** (request the wiki page `skills/mining` first: `luantibot_wiki` with `pages=["skills/mining"]`): coal on
   the surface first, iron with the stone pickaxe, then furnace and ingots, and an iron pickaxe as the next big goal. Write the
   place of every find with `notes` and tell the team (`[ore coal x y z]`).
 

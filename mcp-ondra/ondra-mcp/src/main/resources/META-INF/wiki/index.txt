@@ -1,3 +1,7 @@
+skills/ladders: craft, place and use ladders; shafts, climbing out, stairs (read before digging up or down)
+skills/mining: pickaxe rule, coal, iron, torches, furnaces, the deep trip, caves (read before digging stone or going underground)
+skills/water: breath, swimming, getting out of water (read before entering water)
+skills/houses: site, shelter rules, door, sizes, stations, reusing shelters (read before building)
 animals: fences and pens, breeding, shearing sheep for wool, shears from iron, what iron makes
 situations: stuck in a pit, hunted by mobs, need to craft, low health, night, no wood, mining for iron, lost: what to do and which tools
 shelter: build the 5x5 two-high starter ring with one call; placement rules
