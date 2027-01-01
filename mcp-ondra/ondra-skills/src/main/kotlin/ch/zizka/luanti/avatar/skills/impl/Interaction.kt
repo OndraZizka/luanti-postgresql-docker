@@ -151,7 +151,7 @@ class Interaction(private val live: Live, private val movement: Movement, privat
         if (requireTool && slot == null) toolClass(def.groups)?.let { cls ->
             return Outcome.fail(
                 FailureReason.NOT_ALLOWED,
-                "$was is dug with a $cls, and you carry none that works: bulk digging is not done by hand. Craft a $cls (wiki crafting, skills/first-stone-pickaxe) or use a single `dig` for one node.",
+                "$was is dug with a $cls, and you carry none that works: bulk digging is not done by hand. Craft a $cls (wiki crafting, skills/first-stone-pickaxe) or dig a 2x1 entrance by hand with `dig_batch` (the same column twice: [[x,y,z],[x,y+1,z]]) or two `dig` calls.",
                 mapOf("dug" to false, "was" to was, "needs_tool" to cls),
             )
         }

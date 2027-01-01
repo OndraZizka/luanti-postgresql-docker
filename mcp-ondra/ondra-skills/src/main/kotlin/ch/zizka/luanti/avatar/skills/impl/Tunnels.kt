@@ -60,7 +60,7 @@ class Tunnels(private val live: Live) {
         if (rock != null && live.interaction.handOnlyShortage(listOf(rock)).isNotEmpty()) {
             return Outcome.fail(
                 FailureReason.NOT_ALLOWED,
-                "dig_forward does not dig by hand: you carry no pickaxe that digs the stone ahead (${rock.name}). Craft one (wiki skills/first-stone-pickaxe; a wooden one digs stone and coal) or use a single `dig` for one node.",
+                "dig_forward does not dig by hand: you carry no pickaxe that digs the stone ahead (${rock.name}). Craft one (wiki skills/first-stone-pickaxe; a wooden one digs stone and coal) or dig the 2x1 entrance by hand: queue the same column twice with `dig_batch` (positions [[x,y,z],[x,y+1,z]]) or two `dig` calls.",
                 mapOf("needs_tool" to "pickaxe"),
             )
         }

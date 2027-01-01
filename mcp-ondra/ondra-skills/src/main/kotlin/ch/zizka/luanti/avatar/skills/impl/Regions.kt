@@ -157,7 +157,7 @@ class Regions(private val live: Live) {
             val need = shortage.entries.joinToString(", ") { (cls, n) -> "a $cls for $n node${if (n == 1) "" else "s"}" }
             return Outcome.fail(
                 FailureReason.NOT_ALLOWED,
-                "dig_region does not dig by hand: the region needs $need, and you carry none that works. Craft the tool (wiki crafting, skills/first-stone-pickaxe) or shrink the region to what your tools dig; a single `dig` still works by hand.",
+                "dig_region does not dig by hand: the region needs $need, and you carry none that works. Craft the tool (wiki crafting, skills/first-stone-pickaxe) or shrink the region to what your tools dig. A 2x1 entrance (feet and head cell of a doorway or the first tunnel step) you may dig by hand: queue the same column twice with `dig_batch` (positions [[x,y,z],[x,y+1,z]]) or two `dig` calls.",
                 mapOf("needs_tools" to shortage),
             )
         }
