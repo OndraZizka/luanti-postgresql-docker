@@ -1062,3 +1062,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:14, 65 model steps, 104 tool calls (1 chat), top tools: find_blocks×24, status×19, inventory×10, craft×10, goto×5, chat_read×4
 - persistent account; fill_region calls: 0. Final summary: The session ran the full 354+ seconds and I disconnected. I got a wooden pickaxe and wood, but no stone, torches, door, or iron.
 
+## 2027-01-01 — Mcp-haikuA-17 — run-379.log
+
+- wall time 06:18, 45 model steps, 51 tool calls (1 chat), top tools: status×9, wait×8, craft×7, select_slot×6, inventory×3, find_blocks×2
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 361 connected seconds, HP 18, with no pit or hostiles near the final position.
+
+## 2027-01-01 — Mcp-haikuB-14 — run-380.log
+
+- wall time 06:33, 60 model steps, 81 tool calls (2 chat), top tools: status×13, craft×10, dig×9, hold_keys×8, goto×7, inventory×4
+- persistent account; fill_region calls: 0. Final summary: This session ran past the 360 s connected mark (366 s) and I've disconnected. I got wood, a pickaxe and doors, but no torches, iron or shelter yet.
+
+## 2027-01-01 — Mcp-haikuC-16 — run-381.log
+
+- wall time 06:16, 22 model steps, 33 tool calls (3 chat), top tools: status×4, chat_read×4, notes×3, find_blocks×3, goto×3, chat×3
+- persistent account; fill_region calls: 0. Final summary: Session ended: Mcp-haikuC-16 was connected for 363 s and is now disconnected. I gathered nothing, and the pack is still only the two map books.
+
+## 2027-01-01 — Mcp-haikuD-15 — run-382.log
+
+- wall time 06:15, 31 model steps, 43 tool calls (3 chat), top tools: status×8, wait×8, goto×4, chat_read×3, chat×3, interact×3
+- persistent account; fill_region calls: 0. Final summary: The session ran to 359 connected seconds and I disconnected. I still have no wood, pickaxe, door, torches or iron.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-383.log
+
+- wall time 06:14, 62 model steps, 93 tool calls (1 chat), top tools: status×27, craft×14, goto×12, inventory×9, entities×7, chat_read×6
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 355 seconds and I disconnected. I made a stone pickaxe, torches, and doors, but I did not get iron or any new wood.
+

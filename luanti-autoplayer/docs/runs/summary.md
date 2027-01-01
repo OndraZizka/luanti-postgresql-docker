@@ -1,10 +1,10 @@
 # Run statistics
 
-289 valid runs (at least 3 model steps and 200 s). Source: `stats.csv`, one row per run, built by `sc/run-stats.py` from the gzipped logs in this folder.
+294 valid runs (at least 3 model steps and 200 s). Source: `stats.csv`, one row per run, built by `sc/run-stats.py` from the gzipped logs in this folder.
 
 | model | runs | wall s | steps | s/step | tokens (total) | tool calls | failed | chat sent | teammates seen | waits | fill_region | done reports |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| claude-agent/haiku | 198 | 460.2 | 50.9 | 9.0 | 7426934.8 | 70.6 | 13.0 | 3.0 | 2.5 | 7.7 | 0.3 | 0.1 |
+| claude-agent/haiku | 203 | 458.2 | 50.8 | 9.0 | 7443690.9 | 70.3 | 13.0 | 3.0 | 2.6 | 7.6 | 0.3 | 0.1 |
 | opencode/gpt-6-luna | 29 | 327.2 | 39.4 | - | 1649713.0 | 61.3 | 5.1 | 6.3 | 1.1 | 2.0 | 1.1 | 0.0 |
 | opencode-go/deepseek-v4.1-flash | 18 | 335.2 | 29.5 | - | 1413573.6 | 44.4 | 6.9 | 3.6 | 0.3 | 2.2 | 1.1 | 0.0 |
 | opencode-go/hy4-flash | 10 | 364.6 | 30.2 | - | 1261889.3 | 46.1 | 6.7 | 2.4 | 0.6 | 1.5 | 0.0 | 0.0 |
