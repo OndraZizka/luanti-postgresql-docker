@@ -1542,3 +1542,23 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 10:17, 108 model steps, 132 tool calls (1 chat), top tools: status×19, goto×18, dig×13, wait×11, node_at×10, respawn×10
 - persistent account; fill_region calls: 0. Final summary: The session reached its 10-minute limit and I disconnected. No house, tools, or food were gained. The avatar spent almost the whole session in one flooded pit near (-57, -5, -33).
 
+## 2027-01-01 — Mcp-haikuC-16 — run-485.log
+
+- wall time 10:18, 75 model steps, 98 tool calls (4 chat), top tools: status×19, job_status×11, chat_read×10, notes×7, wait×7, map×6
+- persistent account; fill_region calls: 0. Final summary: Session ended at the 600-second limit. No house, wood, or tools: I spent the whole session getting out of the spawn-plaza cave.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-486.log
+
+- wall time 10:12, 112 model steps, 134 tool calls (5 chat), top tools: status×28, goto×23, respawn×18, hold_keys×10, entities×6, wait×6
+- persistent account; fill_region calls: 0. Final summary: I disconnected at about 600 s of connected play. No house was built this session. The bot spent the whole run being killed by another player, `whse`.
+
+## 2027-01-01 — Mcp-haikuF-3 — run-487.log
+
+- wall time 10:21, 68 model steps, 89 tool calls (3 chat), top tools: status×26, goto×8, dig×5, notes×4, chat_read×4, cube_bitmap×4
+- persistent account; fill_region calls: 1. Final summary: I disconnected after the full 600-second session. The shelter is partly open, though: I dug out its west wall to get out and didn't re-seal it.
+
+## 2027-01-01 — Mcp-haikuB-15 — run-488.log
+
+- wall time 10:19, 86 model steps, 113 tool calls (3 chat), top tools: status×16, stop×11, node_at×8, dig×8, goto×8, hold_keys×7
+- persistent account; fill_region calls: 0. Final summary: The session ran the full 600 seconds, but I didn't get out of the pit. The bot spent most of it in a flooded shaft and is now in a dry, sealed pocket underground.
+
