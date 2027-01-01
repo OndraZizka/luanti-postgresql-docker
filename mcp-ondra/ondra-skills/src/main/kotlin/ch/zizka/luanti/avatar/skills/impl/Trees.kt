@@ -39,7 +39,7 @@ class Trees(private val live: Live) {
         for (trunk in trunks.take(MAX_TRUNKS)) {
             if (System.nanoTime() > end || live.data.avatar.hp <= 0) break
             progress.report("tree at ${cell(trunk)}: ${logCount() - before} logs so far")
-            val result = tryTrunk(trunk)
+            val result = tryTrunk(trunk, end)
             tried += mapOf("at" to cell(trunk), "result" to result)
             if (logCount() > before) break
         }
@@ -49,19 +49,21 @@ class Trees(private val live: Live) {
         return Outcome.done(data + ("note" to "plant the saplings the leaves drop (place a sapling on dirt or grass); dig a column you built away when done"))
     }
 
-    private suspend fun tryTrunk(trunk: NodePos): String {
-        var cut = live.interaction.dig(trunk, 25.0, null, true)
+    private fun secondsLeft(end: Long) = ((end - System.nanoTime()) / 1e9).coerceAtLeast(1.0)
+
+    private suspend fun tryTrunk(trunk: NodePos, end: Long): String {
+        var cut = live.interaction.dig(trunk, minOf(12.0, secondsLeft(end)), null, true)
         if (!cut.ok) {
             val base = groundCellBelow(trunk) ?: return "cannot reach it: ${cut.detail}"
             val height = trunk.y - 1 - base.y
             if (height > MAX_COLUMN) return "floats $height nodes up: too high for a column"
-            val walk = live.movement.goto(base, 1.5, 45.0, false, Progress.NONE)
+            val walk = live.movement.goto(base, 1.5, minOf(22.0, secondsLeft(end)), false, Progress.NONE)
             if (!walk.ok) return "cannot walk to the ground below it at ${cell(base)}: ${walk.detail}"
             if (height >= 1) {
                 val column = live.columns.build(height, null, Progress.NONE)
                 if (!column.ok) return "column of $height failed: ${column.detail}"
             }
-            cut = live.interaction.dig(trunk, 25.0, null, true)
+            cut = live.interaction.dig(trunk, minOf(15.0, secondsLeft(end)), null, true)
             if (!cut.ok) return "dig failed after the column: ${cut.detail}"
         }
         delay(1500)
