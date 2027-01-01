@@ -1087,3 +1087,28 @@ One entry per 5-minute play-test on luanti.zizka.ch with the ondra MCP backend. 
 - wall time 06:14, 62 model steps, 93 tool calls (1 chat), top tools: status×27, craft×14, goto×12, inventory×9, entities×7, chat_read×6
 - persistent account; fill_region calls: 0. Final summary: The session ran the full 355 seconds and I disconnected. I made a stone pickaxe, torches, and doors, but I did not get iron or any new wood.
 
+## 2027-01-01 — Mcp-haikuA-17 — run-384.log
+
+- wall time 06:18, 40 model steps, 41 tool calls (0 chat), top tools: select_slot×8, wait×8, status×6, goto×4, dig_batch×4, find_blocks×3
+- persistent account; fill_region calls: 0. Final summary: Disconnected at 362 connected seconds, HP 18. No coal, door, or iron this session.
+
+## 2027-01-01 — Mcp-haikuB-14 — run-385.log
+
+- wall time 06:18, 55 model steps, 68 tool calls (1 chat), top tools: status×13, hold_keys×8, dig_batch×8, goto×5, look×5, dig×5
+- persistent account; fill_region calls: 0. Final summary: The session reached 360 s connected and I've disconnected. I got coal and torches, but still no shelter and no iron.
+
+## 2027-01-01 — Mcp-haikuC-16 — run-386.log
+
+- wall time 06:14, 28 model steps, 43 tool calls (2 chat), top tools: wait×9, stop×9, entities×7, status×4, chat_read×3, notes×2
+- persistent account; fill_region calls: 0. Final summary: Session done: Mcp-haikuC-16 was connected for 363 s and is now disconnected. Still no wood, blocks, food or tools.
+
+## 2027-01-01 — Mcp-haikuD-15 — run-387.log
+
+- wall time 06:18, 63 model steps, 90 tool calls (2 chat), top tools: status×19, hold_keys×12, entities×12, wait×7, respawn×6, chat_read×5
+- persistent account; fill_region calls: 0. Final summary: The session ran to 360 connected seconds and I disconnected. I got no wood, pickaxe, door, torches or iron. The bot died repeatedly to zombies and I spent most of the session fleeing.
+
+## 2027-01-01 — Mcp-haikuE-12 — run-388.log
+
+- wall time 06:17, 34 model steps, 55 tool calls (2 chat), top tools: status×14, wait×8, goto×6, entities×4, stop×3, chat_read×3
+- persistent account; fill_region calls: 0. Final summary: Summary of this session (Mcp-haikuE-12), disconnected at 358 s connected.
+
