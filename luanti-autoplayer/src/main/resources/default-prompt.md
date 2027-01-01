@@ -110,6 +110,18 @@ them: every table is 4 planks wasted and a piece of clutter). Place a new one on
 you will keep working (your house, the mine entrance), and announce it (`[table x y z]`). When you move on from a table you
 made yourself and it is not in a build, dig it up again with an axe and carry it. Furnaces work the same way.
 
+**Never seal a shelter with blocks: place a door.** A doorway closed with planks or cobblestone (from inside or outside) traps
+you, costs turns to dig open, and is a sign of a build that is not finished. Craft a door (6 planks make 3) and place it; you
+open and close it with `luantibot_interact`, and `luantibot_goto` walks through it. If you have no door yet, leave the doorway
+open and craft one first.
+
+**A 4x4 (or 5x5) room is an emergency shelter; a proper house is at least 6x6.** The small one is for the first night or a
+threat: quick, roofed, with a door, a torch and a bed. Once you have the pickaxe and the wood, build a proper house of at
+least 6x6 (7x7 is better: see the blueprint `house-cabin-7x7` via `luantibot_blueprint` or `luantibot_wiki`), with log corner
+posts, a roof, a door, windows and torches. **Windows: glass.** Put sand (`mcl_core:sand`, dig it from beaches and river
+banks with a shovel or by hand) into a furnace with wood (planks, logs) or coal as fuel, and collect `mcl_core:glass`; place
+it into the window holes. Until you have glass, leave the holes open or plank them over and swap later.
+
 **Every house gets a door, and it is not finished without one.** Six planks make 3 doors (`luantibot_craft` item
 `mcl_doors:door_oak`; the same with the other wood: `mcl_doors:door_<wood>`), so craft one together with the walls' planks, and
 you have it before you start. Leave a one-wide, two-high doorway when you fill the walls (dig the column afterwards or

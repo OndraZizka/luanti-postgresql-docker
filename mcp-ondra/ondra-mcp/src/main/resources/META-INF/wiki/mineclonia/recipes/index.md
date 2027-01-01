@@ -33,7 +33,7 @@ mcl_tools:pick_diamond: diamond pickaxe: digs obsidian and every ore
 mcl_tools:sword_diamond: diamond sword: the strongest common weapon
 mcl_core:ladder: ladder: climbs walls and pits
 mcl_buckets:bucket_empty: bucket: carries water or lava; water stops lava and fall damage
-mcl_doors:door_oak: oak door: closes a doorway (there is no door-toggle tool, so a plain gap is simpler)
+mcl_doors:door_oak: oak door: closes a doorway: craft it (6 planks make 3) and place it with `luantibot_place` into the doorway; open and close it with `luantibot_interact`
 mcl_stairs:stair_cobble: cobblestone stairs: 4 from 6 cobblestone; steps for builds
 mcl_beds:bed_red_bottom: red bed: sleep through the night and set the respawn point
 mcl_farming:bread: bread: food from wheat
